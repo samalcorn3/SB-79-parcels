@@ -1164,6 +1164,11 @@
       "unincorporatedOf": "santa-clara"
     },
     {
+      "id": "santa-cruz-county",
+      "name": "Unincorporated Santa Cruz County",
+      "unincorporatedOf": "santa-cruz"
+    },
+    {
       "id": "santa-fe-springs",
       "name": "City of Santa Fe Springs",
       "jurisdictions": [

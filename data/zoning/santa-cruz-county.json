@@ -1,0 +1,70 @@
+{
+  "id": "santa-cruz-county",
+  "name": "Unincorporated Santa Cruz County",
+  "unincorporatedOf": "santa-cruz",
+  "publisher": "County of Santa Cruz — base zoning on the county parcel layer",
+  "url": "https://sccgis.santacruzcountyca.gov/server/rest/services/data/MapServer/2",
+  "fields": {
+    "code": "BASEZONING"
+  },
+  "split": ";",
+  "codeName": "Santa Cruz County Code, Chapter 13.10 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(n/a|CITY-)",
+      "class": "unknown",
+      "why": "The county's parcel record shows no county zone here (city land)."
+    },
+    {
+      "match": "^(C-1|C-2|C-4)",
+      "class": "commercial",
+      "cite": "Santa Cruz County Code ch. 13.10 (C-1 neighborhood, C-2 community, C-4 service commercial)"
+    },
+    {
+      "match": "^PA$",
+      "class": "office",
+      "cite": "Santa Cruz County Code ch. 13.10 (PA professional and administrative offices)"
+    },
+    {
+      "match": "^(CT|VA)$",
+      "class": "unknown",
+      "why": "Tourist commercial or visitor accommodations district: check Chapter 13.10 for retail and office uses."
+    },
+    {
+      "match": "^M-\\d",
+      "class": "industrial",
+      "cite": "Santa Cruz County Code ch. 13.10 (M-1, M-2, M-3 industrial)"
+    },
+    {
+      "match": "^(R-1|RA|RB|RM|RR|RF)",
+      "class": "residential",
+      "cite": "Santa Cruz County Code ch. 13.10 (residential districts)"
+    },
+    {
+      "match": "^(A|CA)$",
+      "class": "agriculture",
+      "cite": "Santa Cruz County Code ch. 13.10 (agriculture and commercial agriculture)"
+    },
+    {
+      "match": "^(TP|PR|BEACH)$",
+      "class": "open-space",
+      "cite": "Santa Cruz County Code ch. 13.10 (timber production, parks and recreation)"
+    },
+    {
+      "match": "^PF$",
+      "class": "public",
+      "cite": "Santa Cruz County Code ch. 13.10 (PF public and community facilities)"
+    },
+    {
+      "match": "^SU$",
+      "class": "planned",
+      "cite": "Santa Cruz County Code ch. 13.10 (SU special use district: uses set by the approved plan)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A district the site has no rule for; check Chapter 13.10."
+    }
+  ]
+}

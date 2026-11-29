@@ -1,6 +1,6 @@
 # SB 79 Parcel Lookup
 
-A map and address lookup for every parcel in California's SB 79 urban transit counties, and for AB 2011 and local zoning in 36 more counties (see Coverage). For any address or lot in an SB 79 county it reports:
+A map and address lookup for every parcel in California's SB 79 urban transit counties, and for AB 2011 and local zoning in 39 more counties (see Coverage). For any address or lot in an SB 79 county it reports:
 
 - **TOD zone**: Tier 1 or Tier 2, and whether the parcel is adjacent (within 200 ft), within ¼ mile, or within ½ mile of a TOD stop.
 - **Local delay or exclusion ordinance**: whether one covers the parcel, and HCD's review status.
@@ -42,6 +42,7 @@ Each parcel layer is published by the county itself (assessor, county GIS or IT)
 | County | Parcel source |
 |---|---|
 | Alpine | County of Alpine — Parcels (2022–23 roll, updated) |
+| Calaveras | County of Calaveras GIS — Parcels |
 | Colusa | Colusa County Public Works — Tax Parcels |
 | Contra Costa | Contra Costa County DoIT — Assessment Parcels (CCMAP) |
 | Del Norte | Del Norte County Assessor / IT — Parcels |
@@ -56,6 +57,7 @@ Each parcel layer is published by the county itself (assessor, county GIS or IT)
 | Marin | Marin County GIS (MarinMap) — Parcels |
 | Mariposa | Mariposa County — Parcels Public View |
 | Mendocino | Mendocino County GIS — Parcels Public |
+| Merced | County of Merced GIS — Site Address Parcels |
 | Mono | Mono County — Tax Parcels |
 | Monterey | County of Monterey — Parcels (Parcel Report) |
 | Napa | County of Napa — Parcels |
@@ -66,6 +68,7 @@ Each parcel layer is published by the county itself (assessor, county GIS or IT)
 | San Joaquin | San Joaquin County GIS (Public Works) — Parcels |
 | San Luis Obispo | County of San Luis Obispo — Parcels |
 | Santa Barbara | County of Santa Barbara — Assessor Parcels Public |
+| Santa Cruz | County of Santa Cruz GIS — Assessor Parcels |
 | Shasta | Shasta County IT — Parcel Situs Address |
 | Siskiyou | Siskiyou County GIS — Parcels Public |
 | Solano | Solano County DoIT GIS — Parcels Public (Aumentum) |
@@ -78,7 +81,7 @@ Each parcel layer is published by the county itself (assessor, county GIS or IT)
 | Yolo | Yolo County — Parcels |
 | Yuba | Yuba County — Parcels Public |
 
-**Not yet covered (14 counties).** Santa Cruz, Merced and Calaveras publish parcels from county servers this cloud environment cannot reach yet (`sccgis.santacruzcountyca.gov`, `gis.countyofmerced.com`, `gisportal.calaverascounty.gov`; they need adding to the environment allowlist). Placer's own server has an expired certificate, but its ArcGIS Online layer is used. Nevada and Inyo counties' servers did not answer. Kings, Butte, Glenn, Plumas, Modoc, Sierra, Trinity, Tehama and Amador: no current parcel layer from the county itself was found. The layers found were copies held by others: Trinity's resource conservation district and a tax vendor, Tehama's transportation commission, Amador's fire safe council, Butte's 2021 copies, and university accounts. A lookup there says the county is not covered yet.
+**Not yet covered (11 counties).** Nevada and Inyo counties' servers did not answer. Kings, Butte, Glenn, Plumas, Modoc, Sierra, Trinity, Tehama and Amador: no current parcel layer from the county itself was found; the layers found were copies held by others (Trinity's resource conservation district and a tax vendor, Tehama's transportation commission, Amador's fire safe council, Butte's 2021 copies, university accounts). Placer's own server has an expired certificate, but its ArcGIS Online layer is used. A lookup there says the county is not covered yet.
 
 To add a county, add an entry to [`data/sources.json`](data/sources.json) (no `mpo`, `sb79Status: "not-applicable"`; `scripts/add-county.py` writes it) and check it with `NODE_USE_ENV_PROXY=1 node scripts/check-counties.mjs <id>`. `scripts/parcel-discovery/` finds and profiles candidate layers.
 
@@ -219,7 +222,7 @@ What it computes:
 - **Commercial corridor (§ 65912.101(c), § 65912.121(c)).** The right-of-way is measured property line to property line from the county assessor's parcels: perpendicular to each street frontage, sampled every 10 ft, ignoring samples near corners ([`src/lib/row.js`](src/lib/row.js)). Per HCD's draft AB 2011 guidelines (May 5, 2026), a site qualifies if any portion of the right-of-way fronting it is 70–150 ft wide. At least two adjacent samples must be in range, and the frontage must be at least 50 ft. Measured frontages are drawn on the map, green where they qualify.
 - **Not a freeway (§ 65912.101(g); Veh. Code § 332).** Uses Caltrans's Public Road Functional Classification. Class 1 (Interstate) is a freeway. Class 2 ("other freeway or expressway") is flagged to confirm, since expressways aren't freeways. Caltrans publishes no live layer of access control; its State Highway Network lines carry only route type.
 - **Urbanized area (§ 65912.121(b)).** Uses Census Bureau 2020 Urban Areas (TIGERweb).
-- **Zoning: office, retail, or parking principally permitted (§§ 65912.111(a), 65912.121(a); § 65912.101(u)).** From each city's own zoning layer, queried live, with rules in one file per jurisdiction, [`data/zoning/<id>.json`](data/zoning/), that map zone codes (or the city's own zone categories) to a class, cited to the zoning code. Covered so far: 137 of the 197 cities in the eight SB 79 counties, plus unincorporated Los Angeles, Orange, Sacramento, San Diego, San Mateo and Santa Clara counties; outside them, Fresno, Ontario, Rancho Cucamonga, Vacaville, Visalia, Fairfield and Santa Maria, plus unincorporated Kern, Stanislaus, Solano and Fresno counties ([docs/ZONING-COVERAGE.md](docs/ZONING-COVERAGE.md) lists every city). AB 2011 itself applies statewide; the site checks it wherever it can load parcels, which today means 44 counties (see Coverage). The city's or county's own layer is preferred. Where the city's only layer was last updated before 2023, it is used but the report says so, because it may predate the 2023–24 housing-element rezonings. Where the city publishes no layer at all, a copy hosted by someone else (a planning consultant or a university account) is used as a last resort and labelled as third-party. Regional compilations (MTC/ABAG, SCAG) are not used. Where a city’s layer isn’t wired in yet, the test is shown as not evaluated. Each result shows the date the agency last updated its layer. Commercial, office, parking, and commercial mixed-use zones meet the test. Residential, open-space, and agricultural zones fail it. Residential mixed-use, industrial, public, and planned districts are flagged with the reason, as are Los Angeles [Q] conditions and split-zoned parcels.
+- **Zoning: office, retail, or parking principally permitted (§§ 65912.111(a), 65912.121(a); § 65912.101(u)).** From each city's own zoning layer, queried live, with rules in one file per jurisdiction, [`data/zoning/<id>.json`](data/zoning/), that map zone codes (or the city's own zone categories) to a class, cited to the zoning code. Covered so far: 137 of the 197 cities in the eight SB 79 counties, plus unincorporated Los Angeles, Orange, Sacramento, San Diego, San Mateo and Santa Clara counties; outside them, Fresno, Ontario, Rancho Cucamonga, Vacaville, Visalia, Fairfield and Santa Maria, plus unincorporated Kern, Stanislaus, Solano and Fresno counties ([docs/ZONING-COVERAGE.md](docs/ZONING-COVERAGE.md) lists every city). AB 2011 itself applies statewide; the site checks it wherever it can load parcels, which today means 47 counties (see Coverage). The city's or county's own layer is preferred. Where the city's only layer was last updated before 2023, it is used but the report says so, because it may predate the 2023–24 housing-element rezonings. Where the city publishes no layer at all, a copy hosted by someone else (a planning consultant or a university account) is used as a last resort and labelled as third-party. Regional compilations (MTC/ABAG, SCAG) are not used. Where a city’s layer isn’t wired in yet, the test is shown as not evaluated. Each result shows the date the agency last updated its layer. Commercial, office, parking, and commercial mixed-use zones meet the test. Residential, open-space, and agricultural zones fail it. Residential mixed-use, industrial, public, and planned districts are flagged with the reason, as are Los Angeles [Q] conditions and split-zoned parcels.
 - **Neighbouring uses (§§ 65912.111(c)–(d), 65912.121(e)–(f)).** From the county assessor's use on each parcel record (Los Angeles and Sacramento counties, which publish readable use descriptions; [`src/lib/landuse.js`](src/lib/landuse.js)). The site's perimeter is walked every 5 ft and each stretch matched to the parcel touching it or straight across the street. The report gives the share adjoining urban uses (§ 65912.101(x)) and lists any industrial or utility use on or next to the site.
 - **Existing housing (§ 65912.121(h)(4)–(6)).** The assessor's use and unit count: one to four units fails; five or more is flagged for the tenancy rules; a mobilehome park fails.
 - **Site size (§ 65912.121(d)).**

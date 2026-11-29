@@ -1696,6 +1696,77 @@
         }
       },
       "sb79Status": "not-applicable"
+    },
+    {
+      "id": "santa-cruz",
+      "name": "Santa Cruz County",
+      "match": [
+        "Santa Cruz County",
+        "Santa Cruz"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of Santa Cruz GIS — Assessor Parcels",
+        "url": "https://sccgis.santacruzcountyca.gov/server/rest/services/data/MapServer/2",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": [
+            "SITEADD2"
+          ],
+          "use": "USECDDESC"
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "merced",
+      "name": "Merced County",
+      "match": [
+        "Merced County",
+        "Merced"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of Merced GIS — Site Address Parcels",
+        "url": "https://gis.countyofmerced.com/server/rest/services/Merced_County_Site_Address_Parcels/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": [
+            "add_number",
+            "fullrdname",
+            "inc_muni"
+          ]
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "calaveras",
+      "name": "Calaveras County",
+      "match": [
+        "Calaveras County",
+        "Calaveras"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of Calaveras GIS — Parcels",
+        "url": "https://gisportal.calaverascounty.gov/server/rest/services/PARCELS/MapServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": [
+            "SITUS1",
+            "SITUS2"
+          ],
+          "use": "LANDUSE1"
+        }
+      },
+      "sb79Status": "not-applicable"
     }
   ]
 }
