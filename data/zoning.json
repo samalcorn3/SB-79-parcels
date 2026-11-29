@@ -202,6 +202,13 @@
       ]
     },
     {
+      "id": "apple-valley",
+      "name": "Town of Apple Valley",
+      "jurisdictions": [
+        "Apple Valley"
+      ]
+    },
+    {
       "id": "arcadia",
       "name": "City of Arcadia",
       "jurisdictions": [
@@ -372,6 +379,13 @@
       "name": "City of Carson",
       "jurisdictions": [
         "Carson"
+      ]
+    },
+    {
+      "id": "cathedral-city",
+      "name": "City of Cathedral City",
+      "jurisdictions": [
+        "Cathedral City"
       ]
     },
     {
@@ -1343,6 +1357,13 @@
       ]
     },
     {
+      "id": "san-jacinto",
+      "name": "City of San Jacinto",
+      "jurisdictions": [
+        "San Jacinto"
+      ]
+    },
+    {
       "id": "san-juan-capistrano",
       "name": "City of San Juan Capistrano",
       "jurisdictions": [
@@ -1574,6 +1595,13 @@
       "unincorporatedOf": "sutter"
     },
     {
+      "id": "temecula",
+      "name": "City of Temecula",
+      "jurisdictions": [
+        "Temecula"
+      ]
+    },
+    {
       "id": "temple-city",
       "name": "City of Temple City",
       "jurisdictions": [
@@ -1592,6 +1620,13 @@
       "name": "City of Torrance",
       "jurisdictions": [
         "Torrance"
+      ]
+    },
+    {
+      "id": "tracy",
+      "name": "City of Tracy",
+      "jurisdictions": [
+        "Tracy"
       ]
     },
     {
@@ -1706,6 +1741,13 @@
       "name": "City of Whittier",
       "jurisdictions": [
         "Whittier"
+      ]
+    },
+    {
+      "id": "woodland",
+      "name": "City of Woodland",
+      "jurisdictions": [
+        "Woodland"
       ]
     },
     {

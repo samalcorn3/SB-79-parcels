@@ -1,0 +1,37 @@
+{
+  "id": "temecula",
+  "name": "City of Temecula",
+  "jurisdictions": [
+    "Temecula"
+  ],
+  "publisher": "City of Temecula — Zoning (Open Data)",
+  "url": "https://gis.temeculaca.gov/arcgis/rest/services/OpenData/FeatureServer/5",
+  "fields": {
+    "code": "ZONING",
+    "description": "ZONEDESC"
+  },
+  "codeName": "Temecula Development Code (Municipal Code Title 17)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(CC|NC|HT|SC)$",
+      "class": "commercial",
+      "cite": "Temecula Development Code (community, neighborhood, highway/tourist and service commercial)"
+    },
+    {
+      "match": "^PO$",
+      "class": "office",
+      "cite": "Temecula Development Code (PO professional office)"
+    },
+    {
+      "match": "^PDO-",
+      "class": "planned",
+      "cite": "Temecula Development Code (planned development overlays)"
+    },
+    {
+      "match": "^(H|HR|L-\\d|LM|M|VL|RR)",
+      "class": "residential",
+      "cite": "Temecula Development Code (residential zones)"
+    }
+  ]
+}

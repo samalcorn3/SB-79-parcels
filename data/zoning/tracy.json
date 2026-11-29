@@ -1,0 +1,57 @@
+{
+  "id": "tracy",
+  "name": "City of Tracy",
+  "jurisdictions": [
+    "Tracy"
+  ],
+  "publisher": "City of Tracy — Zoning (Open Data)",
+  "url": "https://maps.cityoftracy.org/server/rest/services/SharedServices/Open_Data/FeatureServer/0",
+  "fields": {
+    "code": "ZONING_TYPE",
+    "description": "ZONING_CODE"
+  },
+  "codeName": "Tracy Municipal Code, Title 10 (Planning and Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(CBD|CS|GHC|NS|HS)$",
+      "class": "commercial",
+      "cite": "Tracy Zoning (central business district, community shopping, general highway, neighborhood shopping and highway service)"
+    },
+    {
+      "match": "^(MO|POM)$",
+      "class": "office",
+      "cite": "Tracy Zoning (medical office; professional office and medical)"
+    },
+    {
+      "match": "^(M1|M2)$",
+      "class": "industrial",
+      "cite": "Tracy Zoning (light and heavy industrial)"
+    },
+    {
+      "match": "^(LDR|MDR|HDR|RE|RMH|MDC|SLR)$",
+      "class": "residential",
+      "cite": "Tracy Zoning (residential zones)"
+    },
+    {
+      "match": "^AG$",
+      "class": "agriculture",
+      "cite": "Tracy Zoning (agricultural)"
+    },
+    {
+      "match": "^(PUD|CR|TH|E|TV|NEI|MU-1)$",
+      "class": "planned",
+      "cite": "Tracy planned unit developments and specific plans"
+    },
+    {
+      "match": "^P$",
+      "class": "public",
+      "cite": "Tracy Zoning (public facilities)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check Title 10."
+    }
+  ]
+}

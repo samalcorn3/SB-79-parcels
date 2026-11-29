@@ -1,0 +1,66 @@
+{
+  "id": "apple-valley",
+  "name": "Town of Apple Valley",
+  "jurisdictions": [
+    "Apple Valley"
+  ],
+  "publisher": "Town of Apple Valley — Zoning",
+  "url": "https://services1.arcgis.com/FGe4g7ObpdDb0DvO/arcgis/rest/services/Zoning/FeatureServer/6",
+  "fields": {
+    "code": "ZONECODE"
+  },
+  "codeName": "Apple Valley Development Code (Municipal Code Title 9)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C-G|C-S)$",
+      "class": "commercial",
+      "cite": "Apple Valley Development Code (C-G general and C-S service commercial)"
+    },
+    {
+      "match": "^C-R$",
+      "class": "commercial",
+      "cite": "Apple Valley Development Code (C-R regional commercial)"
+    },
+    {
+      "match": "^O-P$",
+      "class": "office",
+      "cite": "Apple Valley Development Code (O-P office professional)"
+    },
+    {
+      "match": "^(I-P|I-RE)$",
+      "class": "industrial",
+      "cite": "Apple Valley Development Code (industrial park and regional industrial)"
+    },
+    {
+      "match": "^M-U$",
+      "class": "mixed-residential",
+      "cite": "Apple Valley Development Code (mixed use)"
+    },
+    {
+      "match": "^(R-|RE-|MHP|PRD)",
+      "class": "residential",
+      "cite": "Apple Valley Development Code (residential zones)"
+    },
+    {
+      "match": "^OS-",
+      "class": "open-space",
+      "cite": "Apple Valley Development Code (open space)"
+    },
+    {
+      "match": "^P-F$",
+      "class": "public",
+      "cite": "Apple Valley Development Code (public facilities)"
+    },
+    {
+      "match": "^SP$",
+      "class": "planned",
+      "cite": "Apple Valley specific plans"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check the Development Code."
+    }
+  ]
+}

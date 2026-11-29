@@ -1,0 +1,51 @@
+{
+  "id": "cathedral-city",
+  "name": "City of Cathedral City",
+  "jurisdictions": [
+    "Cathedral City"
+  ],
+  "publisher": "City of Cathedral City — Zoning",
+  "url": "https://gissrv.cathedralcity.gov/arcgis/rest/services/DS_gispublic/Zoning/FeatureServer/0",
+  "fields": {
+    "code": "Zone"
+  },
+  "codeName": "Cathedral City Municipal Code, Title 9 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(PCC|CTR|NBP|PLC)\\b",
+      "class": "unknown",
+      "why": "Planned community commercial, town center, neighborhood business park or local commercial zone: check Title 9 for retail and office uses."
+    },
+    {
+      "match": "^PPO\\b",
+      "class": "office",
+      "cite": "Cathedral City Zoning (PPO planned professional office)"
+    },
+    {
+      "match": "^(MU-|MXC|DRN)",
+      "class": "mixed-residential",
+      "cite": "Cathedral City Zoning (mixed-use and downtown zones)"
+    },
+    {
+      "match": "^(BP|CBP|EH-LI|I-1)",
+      "class": "industrial",
+      "cite": "Cathedral City Zoning (business park and industrial zones)"
+    },
+    {
+      "match": "^(R1|R2|R3|RE|RM|RR)",
+      "class": "residential",
+      "cite": "Cathedral City Zoning (residential zones)"
+    },
+    {
+      "match": "^OS",
+      "class": "open-space",
+      "cite": "Cathedral City Zoning (open space)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check Title 9."
+    }
+  ]
+}

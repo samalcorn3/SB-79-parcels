@@ -1,0 +1,42 @@
+{
+  "id": "san-jacinto",
+  "name": "City of San Jacinto",
+  "jurisdictions": [
+    "San Jacinto"
+  ],
+  "publisher": "City of San Jacinto — Zoning (2022)",
+  "url": "https://gis01.city.sanjacintoca.gov/server/rest/services/Zoning/FeatureServer/7",
+  "fields": {
+    "code": "Zon2022",
+    "description": "DESCRIPTION"
+  },
+  "codeName": "San Jacinto Municipal Code, Title 17 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^SOI",
+      "class": "unknown",
+      "why": "Sphere of influence: not zoned by the city."
+    },
+    {
+      "match": "^SP",
+      "class": "planned",
+      "cite": "San Jacinto specific plans"
+    },
+    {
+      "match": "^DV$",
+      "class": "mixed-residential",
+      "cite": "San Jacinto Zoning (downtown village)"
+    },
+    {
+      "match": "^W$",
+      "class": "unknown",
+      "why": "Water source zone: check Title 17."
+    },
+    {
+      "match": "^ROW$",
+      "class": "transportation",
+      "cite": "right of way"
+    }
+  ]
+}

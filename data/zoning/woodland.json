@@ -1,0 +1,38 @@
+{
+  "id": "woodland",
+  "name": "City of Woodland",
+  "jurisdictions": [
+    "Woodland"
+  ],
+  "publisher": "City of Woodland — Zoning",
+  "url": "https://gis.cityofwoodland.org/cowgis/rest/services/External/Zoning/MapServer/12",
+  "fields": {
+    "code": "Zone_Code",
+    "description": "Description",
+    "link": "Hyperlink"
+  },
+  "codeName": "Woodland Municipal Code, Title 17 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^VCOS$",
+      "class": "open-space",
+      "cite": "Woodland Zoning (village center open space)"
+    },
+    {
+      "match": "^(CMU|CCMU|DX-)",
+      "class": "mixed-residential",
+      "cite": "Woodland Zoning (corridor, community commercial and downtown mixed-use districts)"
+    },
+    {
+      "match": "^(DET POND|FSA)$",
+      "class": "unknown",
+      "why": "Detention pond or flood study area: check Title 17."
+    },
+    {
+      "match": "^IF$",
+      "class": "industrial",
+      "cite": "Woodland Zoning (industrial flex)"
+    }
+  ]
+}
