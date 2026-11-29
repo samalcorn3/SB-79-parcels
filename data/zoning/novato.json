@@ -1,0 +1,46 @@
+{
+  "id": "novato",
+  "name": "City of Novato",
+  "jurisdictions": [
+    "Novato"
+  ],
+  "publisher": "Marin County open data (MarinMap) — zoning for the City of Novato",
+  "url": "https://services6.arcgis.com/T8eS7sop5hLmgRRH/arcgis/rest/services/Zoning_of_Novato/FeatureServer/0",
+  "fields": {
+    "code": "Zoning",
+    "description": "ZoningDescription"
+  },
+  "codeName": "Novato Municipal Code, Division 19 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(CDB|CDR|CG|CN)$",
+      "class": "commercial",
+      "cite": "Novato Zoning Code (downtown core business and retail, general and neighborhood commercial)"
+    },
+    {
+      "match": "^BPO$",
+      "class": "office",
+      "cite": "Novato Zoning Code (business and professional office)"
+    },
+    {
+      "match": "^(CI|LIO)$",
+      "class": "industrial",
+      "cite": "Novato Zoning Code (commercial/industrial, light industrial/office)"
+    },
+    {
+      "match": "^CON",
+      "class": "open-space",
+      "cite": "Novato Zoning Code (conservation)"
+    },
+    {
+      "match": "^CF$",
+      "class": "public",
+      "cite": "Novato Zoning Code (community facilities)"
+    }
+  ],
+  "thirdParty": {
+    "name": "Marin County open data (MarinMap)",
+    "note": "Published by Marin County's open-data account (MarinMap, the county's regional GIS partnership); the city publishes no zoning layer of its own that this site found."
+  }
+}

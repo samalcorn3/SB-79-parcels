@@ -1,0 +1,36 @@
+{
+  "id": "moorpark",
+  "name": "City of Moorpark",
+  "jurisdictions": [
+    "Moorpark"
+  ],
+  "publisher": "County of Ventura GIS — zoning for the City of Moorpark",
+  "url": "https://services2.arcgis.com/XJ5Tb7dTYtAMoyYT/arcgis/rest/services/Zoning_Ventura_Cities/FeatureServer/0",
+  "fields": {
+    "code": "ZONING",
+    "description": "ZONE_DBA"
+  },
+  "codeName": "Moorpark Municipal Code, Title 17 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^I$",
+      "class": "public",
+      "cite": "Moorpark Zoning (institutional)"
+    },
+    {
+      "match": "^I-F$",
+      "class": "industrial",
+      "cite": "Moorpark Zoning (industrial flex)"
+    },
+    {
+      "match": "^C-OT$",
+      "class": "commercial",
+      "cite": "Moorpark Zoning (Old Town commercial)"
+    }
+  ],
+  "thirdParty": {
+    "name": "County of Ventura GIS",
+    "note": "The County of Ventura hosts zoning for several cities in its Zoning_Ventura_Cities service; the city publishes no zoning layer of its own that this site found."
+  }
+}

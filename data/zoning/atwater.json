@@ -1,0 +1,31 @@
+{
+  "id": "atwater",
+  "name": "City of Atwater",
+  "jurisdictions": [
+    "Atwater"
+  ],
+  "publisher": "County of Merced GIS — zoning for the City of Atwater",
+  "url": "https://services6.arcgis.com/LYh3hRvKq5ASgAVM/arcgis/rest/services/zoning_data/FeatureServer/19",
+  "fields": {
+    "code": "ZONE",
+    "description": "ZONENAME"
+  },
+  "codeName": "Atwater Municipal Code, Title 17 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^GOLF$",
+      "class": "open-space",
+      "cite": "Atwater Municipal Code Title 17 (golf course)"
+    },
+    {
+      "match": "^C-O$",
+      "class": "office",
+      "cite": "Atwater Municipal Code Title 17 (office commercial)"
+    }
+  ],
+  "thirdParty": {
+    "name": "County of Merced GIS",
+    "note": "Merced County's GIS group hosts this layer; the city publishes no zoning layer of its own that this site found."
+  }
+}

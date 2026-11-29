@@ -1,0 +1,55 @@
+{
+  "id": "merced-city",
+  "name": "City of Merced",
+  "jurisdictions": [
+    "Merced"
+  ],
+  "publisher": "County of Merced GIS — zoning for the City of Merced",
+  "url": "https://services6.arcgis.com/LYh3hRvKq5ASgAVM/arcgis/rest/services/zoning_data/FeatureServer/18",
+  "fields": {
+    "code": "ZONE"
+  },
+  "codeName": "Merced Municipal Code, Title 20 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C-C|C-G|C-N|C-SC|C-T)$",
+      "class": "commercial",
+      "cite": "Merced Municipal Code Title 20 (central, general, neighborhood, shopping center and thoroughfare commercial)"
+    },
+    {
+      "match": "^C-O$",
+      "class": "office",
+      "cite": "Merced Municipal Code Title 20 (C-O commercial office)"
+    },
+    {
+      "match": "^(I-L|I-H)$",
+      "class": "industrial",
+      "cite": "Merced Municipal Code Title 20 (light and heavy industrial)"
+    },
+    {
+      "match": "^R-",
+      "class": "residential",
+      "cite": "Merced Municipal Code Title 20 (residential)"
+    },
+    {
+      "match": "^A-",
+      "class": "agriculture",
+      "cite": "Merced Municipal Code Title 20 (agricultural)"
+    },
+    {
+      "match": "^(P-D|P-PD)",
+      "class": "planned",
+      "cite": "Merced Municipal Code Title 20 (planned development)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check Title 20."
+    }
+  ],
+  "thirdParty": {
+    "name": "County of Merced GIS",
+    "note": "Merced County's GIS group hosts this layer, credited to the City of Merced Planning Department; the city publishes no zoning layer of its own that this site found."
+  }
+}

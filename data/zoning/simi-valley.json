@@ -1,0 +1,41 @@
+{
+  "id": "simi-valley",
+  "name": "City of Simi Valley",
+  "jurisdictions": [
+    "Simi Valley"
+  ],
+  "publisher": "County of Ventura GIS — zoning for the City of Simi Valley",
+  "url": "https://services2.arcgis.com/XJ5Tb7dTYtAMoyYT/arcgis/rest/services/Zoning_Ventura_Cities/FeatureServer/5",
+  "fields": {
+    "code": "ZONE_SYM",
+    "description": "ZONE_DES"
+  },
+  "codeName": "Simi Valley Municipal Code, Title 9 (Development Code)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^SP-",
+      "class": "planned",
+      "cite": "Simi Valley specific plans"
+    },
+    {
+      "match": "^CR$",
+      "class": "unknown",
+      "why": "Commercial recreation zone: check the Development Code."
+    },
+    {
+      "match": "^CC$",
+      "class": "public",
+      "cite": "Simi Valley Development Code (civic center)"
+    },
+    {
+      "match": "^CI$",
+      "class": "industrial",
+      "cite": "Simi Valley Development Code (commercial industrial)"
+    }
+  ],
+  "thirdParty": {
+    "name": "County of Ventura GIS",
+    "note": "The County of Ventura hosts zoning for several cities in its Zoning_Ventura_Cities service (this layer is credited to the City of Simi Valley); the city's own ArcGIS Online organisation publishes only an ArcGIS Urban model."
+  }
+}

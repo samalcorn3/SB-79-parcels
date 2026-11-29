@@ -1,0 +1,41 @@
+{
+  "id": "hollister",
+  "name": "City of Hollister",
+  "jurisdictions": [
+    "Hollister"
+  ],
+  "publisher": "San Benito County — zoning for the City of Hollister",
+  "url": "https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/Hollister_Zoning/FeatureServer/2",
+  "fields": {
+    "code": "ZONEAB",
+    "description": "ZONE"
+  },
+  "codeName": "Hollister Municipal Code, Title 17 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(A|AS)$",
+      "class": "public",
+      "cite": "Hollister Zoning (airport and airport support)"
+    },
+    {
+      "match": "^HO$",
+      "class": "unknown",
+      "why": "Home office zone: check Title 17."
+    },
+    {
+      "match": "^(NG|WG)$",
+      "class": "mixed-residential",
+      "cite": "Hollister Zoning (gateway mixed-use)"
+    },
+    {
+      "match": "^R-WF$",
+      "class": "residential",
+      "cite": "Hollister Zoning (West Fairview Road residential)"
+    }
+  ],
+  "thirdParty": {
+    "name": "San Benito County",
+    "note": "Hosted by San Benito County's GIS account; the city publishes no zoning layer of its own that this site found."
+  }
+}

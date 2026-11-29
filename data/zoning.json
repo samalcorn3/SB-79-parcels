@@ -237,6 +237,13 @@
       ]
     },
     {
+      "id": "atwater",
+      "name": "City of Atwater",
+      "jurisdictions": [
+        "Atwater"
+      ]
+    },
+    {
       "id": "avalon",
       "name": "City of Avalon",
       "jurisdictions": [
@@ -691,6 +698,13 @@
       ]
     },
     {
+      "id": "hollister",
+      "name": "City of Hollister",
+      "jurisdictions": [
+        "Hollister"
+      ]
+    },
+    {
       "id": "humboldt-county",
       "name": "Unincorporated Humboldt County",
       "unincorporatedOf": "humboldt"
@@ -934,6 +948,13 @@
       ]
     },
     {
+      "id": "merced-city",
+      "name": "City of Merced",
+      "jurisdictions": [
+        "Merced"
+      ]
+    },
+    {
       "id": "merced-county",
       "name": "Unincorporated Merced County",
       "unincorporatedOf": "merced"
@@ -974,6 +995,13 @@
       "name": "City of Monterey Park",
       "jurisdictions": [
         "Monterey Park"
+      ]
+    },
+    {
+      "id": "moorpark",
+      "name": "City of Moorpark",
+      "jurisdictions": [
+        "Moorpark"
       ]
     },
     {
@@ -1021,6 +1049,13 @@
       "name": "City of Norwalk",
       "jurisdictions": [
         "Norwalk"
+      ]
+    },
+    {
+      "id": "novato",
+      "name": "City of Novato",
+      "jurisdictions": [
+        "Novato"
       ]
     },
     {
@@ -1461,6 +1496,13 @@
       "name": "City of Signal Hill",
       "jurisdictions": [
         "Signal Hill"
+      ]
+    },
+    {
+      "id": "simi-valley",
+      "name": "City of Simi Valley",
+      "jurisdictions": [
+        "Simi Valley"
       ]
     },
     {
