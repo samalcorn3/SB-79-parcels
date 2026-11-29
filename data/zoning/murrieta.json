@@ -1,0 +1,27 @@
+{
+  "id": "murrieta",
+  "name": "City of Murrieta",
+  "jurisdictions": [
+    "Murrieta"
+  ],
+  "publisher": "City of Murrieta — Zoning",
+  "url": "https://services8.arcgis.com/EezLLt1gRjomqb1n/arcgis/rest/services/ZoningLandUse_Corrected2/FeatureServer/0",
+  "fields": {
+    "code": "Z_ABBREV",
+    "description": "ZONING"
+  },
+  "codeName": "Murrieta Development Code (Municipal Code Title 16)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^INN$",
+      "class": "unknown",
+      "why": "Innovation district: check the Development Code use table."
+    },
+    {
+      "match": "^C/I$",
+      "class": "public",
+      "cite": "Murrieta Development Code (civic/institutional)"
+    }
+  ]
+}

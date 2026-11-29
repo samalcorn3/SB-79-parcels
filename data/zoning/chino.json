@@ -1,0 +1,61 @@
+{
+  "id": "chino",
+  "name": "City of Chino",
+  "jurisdictions": [
+    "Chino"
+  ],
+  "publisher": "City of Chino — Zoning and Specific Plans",
+  "url": "https://services2.arcgis.com/6f07Mm2LapX6mneF/arcgis/rest/services/ZoningSP_view/FeatureServer/1",
+  "fields": {
+    "code": "DISPLAY"
+  },
+  "codeName": "Chino Municipal Code, Title 20 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C|CG|CN|CR|CS|GC|NC)$",
+      "class": "commercial",
+      "cite": "Chino Municipal Code Title 20 and specific plans (commercial zones)"
+    },
+    {
+      "match": "^(CO|OC|C/O)$",
+      "class": "office",
+      "cite": "Chino Municipal Code Title 20 (commercial office zones)"
+    },
+    {
+      "match": "^(MU|VC|CC \\d+)$",
+      "class": "mixed-residential",
+      "cite": "Chino specific plans (mixed use, village center and commercial corridor zones)"
+    },
+    {
+      "match": "^(BP|CM|GI|I|LI|M|M1|M2|VLI)$",
+      "class": "industrial",
+      "cite": "Chino Municipal Code Title 20 (business park and industrial zones)"
+    },
+    {
+      "match": "^(RD ?\\d|LDR|MDR|HDR|RM|ER|EE|AR|RC|AM)",
+      "class": "residential",
+      "cite": "Chino Municipal Code Title 20 and specific plans (residential zones)"
+    },
+    {
+      "match": "^(AG|AG/OS)",
+      "class": "agriculture",
+      "cite": "Chino Municipal Code Title 20 (agriculture)"
+    },
+    {
+      "match": "^(OS|OSR|P)\\b",
+      "class": "open-space",
+      "cite": "Chino Municipal Code Title 20 (open space and parks)"
+    },
+    {
+      "match": "^(PF|PS)$",
+      "class": "public",
+      "cite": "Chino Municipal Code Title 20 (public facilities)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for; check Title 20 or the specific plan."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "napa-city",
+  "name": "City of Napa",
+  "jurisdictions": [
+    "Napa"
+  ],
+  "publisher": "City of Napa — Zoning Districts (by parcel)",
+  "url": "https://services.arcgis.com/KYQI4l6C3kTBM5OU/arcgis/rest/services/Zoning_Districts/FeatureServer/0",
+  "fields": {
+    "code": "ZoneClass",
+    "description": "ZoneDesc"
+  },
+  "codeName": "Napa Municipal Code, Title 17 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^DN$",
+      "class": "mixed-residential",
+      "cite": "Napa Municipal Code Title 17 (DN downtown neighborhood)"
+    },
+    {
+      "match": "^DP$",
+      "class": "public",
+      "cite": "Napa Municipal Code Title 17 (DP downtown public)"
+    },
+    {
+      "match": "^DPOS$",
+      "class": "open-space",
+      "cite": "Napa Municipal Code Title 17 (DPOS downtown open space)"
+    },
+    {
+      "match": "^(MP)",
+      "class": "planned",
+      "cite": "Napa Municipal Code Title 17 (master plan districts)"
+    },
+    {
+      "match": "^(DCC|CC|CL|CT|OBC)$",
+      "class": "commercial",
+      "cite": "Napa Municipal Code Title 17 (commercial and downtown core districts)"
+    },
+    {
+      "match": "^(OC|OM)$",
+      "class": "office",
+      "cite": "Napa Municipal Code Title 17 (OC commercial office, OM medical office)"
+    },
+    {
+      "match": "^(DMU|MU-)",
+      "class": "mixed-residential",
+      "cite": "Napa Municipal Code Title 17 (mixed use districts)"
+    }
+  ]
+}

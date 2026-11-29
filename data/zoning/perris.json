@@ -1,0 +1,27 @@
+{
+  "id": "perris",
+  "name": "City of Perris",
+  "jurisdictions": [
+    "Perris"
+  ],
+  "publisher": "City of Perris Planning — Zoning",
+  "url": "https://services7.arcgis.com/LNp9QekVQ7pNnS4Q/arcgis/rest/services/Zoning/FeatureServer/0",
+  "fields": {
+    "code": "ZoningCode",
+    "description": "ZoneDescription"
+  },
+  "codeName": "Perris Municipal Code, Title 19 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(DTSP|[A-Z]+-SP)\\b",
+      "class": "planned",
+      "cite": "Perris specific plans (Downtown, Green Valley, Harvest Landing, Parkwest, May Ranch, New Horizons and others)"
+    },
+    {
+      "match": "^CP C- PDO$",
+      "class": "planned",
+      "cite": "Perris Municipal Code Title 19 (planned development overlay)"
+    }
+  ]
+}

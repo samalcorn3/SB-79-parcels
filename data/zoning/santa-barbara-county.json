@@ -1,0 +1,66 @@
+{
+  "id": "santa-barbara-county",
+  "name": "Unincorporated Santa Barbara County",
+  "unincorporatedOf": "santa-barbara",
+  "publisher": "County of Santa Barbara Planning and Development — Zoning",
+  "url": "https://services.arcgis.com/KkJhFbLnXVqahKz2/arcgis/rest/services/Zoning_Color_Coded/FeatureServer/1",
+  "fields": {
+    "code": "ZONING",
+    "description": "ZonDescrip",
+    "category": "GEN_CLASS"
+  },
+  "codeName": "Santa Barbara County Land Use and Development Code / Coastal Zoning Ordinance",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(CITY|UCSB)$",
+      "class": "unknown",
+      "why": "The county's layer marks this area as outside county jurisdiction."
+    },
+    {
+      "match": "^(C-V|CM-LA|PI)$",
+      "class": "unknown",
+      "why": "Resort/visitor-serving, Los Alamos commercial-manufacturing or professional-institutional zone: check the county code for uses permitted by right."
+    },
+    {
+      "match": "^Commercial$",
+      "on": "category",
+      "class": "commercial",
+      "cite": "Santa Barbara County Land Use and Development Code (commercial zones)"
+    },
+    {
+      "match": "^Industrial$",
+      "on": "category",
+      "class": "industrial",
+      "cite": "Santa Barbara County Land Use and Development Code (industrial zones)"
+    },
+    {
+      "match": "^(Mixed|Mixed- Old Town Districts|Old Town Districts|Mixed-Commercial/Industrial)$",
+      "on": "category",
+      "class": "mixed-residential",
+      "cite": "Santa Barbara County Land Use and Development Code (mixed use and Old Town Orcutt districts)"
+    },
+    {
+      "match": "^Residential$",
+      "on": "category",
+      "class": "residential",
+      "cite": "Santa Barbara County Land Use and Development Code (residential zones)"
+    },
+    {
+      "match": "^(AG|100-AG|100-AL)",
+      "class": "agriculture",
+      "cite": "Santa Barbara County Land Use and Development Code (agricultural zones)"
+    },
+    {
+      "match": "^Open Land Uses$",
+      "on": "category",
+      "class": "open-space",
+      "cite": "Santa Barbara County Land Use and Development Code (resource management, mountainous and recreation zones)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for; check the county code."
+    }
+  ]
+}

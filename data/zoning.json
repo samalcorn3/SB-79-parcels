@@ -323,6 +323,13 @@
       ]
     },
     {
+      "id": "chino",
+      "name": "City of Chino",
+      "jurisdictions": [
+        "Chino"
+      ]
+    },
+    {
       "id": "chula-vista",
       "name": "City of Chula Vista",
       "jurisdictions": [
@@ -751,6 +758,13 @@
       ]
     },
     {
+      "id": "menifee",
+      "name": "City of Menifee",
+      "jurisdictions": [
+        "Menifee"
+      ]
+    },
+    {
       "id": "menlo-park",
       "name": "City of Menlo Park",
       "jurisdictions": [
@@ -784,6 +798,25 @@
       "jurisdictions": [
         "Mountain View"
       ]
+    },
+    {
+      "id": "murrieta",
+      "name": "City of Murrieta",
+      "jurisdictions": [
+        "Murrieta"
+      ]
+    },
+    {
+      "id": "napa-city",
+      "name": "City of Napa",
+      "jurisdictions": [
+        "Napa"
+      ]
+    },
+    {
+      "id": "napa-county",
+      "name": "Unincorporated Napa County",
+      "unincorporatedOf": "napa"
     },
     {
       "id": "national-city",
@@ -861,6 +894,13 @@
       ]
     },
     {
+      "id": "perris",
+      "name": "City of Perris",
+      "jurisdictions": [
+        "Perris"
+      ]
+    },
+    {
       "id": "pico-rivera",
       "name": "City of Pico Rivera",
       "jurisdictions": [
@@ -924,10 +964,24 @@
       ]
     },
     {
+      "id": "redding",
+      "name": "City of Redding",
+      "jurisdictions": [
+        "Redding"
+      ]
+    },
+    {
       "id": "redondo-beach",
       "name": "City of Redondo Beach",
       "jurisdictions": [
         "Redondo Beach"
+      ]
+    },
+    {
+      "id": "riverside-city",
+      "name": "City of Riverside",
+      "jurisdictions": [
+        "Riverside"
       ]
     },
     {
@@ -1002,6 +1056,11 @@
       "jurisdictions": [
         "Santa Ana"
       ]
+    },
+    {
+      "id": "santa-barbara-county",
+      "name": "Unincorporated Santa Barbara County",
+      "unincorporatedOf": "santa-barbara"
     },
     {
       "id": "santa-clara-city",
@@ -1162,6 +1221,13 @@
       "name": "City of Vacaville",
       "jurisdictions": [
         "Vacaville"
+      ]
+    },
+    {
+      "id": "victorville",
+      "name": "City of Victorville",
+      "jurisdictions": [
+        "Victorville"
       ]
     },
     {

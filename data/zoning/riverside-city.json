@@ -1,0 +1,48 @@
+{
+  "id": "riverside-city",
+  "name": "City of Riverside",
+  "jurisdictions": [
+    "Riverside"
+  ],
+  "publisher": "City of Riverside — Zoning Designations (Open Data)",
+  "url": "https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/RivODCityZoning/FeatureServer/1",
+  "fields": {
+    "code": "ZoneAbbreviation",
+    "description": "ZoneDescription",
+    "link": "Hyperlink"
+  },
+  "codeName": "Riverside Municipal Code, Title 19 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(AIR|RWY)$",
+      "class": "unknown",
+      "why": "Airport or railway zone: check Title 19."
+    },
+    {
+      "match": "^(CR|CG|CRC)$",
+      "class": "commercial",
+      "cite": "Riverside Municipal Code Title 19, Art. V (CR commercial retail, CG commercial general, CRC commercial regional center)"
+    },
+    {
+      "match": "^O$",
+      "class": "office",
+      "cite": "Riverside Municipal Code Title 19, Art. V (O office)"
+    },
+    {
+      "match": "^MU-",
+      "class": "mixed-residential",
+      "cite": "Riverside Municipal Code Title 19 (MU-N, MU-V, MU-U mixed use zones)"
+    },
+    {
+      "match": "^(BMP|I)\\b",
+      "class": "industrial",
+      "cite": "Riverside Municipal Code Title 19 (BMP business and manufacturing park; I general industrial)"
+    },
+    {
+      "match": "^(RC|RA-5)$",
+      "class": "residential",
+      "cite": "Riverside Municipal Code Title 19 (RC residential conservation; RA-5 residential agricultural)"
+    }
+  ]
+}

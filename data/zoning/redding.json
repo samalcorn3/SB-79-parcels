@@ -1,0 +1,67 @@
+{
+  "id": "redding",
+  "name": "City of Redding",
+  "jurisdictions": [
+    "Redding"
+  ],
+  "publisher": "City of Redding GIS — Zoning",
+  "url": "https://services2.arcgis.com/3cLBYFivUvlzVu0H/arcgis/rest/services/Zoning/FeatureServer/0",
+  "fields": {
+    "code": "ZONING",
+    "description": "Z_DESC",
+    "category": "Z_CLASS",
+    "link": "BASE_DIST"
+  },
+  "codeName": "Redding Municipal Code, Title 18 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^Commercial$",
+      "on": "category",
+      "class": "commercial",
+      "cite": "Redding Municipal Code Title 18, ch. 18.33 (commercial districts)"
+    },
+    {
+      "match": "^Office$",
+      "on": "category",
+      "class": "office",
+      "cite": "Redding Municipal Code Title 18 (office districts)"
+    },
+    {
+      "match": "^Mixed Use$",
+      "on": "category",
+      "class": "mixed-residential",
+      "cite": "Redding Municipal Code Title 18, chs. 18.54–18.55 (mixed use districts)"
+    },
+    {
+      "match": "^Industry$",
+      "on": "category",
+      "class": "industrial",
+      "cite": "Redding Municipal Code Title 18 (industrial districts)"
+    },
+    {
+      "match": "^(Single Family|Multiple Family|Rural Lands District)$",
+      "on": "category",
+      "class": "residential",
+      "cite": "Redding Municipal Code Title 18, chs. 18.30–18.31 (rural and residential districts)"
+    },
+    {
+      "match": "^Open Space$",
+      "on": "category",
+      "class": "open-space",
+      "cite": "Redding Municipal Code Title 18 (open space)"
+    },
+    {
+      "match": "^Public$",
+      "on": "category",
+      "class": "public",
+      "cite": "Redding Municipal Code Title 18 (public facilities)"
+    },
+    {
+      "match": "^Specific Plan$",
+      "on": "category",
+      "class": "planned",
+      "cite": "Redding specific plans"
+    }
+  ]
+}

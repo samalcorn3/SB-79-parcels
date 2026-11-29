@@ -1,0 +1,31 @@
+{
+  "id": "napa-county",
+  "name": "Unincorporated Napa County",
+  "unincorporatedOf": "napa",
+  "publisher": "Napa County Planning, Building & Environmental Services — Zoning",
+  "url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Zoning_NapaCo_PUBLIC/FeatureServer/0",
+  "fields": {
+    "code": "Zoning_Des",
+    "description": "Zoning_Des_Descr",
+    "link": "Zoning_Link"
+  },
+  "codeName": "Napa County Code, Title 18 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(American Canyon|Calistoga|Napa|St Helena|Yountville)$",
+      "class": "unknown",
+      "why": "The county's layer marks this area as an incorporated city."
+    },
+    {
+      "match": "^(MC|AV)$",
+      "class": "unknown",
+      "why": "Marine commercial or airport district: check Title 18 for uses permitted by right."
+    },
+    {
+      "match": "^(CL|CN)$",
+      "class": "commercial",
+      "cite": "Napa County Code Title 18 (CL commercial limited, CN commercial neighborhood)"
+    }
+  ]
+}

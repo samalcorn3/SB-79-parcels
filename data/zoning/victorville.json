@@ -1,0 +1,42 @@
+{
+  "id": "victorville",
+  "name": "City of Victorville",
+  "jurisdictions": [
+    "Victorville"
+  ],
+  "publisher": "City of Victorville — Zoning and General Land Use",
+  "url": "https://services3.arcgis.com/8Fll56KQwYKXAi7m/arcgis/rest/services/Zoning_and_General_Land_Use_vectorTileLayer/FeatureServer/1",
+  "fields": {
+    "code": "ZONENAME",
+    "description": "ZONEDESC"
+  },
+  "codeName": "Victorville Municipal Code, Title 16 (Development Code)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(C-1|C-2|C-4)$",
+      "class": "commercial",
+      "cite": "Victorville Development Code (C-1, C-2, C-4 commercial districts)"
+    },
+    {
+      "match": "^C-A$",
+      "class": "office",
+      "cite": "Victorville Development Code (C-A administrative professional office)"
+    },
+    {
+      "match": "^C-M$",
+      "class": "industrial",
+      "cite": "Victorville Development Code (C-M commercial manufacturing)"
+    },
+    {
+      "match": "^S-R$",
+      "class": "residential",
+      "cite": "Victorville Development Code (S-R suburban residential)"
+    },
+    {
+      "match": "^F-P$",
+      "class": "open-space",
+      "cite": "Victorville Development Code (F-P conservancy and flood plain)"
+    }
+  ]
+}

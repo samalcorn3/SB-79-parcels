@@ -1,0 +1,32 @@
+{
+  "id": "menifee",
+  "name": "City of Menifee",
+  "jurisdictions": [
+    "Menifee"
+  ],
+  "publisher": "City of Menifee — Zoning",
+  "url": "https://services.arcgis.com/RjTKod25O4b8SbZx/arcgis/rest/services/Zoning_WEB/FeatureServer/9",
+  "fields": {
+    "code": "Zone",
+    "description": "ZoneDesc"
+  },
+  "codeName": "Menifee Development Code (Municipal Code Title 9)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(Specific Plan|PDO-\\d)$",
+      "class": "planned",
+      "cite": "Menifee specific plans and planned development overlays"
+    },
+    {
+      "match": "^(EDC-|AO$)",
+      "class": "mixed-residential",
+      "cite": "Menifee Development Code (EDC economic development corridor zones)"
+    },
+    {
+      "match": "^(RM|RX)$",
+      "class": "unknown",
+      "why": "Rural mountainous or rail zone: check the Development Code."
+    }
+  ]
+}
