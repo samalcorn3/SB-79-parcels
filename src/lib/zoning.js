@@ -180,7 +180,8 @@ export async function zoningForParcel(data, { countyId, cityName, parcel }) {
   } else {
     const f = source.fields;
     const std = source.standards || [];
-    const opts = { outFields: [...new Set([...Object.values(f), ...std.map((x) => x.field)])], request: { timeoutMs: 15000, retries: 1 } };
+    // `where` limits a layer that holds several agencies' zoning to this jurisdiction's features.
+    const opts = { where: source.where || '1=1', outFields: [...new Set([...Object.values(f), ...std.map((x) => x.field)])], request: { timeoutMs: 15000, retries: 1 } };
     // Query with the parcel's shape; some county servers refuse long geometry queries, so fall back to an interior point.
     const query = source.wfs
       ? (g) => wfsIntersecting(source.url, source.wfs, g, opts)

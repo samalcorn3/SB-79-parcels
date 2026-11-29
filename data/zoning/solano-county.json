@@ -1,0 +1,45 @@
+{
+  "id": "solano-county",
+  "name": "Unincorporated Solano County",
+  "unincorporatedOf": "solano",
+  "publisher": "Solano County DoIT GIS — Unincorporated Zoning",
+  "url": "https://services2.arcgis.com/SCn6czzcqKAFwdGU/arcgis/rest/services/SolanoCountyZoning_092322/FeatureServer/4",
+  "fields": {
+    "code": "zone_abrev",
+    "description": "zone_name"
+  },
+  "codeName": "Solano County Code, Chapter 28 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(CR|CRL)$",
+      "class": "unknown",
+      "why": "Commercial recreation district: check Chapter 28 for retail and office uses."
+    },
+    {
+      "match": "^(ATC|ATC-NC)$",
+      "class": "unknown",
+      "why": "Agricultural tourist center: check Chapter 28 for the uses permitted by right."
+    },
+    {
+      "match": "^PPO",
+      "class": "planned",
+      "cite": "Solano County Code ch. 28 (policy plan overlay)"
+    },
+    {
+      "match": "^MP$",
+      "class": "open-space",
+      "cite": "Solano County Code ch. 28 (MP marsh preservation)"
+    },
+    {
+      "match": "^MGV- RC$",
+      "class": "mixed-residential",
+      "cite": "Middle Green Valley Specific Plan (rural mixed-use center)"
+    },
+    {
+      "match": "^MGV- CS$",
+      "class": "public",
+      "cite": "Middle Green Valley Specific Plan (community services)"
+    }
+  ]
+}

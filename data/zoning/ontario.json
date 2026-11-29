@@ -1,0 +1,66 @@
+{
+  "id": "ontario",
+  "name": "City of Ontario",
+  "jurisdictions": [
+    "Ontario"
+  ],
+  "publisher": "City of Ontario — Zoning",
+  "url": "https://services3.arcgis.com/hw9dvDTLn0ngkGb1/arcgis/rest/services/City_of_Ontario_Zoning/FeatureServer/0",
+  "fields": {
+    "code": "zone"
+  },
+  "codeName": "Ontario Development Code",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(CC|CN|CR|CS|CCS)$",
+      "class": "commercial",
+      "cite": "Ontario Development Code, Table 5.02-1 (CN neighborhood, CC community, CR regional, CS service and CCS convention center support commercial)"
+    },
+    {
+      "match": "^(OH|OL)$",
+      "class": "office",
+      "cite": "Ontario Development Code, Table 5.02-1 (OL low and OH high intensity office)"
+    },
+    {
+      "match": "^(BP|IG|IH|IL|IP)$",
+      "class": "industrial",
+      "cite": "Ontario Development Code (BP business park and industrial zones)"
+    },
+    {
+      "match": "^(AR-|RE-|LDR-|MDR-|HDR-|MHP)",
+      "class": "residential",
+      "cite": "Ontario Development Code (residential zones)"
+    },
+    {
+      "match": "^MU-",
+      "class": "mixed-residential",
+      "cite": "Ontario Development Code (MU mixed use zones)"
+    },
+    {
+      "match": "^(OS-C|OS-R)$",
+      "class": "open-space",
+      "cite": "Ontario Development Code (OS-C open space–non-recreation, OS-R open space–recreation)"
+    },
+    {
+      "match": "^CIV$",
+      "class": "public",
+      "cite": "Ontario Development Code (CIV civic zone)"
+    },
+    {
+      "match": "^(PUD|SP)$",
+      "class": "planned",
+      "cite": "Ontario Development Code (planned unit development and specific plan zones)"
+    },
+    {
+      "match": "^ROW$",
+      "class": "transportation",
+      "cite": "Ontario Development Code (right-of-way)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for (e.g. airport, rail or utility corridor); check the Ontario Development Code."
+    }
+  ]
+}

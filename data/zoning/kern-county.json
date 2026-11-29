@@ -1,0 +1,55 @@
+{
+  "id": "kern-county",
+  "name": "Unincorporated Kern County",
+  "unincorporatedOf": "kern",
+  "publisher": "County of Kern \u2014 Zoning",
+  "url": "https://services5.arcgis.com/Y8jwjGUWbRjuqpG5/arcgis/rest/services/Kern_County_Zoning/FeatureServer/0",
+  "fields": {
+    "code": "Zn_Cd1",
+    "description": "Dscrptn"
+  },
+  "codeName": "Kern County Zoning Ordinance (Ord. Code Title 19)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(C-1|C-2|CH)\\*?$",
+      "class": "commercial",
+      "cite": "Kern County Zoning Ordinance, Title 19 (C-1 neighborhood, C-2 general, CH highway commercial districts)"
+    },
+    {
+      "match": "^CO\\*?$",
+      "class": "office",
+      "cite": "Kern County Zoning Ordinance, Title 19 (CO commercial office district)"
+    },
+    {
+      "match": "^(M-1|M-2|M-3|GI)\\*?$",
+      "class": "industrial",
+      "cite": "Kern County Zoning Ordinance, Title 19 (M-1 light, M-2 medium, M-3 heavy industrial; GI general industrial)"
+    },
+    {
+      "match": "^(R-1|R-2|R-3|E\\(|MS|MP)",
+      "class": "residential",
+      "cite": "Kern County Zoning Ordinance, Title 19 (R-1, R-2, R-3 residential, E estate, MS mobilehome subdivision and MP mobilehome park districts)"
+    },
+    {
+      "match": "^(A|A-1)\\*?$",
+      "class": "agriculture",
+      "cite": "Kern County Zoning Ordinance, Title 19 (A exclusive and A-1 limited agriculture districts)"
+    },
+    {
+      "match": "^(NR\\(|RF|OS)",
+      "class": "open-space",
+      "cite": "Kern County Zoning Ordinance, Title 19 (NR natural resource, RF recreation-forestry, OS open space districts)"
+    },
+    {
+      "match": "^SP$",
+      "class": "planned",
+      "cite": "Kern County Zoning Ordinance, Title 19 (SP specific plan district)"
+    },
+    {
+      "match": "^(DI|PL|P|KRC|WE|FPP|OTHER)$",
+      "class": "unknown",
+      "why": "A district the county's layer does not describe as commercial (drilling island, platted lands, combining or other districts); check Title 19."
+    }
+  ]
+}

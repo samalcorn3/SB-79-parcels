@@ -1,0 +1,33 @@
+{
+  "id": "visalia",
+  "name": "City of Visalia",
+  "jurisdictions": [
+    "Visalia"
+  ],
+  "publisher": "City of Visalia — Public Zoning",
+  "url": "https://services7.arcgis.com/q3SI94vj8qWDxwBr/arcgis/rest/services/Public_Zoning/FeatureServer/33",
+  "fields": {
+    "code": "ZONECLASS",
+    "description": "ZONEDESC",
+    "link": "Link"
+  },
+  "codeName": "Visalia Municipal Code, Title 17 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^X$",
+      "class": "unknown",
+      "why": "The city's layer marks this as county land."
+    },
+    {
+      "match": "^O-C$",
+      "class": "office",
+      "cite": "Visalia Municipal Code Title 17 (O-C office conversion zone)"
+    },
+    {
+      "match": "^AP$",
+      "class": "public",
+      "cite": "Visalia Municipal Code Title 17 (airport zone)"
+    }
+  ]
+}

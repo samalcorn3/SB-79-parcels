@@ -1,0 +1,37 @@
+{
+  "id": "santa-maria",
+  "name": "City of Santa Maria",
+  "jurisdictions": [
+    "Santa Maria"
+  ],
+  "publisher": "City of Santa Maria — Zoning 2026 (general plan update zoning)",
+  "url": "https://services2.arcgis.com/aJWfVFc3hKf5GLo2/arcgis/rest/services/GPU_Zoning2025/FeatureServer/0",
+  "fields": {
+    "code": "ZONING",
+    "description": "Descrip"
+  },
+  "codeName": "Santa Maria Municipal Code, Title 12 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(AA|AS-|CZ|RPZ)",
+      "class": "unknown",
+      "why": "Airport or airport-protection zone: check Title 12."
+    },
+    {
+      "match": "^SP",
+      "class": "planned",
+      "cite": "Santa Maria Downtown Specific Plan districts"
+    },
+    {
+      "match": "^PD",
+      "class": "planned",
+      "cite": "Santa Maria Municipal Code Title 12 (PD planned development overlay; uses follow the underlying zone and the approved plan)"
+    },
+    {
+      "match": "^PF$",
+      "class": "public",
+      "cite": "Santa Maria Municipal Code Title 12 (PF public facilities)"
+    }
+  ]
+}

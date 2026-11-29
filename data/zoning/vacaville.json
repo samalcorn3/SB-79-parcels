@@ -1,0 +1,68 @@
+{
+  "id": "vacaville",
+  "name": "City of Vacaville",
+  "jurisdictions": [
+    "Vacaville"
+  ],
+  "publisher": "City of Vacaville — Zoning by Parcel (Open Data Catalog)",
+  "url": "https://services3.arcgis.com/ceLnGXX8aWBjc5h0/arcgis/rest/services/Open_Data_Catalog_2026/FeatureServer/6",
+  "fields": {
+    "code": "Zoning",
+    "description": "Descrip"
+  },
+  "codeName": "Vacaville Land Use and Development Code (Municipal Code Title 14)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^NVSP",
+      "class": "planned",
+      "cite": "North Village Specific Plan"
+    },
+    {
+      "match": "^CO\\b",
+      "class": "office",
+      "cite": "Vacaville Land Use and Development Code (CO commercial office district)"
+    },
+    {
+      "match": "^(CG|CN|CH|CS|DGC|DC)\\b",
+      "class": "commercial",
+      "cite": "Vacaville Land Use and Development Code (commercial and downtown core districts; residential and special-standards overlays do not change the base use rules)"
+    },
+    {
+      "match": "^(DMU|MU|MX)\\b",
+      "class": "mixed-residential",
+      "cite": "Vacaville Land Use and Development Code (mixed-use districts)"
+    },
+    {
+      "match": "^(BP|IP|IS|TP)\\b",
+      "class": "industrial",
+      "cite": "Vacaville Land Use and Development Code (business park, industrial and technology park districts)"
+    },
+    {
+      "match": "^(RE-|RH|RHL|RL-|RLM|RM|RMH|RR-|MHP|DNH|DNL|DNM)",
+      "class": "residential",
+      "cite": "Vacaville Land Use and Development Code (residential and downtown neighborhood districts)"
+    },
+    {
+      "match": "^(OS|DOS|PR|DPR)\\b",
+      "class": "open-space",
+      "cite": "Vacaville Land Use and Development Code (open space and parks districts)"
+    },
+    {
+      "match": "^(PF|DPF)\\b",
+      "class": "public",
+      "cite": "Vacaville Land Use and Development Code (public facilities districts)"
+    },
+    {
+      "match": "^(AG|AH)\\b",
+      "class": "agriculture",
+      "cite": "Vacaville Land Use and Development Code (agriculture districts)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A district the site has no rule for (e.g. historic preservation); check the Land Use and Development Code."
+    }
+  ],
+  "note": "The layer's description field disagrees with the zone code on some parcels, so rules key on the zone code."
+}

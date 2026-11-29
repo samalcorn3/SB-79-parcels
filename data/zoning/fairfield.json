@@ -1,0 +1,67 @@
+{
+  "id": "fairfield",
+  "name": "City of Fairfield",
+  "jurisdictions": [
+    "Fairfield"
+  ],
+  "publisher": "City of Fairfield — Zoning",
+  "url": "https://services1.arcgis.com/A14KNJpxNyBTu19J/arcgis/rest/services/Zoning_view/FeatureServer/1",
+  "fields": {
+    "code": "Zone_Desig",
+    "description": "Zoning_District"
+  },
+  "codeName": "Fairfield Municipal Code, Chapter 25 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^NOT IN CITY$",
+      "class": "unknown",
+      "why": "The city's layer marks this area as outside the city."
+    },
+    {
+      "match": "^REC$",
+      "class": "unknown",
+      "why": "Recreation district: check the zoning code for retail and office uses."
+    },
+    {
+      "match": "^(HTD|HWT|HD|HDC|HO|HPF|HR)$",
+      "class": "planned",
+      "cite": "Heart of Fairfield Specific Plan districts"
+    },
+    {
+      "match": "^(IBP|IG|IL|\\(IL\\))$",
+      "class": "industrial",
+      "cite": "Fairfield Municipal Code ch. 25 (industrial and business park districts)"
+    },
+    {
+      "match": "^OSC$",
+      "class": "open-space",
+      "cite": "Fairfield Municipal Code ch. 25 (OSC open space conservation)"
+    },
+    {
+      "match": "^(RH|RL|RLM|RM|RVH|RVL)\\b",
+      "class": "residential",
+      "cite": "Fairfield Municipal Code ch. 25 (residential districts)"
+    },
+    {
+      "match": "^AG:",
+      "class": "agriculture",
+      "cite": "Fairfield Municipal Code ch. 25 (agriculture)"
+    },
+    {
+      "match": "^(CC|CM|CN|CR|CS|CT)$",
+      "class": "commercial",
+      "cite": "Fairfield Municipal Code ch. 25 (commercial districts)"
+    },
+    {
+      "match": "^CO$",
+      "class": "office",
+      "cite": "Fairfield Municipal Code ch. 25 (CO office commercial)"
+    },
+    {
+      "match": "^\\(?PF\\)?$",
+      "class": "public",
+      "cite": "Fairfield Municipal Code ch. 25 (public facility)"
+    }
+  ]
+}

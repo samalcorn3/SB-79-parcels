@@ -463,6 +463,13 @@
       ]
     },
     {
+      "id": "fairfield",
+      "name": "City of Fairfield",
+      "jurisdictions": [
+        "Fairfield"
+      ]
+    },
+    {
       "id": "folsom",
       "name": "City of Folsom",
       "jurisdictions": [
@@ -482,6 +489,18 @@
       "jurisdictions": [
         "Fremont"
       ]
+    },
+    {
+      "id": "fresno-city",
+      "name": "City of Fresno",
+      "jurisdictions": [
+        "Fresno"
+      ]
+    },
+    {
+      "id": "fresno-county",
+      "name": "Unincorporated Fresno County",
+      "unincorporatedOf": "fresno"
     },
     {
       "id": "fullerton",
@@ -594,6 +613,11 @@
       "jurisdictions": [
         "Irwindale"
       ]
+    },
+    {
+      "id": "kern-county",
+      "name": "Unincorporated Kern County",
+      "unincorporatedOf": "kern"
     },
     {
       "id": "la-canada-flintridge",
@@ -797,6 +821,13 @@
       ]
     },
     {
+      "id": "ontario",
+      "name": "City of Ontario",
+      "jurisdictions": [
+        "Ontario"
+      ]
+    },
+    {
       "id": "orange-county",
       "name": "Unincorporated Orange County",
       "unincorporatedOf": "orange"
@@ -876,6 +907,13 @@
       "name": "City of Rancho Cordova",
       "jurisdictions": [
         "Rancho Cordova"
+      ]
+    },
+    {
+      "id": "rancho-cucamonga",
+      "name": "City of Rancho Cucamonga",
+      "jurisdictions": [
+        "Rancho Cucamonga"
       ]
     },
     {
@@ -985,6 +1023,13 @@
       ]
     },
     {
+      "id": "santa-maria",
+      "name": "City of Santa Maria",
+      "jurisdictions": [
+        "Santa Maria"
+      ]
+    },
+    {
       "id": "santa-monica",
       "name": "City of Santa Monica",
       "jurisdictions": [
@@ -1054,6 +1099,11 @@
       ]
     },
     {
+      "id": "solano-county",
+      "name": "Unincorporated Solano County",
+      "unincorporatedOf": "solano"
+    },
+    {
       "id": "south-pasadena",
       "name": "City of South Pasadena",
       "jurisdictions": [
@@ -1066,6 +1116,11 @@
       "jurisdictions": [
         "South San Francisco"
       ]
+    },
+    {
+      "id": "stanislaus-county",
+      "name": "Unincorporated Stanislaus County",
+      "unincorporatedOf": "stanislaus"
     },
     {
       "id": "sunnyvale",
@@ -1100,6 +1155,20 @@
       "name": "City of Union City",
       "jurisdictions": [
         "Union City"
+      ]
+    },
+    {
+      "id": "vacaville",
+      "name": "City of Vacaville",
+      "jurisdictions": [
+        "Vacaville"
+      ]
+    },
+    {
+      "id": "visalia",
+      "name": "City of Visalia",
+      "jurisdictions": [
+        "Visalia"
       ]
     },
     {

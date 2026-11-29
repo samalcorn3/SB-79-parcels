@@ -14,7 +14,7 @@ const zoning = JSON.parse(await readFile(new URL('zoning.json', data), 'utf8'));
 for (const id of process.argv.slice(2)) {
   const s = JSON.parse(await readFile(new URL(`zoning/${id}.json`, data), 'utf8'));
   const f = s.fields;
-  const q = { where: '1=1', returnGeometry: 'false', outFields: Object.values(f).join(','), f: 'json' };
+  const q = { where: s.where || '1=1', returnGeometry: 'false', outFields: Object.values(f).join(','), f: 'json' };
   let r;
   if (s.wfs) {
     r = await wfsAll(s.url, s.wfs, Object.values(f)).then((rows) => ({ features: rows.map((attributes) => ({ attributes })) }), (e) => ({ error: e.message }));

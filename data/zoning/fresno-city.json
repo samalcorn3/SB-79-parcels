@@ -1,0 +1,42 @@
+{
+  "id": "fresno-city",
+  "name": "City of Fresno",
+  "jurisdictions": [
+    "Fresno"
+  ],
+  "publisher": "City of Fresno — Zoning (GIS Hub, by parcel)",
+  "url": "https://services2.arcgis.com/WkBUojyNPhsWOk1W/arcgis/rest/services/Zoning_GIS_Hub/FeatureServer/26",
+  "fields": {
+    "code": "Zoning",
+    "description": "ZoningDescription"
+  },
+  "codeName": "Fresno Municipal Code, Chapter 15 (Citywide Development Code)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^CRC$",
+      "class": "unknown",
+      "why": "Commercial recreation district: check the Development Code use table for retail and office uses."
+    },
+    {
+      "match": "^DTN$",
+      "class": "mixed-residential",
+      "cite": "Fresno Development Code (DTN downtown neighborhood district)"
+    },
+    {
+      "match": "^(CMS|CC|CG|CH|CR|DTC|DTG)$",
+      "class": "commercial",
+      "cite": "Fresno Development Code, Art. 3 (commercial and downtown districts)"
+    },
+    {
+      "match": "^O$",
+      "class": "office",
+      "cite": "Fresno Development Code (O office district)"
+    },
+    {
+      "match": "^NV$",
+      "class": "unknown",
+      "why": "The city's layer gives no zone for this parcel."
+    }
+  ]
+}

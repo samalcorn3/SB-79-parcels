@@ -1,0 +1,60 @@
+{
+  "id": "stanislaus-county",
+  "name": "Unincorporated Stanislaus County",
+  "unincorporatedOf": "stanislaus",
+  "publisher": "Stanislaus County \u2014 Zoning",
+  "url": "https://services.arcgis.com/EeYBJFxLdUojipYa/arcgis/rest/services/Zoning_AGOL/FeatureServer/0",
+  "fields": {
+    "code": "Zone_Label",
+    "description": "Zone_Descr"
+  },
+  "codeName": "Stanislaus County Code, Title 21 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(C-1|C-2|SCP-C-1|SCP-C-2)\\b",
+      "class": "commercial",
+      "cite": "Stanislaus County Code Title 21 (C-1 neighborhood and C-2 general commercial districts; Salida Community Plan C-1, C-2)"
+    },
+    {
+      "match": "^H-1",
+      "class": "unknown",
+      "why": "Highway frontage district: limited to highway-serving commercial uses; check Title 21 for whether retail or office uses are permitted by right."
+    },
+    {
+      "match": "^H-S",
+      "class": "unknown",
+      "why": "Historical district: check Title 21."
+    },
+    {
+      "match": "^(P-D|SP)\\b",
+      "class": "planned",
+      "cite": "Stanislaus County Code Title 21 (planned development and specific plan districts)"
+    },
+    {
+      "match": "^(M|L-M|P-I|SCP-IBP|SCP-PI)\\b",
+      "class": "industrial",
+      "cite": "Stanislaus County Code Title 21 (industrial districts; Salida Community Plan industrial business park and planned industrial)"
+    },
+    {
+      "match": "^(R-|SCP-R-)",
+      "class": "residential",
+      "cite": "Stanislaus County Code Title 21 (residential districts; Salida Community Plan residential)"
+    },
+    {
+      "match": "^(A-2|SCP-A-2)",
+      "class": "agriculture",
+      "cite": "Stanislaus County Code Title 21 (A-2 general agriculture district)"
+    },
+    {
+      "match": "^MU$",
+      "class": "mixed-residential",
+      "cite": "Stanislaus County Code Title 21 (mixed use district)"
+    },
+    {
+      "match": "^(CERES|HUGHSON|MODESTO|NEWMAN|OAKDALE|PATTERSON|RIVERBANK|TURLOCK|WATERFORD)$",
+      "class": "unknown",
+      "why": "The county's layer labels this area as a city, not a county zone."
+    }
+  ]
+}

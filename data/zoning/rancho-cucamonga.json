@@ -1,0 +1,47 @@
+{
+  "id": "rancho-cucamonga",
+  "name": "City of Rancho Cucamonga",
+  "jurisdictions": [
+    "Rancho Cucamonga"
+  ],
+  "publisher": "City of Rancho Cucamonga (Enterprise GIS) — Zoning",
+  "url": "https://services1.arcgis.com/bF44QtfoYZDGo7TK/arcgis/rest/services/Zoning/FeatureServer/0",
+  "fields": {
+    "code": "ZoningDesignation"
+  },
+  "codeName": "Rancho Cucamonga Development Code (Municipal Code Title 17)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "ESP|EHNCP",
+      "class": "planned",
+      "cite": "Rancho Cucamonga specific plans (Etiwanda, Etiwanda Heights neighborhood and conservation plan)"
+    },
+    {
+      "match": "^(CE1|CE2|CO1|CO2|Center 2)",
+      "class": "mixed-residential",
+      "cite": "Rancho Cucamonga Development Code (form-based Center and Corridor zones)"
+    },
+    {
+      "match": "^(ME1|ME2|IE|IP|NI)\\b",
+      "class": "industrial",
+      "cite": "Rancho Cucamonga Development Code (mixed employment and industrial zones)"
+    },
+    {
+      "match": "^(OS|OSC|P|R-C|R-OS|R-H|FC/UC|R-FC/UC)\\b",
+      "class": "open-space",
+      "cite": "Rancho Cucamonga Development Code (open space, parks, conservation, hillside and flood control/utility corridor zones)"
+    },
+    {
+      "match": "^(VL|L|LM|M|MH|H|HR|NE\\d|NG\\d)(\\b|-)",
+      "class": "residential",
+      "cite": "Rancho Cucamonga Development Code (residential and neighborhood zones)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for; check the Development Code."
+    }
+  ],
+  "note": "The layer's general-description field disagrees with the zone code on many features, so rules key on the zone code."
+}

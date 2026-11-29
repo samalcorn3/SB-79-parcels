@@ -1,0 +1,51 @@
+{
+  "id": "fresno-county",
+  "name": "Unincorporated Fresno County",
+  "unincorporatedOf": "fresno",
+  "publisher": "County of Fresno Information Services — Regional Zoning (county features)",
+  "url": "https://services3.arcgis.com/ibgDyuD2DLBge82s/arcgis/rest/services/REGIONAL_ZONING_VW/FeatureServer/1",
+  "where": "AGENCY_CODE = 'CY'",
+  "fields": {
+    "code": "ZONE_BASE"
+  },
+  "codeName": "Fresno County Zoning Ordinance",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C1|C2|C3|C4|C6|RCC)$",
+      "class": "commercial",
+      "cite": "Fresno County Zoning Ordinance (C-1, C-2, C-3, C-4, C-6 and RCC commercial districts)"
+    },
+    {
+      "match": "^CP$",
+      "class": "office",
+      "cite": "Fresno County Zoning Ordinance (C-P administrative and professional office district)"
+    },
+    {
+      "match": "^(CM|M1|M2|M3)$",
+      "class": "industrial",
+      "cite": "Fresno County Zoning Ordinance (C-M and M industrial districts)"
+    },
+    {
+      "match": "^(R1|R1[A-Z]+|R2|R2A|R3|RA|RE|RR|RR5|RS|FRR\\d|FRSL)$",
+      "class": "residential",
+      "cite": "Fresno County Zoning Ordinance (residential districts)"
+    },
+    {
+      "match": "^(A1|A2|AE\\d+|AL\\d+|TP|TPZ)$",
+      "class": "agriculture",
+      "cite": "Fresno County Zoning Ordinance (agricultural and timberland districts)"
+    },
+    {
+      "match": "^(O|RC\\d*|FROS)$",
+      "class": "open-space",
+      "cite": "Fresno County Zoning Ordinance (open conservation and resource conservation districts)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A county district the site has no rule for; check the Fresno County Zoning Ordinance."
+    }
+  ],
+  "note": "Fresno County's regional zoning layer also holds the City of Fresno's and Clovis's zoning; only the county's own features (AGENCY_CODE CY) are used here."
+}
