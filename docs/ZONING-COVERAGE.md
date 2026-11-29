@@ -7,7 +7,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Alameda County | 11 of 14 | no |
 | Calaveras County | 0 of 1 | yes |
 | Colusa County | 0 of 2 | yes |
-| Contra Costa County | 3 of 19 | yes |
+| Contra Costa County | 4 of 19 | yes |
 | Del Norte County | 0 of 1 | no |
 | El Dorado County | 0 of 2 | no |
 | Fresno County | 3 of 15 | yes |
@@ -18,18 +18,18 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Lassen County | 0 of 1 | no |
 | Los Angeles County | 51 of 88 | yes |
 | Madera County | 0 of 2 | no |
-| Marin County | 1 of 11 | yes |
+| Marin County | 2 of 11 | yes |
 | Mendocino County | 0 of 4 | yes |
-| Merced County | 0 of 6 | yes |
+| Merced County | 2 of 6 | yes |
 | Mono County | 0 of 1 | yes |
 | Monterey County | 0 of 12 | yes |
 | Napa County | 1 of 5 | yes |
 | Orange County | 24 of 34 | yes |
-| Placer County | 1 of 6 | yes |
+| Placer County | 2 of 6 | yes |
 | Riverside County | 10 of 28 | no |
 | Sacramento County | 5 of 7 | yes |
-| San Benito County | 0 of 2 | yes |
-| San Bernardino County | 8 of 24 | yes |
+| San Benito County | 1 of 2 | yes |
+| San Bernardino County | 9 of 24 | yes |
 | San Diego County | 18 of 18 | yes |
 | San Francisco | 1 of 1 | n/a |
 | San Joaquin County | 1 of 8 | no |
@@ -46,7 +46,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Sutter County | 0 of 2 | yes |
 | Tulare County | 3 of 8 | yes |
 | Tuolumne County | 0 of 1 | yes |
-| Ventura County | 5 of 10 | yes |
+| Ventura County | 7 of 10 | yes |
 | Yolo County | 0 of 4 | yes |
 | Yuba County | 0 of 2 | no |
 
@@ -89,7 +89,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Contra Costa County | Pleasant Hill | 2026-06-26 | current, city-published |
 | Contra Costa County | Richmond | — | **not covered** |
 | Contra Costa County | San Pablo | — | **not covered** |
-| Contra Costa County | San Ramon | — | **not covered** |
+| Contra Costa County | San Ramon | — | no update date |
 | Contra Costa County | Walnut Creek | — | **not covered** |
 | Contra Costa County | Unincorporated | — | no update date |
 | Del Norte County | Crescent City | — | **not covered** |
@@ -243,7 +243,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Marin County | Fairfax | — | **not covered** |
 | Marin County | Larkspur | — | **not covered** |
 | Marin County | Mill Valley | — | **not covered** |
-| Marin County | Novato | — | **not covered** |
+| Marin County | Novato | 2026-03-02 | third-party host |
 | Marin County | Ross | — | **not covered** |
 | Marin County | San Anselmo | — | **not covered** |
 | Marin County | San Rafael | 2024-03-07 | current, city-published |
@@ -255,12 +255,12 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Mendocino County | Ukiah | — | **not covered** |
 | Mendocino County | Willits | — | **not covered** |
 | Mendocino County | Unincorporated | 2026-04-20 | current, county-published |
-| Merced County | Atwater | — | **not covered** |
+| Merced County | Atwater | 2024-12-13 | third-party host |
 | Merced County | Dos Palos | — | **not covered** |
 | Merced County | Gustine | — | **not covered** |
 | Merced County | Livingston | — | **not covered** |
 | Merced County | Los Banos | — | **not covered** |
-| Merced County | Merced | — | **not covered** |
+| Merced County | Merced | 2024-12-13 | third-party host |
 | Merced County | Unincorporated | — | no update date |
 | Mono County | Mammoth Lakes | — | **not covered** |
 | Mono County | Unincorporated | — | no update date |
@@ -323,7 +323,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Placer County | Lincoln | 2026-10-07 | current, city-published |
 | Placer County | Loomis | — | **not covered** |
 | Placer County | Rocklin | — | **not covered** |
-| Placer County | Roseville | — | **not covered** |
+| Placer County | Roseville | 2026-11-23 | current, city-published |
 | Placer County | Unincorporated | 2026-10-28 | current, county-published |
 | Riverside County | Banning | — | **not covered** |
 | Riverside County | Beaumont | 2024-12-12 | current, city-published |
@@ -362,7 +362,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Sacramento County | Rancho Cordova | 2025-08-20 | current, city-published |
 | Sacramento County | Sacramento | 2026-11-11 | current, city-published |
 | Sacramento County | Unincorporated | 2026-11-22 | current, county-published |
-| San Benito County | Hollister | — | **not covered** |
+| San Benito County | Hollister | 2026-06-16 | third-party host |
 | San Benito County | San Juan Bautista | — | **not covered** |
 | San Benito County | Unincorporated | 2026-11-19 | current, county-published |
 | San Bernardino County | Adelanto | — | **not covered** |
@@ -383,7 +383,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | San Bernardino County | Rancho Cucamonga | 2026-11-01 | current, city-published |
 | San Bernardino County | Redlands | 2026-10-22 | current, city-published |
 | San Bernardino County | Rialto | — | **not covered** |
-| San Bernardino County | San Bernardino | — | **not covered** |
+| San Bernardino County | San Bernardino | — | no update date |
 | San Bernardino County | Twentynine Palms | — | **not covered** |
 | San Bernardino County | Upland | — | **not covered** |
 | San Bernardino County | Victorville | 2024-02-13 | current, city-published |
@@ -536,12 +536,12 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Tuolumne County | Unincorporated | 2026-05-22 | current, county-published |
 | Ventura County | Camarillo | 2026-09-28 | current, city-published |
 | Ventura County | Fillmore | — | **not covered** |
-| Ventura County | Moorpark | — | **not covered** |
+| Ventura County | Moorpark | 2026-02-11 | third-party host |
 | Ventura County | Ojai | — | **not covered** |
 | Ventura County | Oxnard | — | no update date |
 | Ventura County | Port Hueneme | 2025-02-20 | current, city-published |
 | Ventura County | Santa Paula | — | **not covered** |
-| Ventura County | Simi Valley | — | **not covered** |
+| Ventura County | Simi Valley | 2026-02-11 | third-party host |
 | Ventura County | Thousand Oaks | — | no update date |
 | Ventura County | Ventura | 2026-11-11 | current, city-published |
 | Ventura County | Unincorporated | 2026-11-19 | current, county-published |
