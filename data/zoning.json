@@ -1183,6 +1183,13 @@
       ]
     },
     {
+      "id": "pittsburg",
+      "name": "City of Pittsburg",
+      "jurisdictions": [
+        "Pittsburg"
+      ]
+    },
+    {
       "id": "placentia",
       "name": "City of Placentia",
       "jurisdictions": [

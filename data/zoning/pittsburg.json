@@ -1,0 +1,33 @@
+{
+  "id": "pittsburg",
+  "name": "City of Pittsburg",
+  "jurisdictions": [
+    "Pittsburg"
+  ],
+  "publisher": "City of Pittsburg — Zoning",
+  "url": "https://services6.arcgis.com/X3LnFc9yy269fH43/arcgis/rest/services/City_of_Pittsburg_Zoning/FeatureServer/24",
+  "fields": {
+    "code": "ZONECLASS",
+    "description": "ZONEDESC",
+    "link": "ZoningCodeURL"
+  },
+  "codeName": "Pittsburg Municipal Code, Title 18 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "-O$",
+      "class": "unknown",
+      "why": "Limited overlay district: the ordinance that applied it may restrict the permitted uses; check it."
+    },
+    {
+      "match": "^(CC|CN|CP|CS|CS-D|CW)$",
+      "class": "commercial",
+      "cite": "Pittsburg Municipal Code Title 18 (community, neighborhood, pedestrian, service and waterfront commercial)"
+    },
+    {
+      "match": "^HPD$",
+      "class": "planned",
+      "cite": "Pittsburg Municipal Code Title 18 (hillside planned district)"
+    }
+  ]
+}
