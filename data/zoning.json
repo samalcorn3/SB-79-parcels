@@ -1261,6 +1261,13 @@
       "unincorporatedOf": "san-benito"
     },
     {
+      "id": "san-bernardino-city",
+      "name": "City of San Bernardino",
+      "jurisdictions": [
+        "San Bernardino"
+      ]
+    },
+    {
       "id": "san-bernardino-county",
       "name": "Unincorporated San Bernardino County",
       "unincorporatedOf": "san-bernardino"

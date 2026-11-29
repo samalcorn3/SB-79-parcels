@@ -1,0 +1,62 @@
+{
+  "id": "san-bernardino-city",
+  "name": "City of San Bernardino",
+  "jurisdictions": [
+    "San Bernardino"
+  ],
+  "publisher": "City of San Bernardino Community Development — Zoning (Zoning_2023 service, by parcel)",
+  "url": "https://gisweb.sbcity.org/arcgis/rest/services/Zoning/Zoning_2023/MapServer/4",
+  "fields": {
+    "code": "ZoningShort"
+  },
+  "codeName": "San Bernardino Development Code (Municipal Code Title 19)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^SP-",
+      "class": "planned",
+      "cite": "San Bernardino specific plans"
+    },
+    {
+      "match": "^(CG-\\d|CH|CR-\\d)$",
+      "class": "commercial",
+      "cite": "San Bernardino Development Code ch. 19.06 (CG general, CH heavy and CR regional commercial)"
+    },
+    {
+      "match": "^CO$",
+      "class": "office",
+      "cite": "San Bernardino Development Code ch. 19.06 (CO commercial office)"
+    },
+    {
+      "match": "^(I|IE|IH|IL|OIP)$",
+      "class": "industrial",
+      "cite": "San Bernardino Development Code ch. 19.08 (industrial and office industrial park)"
+    },
+    {
+      "match": "^(RE|RH|RL|RM|RMH|RR|RS|RSH|RU)",
+      "class": "residential",
+      "cite": "San Bernardino Development Code ch. 19.04 (residential districts)"
+    },
+    {
+      "match": "^OS$",
+      "class": "open-space",
+      "cite": "San Bernardino Development Code (open space)"
+    },
+    {
+      "match": "^(PF|PFC|PP)$",
+      "class": "public",
+      "cite": "San Bernardino Development Code (public facilities, flood control and parks)"
+    },
+    {
+      "match": "^ROW$",
+      "class": "transportation",
+      "cite": "right of way"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A district the site has no rule for (e.g. Central City South, public commercial recreation): check Title 19."
+    }
+  ],
+  "note": "The city's server sometimes resets connections; if the zoning card says the layer did not respond, try the lookup again."
+}
