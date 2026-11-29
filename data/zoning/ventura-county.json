@@ -1,0 +1,46 @@
+{
+  "id": "ventura-county",
+  "name": "Unincorporated Ventura County",
+  "unincorporatedOf": "ventura",
+  "publisher": "County of Ventura Resource Management Agency — Zone Designation",
+  "url": "https://maps.ventura.org/arcgis/rest/services/DataDownloads/LandUse/FeatureServer/2",
+  "updatedField": "last_edited_date",
+  "fields": {
+    "code": "base_zone",
+    "description": "definition"
+  },
+  "codeName": "Ventura County Non-Coastal and Coastal Zoning Ordinances",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(Camarillo|Fillmore|Moorpark|Ojai|Oxnard|Port Hueneme|San Buenaventura|Santa Paula|Simi Valley|Thousand Oaks|Channel Islands)$",
+      "class": "unknown",
+      "why": "The county's layer marks this area as a city (or the Channel Islands), not a county zone."
+    },
+    {
+      "match": "^(HPD|CPD|RPD|CRPD|SP)$",
+      "class": "planned",
+      "cite": "Ventura County Zoning Ordinance (planned development and specific plan zones)"
+    },
+    {
+      "match": "^(C1|CC)$",
+      "class": "commercial",
+      "cite": "Ventura County Zoning Ordinance (C1 neighborhood commercial; CC coastal commercial)"
+    },
+    {
+      "match": "^TC$",
+      "class": "mixed-residential",
+      "cite": "Ventura County Zoning Ordinance (TC town center)"
+    },
+    {
+      "match": "^(IND|M1|M2|M3|CM)$",
+      "class": "industrial",
+      "cite": "Ventura County Zoning Ordinance (industrial zones)"
+    },
+    {
+      "match": "^(TP)$",
+      "class": "open-space",
+      "cite": "Ventura County Zoning Ordinance (TP timberland preserve)"
+    }
+  ]
+}

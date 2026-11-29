@@ -1236,6 +1236,11 @@
       ]
     },
     {
+      "id": "tulare-county",
+      "name": "Unincorporated Tulare County",
+      "unincorporatedOf": "tulare"
+    },
+    {
       "id": "tustin",
       "name": "City of Tustin",
       "jurisdictions": [
@@ -1255,6 +1260,11 @@
       "jurisdictions": [
         "Vacaville"
       ]
+    },
+    {
+      "id": "ventura-county",
+      "name": "Unincorporated Ventura County",
+      "unincorporatedOf": "ventura"
     },
     {
       "id": "victorville",

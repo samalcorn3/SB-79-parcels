@@ -1,0 +1,41 @@
+{
+  "id": "tulare-county",
+  "name": "Unincorporated Tulare County",
+  "unincorporatedOf": "tulare",
+  "publisher": "Tulare County Resource Management Agency — Existing Zoning Districts",
+  "url": "https://services2.arcgis.com/bYBANhmQGwSSLC0l/arcgis/rest/services/ZoningDistrictExisting/FeatureServer/0",
+  "fields": {
+    "code": "ZoneCode",
+    "description": "Zone",
+    "link": "ZoneDescription"
+  },
+  "codeName": "Tulare County Zoning Ordinance",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^C-R",
+      "class": "unknown",
+      "why": "Commercial recreation zone: check the Zoning Ordinance for retail and office uses."
+    },
+    {
+      "match": "Specific Plan",
+      "class": "planned",
+      "cite": "Tulare County specific plans"
+    },
+    {
+      "match": "^(C-1|C-2|C-3)(-SC|-SR|-F-\\d)*$",
+      "class": "commercial",
+      "cite": "Tulare County Zoning Ordinance, ch. 3 §§ 11–13 (C-1 neighborhood, C-2 general, C-3 service commercial; scenic corridor, site review and flood plain combining zones do not change the base uses)"
+    },
+    {
+      "match": "^(C-1|C-2|C-3)-MU",
+      "class": "commercial",
+      "cite": "Tulare County Zoning Ordinance (commercial zone with mixed-use overlay; commercial uses remain permitted)"
+    },
+    {
+      "match": "^(AE|A-1|AF)",
+      "class": "agriculture",
+      "cite": "Tulare County Zoning Ordinance (A-1, AE and AF agricultural zones)"
+    }
+  ]
+}
