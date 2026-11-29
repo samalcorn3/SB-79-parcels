@@ -1021,6 +1021,306 @@
           "use": "LandUse"
         }
       }
+    },
+    {
+      "id": "el-dorado",
+      "name": "El Dorado County",
+      "match": [
+        "El Dorado County",
+        "El Dorado"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of El Dorado — Parcels",
+        "url": "https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Parcels/FeatureServer/1",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "PRCL_ID",
+          "id": "OBJECTID",
+          "address": [
+            "PRCL_ADDR"
+          ],
+          "use": "USE_CD_LITPRI"
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "imperial",
+      "name": "Imperial County",
+      "match": [
+        "Imperial County",
+        "Imperial"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Imperial County — Parcels",
+        "url": "https://services7.arcgis.com/RomaVqqozKczDNgd/arcgis/rest/services/Parcels_07272022/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": [
+            "F_Situs1",
+            "F_Situs2"
+          ],
+          "use": "LandUse1"
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "shasta",
+      "name": "Shasta County",
+      "match": [
+        "Shasta County",
+        "Shasta"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Shasta County IT — Parcel Situs Address",
+        "url": "https://services2.arcgis.com/22p1CUjMjjRWlw6O/ArcGIS/rest/services/ParcelSitusAddress/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "ASMT",
+          "id": "OBJECTID",
+          "address": [
+            "Situs_Address"
+          ]
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "mendocino",
+      "name": "Mendocino County",
+      "match": [
+        "Mendocino County",
+        "Mendocino"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Mendocino County GIS — Parcels Public",
+        "url": "https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Parcels_Public_/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": [
+            "SITUS_ADD",
+            "SITUS_CITY"
+          ]
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "lake",
+      "name": "Lake County",
+      "match": [
+        "Lake County",
+        "Lake"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of Lake — Parcels",
+        "url": "https://services.arcgis.com/W9F9wfM5YRkBzUKB/arcgis/rest/services/Parcels/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "PARCEL",
+          "id": "OBJECTID",
+          "address": [
+            "SITUS1",
+            "SITUS2"
+          ]
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "sutter",
+      "name": "Sutter County",
+      "match": [
+        "Sutter County",
+        "Sutter"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Sutter County — Tax Parcels",
+        "url": "https://services6.arcgis.com/rHMUPKWdiOvdGXkw/arcgis/rest/services/Tax_Parcels_DS/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": [
+            "SITUS_ADD"
+          ]
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "san-benito",
+      "name": "San Benito County",
+      "match": [
+        "San Benito County",
+        "San Benito"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "San Benito County — Open Data Parcels",
+        "url": "https://services2.arcgis.com/NjMFCzThTMQy3AJa/ArcGIS/rest/services/Open_Data_Parcels/FeatureServer/0",
+        "maxRecordCount": 1000,
+        "fields": {
+          "apn": "AltAPN",
+          "id": "FID",
+          "address": [
+            "Situs1",
+            "Situs2"
+          ],
+          "use": "UseCode"
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "colusa",
+      "name": "Colusa County",
+      "match": [
+        "Colusa County",
+        "Colusa"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Colusa County Public Works — Tax Parcels",
+        "url": "https://services5.arcgis.com/RHVBVx0fVmUtvfJV/arcgis/rest/services/Colusa_County_Tax_Parcels/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "FID",
+          "address": [
+            "SITUS_1",
+            "SITUS_2"
+          ],
+          "use": "LAND_USE_D"
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "siskiyou",
+      "name": "Siskiyou County",
+      "match": [
+        "Siskiyou County",
+        "Siskiyou"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Siskiyou County GIS — Parcels Public",
+        "url": "https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_Parcels_Public/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": []
+        },
+        "notes": [
+          "The county's public parcel layer has no situs address; the report shows the geocoded address."
+        ]
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "tuolumne",
+      "name": "Tuolumne County",
+      "match": [
+        "Tuolumne County",
+        "Tuolumne"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Tuolumne County — Parcels with Site Address",
+        "url": "https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Parcels_WithSiteAddress_view/FeatureServer/2",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN_Formatted",
+          "id": "OBJECTID",
+          "address": [
+            "SitusConcat",
+            "SitusStreetCommunity"
+          ]
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "mariposa",
+      "name": "Mariposa County",
+      "match": [
+        "Mariposa County",
+        "Mariposa"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Mariposa County — Parcels Public View",
+        "url": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Parcels_Public_View/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN_D",
+          "id": "OBJECTID",
+          "address": []
+        },
+        "notes": [
+          "The county's public parcel layer has no situs address; the report shows the geocoded address."
+        ]
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "alpine",
+      "name": "Alpine County",
+      "match": [
+        "Alpine County",
+        "Alpine"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of Alpine — Parcels (2022–23 roll, updated)",
+        "url": "https://services1.arcgis.com/9z9tEfqo0TExR9C8/arcgis/rest/services/AlpineCountyParcels22_23_view/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": [
+            "Situs",
+            "SITUSCITY"
+          ]
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "lassen",
+      "name": "Lassen County",
+      "match": [
+        "Lassen County",
+        "Lassen"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Lassen County Planning & Building Services — Parcels",
+        "url": "https://utility.arcgis.com/usrsvcs/servers/8f55f383e2e840deaad26e2acda2c902/rest/services/LandRecords/Planning_General_Features/MapServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": []
+        },
+        "notes": [
+          "Read through the county's ArcGIS Online proxy to its own server. The layer has no situs address; the report shows the geocoded address."
+        ]
+      },
+      "sb79Status": "not-applicable"
     }
   ]
 }
