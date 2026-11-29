@@ -1,0 +1,82 @@
+{
+  "id": "carson",
+  "name": "City of Carson",
+  "jurisdictions": [
+    "Carson"
+  ],
+  "publisher": "City of Carson (ArcGIS Online) — Zoning",
+  "url": "https://services1.arcgis.com/D9ezssdp37tr9wbT/arcgis/rest/services/EPL_20250609_WFL1/FeatureServer/8",
+  "fields": {
+    "code": "Zone_Curr"
+  },
+  "standards": [
+    {
+      "label": "Overlay district",
+      "field": "Zone_CurrO"
+    },
+    {
+      "label": "District in the city’s zoning update",
+      "field": "Zone_Prop"
+    },
+    {
+      "label": "City note",
+      "field": "Notes"
+    }
+  ],
+  "codeName": "Carson Municipal Code, Chapter 1 and Chapter 1A of Article IX (Zoning)",
+  "caveat": "Carson adopted Phase 1 of its new zoning code (residential and mixed-use districts, Ord. 24-2405) in 2024. The city’s layer still lists the older districts as current and the update’s districts separately, so results here are never decided outright; confirm the zoning with the city.",
+  "statusCap": "confirm",
+  "note": "The city republishes this layer under new service names (EPL_250507, EPL_20250609); check its ArcGIS Online organisation for a newer copy when updating.",
+  "generic": false,
+  "rules": [
+    {
+      "match": "/",
+      "class": "unknown",
+      "why": "The city’s layer lists more than one district for this parcel (split zoning); check the zoning map for the part of the parcel in question."
+    },
+    {
+      "match": "^C[AGNR]$",
+      "class": "commercial",
+      "cite": "Carson Municipal Code, Article IX (commercial zones: CA automotive, CG general, CN neighborhood, CR regional)"
+    },
+    {
+      "match": "^MU-(CS|SB)$",
+      "class": "mixed-commercial",
+      "cite": "Carson Municipal Code, Article IX (mixed-use Carson Street and Sepulveda Boulevard districts)"
+    },
+    {
+      "match": "^M[HL]$",
+      "class": "industrial",
+      "cite": "Carson Municipal Code, Article IX (manufacturing zones)"
+    },
+    {
+      "match": "^(RS|RA|RM-\\d+)$",
+      "class": "residential",
+      "cite": "Carson Municipal Code, Article IX (residential zones)"
+    },
+    {
+      "match": "^OS$",
+      "class": "open-space"
+    },
+    {
+      "match": "^SP-",
+      "class": "planned",
+      "cite": "Carson specific plans"
+    },
+    {
+      "match": "^SU-BP$",
+      "class": "planned",
+      "why": "Special Use – Business Park: uses are set by the site’s approved plan."
+    },
+    {
+      "match": "^SU-CEM$",
+      "class": "open-space",
+      "why": "Special Use – Cemetery."
+    },
+    {
+      "match": "^SU-COL$",
+      "class": "public",
+      "why": "Special Use – College (CSU Dominguez Hills)."
+    }
+  ]
+}

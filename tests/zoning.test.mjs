@@ -52,7 +52,8 @@ test('index lists every jurisdiction file, and files load only on request', asyn
 test('source choice: the city’s own layer, or the county’s for unincorporated land; nothing else', () => {
   assert.equal(pickZoningSource(zoning, { countyId: 'los-angeles', cityName: 'Los Angeles' }).id, 'la-city');
   assert.equal(pickZoningSource(zoning, { countyId: 'los-angeles', cityName: null }).id, 'la-county');
-  assert.equal(pickZoningSource(zoning, { countyId: 'los-angeles', cityName: 'Carson' }), null); // no regional compilations
+  assert.equal(pickZoningSource(zoning, { countyId: 'los-angeles', cityName: 'Carson' }).id, 'carson');
+  assert.equal(pickZoningSource(zoning, { countyId: 'los-angeles', cityName: 'Compton' }), null); // no regional compilations
   assert.equal(pickZoningSource(zoning, { countyId: 'santa-clara', cityName: 'San José' }).id, 'sj-city');
   assert.equal(pickZoningSource(zoning, { countyId: 'alameda', cityName: 'Pleasanton' }).id, 'pleasanton');
   assert.equal(pickZoningSource(zoning, { countyId: 'alameda', cityName: 'Berkeley' }).id, 'berkeley'); // third-party copy, last resort

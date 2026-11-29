@@ -309,6 +309,13 @@
       ]
     },
     {
+      "id": "carson",
+      "name": "City of Carson",
+      "jurisdictions": [
+        "Carson"
+      ]
+    },
+    {
       "id": "cerritos",
       "name": "City of Cerritos",
       "jurisdictions": [

@@ -5,7 +5,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | County | Cities covered | Unincorporated area |
 |---|---|---|
 | Alameda County | 11 of 14 | no |
-| Los Angeles County | 48 of 88 | yes |
+| Los Angeles County | 49 of 88 | yes |
 | Orange County | 23 of 34 | yes |
 | Sacramento County | 5 of 7 | yes |
 | San Diego County | 17 of 18 | yes |
@@ -44,7 +44,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Los Angeles County | Bradbury | — | **not covered** |
 | Los Angeles County | Burbank | 2026-10-09 | current, city-published |
 | Los Angeles County | Calabasas | — | **not covered** |
-| Los Angeles County | Carson | — | **not covered** |
+| Los Angeles County | Carson | 2025-06-09 | known gaps |
 | Los Angeles County | Cerritos | 2026-11-18 | current, city-published |
 | Los Angeles County | Claremont | — | **not covered** |
 | Los Angeles County | Commerce | — | **not covered** |
