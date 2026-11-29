@@ -46,6 +46,12 @@ for (const { county, cities } of [...byCounty.values()].sort((a, c) => a.county.
   else if (county.id !== 'san-francisco') out.push(`| ${county.name} | Unincorporated | — | **not covered** |`);
   summary.push(`| ${county.name} | ${n} of ${cities.size} | ${unc ? 'yes' : county.id === 'san-francisco' ? 'n/a' : 'no'} |`);
 }
-const md = ['| County | Cities covered | Unincorporated area |', '|---|---|---|', ...summary, '', ...out].join('\n');
+const head = [
+  '# Local zoning coverage',
+  '',
+  `Generated ${new Date().toISOString().slice(0, 10)} by \`npm run zoning:coverage\` (reads each layer's update date live). Cities in the counties this site covers, including the counties outside SB 79 where only AB 2011 and zoning are checked; "older layer" means last updated before 2023; "third-party host" means the layer is published by someone other than the city and is used only because the city publishes none of its own. "Not covered" means no layer has been added: either none was found or the city has not been reviewed yet (docs/HANDOFF.md lists what was checked).`,
+  '',
+];
+const md = [...head, '| County | Cities covered | Unincorporated area |', '|---|---|---|', ...summary, '', ...out].join('\n');
 console.log(md);
 if (process.argv[2]) await writeFile(process.argv[2], `${md}\n`);

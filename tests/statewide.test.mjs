@@ -105,3 +105,19 @@ test('a county with an MPO map still renders the full SB 79 tab', () => {
   assert.match(html, /<h2>TOD zone<\/h2>/);
   assert.match(html, /Local instruments &amp; HCD review/);
 });
+
+test('zoning in the new counties: each file serves the right place; Fresno County reads only its own features', async () => {
+  const { pickZoningSource, loadZoningSource } = await import('../src/lib/zoning.js');
+  const z = data.zoning;
+  assert.equal(pickZoningSource(z, { countyId: 'fresno', cityName: 'Fresno' })?.id, 'fresno-city');
+  assert.equal(pickZoningSource(z, { countyId: 'fresno', cityName: null })?.id, 'fresno-county');
+  assert.equal(pickZoningSource(z, { countyId: 'kern', cityName: null })?.id, 'kern-county');
+  assert.equal(pickZoningSource(z, { countyId: 'stanislaus', cityName: null })?.id, 'stanislaus-county');
+  assert.equal(pickZoningSource(z, { countyId: 'solano', cityName: 'Vacaville' })?.id, 'vacaville');
+  const fc = await loadZoningSource(z, 'fresno-county');
+  assert.equal(fc.where, "AGENCY_CODE = 'CY'", 'the regional layer also holds the City of Fresno and Clovis');
+  const countyIds = new Set(sources.counties.map((c) => c.id));
+  for (const id of ['fresno-county', 'kern-county', 'stanislaus-county', 'solano-county']) {
+    assert.ok(countyIds.has((await loadZoningSource(z, id)).unincorporatedOf), `${id}: county exists`);
+  }
+});
