@@ -1,0 +1,50 @@
+{
+  "id": "ventura-city",
+  "name": "City of Ventura (San Buenaventura)",
+  "jurisdictions": [
+    "San Buenaventura",
+    "Ventura"
+  ],
+  "publisher": "City of Ventura — Zone Codes (Open Data)",
+  "url": "https://utility.arcgis.com/usrsvcs/servers/61ea6faf2f6f4443b5a63fa50d519f06/rest/services/OpenData_Plan_ZoneCodes/FeatureServer/0",
+  "fields": {
+    "code": "MAPZONE",
+    "description": "ZONEDESC",
+    "link": "ZONELINK"
+  },
+  "updatedField": "last_edited_date",
+  "codeName": "San Buenaventura Municipal Code, Division 24 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^$|^NZ$",
+      "class": "unknown",
+      "why": "Not zoned by the city (county land or no zone)."
+    },
+    {
+      "match": "^(CPD|MPD|RPD)$",
+      "class": "planned",
+      "cite": "Ventura Municipal Code Div. 24 (planned development zones)"
+    },
+    {
+      "match": "^(C-1|C-1A|C-2|CTO|HC)$",
+      "class": "commercial",
+      "cite": "Ventura Municipal Code Div. 24 (limited, intermediate, general, tourist-oriented and harbor commercial)"
+    },
+    {
+      "match": "^(MXD|CMXD|HMXD|T[3-6])$",
+      "class": "mixed-residential",
+      "cite": "Ventura Municipal Code Div. 24 (mixed-use zones; Downtown Specific Plan transect zones)"
+    },
+    {
+      "match": "^H$",
+      "class": "public",
+      "cite": "Ventura Municipal Code Div. 24 (H hospital)"
+    },
+    {
+      "match": "^Civic$",
+      "class": "public",
+      "cite": "Downtown Specific Plan (civic)"
+    }
+  ]
+}

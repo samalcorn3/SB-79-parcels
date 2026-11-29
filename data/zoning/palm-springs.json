@@ -1,0 +1,38 @@
+{
+  "id": "palm-springs",
+  "name": "City of Palm Springs",
+  "jurisdictions": [
+    "Palm Springs"
+  ],
+  "publisher": "City of Palm Springs GIS — Zoning (by parcel)",
+  "url": "https://services.arcgis.com/f48yV21HSEYeCYMI/arcgis/rest/services/Palm_Springs_Zoning/FeatureServer/0",
+  "fields": {
+    "code": "ZoningCode",
+    "description": "ZoningDescription"
+  },
+  "updatedField": "last_edited_date",
+  "codeName": "Palm Springs Zoning Code",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^A$",
+      "class": "public",
+      "cite": "Palm Springs Zoning Code (A airport zone)"
+    },
+    {
+      "match": "^(O|O5|O20)$",
+      "class": "open-space",
+      "cite": "Palm Springs Zoning Code (O open land)"
+    },
+    {
+      "match": "^(GR5|CU)$",
+      "class": "unknown",
+      "why": "Guest ranch or civic uses zone: check the Zoning Code."
+    },
+    {
+      "match": "^Check",
+      "class": "unknown",
+      "why": "The city's layer says to check the zoning map here."
+    }
+  ]
+}

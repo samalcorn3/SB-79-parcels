@@ -1,0 +1,76 @@
+{
+  "id": "san-rafael",
+  "name": "City of San Rafael",
+  "jurisdictions": [
+    "San Rafael"
+  ],
+  "publisher": "City of San Rafael — Zoning Districts (2040 General Plan zoning)",
+  "url": "https://services5.arcgis.com/sruoiBDPu8SihcGN/arcgis/rest/services/Zoning2040/FeatureServer/0",
+  "fields": {
+    "code": "Zoning"
+  },
+  "codeName": "San Rafael Municipal Code, Title 14 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(T\\d|FBWC)",
+      "class": "mixed-residential",
+      "cite": "San Rafael Downtown Precise Plan form-based zones (main street and neighborhood transects) and form-based West End commercial"
+    },
+    {
+      "match": "^R/O$",
+      "class": "mixed-residential",
+      "cite": "San Rafael Municipal Code Title 14 (R/O residential/office)"
+    },
+    {
+      "match": "^(GC|NC|CCI/O|C/O)\\b",
+      "class": "commercial",
+      "cite": "San Rafael Municipal Code Title 14 (general and neighborhood commercial, core commercial/industrial-office, commercial/office)"
+    },
+    {
+      "match": "^O\\b",
+      "class": "office",
+      "cite": "San Rafael Municipal Code Title 14 (O office)"
+    },
+    {
+      "match": "^LMU",
+      "class": "mixed-residential",
+      "cite": "San Rafael Municipal Code Title 14 (LMU linear mixed use)"
+    },
+    {
+      "match": "^(I|LI/O|M|M-C)\\b",
+      "class": "industrial",
+      "cite": "San Rafael Municipal Code Title 14 (industrial, light industrial/office and marine districts)"
+    },
+    {
+      "match": "^(R\\d|R1a|R2a|HR|MR|DR)",
+      "class": "residential",
+      "cite": "San Rafael Municipal Code Title 14 (residential districts)"
+    },
+    {
+      "match": "^PD",
+      "class": "planned",
+      "cite": "San Rafael Municipal Code Title 14 (planned development)"
+    },
+    {
+      "match": "^P/OS",
+      "class": "open-space",
+      "cite": "San Rafael Municipal Code Title 14 (parks/open space)"
+    },
+    {
+      "match": "^P/QP",
+      "class": "public",
+      "cite": "San Rafael Municipal Code Title 14 (public/quasi-public)"
+    },
+    {
+      "match": "^ROW$",
+      "class": "transportation",
+      "cite": "right of way"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A district the site has no rule for; check Title 14."
+    }
+  ]
+}

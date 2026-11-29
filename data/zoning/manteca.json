@@ -1,0 +1,37 @@
+{
+  "id": "manteca",
+  "name": "City of Manteca",
+  "jurisdictions": [
+    "Manteca"
+  ],
+  "publisher": "City of Manteca — Zoning",
+  "url": "https://services5.arcgis.com/apvcu8kifKuj4Ua8/arcgis/rest/services/Zoning/FeatureServer/28",
+  "fields": {
+    "code": "ZNG_CODE",
+    "description": "ZNG_DES"
+  },
+  "codeName": "Manteca Municipal Code, Title 17 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^NA$",
+      "class": "unknown",
+      "why": "The city's layer gives no zone here."
+    },
+    {
+      "match": "^(PD|MP)$",
+      "class": "planned",
+      "cite": "Manteca planned development and master plan zones"
+    },
+    {
+      "match": "^(CMU|DMU)$",
+      "class": "mixed-residential",
+      "cite": "Manteca Municipal Code Title 17 (mixed use commercial and downtown)"
+    },
+    {
+      "match": "^P$",
+      "class": "open-space",
+      "cite": "Manteca Municipal Code Title 17 (P park)"
+    }
+  ]
+}

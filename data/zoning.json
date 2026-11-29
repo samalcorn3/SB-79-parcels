@@ -407,6 +407,13 @@
       ]
     },
     {
+      "id": "delano",
+      "name": "City of Delano",
+      "jurisdictions": [
+        "Delano"
+      ]
+    },
+    {
       "id": "diamond-bar",
       "name": "City of Diamond Bar",
       "jurisdictions": [
@@ -432,6 +439,13 @@
       "name": "City of East Palo Alto",
       "jurisdictions": [
         "East Palo Alto"
+      ]
+    },
+    {
+      "id": "eastvale",
+      "name": "City of Eastvale",
+      "jurisdictions": [
+        "Eastvale"
       ]
     },
     {
@@ -580,6 +594,13 @@
       ]
     },
     {
+      "id": "highland",
+      "name": "City of Highland",
+      "jurisdictions": [
+        "Highland"
+      ]
+    },
+    {
       "id": "hillsborough",
       "name": "Town of Hillsborough",
       "jurisdictions": [
@@ -664,6 +685,13 @@
       "name": "City of La Mesa",
       "jurisdictions": [
         "La Mesa"
+      ]
+    },
+    {
+      "id": "la-quinta",
+      "name": "City of La Quinta",
+      "jurisdictions": [
+        "La Quinta"
       ]
     },
     {
@@ -762,6 +790,13 @@
       "name": "City of Manhattan Beach",
       "jurisdictions": [
         "Manhattan Beach"
+      ]
+    },
+    {
+      "id": "manteca",
+      "name": "City of Manteca",
+      "jurisdictions": [
+        "Manteca"
       ]
     },
     {
@@ -887,6 +922,20 @@
       ]
     },
     {
+      "id": "palm-desert",
+      "name": "City of Palm Desert",
+      "jurisdictions": [
+        "Palm Desert"
+      ]
+    },
+    {
+      "id": "palm-springs",
+      "name": "City of Palm Springs",
+      "jurisdictions": [
+        "Palm Springs"
+      ]
+    },
+    {
       "id": "palmdale",
       "name": "City of Palmdale",
       "jurisdictions": [
@@ -985,6 +1034,13 @@
       ]
     },
     {
+      "id": "redlands",
+      "name": "City of Redlands",
+      "jurisdictions": [
+        "Redlands"
+      ]
+    },
+    {
       "id": "redondo-beach",
       "name": "City of Redondo Beach",
       "jurisdictions": [
@@ -1051,6 +1107,13 @@
       ]
     },
     {
+      "id": "san-luis-obispo-city",
+      "name": "City of San Luis Obispo",
+      "jurisdictions": [
+        "San Luis Obispo"
+      ]
+    },
+    {
       "id": "san-marcos",
       "name": "City of San Marcos",
       "jurisdictions": [
@@ -1068,6 +1131,13 @@
       "id": "san-mateo-county",
       "name": "Unincorporated San Mateo County",
       "unincorporatedOf": "san-mateo"
+    },
+    {
+      "id": "san-rafael",
+      "name": "City of San Rafael",
+      "jurisdictions": [
+        "San Rafael"
+      ]
     },
     {
       "id": "santa-ana",
@@ -1182,6 +1252,11 @@
       "unincorporatedOf": "solano"
     },
     {
+      "id": "sonoma-county",
+      "name": "Unincorporated Sonoma County",
+      "unincorporatedOf": "sonoma"
+    },
+    {
       "id": "south-pasadena",
       "name": "City of South Pasadena",
       "jurisdictions": [
@@ -1259,6 +1334,14 @@
       "name": "City of Vacaville",
       "jurisdictions": [
         "Vacaville"
+      ]
+    },
+    {
+      "id": "ventura-city",
+      "name": "City of Ventura (San Buenaventura)",
+      "jurisdictions": [
+        "San Buenaventura",
+        "Ventura"
       ]
     },
     {

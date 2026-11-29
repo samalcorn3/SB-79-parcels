@@ -1,0 +1,52 @@
+{
+  "id": "palm-desert",
+  "name": "City of Palm Desert",
+  "jurisdictions": [
+    "Palm Desert"
+  ],
+  "publisher": "City of Palm Desert — Zoning",
+  "url": "https://services2.arcgis.com/i4mrGZu1Isvl0rWt/arcgis/rest/services/Palm_Desert_Zoning/FeatureServer/0",
+  "fields": {
+    "code": "BASE_DISTR",
+    "description": "CATEGORY"
+  },
+  "codeName": "Palm Desert Municipal Code, Title 25 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C-1|P\\.C\\.)$",
+      "class": "commercial",
+      "cite": "Palm Desert Municipal Code Title 25 (C-1 general commercial; P.C. planned commercial districts: district, regional and resort centers)"
+    },
+    {
+      "match": "^O\\.P\\.$",
+      "class": "office",
+      "cite": "Palm Desert Municipal Code Title 25 (O.P. office professional)"
+    },
+    {
+      "match": "^(R-|P\\.R\\.|H\\.P\\.R\\.|R\\.E\\.|R-1-M)",
+      "class": "residential",
+      "cite": "Palm Desert Municipal Code Title 25 (residential and planned residential districts)"
+    },
+    {
+      "match": "^(S\\.I\\.|P\\.I\\.|I\\.)",
+      "class": "industrial",
+      "cite": "Palm Desert Municipal Code Title 25 (service and planned industrial)"
+    },
+    {
+      "match": "^O\\.S\\.$",
+      "class": "open-space",
+      "cite": "Palm Desert Municipal Code Title 25 (O.S. open space)"
+    },
+    {
+      "match": "^P$",
+      "class": "public",
+      "cite": "Palm Desert Municipal Code Title 25 (P public institution)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "Downtown or overlay district the site has no rule for; check Title 25."
+    }
+  ]
+}

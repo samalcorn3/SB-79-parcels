@@ -1,0 +1,61 @@
+{
+  "id": "highland",
+  "name": "City of Highland",
+  "jurisdictions": [
+    "Highland"
+  ],
+  "publisher": "City of Highland Planning — Zoning (by parcel, 2023-11)",
+  "url": "https://services8.arcgis.com/dRbkL75uGyx40MXP/arcgis/rest/services/HighlandZoning_202311/FeatureServer/44",
+  "fields": {
+    "code": "ZONING"
+  },
+  "codeName": "Highland Municipal Code, Title 16 (Land Use and Development Code)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(CC|CG|NC)$",
+      "class": "commercial",
+      "cite": "Highland Development Code (CC community, CG general, NC neighborhood commercial)"
+    },
+    {
+      "match": "^OP$",
+      "class": "office",
+      "cite": "Highland Development Code (OP office professional)"
+    },
+    {
+      "match": "^(MU|VC|VR)$",
+      "class": "mixed-residential",
+      "cite": "Highland Development Code (mixed use and village zones)"
+    },
+    {
+      "match": "^(BP|I)$",
+      "class": "industrial",
+      "cite": "Highland Development Code (business park and industrial)"
+    },
+    {
+      "match": "^(R-|A/EQ)",
+      "class": "residential",
+      "cite": "Highland Development Code (residential and agricultural/equestrian residential zones)"
+    },
+    {
+      "match": "^(PD|PC|PUD|SPR|EHV|CUP)",
+      "class": "planned",
+      "cite": "Highland Development Code (planned development, planned community and East Highlands Ranch)"
+    },
+    {
+      "match": "^OS$",
+      "class": "open-space",
+      "cite": "Highland Development Code (OS open space)"
+    },
+    {
+      "match": "^P/Q$",
+      "class": "public",
+      "cite": "Highland Development Code (P/Q public/quasi-public)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "Sphere of influence or a zone the site has no rule for; check the Development Code."
+    }
+  ]
+}

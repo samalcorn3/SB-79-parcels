@@ -1,0 +1,60 @@
+{
+  "id": "delano",
+  "name": "City of Delano",
+  "jurisdictions": [
+    "Delano"
+  ],
+  "publisher": "QK Inc. (Delano's contract planning firm) — Delano Zoning 2025",
+  "url": "https://services3.arcgis.com/DBTMLM7aNO6MIQcc/arcgis/rest/services/Delano_Zoning_2025/FeatureServer/0",
+  "fields": {
+    "code": "ZONE_"
+  },
+  "codeName": "Delano Municipal Code, Title 20 (Zoning)",
+  "generic": false,
+  "thirdParty": {
+    "name": "QK Inc.",
+    "note": "QK is the planning firm that staffs Delano's planning department (the layer is maintained from delanoplanning@qkinc.com); the city publishes no zoning layer of its own."
+  },
+  "rules": [
+    {
+      "match": "^(GC|NC|CRC|DC)$",
+      "class": "commercial",
+      "cite": "Delano Municipal Code Title 20 (general, neighborhood, regional and downtown commercial)"
+    },
+    {
+      "match": "^PA$",
+      "class": "office",
+      "cite": "Delano Municipal Code Title 20 (professional and administrative office)"
+    },
+    {
+      "match": "^I$",
+      "class": "industrial",
+      "cite": "Delano Municipal Code Title 20 (industrial)"
+    },
+    {
+      "match": "^R-",
+      "class": "residential",
+      "cite": "Delano Municipal Code Title 20 (residential)"
+    },
+    {
+      "match": "^A$",
+      "class": "agriculture",
+      "cite": "Delano Municipal Code Title 20 (agricultural)"
+    },
+    {
+      "match": "^(PD|SP)$",
+      "class": "planned",
+      "cite": "Delano planned development and specific plan zones"
+    },
+    {
+      "match": "^CF$",
+      "class": "public",
+      "cite": "Delano Municipal Code Title 20 (community facilities)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "Airport or other district the site has no rule for; check Title 20."
+    }
+  ]
+}

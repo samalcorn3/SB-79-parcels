@@ -1,0 +1,47 @@
+{
+  "id": "redlands",
+  "name": "City of Redlands",
+  "jurisdictions": [
+    "Redlands"
+  ],
+  "publisher": "City of Redlands — Zoning",
+  "url": "https://services.arcgis.com/FLM8UAw9y5MmuVTV/arcgis/rest/services/Redlands_Zoning/FeatureServer/0",
+  "fields": {
+    "code": "CODE",
+    "description": "ZONING"
+  },
+  "codeName": "Redlands Municipal Code, Title 18 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^EV/",
+      "class": "planned",
+      "cite": "East Valley Corridor Specific Plan districts"
+    },
+    {
+      "match": "^CP-",
+      "class": "planned",
+      "cite": "Redlands concept plans"
+    },
+    {
+      "match": "^A-D$",
+      "class": "unknown",
+      "why": "Airport district: check Title 18."
+    },
+    {
+      "match": "^(C-1|C-2|C-3|C-4)$",
+      "class": "commercial",
+      "cite": "Redlands Municipal Code Title 18 (C-1 through C-4 commercial districts)"
+    },
+    {
+      "match": "^(A-P|A-P-C)$",
+      "class": "office",
+      "cite": "Redlands Municipal Code Title 18 (administrative and professional office districts)"
+    },
+    {
+      "match": "^C-M$",
+      "class": "industrial",
+      "cite": "Redlands Municipal Code Title 18 (C-M commercial industrial)"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "eastvale",
+  "name": "City of Eastvale",
+  "jurisdictions": [
+    "Eastvale"
+  ],
+  "publisher": "City of Eastvale — Zoning",
+  "url": "https://services8.arcgis.com/0IhsDShsWMvHpVHf/arcgis/rest/services/Zoning/FeatureServer/22",
+  "fields": {
+    "code": "Zoning",
+    "description": "Description"
+  },
+  "codeName": "Eastvale Zoning Code (adopted from Riverside County Ord. 348)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(C-1/C-P|C-P-S)$",
+      "class": "commercial",
+      "cite": "Eastvale Zoning Code (C-1/C-P general commercial; C-P-S scenic highway commercial)"
+    },
+    {
+      "match": "^M-SC$",
+      "class": "industrial",
+      "cite": "Eastvale Zoning Code (M-SC manufacturing–service commercial)"
+    },
+    {
+      "match": "^R-5$",
+      "class": "residential",
+      "cite": "Eastvale Zoning Code (R-5 open space combining zone – residential developments)"
+    },
+    {
+      "match": "^LEAL-MP$",
+      "class": "planned",
+      "cite": "Leal Master Plan"
+    }
+  ]
+}

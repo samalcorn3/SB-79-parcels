@@ -1,0 +1,47 @@
+{
+  "id": "san-luis-obispo-city",
+  "name": "City of San Luis Obispo",
+  "jurisdictions": [
+    "San Luis Obispo"
+  ],
+  "publisher": "City of San Luis Obispo GIS — Zoning",
+  "url": "https://services.arcgis.com/yygmGNIVQrHqSELP/arcgis/rest/services/Zoning/FeatureServer/0",
+  "fields": {
+    "code": "generalZone"
+  },
+  "codeName": "San Luis Obispo Municipal Code, Title 17 (Zoning Regulations)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C-C|C-D|C-N|C-R|C-S|C-T)$",
+      "class": "commercial",
+      "cite": "San Luis Obispo Zoning Regulations, ch. 17.30–17.40 (community, downtown, neighborhood, retail, service and tourist commercial)"
+    },
+    {
+      "match": "^O$",
+      "class": "office",
+      "cite": "San Luis Obispo Zoning Regulations (O office)"
+    },
+    {
+      "match": "^(BP|M)$",
+      "class": "industrial",
+      "cite": "San Luis Obispo Zoning Regulations (business park and manufacturing)"
+    },
+    {
+      "match": "^R-\\d$",
+      "class": "residential",
+      "cite": "San Luis Obispo Zoning Regulations (R-1 to R-4 residential)"
+    },
+    {
+      "match": "^(C/OS|AG)$",
+      "class": "open-space",
+      "cite": "San Luis Obispo Zoning Regulations (conservation/open space and agriculture)"
+    },
+    {
+      "match": "^PF$",
+      "class": "public",
+      "cite": "San Luis Obispo Zoning Regulations (PF public facility)"
+    }
+  ],
+  "note": "The city's layer gives the base zone only; overlay zones (e.g. -SP, -PD, -H) are not shown."
+}

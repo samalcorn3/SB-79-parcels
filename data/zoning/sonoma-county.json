@@ -1,0 +1,65 @@
+{
+  "id": "sonoma-county",
+  "name": "Unincorporated Sonoma County",
+  "unincorporatedOf": "sonoma",
+  "publisher": "Permit Sonoma (County of Sonoma) — Zoning Area",
+  "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Zoning_Area/FeatureServer/0",
+  "fields": {
+    "code": "DISTRICT",
+    "description": "BASEZONING"
+  },
+  "codeName": "Sonoma County Code, Chapter 26 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C1|C2|C3|LC)$",
+      "class": "commercial",
+      "cite": "Sonoma County Code ch. 26 (C1 neighborhood, C2 retail business and service, C3 general commercial, LC limited commercial)"
+    },
+    {
+      "match": "^CO$",
+      "class": "office",
+      "cite": "Sonoma County Code ch. 26 (CO administrative and professional office)"
+    },
+    {
+      "match": "^(M1|M2|M3|MP)$",
+      "class": "industrial",
+      "cite": "Sonoma County Code ch. 26 (industrial and industrial park districts)"
+    },
+    {
+      "match": "^(R1|R2|R3|RR|AR)$",
+      "class": "residential",
+      "cite": "Sonoma County Code ch. 26 (residential, rural residential and agricultural residential districts)"
+    },
+    {
+      "match": "^(DA|LEA|LIA|RRD|AS)$",
+      "class": "agriculture",
+      "cite": "Sonoma County Code ch. 26 (agricultural and resources and rural development districts)"
+    },
+    {
+      "match": "^TP$",
+      "class": "open-space",
+      "cite": "Sonoma County Code ch. 26 (TP timberland production)"
+    },
+    {
+      "match": "^PF$",
+      "class": "public",
+      "cite": "Sonoma County Code ch. 26 (PF public facilities)"
+    },
+    {
+      "match": "^PC$",
+      "class": "planned",
+      "cite": "Sonoma County Code ch. 26 (PC planned community)"
+    },
+    {
+      "match": "^(RAIL|ROAD)$",
+      "class": "transportation",
+      "cite": "Sonoma County Code ch. 26 (rail and road)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A commercial district for rural, resort, tourist or recreation-serving uses (CR, CS, CT, CF, K): check Chapter 26 for retail and office uses."
+    }
+  ]
+}

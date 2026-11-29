@@ -1,0 +1,57 @@
+{
+  "id": "la-quinta",
+  "name": "City of La Quinta",
+  "jurisdictions": [
+    "La Quinta"
+  ],
+  "publisher": "City of La Quinta — Zoning",
+  "url": "https://services2.arcgis.com/5jNzAeKAtrcgr5Es/arcgis/rest/services/Zoning_Public/FeatureServer/6",
+  "fields": {
+    "code": "Zoning",
+    "description": "ZoneName"
+  },
+  "codeName": "La Quinta Municipal Code, Title 9 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(CC|CN|CR|CT|VC)$",
+      "class": "commercial",
+      "cite": "La Quinta Municipal Code Title 9, ch. 9.70–9.80 (commercial districts, including village commercial)"
+    },
+    {
+      "match": "^CO$",
+      "class": "office",
+      "cite": "La Quinta Municipal Code Title 9 (CO office commercial)"
+    },
+    {
+      "match": "^HMU$",
+      "class": "mixed-residential",
+      "cite": "La Quinta Municipal Code Title 9 (Highway 111 mixed use zone)"
+    },
+    {
+      "match": "^I$",
+      "class": "industrial",
+      "cite": "La Quinta Municipal Code Title 9 (industrial)"
+    },
+    {
+      "match": "^R",
+      "class": "residential",
+      "cite": "La Quinta Municipal Code Title 9 (residential districts)"
+    },
+    {
+      "match": "^(OS|PR|GC|FP)$",
+      "class": "open-space",
+      "cite": "La Quinta Municipal Code Title 9 (open space, parks, golf course and floodplain districts)"
+    },
+    {
+      "match": "^MC$",
+      "class": "public",
+      "cite": "La Quinta Municipal Code Title 9 (major community facilities)"
+    },
+    {
+      "match": "^ROW$",
+      "class": "transportation",
+      "cite": "La Quinta Municipal Code Title 9 (right of way)"
+    }
+  ]
+}
