@@ -1,0 +1,26 @@
+{
+  "id": "norwalk",
+  "name": "City of Norwalk",
+  "jurisdictions": [
+    "Norwalk"
+  ],
+  "publisher": "General Code (Maplink) — Norwalk zoning districts",
+  "url": "https://services8.arcgis.com/MkUfAWaYm2SQf4Qa/arcgis/rest/services/NO4978_Zoning_Districts_02252026_Zoning_Shapefile_for_City_2025_10_15/FeatureServer/0",
+  "fields": {
+    "code": "zone",
+    "description": "zone_desc"
+  },
+  "codeName": "Norwalk Municipal Code, Title 17 (Zoning)",
+  "thirdParty": {
+    "name": "General Code, the city’s code publisher (its Maplink zoning map service)",
+    "note": "The layer was built from the city’s zoning shapefile dated 2025-10-15; General Code republishes it under a new dated name when the city sends an update."
+  },
+  "rules": [
+    {
+      "match": "^P-F$",
+      "class": "public",
+      "why": "Public Facilities overlay: check the underlying district on the zoning map."
+    }
+  ],
+  "generic": true
+}

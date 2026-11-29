@@ -547,6 +547,13 @@
       ]
     },
     {
+      "id": "hillsborough",
+      "name": "Town of Hillsborough",
+      "jurisdictions": [
+        "Hillsborough"
+      ]
+    },
+    {
       "id": "huntington-beach",
       "name": "City of Huntington Beach",
       "jurisdictions": [
@@ -766,6 +773,13 @@
       "name": "City of Newport Beach",
       "jurisdictions": [
         "Newport Beach"
+      ]
+    },
+    {
+      "id": "norwalk",
+      "name": "City of Norwalk",
+      "jurisdictions": [
+        "Norwalk"
       ]
     },
     {

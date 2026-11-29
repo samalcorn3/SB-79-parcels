@@ -1,0 +1,25 @@
+{
+  "id": "hillsborough",
+  "name": "Town of Hillsborough",
+  "jurisdictions": [
+    "Hillsborough"
+  ],
+  "publisher": "Houseal Lavigne — Town of Hillsborough parcels (housing element analysis)",
+  "url": "https://services5.arcgis.com/74bZbbuf05Ctvbzv/arcgis/rest/services/Town_of_Hillsborough_Parcels/FeatureServer/0",
+  "fields": {
+    "code": "hl_currentzoning"
+  },
+  "codeName": "Hillsborough Municipal Code, Title 17 (Zoning)",
+  "thirdParty": {
+    "name": "Houseal Lavigne, the planning consultant for Hillsborough’s 2023–2031 housing element",
+    "note": "Its parcel layer records each parcel’s zoning at the time of that analysis (2022); it shows every parcel in the RD Residence District."
+  },
+  "rules": [
+    {
+      "match": "^RD\\b",
+      "class": "residential",
+      "cite": "Hillsborough Municipal Code Title 17 (RD Residence District)"
+    }
+  ],
+  "generic": false
+}
