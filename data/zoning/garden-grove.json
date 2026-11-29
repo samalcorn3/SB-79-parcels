@@ -1,0 +1,57 @@
+{
+  "id": "garden-grove",
+  "name": "City of Garden Grove",
+  "jurisdictions": [
+    "Garden Grove"
+  ],
+  "publisher": "City of Garden Grove GIS (GeoNode) — Zoning",
+  "url": "https://geonode.ggcity.org/geoserver/planning/ows",
+  "wfs": {
+    "typeName": "planning:zoning",
+    "geometryField": "geom"
+  },
+  "fields": {
+    "code": "zone",
+    "description": "description"
+  },
+  "standards": [
+    {
+      "label": "Specific plan or PUD designation",
+      "field": "designation"
+    }
+  ],
+  "updatedField": "updated_at",
+  "codeName": "Garden Grove Municipal Code, Title 9 (Land Use)",
+  "rules": [
+    {
+      "match": "^(HCSP|CCSP|BCSP)-",
+      "class": "planned",
+      "cite": "Garden Grove specific plans (Harbor Corridor, Community Center, Brookhurst/Chapman)"
+    },
+    {
+      "match": "^CC-OS$",
+      "class": "open-space"
+    },
+    {
+      "match": "^CC-\\d$",
+      "class": "planned",
+      "why": "Civic Center district (East, Main Street or Core): uses are set by the Civic Center zoning provisions; check the code for this district."
+    },
+    {
+      "match": "^(GGMU-\\d|NMU)$",
+      "class": "mixed-residential",
+      "cite": "Garden Grove Municipal Code Title 9 (mixed-use zones)"
+    },
+    {
+      "match": "^AR$",
+      "class": "mixed-residential",
+      "why": "Adaptive Reuse zone: check the code for the uses allowed."
+    },
+    {
+      "match": "^(RR|T-C)$",
+      "class": "transportation",
+      "why": "Railroad or Transportation Corridor zone."
+    }
+  ],
+  "generic": true
+}

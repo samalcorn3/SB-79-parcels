@@ -1,0 +1,37 @@
+{
+  "id": "imperial-beach",
+  "name": "City of Imperial Beach",
+  "jurisdictions": [
+    "Imperial Beach"
+  ],
+  "publisher": "City of Imperial Beach GIS (GeoNode) — IB Zoning",
+  "url": "https://geonode.imperialbeachca.gov/geoserver/ows",
+  "wfs": {
+    "typeName": "ibgis:cdpo_zoning",
+    "geometryField": "geom"
+  },
+  "fields": {
+    "code": "zon_base",
+    "description": "zon_desc",
+    "category": "zon_class"
+  },
+  "codeName": "Imperial Beach Municipal Code, Title 19 (Zoning)",
+  "rules": [
+    {
+      "match": "^C[/-]MU-\\d$",
+      "class": "mixed-commercial",
+      "cite": "Imperial Beach Municipal Code Title 19 (commercial and mixed-use zones)"
+    },
+    {
+      "match": "^C/R-ET$",
+      "class": "commercial",
+      "cite": "Imperial Beach Municipal Code Title 19 (Commercial/Recreation-Ecotourism zone)"
+    },
+    {
+      "match": "^UR$",
+      "class": "unknown",
+      "why": "Urban Reserve: development is deferred to a future plan; check with the city."
+    }
+  ],
+  "generic": true
+}

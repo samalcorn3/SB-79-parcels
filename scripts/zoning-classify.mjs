@@ -7,6 +7,7 @@
 import { readFile } from 'node:fs/promises';
 import { classifyZone, layerUpdated } from '../src/lib/zoning.js';
 import { getJSON } from '../src/lib/arcgis.js';
+import { wfsAll } from '../src/lib/wfs.js';
 
 const data = new URL('../data/', import.meta.url);
 const zoning = JSON.parse(await readFile(new URL('zoning.json', data), 'utf8'));
@@ -14,8 +15,13 @@ for (const id of process.argv.slice(2)) {
   const s = JSON.parse(await readFile(new URL(`zoning/${id}.json`, data), 'utf8'));
   const f = s.fields;
   const q = { where: '1=1', returnGeometry: 'false', outFields: Object.values(f).join(','), f: 'json' };
-  let r = await getJSON(`${s.url}/query`, { ...q, returnDistinctValues: 'true', orderByFields: f.code }).catch(() => null);
-  if (!r?.features) r = await getJSON(`${s.url}/query`, q).catch((e) => ({ error: e.message }));
+  let r;
+  if (s.wfs) {
+    r = await wfsAll(s.url, s.wfs, Object.values(f)).then((rows) => ({ features: rows.map((attributes) => ({ attributes })) }), (e) => ({ error: e.message }));
+  } else {
+    r = await getJSON(`${s.url}/query`, { ...q, returnDistinctValues: 'true', orderByFields: f.code }).catch(() => null);
+    if (!r?.features) r = await getJSON(`${s.url}/query`, q).catch((e) => ({ error: e.message }));
+  }
   if (r.error) { console.log(`## ${id}: ${r.error}`); continue; }
   const by = {};
   const seen = new Set();

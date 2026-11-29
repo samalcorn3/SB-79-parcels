@@ -491,6 +491,13 @@
       ]
     },
     {
+      "id": "garden-grove",
+      "name": "City of Garden Grove",
+      "jurisdictions": [
+        "Garden Grove"
+      ]
+    },
+    {
       "id": "gardena",
       "name": "City of Gardena",
       "jurisdictions": [
@@ -547,6 +554,13 @@
       ]
     },
     {
+      "id": "imperial-beach",
+      "name": "City of Imperial Beach",
+      "jurisdictions": [
+        "Imperial Beach"
+      ]
+    },
+    {
       "id": "industry",
       "name": "City of Industry",
       "jurisdictions": [
@@ -572,6 +586,13 @@
       "name": "City of Irwindale",
       "jurisdictions": [
         "Irwindale"
+      ]
+    },
+    {
+      "id": "la-canada-flintridge",
+      "name": "City of La Cañada Flintridge",
+      "jurisdictions": [
+        "La Cañada Flintridge"
       ]
     },
     {

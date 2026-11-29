@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pickZoningSource, classifyZone, combineZoneStatuses, loadZoningSource, limitsFromText, provenance, urlFrom, layerUpdatedInfo, CURRENT_SINCE } from '../src/lib/zoning.js';
 import { loadData, loadZoningSources } from '../scripts/load-data.mjs';
+import { toWKT } from '../src/lib/wfs.js';
 
 const { zoning } = await loadData();
 zoning.sources = await loadZoningSources();
@@ -53,6 +54,7 @@ test('source choice: the city’s own layer, or the county’s for unincorporate
   assert.equal(pickZoningSource(zoning, { countyId: 'los-angeles', cityName: 'Los Angeles' }).id, 'la-city');
   assert.equal(pickZoningSource(zoning, { countyId: 'los-angeles', cityName: null }).id, 'la-county');
   assert.equal(pickZoningSource(zoning, { countyId: 'los-angeles', cityName: 'Carson' }).id, 'carson');
+  assert.equal(pickZoningSource(zoning, { countyId: 'los-angeles', cityName: 'La Cañada Flintridge' }).id, 'la-canada-flintridge');
   assert.equal(pickZoningSource(zoning, { countyId: 'los-angeles', cityName: 'Compton' }), null); // no regional compilations
   assert.equal(pickZoningSource(zoning, { countyId: 'santa-clara', cityName: 'San José' }).id, 'sj-city');
   assert.equal(pickZoningSource(zoning, { countyId: 'alameda', cityName: 'Pleasanton' }).id, 'pleasanton');
@@ -150,4 +152,17 @@ test('split-zoned sites', () => {
   assert.equal(combineZoneStatuses(['meets', 'fails']), 'confirm');
   assert.equal(combineZoneStatuses(['fails', 'fails']), 'fails');
   assert.equal(combineZoneStatuses([]), 'not-evaluated');
+});
+
+test('GeoServer (WFS) sources: Garden Grove and Imperial Beach', () => {
+  assert.equal(toWKT({ type: 'Point', coordinates: [-117.94112345678, 33.7739] }), 'POINT(-117.9411235 33.7739)');
+  assert.equal(toWKT({ type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] }), 'POLYGON((0 0, 1 0, 1 1, 0 0))');
+  assert.equal(toWKT({ type: 'MultiPolygon', coordinates: [[[[0, 0], [1, 0], [1, 1], [0, 0]]]] }), 'MULTIPOLYGON(((0 0, 1 0, 1 1, 0 0)))');
+  for (const [city, county, id] of [['Garden Grove', 'orange', 'garden-grove'], ['Imperial Beach', 'san-diego', 'imperial-beach']]) {
+    assert.equal(pickZoningSource(zoning, { countyId: county, cityName: city }).id, id);
+    assert.ok(src(id).wfs?.typeName, `${id} names its WFS feature type`);
+  }
+  assert.equal(cls('garden-grove', { code: 'RR', description: 'Railroad Zone' }).class, 'transportation');
+  assert.equal(cls('garden-grove', { code: 'C-2', description: 'Community Commercial Zone' }).status, 'meets');
+  assert.equal(cls('imperial-beach', { code: 'C/MU-2', description: 'Seacoast Commercial & Mixed Use', category: 'Commercial' }).status, 'meets');
 });

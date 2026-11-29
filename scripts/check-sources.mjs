@@ -6,6 +6,7 @@
 import { appendFile, writeFile } from 'node:fs/promises';
 import { loadData, loadZoningSources } from './load-data.mjs';
 import { getJSON } from '../src/lib/arcgis.js';
+import { wfsAll, wfsCount } from '../src/lib/wfs.js';
 import { latestFarmlandLayer } from '../src/lib/exclusions.js';
 
 const { sources, registry } = await loadData();
@@ -16,6 +17,20 @@ function specFields(spec) {
   if (Array.isArray(spec)) return spec;
   if (typeof spec === 'string') return [spec];
   return spec.field ? [spec.field] : [];
+}
+
+async function checkWfs(name, url, wfs, fields = []) {
+  const t0 = Date.now();
+  const link = `${url}?service=WFS&request=GetCapabilities`;
+  try {
+    const [sample] = await wfsAll(url, wfs, [], { retries: 3 }, { count: 1 });
+    const have = new Set(Object.keys(sample || {}).map((f) => f.toLowerCase()));
+    const missing = fields.filter((f) => f && !have.has(f.toLowerCase()));
+    const n = await wfsCount(url, wfs, { retries: 3 }).catch(() => null);
+    rows.push({ name, url: link, ok: !!sample && missing.length === 0, detail: missing.length ? `missing fields: ${missing.join(', ')}` : `${n == null ? 'some' : n.toLocaleString()} features (WFS)`, edited: '—', ms: Date.now() - t0 });
+  } catch (e) {
+    rows.push({ name, url: link, ok: false, detail: e.message, edited: '—', ms: Date.now() - t0 });
+  }
 }
 
 async function checkArcgis(name, url, fields = [], where = '1=1') {
@@ -72,7 +87,8 @@ for (const k of ['vhfhsz', 'sra']) tasks.push(checkArcgis(`State Fire Marshal ${
     .catch((e) => rows.push({ name: 'Site exclusions: farmland', url: x.farmland.folder, ok: false, detail: e.message, edited: '—', ms: 0 })));
 }
 for (const z of await loadZoningSources()) {
-  if (z.url) tasks.push(checkArcgis(`Zoning: ${z.name}`, z.url, Object.values(z.fields)));
+  if (z.url && z.wfs) tasks.push(checkWfs(`Zoning: ${z.name}`, z.url, z.wfs, Object.values(z.fields)));
+  else if (z.url) tasks.push(checkArcgis(`Zoning: ${z.name}`, z.url, Object.values(z.fields)));
 }
 for (const m of sources.mpos) {
   m.zoneLayers.forEach((l, i) => tasks.push(checkArcgis(`${m.id} zones[${i}]`, l.url, [...(l.outFields || []), ...specFields(l.tier), ...specFields(l.band)])));

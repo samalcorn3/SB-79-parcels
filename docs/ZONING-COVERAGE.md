@@ -5,10 +5,10 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | County | Cities covered | Unincorporated area |
 |---|---|---|
 | Alameda County | 11 of 14 | no |
-| Los Angeles County | 49 of 88 | yes |
-| Orange County | 23 of 34 | yes |
+| Los Angeles County | 50 of 88 | yes |
+| Orange County | 24 of 34 | yes |
 | Sacramento County | 5 of 7 | yes |
-| San Diego County | 17 of 18 | yes |
+| San Diego County | 18 of 18 | yes |
 | San Francisco | 1 of 1 | n/a |
 | San Mateo County | 14 of 20 | yes |
 | Santa Clara County | 12 of 15 | yes |
@@ -68,7 +68,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Los Angeles County | Industry | 2024-11-14 | current, city-published |
 | Los Angeles County | Inglewood | 2026-01-26 | current, city-published |
 | Los Angeles County | Irwindale | 2019 | see caveat; older layer, 2019 |
-| Los Angeles County | La Cañada Flintridge | — | **not covered** |
+| Los Angeles County | La Cañada Flintridge | — | no update date |
 | Los Angeles County | La Habra Heights | — | **not covered** |
 | Los Angeles County | La Mirada | — | **not covered** |
 | Los Angeles County | La Puente | — | **not covered** |
@@ -128,7 +128,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Orange County | Dana Point | 2024-10-18 | current, city-published |
 | Orange County | Fountain Valley | — | **not covered** |
 | Orange County | Fullerton | — | no update date |
-| Orange County | Garden Grove | — | **not covered** |
+| Orange County | Garden Grove | 2024-07-22 | current, city-published |
 | Orange County | Huntington Beach | 2025-10-23 | current, city-published |
 | Orange County | Irvine | 2025-03-06 | current, city-published |
 | Orange County | La Habra | 2025-07-14 | current, city-published |
@@ -169,7 +169,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | San Diego County | El Cajon | 2026-10-06 | current, city-published |
 | San Diego County | Encinitas | — | no update date |
 | San Diego County | Escondido | 2024-04-11 | current, city-published |
-| San Diego County | Imperial Beach | — | **not covered** |
+| San Diego County | Imperial Beach | — | no update date |
 | San Diego County | La Mesa | 2026-06-16 | current, city-published |
 | San Diego County | Lemon Grove | 2025-11-18 | current, city-published |
 | San Diego County | National City | 2025-10-27 | current, city-published |

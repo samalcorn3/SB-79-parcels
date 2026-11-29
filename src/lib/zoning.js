@@ -13,6 +13,7 @@
 import * as turf from '@turf/turf';
 import { queryIntersecting, toEsriGeometry, getJSON } from './arcgis.js';
 import { getField } from './spec.js';
+import { wfsIntersecting, wfsMax } from './wfs.js';
 
 const fold = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
 
@@ -89,6 +90,12 @@ export function layerUpdatedInfo(source) {
   if (!source.url || source.asOf?.override) return Promise.resolve(fallback);
   if (!updatedCache.has(source.url)) {
     updatedCache.set(source.url, (async () => {
+      if (source.wfs) {
+        // GeoServer layers carry no edit record; use the latest date in the layer's own date field.
+        const m = source.updatedField ? await wfsMax(source.url, source.wfs, source.updatedField, { retries: 1, timeoutMs: 10000 }) : null;
+        const d = m ? new Date(m) : null;
+        return d && !Number.isNaN(d.getTime()) ? { date: d.toISOString().slice(0, 10), basis: `the latest date in the layer’s ${source.updatedField} field` } : fallback;
+      }
       const info = await getJSON(source.url, { f: 'json' }, { retries: 1, timeoutMs: 10000 });
       const e = info.editingInfo || {};
       let t = e.dataLastEditDate || e.lastEditDate || null;
@@ -175,8 +182,10 @@ export async function zoningForParcel(data, { countyId, cityName, parcel }) {
     const std = source.standards || [];
     const opts = { outFields: [...new Set([...Object.values(f), ...std.map((x) => x.field)])], request: { timeoutMs: 15000, retries: 1 } };
     // Query with the parcel's shape; some county servers refuse long geometry queries, so fall back to an interior point.
-    const rows = await queryIntersecting(source.url, toEsriGeometry(innerGeometry(parcel)), opts)
-      .catch(() => queryIntersecting(source.url, toEsriGeometry(turf.pointOnFeature(parcel).geometry), opts));
+    const query = source.wfs
+      ? (g) => wfsIntersecting(source.url, source.wfs, g, opts)
+      : (g) => queryIntersecting(source.url, toEsriGeometry(g), opts);
+    const rows = await query(innerGeometry(parcel)).catch(() => query(turf.pointOnFeature(parcel).geometry));
     raw = rows.map((r) => {
       const z = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, getField(r, v)]));
       z.layerLimits = std.map((x) => ({ label: x.label, value: getField(r, x.field) })).filter((x) => !blank(x.value)).map((x) => ({ ...x, value: String(x.value).trim() }));

@@ -1,0 +1,80 @@
+{
+  "id": "la-canada-flintridge",
+  "name": "City of La Cañada Flintridge",
+  "jurisdictions": [
+    "La Cañada Flintridge"
+  ],
+  "publisher": "City of La Cañada Flintridge GIS — Planning (Zoning)",
+  "url": "https://gis.lcf.ca.gov/arcgis/rest/services/Planning/MapServer/3",
+  "fields": {
+    "code": "zoning",
+    "description": "ZONEDESC"
+  },
+  "codeName": "La Cañada Flintridge Municipal Code, Title 11 (Zoning); Downtown Village Specific Plan",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^Commercial (General|Neigborhood|Neighborhood)$",
+      "class": "commercial",
+      "cite": "La Cañada Flintridge Municipal Code Title 11 (CG and CN commercial zones)"
+    },
+    {
+      "match": "^Commercial Office$",
+      "class": "office",
+      "cite": "La Cañada Flintridge Municipal Code Title 11 (CO commercial office zone)"
+    },
+    {
+      "match": "^Mixed Use \\d \\(DVSP\\)$",
+      "class": "mixed-commercial",
+      "cite": "Downtown Village Specific Plan (Mixed Use 1 and 2 districts)"
+    },
+    {
+      "match": "^Mixed Use$",
+      "class": "mixed-residential",
+      "cite": "La Cañada Flintridge Municipal Code Title 11 (mixed-use zone)"
+    },
+    {
+      "match": "^Institutional \\(DVSP\\)$",
+      "class": "public",
+      "cite": "Downtown Village Specific Plan (Institutional district)"
+    },
+    {
+      "match": "^Residential \\(DVSP\\)$",
+      "class": "residential",
+      "cite": "Downtown Village Specific Plan (Residential district)"
+    },
+    {
+      "match": "^Park \\(DVSP\\)$",
+      "class": "open-space"
+    },
+    {
+      "match": "^FSHA-Specific Plan",
+      "class": "planned",
+      "cite": "Flintridge Sacred Heart Academy Specific Plan"
+    },
+    {
+      "match": "^Emergency Shelter Overlay$",
+      "class": "unknown",
+      "why": "The city’s layer shows only the Emergency Shelter Overlay here, not the base zone; check the zoning map for the base district."
+    },
+    {
+      "match": "^(R-1-|R-3|RPD)",
+      "class": "residential",
+      "cite": "La Cañada Flintridge Municipal Code Title 11 (residential zones)"
+    },
+    {
+      "match": "^OS ",
+      "class": "open-space"
+    },
+    {
+      "match": "^PS ",
+      "class": "public"
+    },
+    {
+      "match": "^vacant$",
+      "class": "unknown",
+      "why": "The city’s layer gives no zone for this parcel (“Vacant”).",
+      "flags": "i"
+    }
+  ]
+}
