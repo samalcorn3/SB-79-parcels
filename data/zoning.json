@@ -1089,6 +1089,13 @@
       ]
     },
     {
+      "id": "westminster",
+      "name": "City of Westminster",
+      "jurisdictions": [
+        "Westminster"
+      ]
+    },
+    {
       "id": "whittier",
       "name": "City of Whittier",
       "jurisdictions": [

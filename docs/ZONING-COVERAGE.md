@@ -6,7 +6,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 |---|---|---|
 | Alameda County | 11 of 14 | no |
 | Los Angeles County | 48 of 88 | yes |
-| Orange County | 22 of 34 | yes |
+| Orange County | 23 of 34 | yes |
 | Sacramento County | 5 of 7 | yes |
 | San Diego County | 17 of 18 | yes |
 | San Francisco | 1 of 1 | n/a |
@@ -118,7 +118,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Los Angeles County | West Hollywood | — | no update date |
 | Los Angeles County | Westlake Village | 2026-10-30 | current, city-published |
 | Los Angeles County | Whittier | 2026-08-06 | current, city-published |
-| Los Angeles County | Unincorporated | 2026-10-14 | current, county-published |
+| Los Angeles County | Unincorporated | — | no update date |
 | Orange County | Aliso Viejo | 2025-11-13 | current, city-published |
 | Orange County | Anaheim | 2026-07-31 | current, city-published |
 | Orange County | Brea | 2026-10-02 | current, city-published |
@@ -151,7 +151,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Orange County | Stanton | — | **not covered** |
 | Orange County | Tustin | 2022-06-28 | older layer, 2022 |
 | Orange County | Villa Park | — | **not covered** |
-| Orange County | Westminster | — | **not covered** |
+| Orange County | Westminster | 2026-02-27 | current, city-published |
 | Orange County | Yorba Linda | — | **not covered** |
 | Orange County | Unincorporated | — | no update date |
 | Sacramento County | Citrus Heights | 2026-06-03 | current, city-published |

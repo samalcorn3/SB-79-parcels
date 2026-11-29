@@ -1,0 +1,51 @@
+{
+  "id": "westminster",
+  "name": "City of Westminster",
+  "jurisdictions": [
+    "Westminster"
+  ],
+  "publisher": "City of Westminster GIS — Zoning",
+  "url": "https://map.westminster-ca.gov/server/rest/services/Zoning_layer_Map_MIL1/MapServer/5",
+  "fields": {
+    "code": "CODE",
+    "description": "ZONEDEF2"
+  },
+  "updatedField": "last_edited_date",
+  "codeName": "Westminster Municipal Code, Title 17 (Zoning)",
+  "rules": [
+    {
+      "match": "^SP-",
+      "class": "planned",
+      "cite": "Westminster specific plans (including the Westminster Mall Specific Plan)"
+    },
+    {
+      "match": "^MU\\d",
+      "class": "mixed-residential",
+      "cite": "Westminster Municipal Code Title 17 (mixed-use districts)"
+    },
+    {
+      "match": "^C-M$",
+      "class": "industrial",
+      "cite": "Westminster Municipal Code Title 17 (C-M commercial-industrial)"
+    },
+    {
+      "match": "^C-R$",
+      "class": "commercial",
+      "cite": "Westminster Municipal Code Title 17 (C-R restricted commercial)"
+    },
+    {
+      "match": "^(FC|ROW|RR/ROW)$",
+      "class": "transportation"
+    },
+    {
+      "match": "^SOI$",
+      "class": "unknown",
+      "why": "Sphere of influence: outside the city."
+    },
+    {
+      "match": "^CEM$",
+      "class": "open-space"
+    }
+  ],
+  "generic": true
+}
