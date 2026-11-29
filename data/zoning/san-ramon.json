@@ -1,0 +1,42 @@
+{
+  "id": "san-ramon",
+  "name": "City of San Ramon",
+  "jurisdictions": [
+    "San Ramon"
+  ],
+  "publisher": "City of San Ramon — Zoning (EnerGov / enCodePlus)",
+  "url": "https://gis.sanramon.ca.gov/server/rest/services/Energov/Combined2/MapServer/2",
+  "fields": {
+    "code": "Zoning_Code_ECP",
+    "description": "Zoning_Desc_ECP"
+  },
+  "codeName": "San Ramon Zoning Ordinance (Municipal Code Division D)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(M-1|M-2)$",
+      "class": "public",
+      "cite": "San Ramon Zoning Ordinance (medical center and health facility districts)"
+    },
+    {
+      "match": "^GC$",
+      "class": "open-space",
+      "cite": "San Ramon Zoning Ordinance (golf course)"
+    },
+    {
+      "match": "^CR$",
+      "class": "unknown",
+      "why": "Commercial recreation district: check the Zoning Ordinance."
+    },
+    {
+      "match": "^MC$",
+      "class": "commercial",
+      "cite": "San Ramon Zoning Ordinance (MC mixed commercial)"
+    },
+    {
+      "match": "^(RE-|RS-)",
+      "class": "residential",
+      "cite": "San Ramon Zoning Ordinance (residential estate and single-family districts)"
+    }
+  ]
+}

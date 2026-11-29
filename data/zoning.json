@@ -1244,6 +1244,13 @@
       ]
     },
     {
+      "id": "roseville",
+      "name": "City of Roseville",
+      "jurisdictions": [
+        "Roseville"
+      ]
+    },
+    {
       "id": "sac-city",
       "name": "City of Sacramento",
       "jurisdictions": [
@@ -1338,6 +1345,13 @@
       "name": "City of San Rafael",
       "jurisdictions": [
         "San Rafael"
+      ]
+    },
+    {
+      "id": "san-ramon",
+      "name": "City of San Ramon",
+      "jurisdictions": [
+        "San Ramon"
       ]
     },
     {

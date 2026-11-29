@@ -1,0 +1,58 @@
+{
+  "id": "roseville",
+  "name": "City of Roseville",
+  "jurisdictions": [
+    "Roseville"
+  ],
+  "publisher": "City of Roseville — Zoning Boundary (Property Information Tool)",
+  "url": "https://ags.roseville.ca.us/arcgis/rest/services/PublicServices/PropertyInformationToolLayers/MapServer/30",
+  "fields": {
+    "code": "ZN_CODE1",
+    "description": "ZONING"
+  },
+  "updatedField": "LASTEDITDATE",
+  "codeName": "Roseville Municipal Code, Title 19 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(CBD|CC|GC|HC|NC|RC)$",
+      "class": "commercial",
+      "cite": "Roseville Zoning Ordinance (central business, community, general, highway, neighborhood and regional commercial)"
+    },
+    {
+      "match": "^BP$",
+      "class": "office",
+      "cite": "Roseville Zoning Ordinance (BP business professional)"
+    },
+    {
+      "match": "^(CMU|RMU)$",
+      "class": "mixed-residential",
+      "cite": "Roseville Zoning Ordinance (commercial and residential mixed use)"
+    },
+    {
+      "match": "^(M1|M2|MP)$",
+      "class": "industrial",
+      "cite": "Roseville Zoning Ordinance (light and general industrial; industrial park)"
+    },
+    {
+      "match": "^(R1|R2|R3|RS)$",
+      "class": "residential",
+      "cite": "Roseville Zoning Ordinance (residential districts)"
+    },
+    {
+      "match": "^(OS|PR)$",
+      "class": "open-space",
+      "cite": "Roseville Zoning Ordinance (open space; parks and recreation)"
+    },
+    {
+      "match": "^P/QP$",
+      "class": "public",
+      "cite": "Roseville Zoning Ordinance (public/quasi-public)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "Urban reserve, hospital district or unzoned area: check Title 19."
+    }
+  ]
+}
