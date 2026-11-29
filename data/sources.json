@@ -1600,6 +1600,75 @@
         }
       },
       "sb79Status": "not-applicable"
+    },
+    {
+      "id": "kern",
+      "name": "Kern County",
+      "match": [
+        "Kern County",
+        "Kern"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Kern County Assessor (Mapping Section) — Assessor Parcels, Land, 2026",
+        "url": "https://services5.arcgis.com/Y8jwjGUWbRjuqpG5/arcgis/rest/services/Assessor_Parcels_Land_2026_gdb/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN_LABEL",
+          "id": "OBJECTID",
+          "address": []
+        },
+        "notes": [
+          "The Assessor publishes each year's land parcels as a new layer (here the 2026 roll); a new year's layer will need this entry updated. The layer has no situs address; the report shows the geocoded address."
+        ]
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "placer",
+      "name": "Placer County",
+      "match": [
+        "Placer County",
+        "Placer"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Placer County GIS Services — County Parcels (Public View)",
+        "url": "https://services9.arcgis.com/NENkjkswKTzMfG3A/arcgis/rest/services/County_Parcels_-_Public_View/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "Apn",
+          "id": "ObjectID",
+          "address": [
+            "SitusAddressFull"
+          ],
+          "use": "UseCodeName"
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "del-norte",
+      "name": "Del Norte County",
+      "match": [
+        "Del Norte County",
+        "Del Norte"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Del Norte County Assessor / IT — Parcels",
+        "url": "https://services3.arcgis.com/IkUDY1vRIUWiVvcz/arcgis/rest/services/Parcels_20241125/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "Asmt",
+          "id": "FID",
+          "address": [
+            "AddressStr",
+            "AddressCit"
+          ]
+        }
+      },
+      "sb79Status": "not-applicable"
     }
   ]
 }
