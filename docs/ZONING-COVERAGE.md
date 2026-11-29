@@ -7,7 +7,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Alameda County | 11 of 14 | no |
 | Calaveras County | 0 of 1 | yes |
 | Colusa County | 0 of 2 | yes |
-| Contra Costa County | 4 of 19 | yes |
+| Contra Costa County | 5 of 19 | yes |
 | Del Norte County | 0 of 1 | no |
 | El Dorado County | 0 of 2 | no |
 | Fresno County | 3 of 15 | yes |
@@ -26,13 +26,13 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Napa County | 1 of 5 | yes |
 | Orange County | 24 of 34 | yes |
 | Placer County | 2 of 6 | yes |
-| Riverside County | 10 of 28 | no |
+| Riverside County | 13 of 28 | no |
 | Sacramento County | 5 of 7 | yes |
 | San Benito County | 1 of 2 | yes |
-| San Bernardino County | 9 of 24 | yes |
+| San Bernardino County | 11 of 24 | yes |
 | San Diego County | 18 of 18 | yes |
 | San Francisco | 1 of 1 | n/a |
-| San Joaquin County | 1 of 8 | no |
+| San Joaquin County | 2 of 8 | no |
 | San Luis Obispo County | 2 of 7 | no |
 | San Mateo County | 15 of 20 | yes |
 | Santa Barbara County | 1 of 8 | yes |
@@ -40,14 +40,14 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Santa Cruz County | 1 of 4 | yes |
 | Shasta County | 1 of 3 | yes |
 | Siskiyou County | 0 of 9 | yes |
-| Solano County | 3 of 7 | yes |
+| Solano County | 4 of 7 | yes |
 | Sonoma County | 0 of 9 | yes |
 | Stanislaus County | 0 of 9 | yes |
 | Sutter County | 0 of 2 | yes |
 | Tulare County | 3 of 8 | yes |
 | Tuolumne County | 0 of 1 | yes |
 | Ventura County | 7 of 10 | yes |
-| Yolo County | 0 of 4 | yes |
+| Yolo County | 1 of 4 | yes |
 | Yuba County | 0 of 2 | no |
 
 | County | City or area | Layer last updated | Notes |
@@ -85,7 +85,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Contra Costa County | Oakley | 2026-06-30 | current, city-published |
 | Contra Costa County | Orinda | — | **not covered** |
 | Contra Costa County | Pinole | 2026-07-30 | current, city-published |
-| Contra Costa County | Pittsburg | — | **not covered** |
+| Contra Costa County | Pittsburg | 2026-11-27 | current, city-published |
 | Contra Costa County | Pleasant Hill | 2026-06-26 | current, city-published |
 | Contra Costa County | Richmond | — | **not covered** |
 | Contra Costa County | San Pablo | — | **not covered** |
@@ -330,7 +330,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Riverside County | Blythe | — | **not covered** |
 | Riverside County | Calimesa | — | **not covered** |
 | Riverside County | Canyon Lake | — | **not covered** |
-| Riverside County | Cathedral City | — | **not covered** |
+| Riverside County | Cathedral City | — | no update date |
 | Riverside County | Coachella | — | **not covered** |
 | Riverside County | Corona | — | **not covered** |
 | Riverside County | Desert Hot Springs | 2026-04-29 | current, city-published |
@@ -350,8 +350,8 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Riverside County | Perris | 2026-11-04 | current, city-published |
 | Riverside County | Rancho Mirage | — | **not covered** |
 | Riverside County | Riverside | 2026-09-09 | current, city-published |
-| Riverside County | San Jacinto | — | **not covered** |
-| Riverside County | Temecula | — | **not covered** |
+| Riverside County | San Jacinto | — | no update date |
+| Riverside County | Temecula | — | no update date |
 | Riverside County | Wildomar | — | **not covered** |
 | Riverside County | Unincorporated | — | **not covered** |
 | Sacramento County | Citrus Heights | 2026-06-03 | current, city-published |
@@ -366,13 +366,13 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | San Benito County | San Juan Bautista | — | **not covered** |
 | San Benito County | Unincorporated | 2026-11-19 | current, county-published |
 | San Bernardino County | Adelanto | — | **not covered** |
-| San Bernardino County | Apple Valley | — | **not covered** |
+| San Bernardino County | Apple Valley | 2023-08-01 | current, city-published |
 | San Bernardino County | Barstow | — | **not covered** |
 | San Bernardino County | Big Bear Lake | — | **not covered** |
 | San Bernardino County | Chino | 2025-03-10 | current, city-published |
 | San Bernardino County | Chino Hills | — | **not covered** |
 | San Bernardino County | Colton | 2026-10-26 | current, city-published |
-| San Bernardino County | Fontana | — | **not covered** |
+| San Bernardino County | Fontana | 2026-06-09 | current, city-published |
 | San Bernardino County | Grand Terrace | — | **not covered** |
 | San Bernardino County | Hesperia | — | **not covered** |
 | San Bernardino County | Highland | 2025-04-18 | current, city-published |
@@ -417,7 +417,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | San Joaquin County | Mountain House | — | **not covered** |
 | San Joaquin County | Ripon | — | **not covered** |
 | San Joaquin County | Stockton | — | **not covered** |
-| San Joaquin County | Tracy | — | **not covered** |
+| San Joaquin County | Tracy | — | no update date |
 | San Joaquin County | Unincorporated | — | **not covered** |
 | San Luis Obispo County | Arroyo Grande | — | **not covered** |
 | San Luis Obispo County | Atascadero | 2026-11-29 | current, city-published |
@@ -498,7 +498,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Solano County | Rio Vista | — | **not covered** |
 | Solano County | Suisun City | — | **not covered** |
 | Solano County | Vacaville | 2026-11-29 | current, city-published |
-| Solano County | Vallejo | — | **not covered** |
+| Solano County | Vallejo | 2026-08-17 | known gaps |
 | Solano County | Unincorporated | 2026-09-24 | current, county-published |
 | Sonoma County | Cloverdale | — | **not covered** |
 | Sonoma County | Cotati | — | **not covered** |
@@ -548,7 +548,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Yolo County | Davis | — | **not covered** |
 | Yolo County | West Sacramento | — | **not covered** |
 | Yolo County | Winters | — | **not covered** |
-| Yolo County | Woodland | — | **not covered** |
+| Yolo County | Woodland | — | no update date |
 | Yolo County | Unincorporated | 2025-08-23 | current, county-published |
 | Yuba County | Marysville | — | **not covered** |
 | Yuba County | Wheatland | — | **not covered** |
