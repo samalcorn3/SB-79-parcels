@@ -24,6 +24,7 @@ const zoningUninc = new Set(zs.filter((s) => s.unincorporatedOf).map((s) => s.un
 // Census names a few cities differently (e.g. "San Buenaventura (Ventura)").
 const placeName = (p) => fold(String(p.BASENAME).replace(/\s*\(.*\)$/, ''));
 const statePop = counties.reduce((a, c) => a + c.POP100, 0);
+const missing = [];
 let parcelPop = 0; let zonedPop = 0; let zonedCities = 0; let parcelCities = 0; const unmatched = [];
 const cityPopByCounty = new Map();
 for (const p of places) {
@@ -35,7 +36,7 @@ for (const p of places) {
   cityPopByCounty.set(county, (cityPopByCounty.get(county) || 0) + p.POP100);
   const cfg = county ? countyCfg(county) : null;
   if (cfg) { parcelCities++; parcelPop += p.POP100; }
-  if (cfg && (names.some((x) => zoningCities.has(x)) || cfg.id === 'san-francisco')) { zonedCities++; zonedPop += p.POP100; }
+  if (cfg && (names.some((x) => zoningCities.has(x)) || cfg.id === 'san-francisco')) { zonedCities++; zonedPop += p.POP100; } else missing.push([p.BASENAME, p.POP100, cfg ? '' : ' (county not covered)']);
 }
 let unincPop = 0; let unincZoned = 0; let unincParcel = 0; let countiesZoned = 0;
 for (const c of counties) {
@@ -50,4 +51,5 @@ const fmt = (n) => n.toLocaleString('en-US');
 console.log(`State population (Census 2020): ${fmt(statePop)}; ${places.length} cities; ${counties.length} counties; unincorporated ${fmt(unincPop)} (${pct(unincPop, statePop)}).`);
 console.log(`Parcel lookups (SB 79 where it applies, AB 2011, site exclusions): ${sources.counties.length} of ${counties.length} counties; ${parcelCities} of ${places.length} cities; population ${fmt(parcelPop)} = ${pct(parcelPop, statePop)}.`);
 console.log(`Local zoning: ${zonedCities} of ${places.length} cities (${pct(zonedCities, places.length)}), unincorporated land in ${countiesZoned} counties; population ${fmt(zonedPop)} = ${pct(zonedPop, statePop)} of the state (cities ${fmt(zonedPop - unincZoned)}, unincorporated ${fmt(unincZoned)}).`);
+if (process.argv.includes('--missing')) console.log(`Largest cities without zoning: ${missing.sort((a, c) => c[1] - a[1]).slice(0, 60).map(([n, p, x]) => `${n} ${fmt(p)}${x}`).join('; ')}`);
 if (unmatched.length) console.log(`Cities not matched to a county: ${unmatched.join(', ')}`);

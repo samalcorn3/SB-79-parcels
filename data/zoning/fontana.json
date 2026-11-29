@@ -1,0 +1,61 @@
+{
+  "id": "fontana",
+  "name": "City of Fontana",
+  "jurisdictions": [
+    "Fontana"
+  ],
+  "publisher": "City of Fontana — Zoning Map (by parcel)",
+  "url": "https://services1.arcgis.com/XhE4Nx2bBPScQrhF/arcgis/rest/services/Zoning_Map/FeatureServer/6",
+  "fields": {
+    "code": "FINAL_ZONE"
+  },
+  "codeName": "Fontana Zoning and Development Code (Municipal Code Chapter 30)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C-1|C-2)$",
+      "class": "commercial",
+      "cite": "Fontana Zoning and Development Code ch. 30 (C-1 community and C-2 general commercial: retail and offices permitted)"
+    },
+    {
+      "match": "^(FBC|R-MU)$",
+      "class": "mixed-residential",
+      "cite": "Fontana Zoning and Development Code (form-based code districts; residential mixed use)"
+    },
+    {
+      "match": "^(M-1|M-2)$",
+      "class": "industrial",
+      "cite": "Fontana Zoning and Development Code (M-1 light and M-2 general industrial)"
+    },
+    {
+      "match": "^(R-\\d|R-E)$",
+      "class": "residential",
+      "cite": "Fontana Zoning and Development Code (residential districts)"
+    },
+    {
+      "match": "^(R-PC|SP)$",
+      "class": "planned",
+      "cite": "Fontana planned communities and specific plans"
+    },
+    {
+      "match": "^OS-",
+      "class": "open-space",
+      "cite": "Fontana Zoning and Development Code (open space)"
+    },
+    {
+      "match": "^P-PF$",
+      "class": "public",
+      "cite": "Fontana Zoning and Development Code (public facilities)"
+    },
+    {
+      "match": "^(P-UC|ROW)$",
+      "class": "transportation",
+      "cite": "Fontana Zoning and Development Code (utility corridor; right of way)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "No zone on the city's parcel record: check the zoning map."
+    }
+  ]
+}

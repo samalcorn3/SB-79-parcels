@@ -595,6 +595,13 @@
       ]
     },
     {
+      "id": "fontana",
+      "name": "City of Fontana",
+      "jurisdictions": [
+        "Fontana"
+      ]
+    },
+    {
       "id": "foster-city",
       "name": "City of Foster City",
       "jurisdictions": [
