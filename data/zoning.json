@@ -1633,6 +1633,13 @@
       ]
     },
     {
+      "id": "vallejo",
+      "name": "City of Vallejo",
+      "jurisdictions": [
+        "Vallejo"
+      ]
+    },
+    {
       "id": "ventura-city",
       "name": "City of Ventura (San Buenaventura)",
       "jurisdictions": [

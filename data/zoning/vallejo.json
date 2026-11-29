@@ -1,0 +1,24 @@
+{
+  "id": "vallejo",
+  "name": "City of Vallejo",
+  "jurisdictions": [
+    "Vallejo"
+  ],
+  "publisher": "City of Vallejo Planning — Zoning Code (zoning districts, by parcel)",
+  "url": "https://services7.arcgis.com/MyTOuXKXZoizwPz9/arcgis/rest/services/Zoning_Draft/FeatureServer/1",
+  "fields": {
+    "code": "ZONE_20402",
+    "description": "ZONE_20402"
+  },
+  "codeName": "Vallejo Zoning Code (Municipal Code Title 16, adopted July 2021)",
+  "generic": true,
+  "statusCap": "confirm",
+  "caveat": "Vallejo's zoning layer (named Zoning_Draft, but describing the code adopted in July 2021) is a working copy that still carries review notes; the zone is shown, but the AB 2011 test is not decided from it.",
+  "rules": [
+    {
+      "match": "^(County|Mare Island|Solano360|Hiddenbrooke)",
+      "class": "unknown",
+      "why": "County land, Mare Island or a specific plan area: check with the city."
+    }
+  ]
+}
