@@ -1,0 +1,51 @@
+{
+  "id": "beaumont",
+  "name": "City of Beaumont",
+  "jurisdictions": [
+    "Beaumont"
+  ],
+  "publisher": "City of Beaumont — Zoning and General Plan (by parcel)",
+  "url": "https://services3.arcgis.com/rUwYlNumaV2hTY7c/arcgis/rest/services/Zoning_and_General_Plan_Public_Viewer/FeatureServer/0",
+  "fields": {
+    "code": "ZONING"
+  },
+  "codeName": "Beaumont Municipal Code, Title 17 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(CC|CN|LC)$",
+      "class": "commercial",
+      "cite": "Beaumont Municipal Code Title 17 (community, neighborhood and light commercial)"
+    },
+    {
+      "match": "^(BMU|DMU|SSMU|SSMUR|UV)$",
+      "class": "mixed-residential",
+      "cite": "Beaumont Municipal Code Title 17 (mixed-use and urban village zones)"
+    },
+    {
+      "match": "^M$",
+      "class": "industrial",
+      "cite": "Beaumont Municipal Code Title 17 (manufacturing)"
+    },
+    {
+      "match": "^(DMF|RMF|RSF|RR|RTN)$",
+      "class": "residential",
+      "cite": "Beaumont Municipal Code Title 17 (residential zones)"
+    },
+    {
+      "match": "^PF$",
+      "class": "public",
+      "cite": "Beaumont Municipal Code Title 17 (public facilities)"
+    },
+    {
+      "match": "^SP$",
+      "class": "planned",
+      "cite": "Beaumont specific plans"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check the zoning code."
+    }
+  ]
+}

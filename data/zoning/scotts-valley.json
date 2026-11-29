@@ -1,0 +1,51 @@
+{
+  "id": "scotts-valley",
+  "name": "City of Scotts Valley",
+  "jurisdictions": [
+    "Scotts Valley"
+  ],
+  "publisher": "City of Scotts Valley — Parcel Viewer zoning",
+  "url": "https://services6.arcgis.com/B40wkQx76bHpW2GH/arcgis/rest/services/PUBLIC_Scotts_Valley_Parcel_Viewer_V26_06_15_WFL1/FeatureServer/11",
+  "fields": {
+    "code": "Zoning"
+  },
+  "codeName": "Scotts Valley Municipal Code, Title 17 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C-S|C-SC)$",
+      "class": "commercial",
+      "cite": "Scotts Valley Municipal Code Title 17 (service commercial and shopping center commercial)"
+    },
+    {
+      "match": "^C-P$",
+      "class": "office",
+      "cite": "Scotts Valley Municipal Code Title 17 (professional and administrative office)"
+    },
+    {
+      "match": "^(I-L|I-RD)$",
+      "class": "industrial",
+      "cite": "Scotts Valley Municipal Code Title 17 (light industrial, industrial R&D)"
+    },
+    {
+      "match": "^R-",
+      "class": "residential",
+      "cite": "Scotts Valley Municipal Code Title 17 (residential)"
+    },
+    {
+      "match": "^OS$",
+      "class": "open-space",
+      "cite": "Scotts Valley Municipal Code Title 17 (open space)"
+    },
+    {
+      "match": "^P$",
+      "class": "public",
+      "cite": "Scotts Valley Municipal Code Title 17 (public facilities)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check the zoning code."
+    }
+  ]
+}

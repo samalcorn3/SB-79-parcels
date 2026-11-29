@@ -1,0 +1,61 @@
+{
+  "id": "clovis",
+  "name": "City of Clovis",
+  "jurisdictions": [
+    "Clovis"
+  ],
+  "publisher": "City of Clovis — Zoning (City of Clovis WebGIS)",
+  "url": "https://services.arcgis.com/jBhCZml92qvQKRWK/arcgis/rest/services/Zoning/FeatureServer/0",
+  "fields": {
+    "code": "ZONE_BASE"
+  },
+  "codeName": "Clovis Municipal Code, Title 9 (Development Code)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C-1|C-2|C-3|C-R)$",
+      "class": "commercial",
+      "cite": "Clovis Development Code (C-1 neighborhood, C-2 community, C-3 central trading, C-R regional commercial)"
+    },
+    {
+      "match": "^C-P$",
+      "class": "office",
+      "cite": "Clovis Development Code (C-P professional office)"
+    },
+    {
+      "match": "^P-C-C$",
+      "class": "planned",
+      "cite": "Clovis Development Code (planned commercial center)"
+    },
+    {
+      "match": "^M-U$",
+      "class": "mixed-residential",
+      "cite": "Clovis Development Code (M-U mixed use)"
+    },
+    {
+      "match": "^(C-M|M-1|M-2|M-P)$",
+      "class": "industrial",
+      "cite": "Clovis Development Code (commercial-manufacturing and industrial zones)"
+    },
+    {
+      "match": "^(R-|M-H-P)",
+      "class": "residential",
+      "cite": "Clovis Development Code (residential zones)"
+    },
+    {
+      "match": "^O$",
+      "class": "open-space",
+      "cite": "Clovis Development Code (open space)"
+    },
+    {
+      "match": "^P-F$",
+      "class": "public",
+      "cite": "Clovis Development Code (public facilities)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check the zoning code."
+    }
+  ]
+}

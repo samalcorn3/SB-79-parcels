@@ -1,0 +1,28 @@
+{
+  "id": "porterville",
+  "name": "City of Porterville",
+  "jurisdictions": [
+    "Porterville"
+  ],
+  "publisher": "City of Porterville — Zoning District",
+  "url": "https://services6.arcgis.com/KUb9MOaWQkVh1cNC/arcgis/rest/services/Zoning_District/FeatureServer/0",
+  "fields": {
+    "code": "ZONING",
+    "description": "ZONING",
+    "link": "DocURL"
+  },
+  "codeName": "Porterville Development Ordinance",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^REC ",
+      "class": "unknown",
+      "why": "Commercial recreation zone: check the Development Ordinance."
+    },
+    {
+      "match": "^IA ",
+      "class": "industrial",
+      "cite": "Porterville Development Ordinance (airport industrial)"
+    }
+  ]
+}

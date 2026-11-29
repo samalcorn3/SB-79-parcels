@@ -1,0 +1,28 @@
+{
+  "id": "colton",
+  "name": "City of Colton",
+  "jurisdictions": [
+    "Colton"
+  ],
+  "publisher": "City of Colton — Zoning Designations",
+  "url": "https://services.arcgis.com/rfpJM1nx4s5ONZ3C/arcgis/rest/services/Zoning_Designations/FeatureServer/0",
+  "fields": {
+    "code": "zoningcode",
+    "description": "zoningdesc",
+    "link": "MunicipalCodeLink"
+  },
+  "codeName": "Colton Municipal Code, Title 18 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^R-U$",
+      "class": "transportation",
+      "cite": "Colton Municipal Code Title 18 (railroad/utility/right-of-way)"
+    },
+    {
+      "match": "SP$",
+      "class": "planned",
+      "cite": "Colton specific plans (Hub City Centre, Reche Canyon, Roquet Ranch)"
+    }
+  ]
+}

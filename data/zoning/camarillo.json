@@ -1,0 +1,61 @@
+{
+  "id": "camarillo",
+  "name": "City of Camarillo",
+  "jurisdictions": [
+    "Camarillo"
+  ],
+  "publisher": "City of Camarillo — Zoning (Open Government Data)",
+  "url": "https://services3.arcgis.com/EKquOdzev2aNwKyB/arcgis/rest/services/OpenGovData/FeatureServer/11",
+  "fields": {
+    "code": "ZONE_"
+  },
+  "codeName": "Camarillo Municipal Code, Title 19 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^S-C$",
+      "class": "commercial",
+      "cite": "Camarillo Municipal Code Title 19 (S-C shopping center)"
+    },
+    {
+      "match": "^P-O$",
+      "class": "office",
+      "cite": "Camarillo Municipal Code Title 19 (P-O professional office)"
+    },
+    {
+      "match": "^CPD$",
+      "class": "planned",
+      "cite": "Camarillo Municipal Code Title 19 (CPD commercial planned development)"
+    },
+    {
+      "match": "^CMU$",
+      "class": "mixed-residential",
+      "cite": "Camarillo Municipal Code Title 19 (commercial mixed use)"
+    },
+    {
+      "match": "^(L-M|M-1|M-2)$",
+      "class": "industrial",
+      "cite": "Camarillo Municipal Code Title 19 (light manufacturing and industrial)"
+    },
+    {
+      "match": "^(R-|RE|RPD|MHPD)",
+      "class": "residential",
+      "cite": "Camarillo Municipal Code Title 19 (residential, residential estate and residential planned development)"
+    },
+    {
+      "match": "^O-S$",
+      "class": "open-space",
+      "cite": "Camarillo Municipal Code Title 19 (open space)"
+    },
+    {
+      "match": "^A-E$",
+      "class": "agriculture",
+      "cite": "Camarillo Municipal Code Title 19 (agricultural exclusive)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check the zoning code."
+    }
+  ]
+}

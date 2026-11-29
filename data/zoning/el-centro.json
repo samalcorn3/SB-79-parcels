@@ -1,0 +1,47 @@
+{
+  "id": "el-centro",
+  "name": "City of El Centro",
+  "jurisdictions": [
+    "El Centro"
+  ],
+  "publisher": "City of El Centro — Zoning Map",
+  "url": "https://services3.arcgis.com/6IWYecSqhXLE12DA/arcgis/rest/services/Zoning_Map_WFL1/FeatureServer/1",
+  "fields": {
+    "code": "ZoningCode",
+    "link": "Link"
+  },
+  "codeName": "El Centro Municipal Code, Chapter 29 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(CC|CD|CG|CH|CN)$",
+      "class": "commercial",
+      "cite": "El Centro Municipal Code ch. 29 (community, downtown, general, highway and neighborhood commercial)"
+    },
+    {
+      "match": "^CO$",
+      "class": "office",
+      "cite": "El Centro Municipal Code ch. 29 (commercial office)"
+    },
+    {
+      "match": "^(MG|ML)$",
+      "class": "industrial",
+      "cite": "El Centro Municipal Code ch. 29 (general and light manufacturing)"
+    },
+    {
+      "match": "^MU1$",
+      "class": "mixed-residential",
+      "cite": "El Centro Municipal Code ch. 29 (mixed use)"
+    },
+    {
+      "match": "^(R1|R2|R3|RR)$",
+      "class": "residential",
+      "cite": "El Centro Municipal Code ch. 29 (residential)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check the zoning code."
+    }
+  ]
+}

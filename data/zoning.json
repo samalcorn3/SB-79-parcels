@@ -253,6 +253,13 @@
       ]
     },
     {
+      "id": "beaumont",
+      "name": "City of Beaumont",
+      "jurisdictions": [
+        "Beaumont"
+      ]
+    },
+    {
       "id": "bell",
       "name": "City of Bell",
       "jurisdictions": [
@@ -328,6 +335,13 @@
       "unincorporatedOf": "calaveras"
     },
     {
+      "id": "camarillo",
+      "name": "City of Camarillo",
+      "jurisdictions": [
+        "Camarillo"
+      ]
+    },
+    {
       "id": "campbell",
       "name": "City of Campbell",
       "jurisdictions": [
@@ -377,10 +391,24 @@
       ]
     },
     {
+      "id": "clovis",
+      "name": "City of Clovis",
+      "jurisdictions": [
+        "Clovis"
+      ]
+    },
+    {
       "id": "colma",
       "name": "Town of Colma",
       "jurisdictions": [
         "Colma"
+      ]
+    },
+    {
+      "id": "colton",
+      "name": "City of Colton",
+      "jurisdictions": [
+        "Colton"
       ]
     },
     {
@@ -496,6 +524,13 @@
       "name": "City of El Cajon",
       "jurisdictions": [
         "El Cajon"
+      ]
+    },
+    {
+      "id": "el-centro",
+      "name": "City of El Centro",
+      "jurisdictions": [
+        "El Centro"
       ]
     },
     {
@@ -1107,6 +1142,13 @@
       ]
     },
     {
+      "id": "porterville",
+      "name": "City of Porterville",
+      "jurisdictions": [
+        "Porterville"
+      ]
+    },
+    {
       "id": "portola-valley",
       "name": "Town of Portola Valley",
       "jurisdictions": [
@@ -1160,6 +1202,13 @@
       "name": "City of Redondo Beach",
       "jurisdictions": [
         "Redondo Beach"
+      ]
+    },
+    {
+      "id": "reedley",
+      "name": "City of Reedley",
+      "jurisdictions": [
+        "Reedley"
       ]
     },
     {
@@ -1321,6 +1370,13 @@
       "name": "City of Saratoga",
       "jurisdictions": [
         "Saratoga"
+      ]
+    },
+    {
+      "id": "scotts-valley",
+      "name": "City of Scotts Valley",
+      "jurisdictions": [
+        "Scotts Valley"
       ]
     },
     {

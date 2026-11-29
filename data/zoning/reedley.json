@@ -1,0 +1,41 @@
+{
+  "id": "reedley",
+  "name": "City of Reedley",
+  "jurisdictions": [
+    "Reedley"
+  ],
+  "publisher": "City of Reedley — Planning (zoning by parcel)",
+  "url": "https://services8.arcgis.com/fMIuO6mWFqDf7iOk/arcgis/rest/services/Planning_Public/FeatureServer/0",
+  "fields": {
+    "code": "ZONE_DES"
+  },
+  "codeName": "Reedley Municipal Code, Title 10 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(CC|CN|CS)",
+      "class": "commercial",
+      "cite": "Reedley Municipal Code Title 10 (community, neighborhood and service commercial)"
+    },
+    {
+      "match": "^PO$",
+      "class": "office",
+      "cite": "Reedley Municipal Code Title 10 (professional office)"
+    },
+    {
+      "match": "^(ML|MP)$",
+      "class": "industrial",
+      "cite": "Reedley Municipal Code Title 10 (light and planned industrial)"
+    },
+    {
+      "match": "^(HDR|MDR|R-1|R-E|RR|MH)",
+      "class": "residential",
+      "cite": "Reedley Municipal Code Title 10 (residential)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check the zoning code."
+    }
+  ]
+}
