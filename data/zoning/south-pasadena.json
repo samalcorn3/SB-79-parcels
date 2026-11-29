@@ -1,0 +1,51 @@
+{
+  "id": "south-pasadena",
+  "name": "City of South Pasadena",
+  "jurisdictions": [
+    "South Pasadena"
+  ],
+  "publisher": "City of South Pasadena — Parcels with 2023 general plan and zoning",
+  "url": "https://services5.arcgis.com/JiWg9dL7kxr4GK6d/arcgis/rest/services/Parcels_2023GeneralPlan/FeatureServer/0",
+  "fields": {
+    "code": "ZONING",
+    "category": "NewZoning"
+  },
+  "codeName": "South Pasadena Municipal Code, Chapter 36 (Zoning)",
+  "caveat": "South Pasadena’s layer lists each parcel’s older zoning code and, separately, its designation under the 2023 General Plan (shown in brackets). They often differ, so the result is not decided from this layer; confirm the current zoning with the city.",
+  "statusCap": "confirm",
+  "generic": false,
+  "rules": [
+    {
+      "match": "SP$",
+      "class": "planned",
+      "cite": "South Pasadena specific plans (Downtown, Holy Family)"
+    },
+    {
+      "match": "^CG$",
+      "class": "commercial",
+      "cite": "South Pasadena zoning (CG commercial general)"
+    },
+    {
+      "match": "^CO$",
+      "class": "office"
+    },
+    {
+      "match": "^BP$",
+      "class": "industrial",
+      "cite": "South Pasadena zoning (business park)"
+    },
+    {
+      "match": "^CF$",
+      "class": "public"
+    },
+    {
+      "match": "^OS$",
+      "class": "open-space"
+    },
+    {
+      "match": "^(RS|RM|RH|RE|AM)$",
+      "class": "residential",
+      "cite": "South Pasadena zoning (residential zones)"
+    }
+  ]
+}

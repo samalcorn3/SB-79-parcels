@@ -1,0 +1,43 @@
+{
+  "id": "la-habra",
+  "name": "City of La Habra",
+  "jurisdictions": [
+    "La Habra"
+  ],
+  "publisher": "City of La Habra — Zoning designations (parcel search)",
+  "url": "https://services9.arcgis.com/wGK8Rz3RqYkFF2a3/arcgis/rest/services/Public_Parcel_Search_Layers/FeatureServer/3",
+  "fields": {
+    "code": "Classification",
+    "description": "Description"
+  },
+  "codeName": "La Habra Municipal Code, Title 18 (Zoning)",
+  "rules": [
+    {
+      "match": "^SP$",
+      "class": "planned"
+    },
+    {
+      "match": "^PC-I$",
+      "class": "industrial"
+    },
+    {
+      "match": "^C-R$",
+      "class": "mixed-residential"
+    },
+    {
+      "match": "^C-U$",
+      "class": "public",
+      "cite": "La Habra zoning (civic utility)"
+    },
+    {
+      "match": "^P$",
+      "class": "parking",
+      "cite": "La Habra zoning (automobile parking)"
+    },
+    {
+      "match": "^C-P$",
+      "class": "office"
+    }
+  ],
+  "generic": true
+}

@@ -1,0 +1,111 @@
+{
+  "id": "brea",
+  "name": "City of Brea",
+  "jurisdictions": [
+    "Brea"
+  ],
+  "publisher": "City of Brea — Zoning 2026",
+  "url": "https://services7.arcgis.com/sTRQ5TEmXeCcMPHO/arcgis/rest/services/Zoning2026/FeatureServer/0",
+  "fields": {
+    "code": "ZONINGCLSS",
+    "category": "PLANNEDCOMM"
+  },
+  "codeName": "Brea City Code, Title 20 (Zoning)",
+  "note": "Brea also publishes draft and in-progress zoning-update layers (Zoning_Update_2026, ZoningJuly2026, a DRAFT); this site reads Zoning2026, the newest not labelled draft or update.",
+  "generic": false,
+  "rules": [
+    {
+      "match": "SP$|SPECIFIC PLAN|^P-C$",
+      "class": "planned",
+      "cite": "Brea specific plans and planned communities"
+    },
+    {
+      "match": "^MU-",
+      "class": "mixed-residential",
+      "cite": "Brea zoning (mixed-use districts)"
+    },
+    {
+      "match": "^C-P$",
+      "class": "office",
+      "cite": "Brea zoning (C-P commercial professional)"
+    },
+    {
+      "match": "^C-(C|G|N|RC)$",
+      "class": "commercial",
+      "cite": "Brea City Code Title 20 (commercial districts)"
+    },
+    {
+      "match": "^C-M$",
+      "class": "industrial"
+    },
+    {
+      "match": "^M-",
+      "class": "industrial"
+    },
+    {
+      "match": "^P/R/OS",
+      "class": "open-space"
+    },
+    {
+      "match": "^FP-1$",
+      "class": "open-space"
+    },
+    {
+      "match": "^PF$",
+      "class": "public"
+    },
+    {
+      "match": "^(R|HR)",
+      "class": "residential",
+      "cite": "Brea City Code Title 20 (residential districts)"
+    },
+    {
+      "on": "category",
+      "match": ".",
+      "class": "planned",
+      "cite": "Brea planned communities"
+    }
+  ],
+  "reviewedAlternatives": [
+    {
+      "service": "Zoning_Update_2026",
+      "asOf": "2026-11-29",
+      "note": "Draft or in-progress zoning update, or an older copy."
+    },
+    {
+      "service": "Zoning_Update_2026__DRAFT_11_26",
+      "asOf": "2026-11-29",
+      "note": "Draft or in-progress zoning update, or an older copy."
+    },
+    {
+      "service": "ZoningJuly2026",
+      "asOf": "2026-11-29",
+      "note": "Draft or in-progress zoning update, or an older copy."
+    },
+    {
+      "service": "Zoning_2025",
+      "asOf": "2026-11-29",
+      "note": "Draft or in-progress zoning update, or an older copy."
+    },
+    {
+      "service": "Zoning_CN_091025",
+      "asOf": "2026-11-29",
+      "note": "Draft or in-progress zoning update, or an older copy."
+    },
+    {
+      "service": "Zoning_June042024",
+      "asOf": "2026-11-29",
+      "note": "Draft or in-progress zoning update, or an older copy."
+    },
+    {
+      "service": "Zoning_Oct2023",
+      "asOf": "2026-11-29",
+      "note": "Draft or in-progress zoning update, or an older copy."
+    },
+    {
+      "service": "Zoning_Public_View",
+      "asOf": "2026-11-29",
+      "note": "Draft or in-progress zoning update, or an older copy."
+    }
+  ]
+}

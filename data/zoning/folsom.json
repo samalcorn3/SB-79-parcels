@@ -1,0 +1,66 @@
+{
+  "id": "folsom",
+  "name": "City of Folsom",
+  "jurisdictions": [
+    "Folsom"
+  ],
+  "publisher": "City of Folsom — Parcels with zoning (TrakIt)",
+  "url": "https://services3.arcgis.com/dbR1kNGfhZN9zaNI/arcgis/rest/services/Parcel_Information_Lookup_Base/FeatureServer/1",
+  "fields": {
+    "code": "ZONE"
+  },
+  "codeName": "Folsom Municipal Code, Title 17 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^SP|^SPA$",
+      "class": "planned",
+      "cite": "Folsom specific plans (Folsom Plan Area and others)"
+    },
+    {
+      "match": " PD$",
+      "class": "planned",
+      "cite": "Folsom zoning (planned development combining district)"
+    },
+    {
+      "match": "^(C-1|C-2|C-3|GC|SC)\\b",
+      "class": "commercial",
+      "cite": "Folsom Municipal Code Title 17 (commercial districts)"
+    },
+    {
+      "match": "^BP\\b",
+      "class": "office",
+      "cite": "Folsom zoning (business and professional)"
+    },
+    {
+      "match": "^(M-1|M-2|M-L)\\b",
+      "class": "industrial"
+    },
+    {
+      "match": "^(MU|MIXED)$",
+      "class": "mixed-residential"
+    },
+    {
+      "match": "^HD$",
+      "class": "mixed-residential",
+      "cite": "Folsom zoning (historic district)"
+    },
+    {
+      "match": "^O$",
+      "class": "office"
+    },
+    {
+      "match": "^OSC",
+      "class": "open-space"
+    },
+    {
+      "match": "^(A-1-A|AG80|AR-)",
+      "class": "agriculture"
+    },
+    {
+      "match": "^R",
+      "class": "residential",
+      "cite": "Folsom Municipal Code Title 17 (residential districts)"
+    }
+  ]
+}

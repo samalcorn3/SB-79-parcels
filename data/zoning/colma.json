@@ -1,0 +1,31 @@
+{
+  "id": "colma",
+  "name": "Town of Colma",
+  "jurisdictions": [
+    "Colma"
+  ],
+  "publisher": "CSG Consultants — Town of Colma parcel viewer: base zones",
+  "url": "https://services6.arcgis.com/Wr2XKMhlyuIA51fp/arcgis/rest/services/Colma_Parcel_Viewer_26_05_05_WFL1/FeatureServer/18",
+  "fields": {
+    "code": "Zone_Code",
+    "description": "Base_Zone"
+  },
+  "codeName": "Colma Municipal Code, Chapter 5 (Planning and Zoning)",
+  "thirdParty": {
+    "name": "CSG Consultants, the town’s contract engineering and GIS firm",
+    "note": "It hosts the town’s parcel viewer, republished under a new name with each update (the zoning watch flags newer copies)."
+  },
+  "rules": [
+    {
+      "match": "^G$",
+      "class": "open-space",
+      "cite": "Colma zoning (golf and cemetery)"
+    },
+    {
+      "match": "^E$",
+      "class": "office",
+      "cite": "Colma zoning (executive administrative)"
+    }
+  ],
+  "generic": true
+}

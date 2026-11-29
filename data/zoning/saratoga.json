@@ -1,0 +1,52 @@
+{
+  "id": "saratoga",
+  "name": "City of Saratoga",
+  "jurisdictions": [
+    "Saratoga"
+  ],
+  "publisher": "City of Saratoga — Parcels with zoning",
+  "url": "https://services3.arcgis.com/rExmJXzTylAKURvh/arcgis/rest/services/Parcels/FeatureServer/0",
+  "fields": {
+    "code": "ZoningDistrict",
+    "category": "ZoningClass",
+    "link": "ZoningCodePage"
+  },
+  "standards": [
+    {
+      "label": "Minimum density (housing element site)",
+      "field": "MinimumDensity"
+    },
+    {
+      "label": "Maximum density (housing element site)",
+      "field": "MaximumDensity"
+    }
+  ],
+  "codeName": "Saratoga City Code, Chapter 15 (Zoning Regulations)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^MU-",
+      "class": "mixed-residential",
+      "cite": "Saratoga City Code Art. 15-17 (mixed-use residential districts)"
+    },
+    {
+      "match": "^PA$",
+      "class": "office",
+      "cite": "Saratoga City Code Art. 15-18 (professional and administrative office)"
+    },
+    {
+      "match": "^(CN|CH-\\d|C-N|CV)",
+      "class": "commercial",
+      "cite": "Saratoga City Code Art. 15-19 (commercial districts)"
+    },
+    {
+      "match": "^A\\b",
+      "class": "agriculture"
+    },
+    {
+      "match": "^(HR|R-|R-OS)",
+      "class": "residential",
+      "cite": "Saratoga City Code Arts. 15-12, 15-13 (residential districts)"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "bellflower",
+  "name": "City of Bellflower",
+  "jurisdictions": [
+    "Bellflower"
+  ],
+  "publisher": "City of Bellflower — Zoning (planning layers)",
+  "url": "https://services7.arcgis.com/E4P5j4W572WhEmhd/arcgis/rest/services/Planning_Layers_view/FeatureServer/19",
+  "fields": {
+    "code": "ZONING"
+  },
+  "codeName": "Bellflower Municipal Code, Title 17 (Zoning)",
+  "rules": [
+    {
+      "match": "^SP$",
+      "class": "planned"
+    },
+    {
+      "match": "^T-C$",
+      "class": "mixed-residential",
+      "cite": "Bellflower zoning (T-C town center)"
+    },
+    {
+      "match": "^DFD$",
+      "class": "unknown",
+      "why": "Check the zoning code for this district."
+    },
+    {
+      "match": "^S-F$",
+      "class": "unknown",
+      "why": "Check the zoning code for this district."
+    },
+    {
+      "match": "^P$",
+      "class": "parking",
+      "cite": "Bellflower zoning (P parking)"
+    },
+    {
+      "match": "^A-E$",
+      "class": "residential",
+      "cite": "Bellflower zoning (A-E agricultural-estate)"
+    }
+  ],
+  "generic": true
+}

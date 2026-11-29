@@ -1,0 +1,26 @@
+{
+  "id": "laguna-woods",
+  "name": "City of Laguna Woods",
+  "jurisdictions": [
+    "Laguna Woods"
+  ],
+  "publisher": "City of Laguna Woods — Parcels with general plan and zoning",
+  "url": "https://services9.arcgis.com/uOpV6qB9BT1Uy4OZ/arcgis/rest/services/Parcels_GP_Zoning/FeatureServer/0",
+  "fields": {
+    "code": "Zone",
+    "description": "Zone"
+  },
+  "codeName": "Laguna Woods Zoning Code",
+  "rules": [
+    {
+      "match": "^Community Facilities - Private$",
+      "class": "public"
+    },
+    {
+      "match": "^Residential",
+      "class": "residential",
+      "cite": "Laguna Woods zoning (residential community)"
+    }
+  ],
+  "generic": true
+}

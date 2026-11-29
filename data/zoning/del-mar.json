@@ -1,0 +1,46 @@
+{
+  "id": "del-mar",
+  "name": "City of Del Mar",
+  "jurisdictions": [
+    "Del Mar"
+  ],
+  "publisher": "City of Del Mar GIS — Parcels with zoning",
+  "url": "https://services2.arcgis.com/p1lWLKTfdeVg9yCK/arcgis/rest/services/DMParcels/FeatureServer/0",
+  "fields": {
+    "code": "ZoneCode",
+    "category": "Zoning"
+  },
+  "codeName": "Del Mar Municipal Code, Title 30 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(CVPP|PP|HSP|PSP)$",
+      "class": "planned",
+      "cite": "Del Mar specific plans and planned developments"
+    },
+    {
+      "match": "^(BC|CC|NC|VC)$",
+      "class": "commercial",
+      "cite": "Del Mar zoning (commercial zones)"
+    },
+    {
+      "match": "^PC$",
+      "class": "office",
+      "cite": "Del Mar zoning (professional commercial)"
+    },
+    {
+      "match": "^(FR|FW|U)$",
+      "class": "unknown",
+      "why": "Check the zoning code for this zone."
+    },
+    {
+      "match": "^PF$",
+      "class": "public"
+    },
+    {
+      "match": "^(R|RM)",
+      "class": "residential",
+      "cite": "Del Mar Municipal Code Title 30 (residential zones)"
+    }
+  ]
+}

@@ -176,6 +176,13 @@
       ]
     },
     {
+      "id": "alhambra",
+      "name": "City of Alhambra",
+      "jurisdictions": [
+        "Alhambra"
+      ]
+    },
+    {
       "id": "aliso-viejo",
       "name": "City of Aliso Viejo",
       "jurisdictions": [
@@ -232,6 +239,13 @@
       ]
     },
     {
+      "id": "bellflower",
+      "name": "City of Bellflower",
+      "jurisdictions": [
+        "Bellflower"
+      ]
+    },
+    {
       "id": "belmont",
       "name": "City of Belmont",
       "jurisdictions": [
@@ -250,6 +264,13 @@
       "name": "City of Beverly Hills",
       "jurisdictions": [
         "Beverly Hills"
+      ]
+    },
+    {
+      "id": "brea",
+      "name": "City of Brea",
+      "jurisdictions": [
+        "Brea"
       ]
     },
     {
@@ -288,6 +309,13 @@
       ]
     },
     {
+      "id": "cerritos",
+      "name": "City of Cerritos",
+      "jurisdictions": [
+        "Cerritos"
+      ]
+    },
+    {
       "id": "chula-vista",
       "name": "City of Chula Vista",
       "jurisdictions": [
@@ -299,6 +327,13 @@
       "name": "City of Citrus Heights",
       "jurisdictions": [
         "Citrus Heights"
+      ]
+    },
+    {
+      "id": "colma",
+      "name": "Town of Colma",
+      "jurisdictions": [
+        "Colma"
       ]
     },
     {
@@ -341,6 +376,13 @@
       "name": "City of Dana Point",
       "jurisdictions": [
         "Dana Point"
+      ]
+    },
+    {
+      "id": "del-mar",
+      "name": "City of Del Mar",
+      "jurisdictions": [
+        "Del Mar"
       ]
     },
     {
@@ -411,6 +453,13 @@
       "name": "City of Escondido",
       "jurisdictions": [
         "Escondido"
+      ]
+    },
+    {
+      "id": "folsom",
+      "name": "City of Folsom",
+      "jurisdictions": [
+        "Folsom"
       ]
     },
     {
@@ -531,6 +580,13 @@
       "unincorporatedOf": "los-angeles"
     },
     {
+      "id": "la-habra",
+      "name": "City of La Habra",
+      "jurisdictions": [
+        "La Habra"
+      ]
+    },
+    {
       "id": "la-mesa",
       "name": "City of La Mesa",
       "jurisdictions": [
@@ -549,6 +605,13 @@
       "name": "City of Laguna Niguel",
       "jurisdictions": [
         "Laguna Niguel"
+      ]
+    },
+    {
+      "id": "laguna-woods",
+      "name": "City of Laguna Woods",
+      "jurisdictions": [
+        "Laguna Woods"
       ]
     },
     {
@@ -894,6 +957,13 @@
       ]
     },
     {
+      "id": "saratoga",
+      "name": "City of Saratoga",
+      "jurisdictions": [
+        "Saratoga"
+      ]
+    },
+    {
       "id": "sd-city",
       "name": "City of San Diego",
       "jurisdictions": [
@@ -939,6 +1009,13 @@
       "name": "City of Solana Beach",
       "jurisdictions": [
         "Solana Beach"
+      ]
+    },
+    {
+      "id": "south-pasadena",
+      "name": "City of South Pasadena",
+      "jurisdictions": [
+        "South Pasadena"
       ]
     },
     {

@@ -1,0 +1,32 @@
+{
+  "id": "cerritos",
+  "name": "City of Cerritos",
+  "jurisdictions": [
+    "Cerritos"
+  ],
+  "publisher": "City of Cerritos — Zoning (parcel property)",
+  "url": "https://services7.arcgis.com/ARSJY3IpcOAaTE5R/arcgis/rest/services/Parcel_Property_WFL1/FeatureServer/11",
+  "fields": {
+    "code": "ZONE",
+    "description": "ZONING_DES"
+  },
+  "codeName": "Cerritos Municipal Code, Title 22 (Zoning)",
+  "rules": [
+    {
+      "match": "^ADP",
+      "class": "planned",
+      "cite": "Cerritos area development plans"
+    },
+    {
+      "match": "^COP$",
+      "class": "office",
+      "cite": "Cerritos zoning (commercial office professional)"
+    },
+    {
+      "match": "^MC",
+      "class": "industrial",
+      "cite": "Cerritos zoning (industrial commercial)"
+    }
+  ],
+  "generic": true
+}

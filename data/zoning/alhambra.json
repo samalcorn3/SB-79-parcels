@@ -1,0 +1,44 @@
+{
+  "id": "alhambra",
+  "name": "City of Alhambra",
+  "jurisdictions": [
+    "Alhambra"
+  ],
+  "publisher": "City of Alhambra — Zoning (base map)",
+  "url": "https://services6.arcgis.com/GZCJsJngT6kRZkzb/arcgis/rest/services/Alhambra_Base/FeatureServer/4",
+  "fields": {
+    "code": "Zoning",
+    "description": "Zoning_Description"
+  },
+  "codeName": "Alhambra Municipal Code, Title 23 (Zoning)",
+  "rules": [
+    {
+      "match": "^SP$",
+      "class": "planned"
+    },
+    {
+      "match": "^CMU$",
+      "class": "mixed-residential",
+      "cite": "Alhambra zoning (commercial mixed use)"
+    },
+    {
+      "match": "^EMC$",
+      "class": "commercial",
+      "cite": "Alhambra zoning (East Main commercial)"
+    },
+    {
+      "match": "^AC$",
+      "class": "commercial",
+      "cite": "Alhambra zoning (automotive commercial)"
+    },
+    {
+      "match": "^PO$",
+      "class": "office"
+    },
+    {
+      "match": "^I$",
+      "class": "industrial"
+    }
+  ],
+  "generic": true
+}
