@@ -1321,6 +1321,285 @@
         ]
       },
       "sb79Status": "not-applicable"
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside County",
+      "match": [
+        "Riverside County",
+        "Riverside"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Riverside County Assessor-County Clerk-Recorder — Parcels",
+        "url": "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Parcels/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "Name",
+          "id": "OBJECTID",
+          "address": []
+        },
+        "notes": [
+          "Published by the Riverside County Assessor-County Clerk-Recorder in the county's ArcGIS Online organisation; last edited 2025-01-31, so parcels created since may be missing. The county's own GIS server (gis.countyofriverside.us) sits behind a bot challenge that browsers' cross-origin requests cannot pass. The layer has no situs address; the report shows the geocoded address."
+        ]
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "contra-costa",
+      "name": "Contra Costa County",
+      "match": [
+        "Contra Costa County",
+        "Contra Costa"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Contra Costa County DoIT — Assessment Parcels (CCMAP)",
+        "url": "https://ccmap.cccounty.us/arcgis/rest/services/CCMAP/Assessment_Parcels_ArcPro/MapServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": [
+            "full_address_display"
+          ],
+          "use": "Description"
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "ventura",
+      "name": "Ventura County",
+      "match": [
+        "Ventura County",
+        "Ventura"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of Ventura — Parcels",
+        "url": "https://maps.ventura.org/arcgis/rest/services/SDs/Parcels/MapServer/0",
+        "maxRecordCount": 1000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": [
+            "SITUS"
+          ]
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "san-luis-obispo",
+      "name": "San Luis Obispo County",
+      "match": [
+        "San Luis Obispo County",
+        "San Luis Obispo"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of San Luis Obispo — Parcels",
+        "url": "https://gis.slocounty.ca.gov/arcgis/rest/services/Public/SLO_CO_PARCELS/MapServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "apn",
+          "id": "OBJECTID",
+          "address": []
+        },
+        "notes": [
+          "The county's public parcel layer carries the APN only; the report shows the geocoded address."
+        ]
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "monterey",
+      "name": "Monterey County",
+      "match": [
+        "Monterey County",
+        "Monterey"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of Monterey — Parcels (Parcel Report)",
+        "url": "https://maps.co.monterey.ca.us/server/rest/services/Parcel_Report/Parcel_Report/MapServer/21",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN_FORMAT",
+          "id": "OBJECTID",
+          "address": [],
+          "use": "Land_Use"
+        },
+        "notes": [
+          "The county's parcel layer has no situs address; the report shows the geocoded address."
+        ]
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "marin",
+      "name": "Marin County",
+      "match": [
+        "Marin County",
+        "Marin"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Marin County GIS (MarinMap) — Parcels",
+        "url": "https://gis.marinpublic.com/arcgis/rest/services/BaseMap/Basemap/MapServer/13",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "Prop_ID",
+          "id": "OBJECTID",
+          "address": [
+            "SitusFormattedCity"
+          ],
+          "use": "UseDescription"
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "napa",
+      "name": "Napa County",
+      "match": [
+        "Napa County",
+        "Napa"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of Napa — Parcels",
+        "url": "https://gis.napa.ca.gov/arcgis/rest/services/External/AccelaBasemap/MapServer/1",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "ASMT",
+          "id": "objectid",
+          "address": []
+        },
+        "notes": [
+          "The county's public parcel layer has no situs address; the report shows the geocoded address."
+        ]
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "yolo",
+      "name": "Yolo County",
+      "match": [
+        "Yolo County",
+        "Yolo"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Yolo County — Parcels",
+        "url": "https://gis.yolocounty.gov/ext/rest/services/Public/Parcels_Public/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "Name",
+          "id": "OBJECTID",
+          "address": [
+            "Situs_Address",
+            "CITY"
+          ],
+          "use": "LU_Descr"
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "humboldt",
+      "name": "Humboldt County",
+      "match": [
+        "Humboldt County",
+        "Humboldt"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of Humboldt — Parcels",
+        "url": "https://webgis.co.humboldt.ca.us/arcgis/rest/services/Parcels_no_APN_labels/MapServer/0",
+        "maxRecordCount": 1000,
+        "fields": {
+          "apn": "APN_12",
+          "id": "OBJECTID",
+          "address": [
+            "FULLADDR",
+            "SITCITY"
+          ]
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "madera",
+      "name": "Madera County",
+      "match": [
+        "Madera County",
+        "Madera"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "County of Madera Assessor — Parcels",
+        "url": "https://gis.maderacounty.com/server/rest/services/ParcelsNoOwner/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "Parcel",
+          "id": "OBJECTID",
+          "address": [
+            "Situs",
+            "SitusCity"
+          ],
+          "use": "UseCode"
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "yuba",
+      "name": "Yuba County",
+      "match": [
+        "Yuba County",
+        "Yuba"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Yuba County — Parcels Public",
+        "url": "https://gis.yuba.org/arcgis/rest/services/Public/Parcels_Public/MapServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": [
+            "Situs1",
+            "Situs2"
+          ],
+          "use": "LandUse1"
+        }
+      },
+      "sb79Status": "not-applicable"
+    },
+    {
+      "id": "mono",
+      "name": "Mono County",
+      "match": [
+        "Mono County",
+        "Mono"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "Mono County — Tax Parcels",
+        "url": "https://gis.mono.ca.gov/webgis/rest/services/OpenData/Cadastral/MapServer/1",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "AsmtNum",
+          "id": "OBJECTID",
+          "address": [
+            "FullAddress",
+            "Community"
+          ]
+        }
+      },
+      "sb79Status": "not-applicable"
     }
   ]
 }
