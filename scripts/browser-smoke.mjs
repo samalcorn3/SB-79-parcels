@@ -126,6 +126,16 @@ results.push({ name: 'Site exclusions: every source answered', ok: exEval.length
 results.push({ name: 'Site exclusions card: all 11 checks (A)–(K) rendered', ok: exText.length === 1 && ['(A)', '(B)', '(C)', '(D)', '(E)', '(F)', '(G)', '(H)', '(I)', '(J)', '(K)'].every((x) => exText[0].includes(`65913.4(a)(6)${x}`)) });
 const abCites = await page.$$eval('.ab-a6 .cite', (els) => els.map((e) => e.textContent)).catch(() => []);
 results.push({ name: 'AB 2011 lists each § 65913.4(a)(6) exclusion on both paths', ok: abCites.filter((c) => /65913\.4\(a\)\(6\)\([A-K]\)/.test(c)).length >= 22 });
+// A county with no SB 79 map (Sonoma): the SB 79 tab says it does not apply, and AB 2011 opens instead.
+await page.evaluate(() => { try { localStorage.setItem('lawTab', 'sb79'); } catch { /* */ } });
+await check('lookup outside SB 79 (Santa Rosa, Sonoma County)', '?q=100%20Santa%20Rosa%20Ave%2C%20Santa%20Rosa%2C%20CA', () => document.querySelector('.verdict.not-applicable') && document.querySelector('.ab-path summary'), 'lookup-santa-rosa.png');
+const outside = await page.evaluate(() => ({
+  verdict: document.querySelector('.verdict h3')?.textContent,
+  tabs: [...document.querySelectorAll('section.law')].map((s) => `${s.dataset.law}:${s.hidden ? 'hidden' : 'shown'}`).join(' '),
+  saved: (() => { try { return localStorage.getItem('lawTab'); } catch { return null; } })(),
+  todCard: [...document.querySelectorAll('.card h2')].some((h) => h.textContent === 'TOD zone'),
+}));
+results.push({ name: 'outside SB 79: verdict, AB 2011 tab open, saved tab kept', ok: /does not apply/.test(outside.verdict || '') && outside.tabs === 'sb79:hidden ab2011:shown' && outside.saved === 'sb79' && !outside.todCard, ...outside });
 await page.setViewportSize({ width: 1400, height: 900 });
 await check('parcel layer (downtown LA, z17)', '#17/34.04870/-118.25860', () => /(in a TOD zone|Parcels:|parcels: )/.test(document.getElementById('map-status')?.textContent || ''), 'parcels-la.png');
 const parcelStatus = await page.textContent('#map-status').catch(() => null);

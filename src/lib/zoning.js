@@ -170,7 +170,7 @@ export async function zoningForParcel(data, { countyId, cityName, parcel }) {
   const zoning = data.zoning;
   if (!zoning) return { status: 'not-evaluated', reason: 'Zoning rules not loaded.' };
   const entry = pickZoningSource(zoning, { countyId, cityName });
-  if (!entry) return { status: 'not-evaluated', reason: `${cityName || 'This county'} does not publish a zoning layer this site can read (see docs/HANDOFF.md), so this test is not evaluated. Regional compilations are not used: they lag the city’s current zoning.` };
+  if (!entry) return { status: 'not-evaluated', reason: `No zoning layer from ${cityName || 'the county'} has been added to this site, so this test is not evaluated. Either the jurisdiction publishes none the site can read, or it has not been reviewed yet (docs/ZONING-COVERAGE.md lists what has been checked). Regional and statewide compilations are not used: they lag the city’s current zoning.` };
   const source = await loadZoningSource(zoning, entry.id);
 
   let raw;

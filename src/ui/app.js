@@ -251,7 +251,8 @@ async function run(promise, label) {
     reportEl.innerHTML = renderReport(r, { standardsDoc: data.standards });
     showParcel(r.parcel.geometry);
     lastFrontages = [];
-    selectLaw(savedLaw());
+    // Where SB 79 does not apply, open AB 2011 without changing the visitor's saved tab.
+    selectLaw(r.sb79Applies === false ? 'ab2011' : savedLaw(), { remember: r.sb79Applies !== false });
     // Site exclusions and AB 2011 query more servers; fill them in when ready.
     const token = ++lookupToken;
     const ex = exclusionsForReport(data, r);
@@ -267,7 +268,7 @@ async function run(promise, label) {
       const badge = document.getElementById('ab2011-tabbadge');
       if (badge) badge.innerHTML = ab2011TabBadge(ab);
       lastFrontages = ab?.frontages || [];
-      selectLaw(currentLaw);
+      selectLaw(currentLaw, { remember: false });
     });
   } catch (e) {
     reportEl.innerHTML = renderError(`A live source did not respond: ${e.message}${e.url ? ` (${new URL(e.url).host})` : ''}. Try again in a moment.`);
@@ -288,11 +289,13 @@ function savedLaw() {
   }
 }
 /** Show one law's panel; AB 2011's measured street frontages are drawn only on its tab. */
-function selectLaw(law) {
+function selectLaw(law, { remember = true } = {}) {
   currentLaw = law;
-  try {
-    localStorage.setItem('lawTab', law);
-  } catch { /* storage unavailable */ }
+  if (remember) {
+    try {
+      localStorage.setItem('lawTab', law);
+    } catch { /* storage unavailable */ }
+  }
   reportEl.querySelectorAll('.lawtabs [data-law]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.law === law)));
   reportEl.querySelectorAll('section.law').forEach((s) => { s.hidden = s.dataset.law !== law; });
   showFrontages(law === 'ab2011' ? lastFrontages : []);

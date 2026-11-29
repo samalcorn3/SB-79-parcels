@@ -228,46 +228,9 @@ export function ab2011Card(r) {
   </div>`;
 }
 
-export function renderReport(r, { standardsDoc } = {}) {
-  const p = r.parcel;
-  const regime = r.regime;
-  const zoning = r.zoning?.code ? `<dt>Zoning</dt><dd>${esc(r.zoning.code)} <span class="fine">(details below)</span></dd>` : '';
-  const warnings = [
-    ...(p.stale ? p.sourceNotes : []),
-    ...(r.mpo.draft ? [`${r.mpo.name} labels its SB 79 map as DRAFT.`] : []),
-    ...(regime.notes || []),
-    ...(r.zonesRemovedByPopulation?.length ? ['The ½-mile band was removed because the city has fewer than 35,000 residents.'] : []),
-    ...(r.zones.some((z) => z.flags?.includes('commuter-rail-hcd-method')) ? ['CR* = commuter-rail zone qualifying under HCD’s advisory method (all services at a station counted together). The statute’s per-service reading may differ.'] : []),
-    ...(r.zones.some((z) => z.flags?.includes('computed-adjacency')) ? ['200-ft adjacency computed from the MPO’s stop points, because this MPO does not publish a 200-ft layer.'] : []),
-  ];
-  const otherRules = r.provisions
-    .filter((pv) => pv.id !== 'unincorporated' || !r.jurisdiction.incorporated)
-    .map((pv) => `<li>${esc(pv.text)} <span class="cite">${esc(pv.cite)}</span></li>`)
-    .join('');
-
+/** The SB 79 tab for a county with an MPO SB 79 map. */
+function sb79Body(r, { regime, warnings, otherRules, standardsDoc }) {
   return `
-  <div class="card">
-    <p class="addr">${esc(p.address || r.input.geocoded?.label || 'Parcel')}</p>
-    ${r.input.geocoded ? `<p class="matched">Your search “${esc(r.input.geocoded.query || '')}” matched <b>${esc(r.input.geocoded.label)}</b> (${esc(r.input.geocoded.type || 'match')}, score ${Math.round(r.input.geocoded.score)}).</p>` : ''}
-    <dl class="kv">
-      <dt>APN</dt><dd>${esc(p.apn || p.id || '—')}</dd>
-      <dt>Jurisdiction</dt><dd>${esc(r.jurisdiction.name)}</dd>
-      <dt>County</dt><dd>${esc(r.county.name)}</dd>
-      <dt>Lot area</dt><dd>${fmt(p.lotSqFt)} sq ft</dd>
-      ${p.use ? `<dt>Assessor use</dt><dd>${esc(p.use)}</dd>` : ''}
-      ${zoning}
-    </dl>
-  </div>
-
-  ${zoningCard(r.zoning)}
-
-  <div class="lawtabs" role="tablist">
-    <button role="tab" data-law="sb79" aria-selected="true">SB 79<span class="sub">Transit-oriented development</span></button>
-    <button role="tab" data-law="ab2011" aria-selected="false">AB 2011<span class="sub">Housing on commercial corridors</span><span class="tabbadge" id="ab2011-tabbadge"></span></button>
-  </div>
-
-  <section class="law" data-law="sb79" role="tabpanel">
-  <p class="lawhead">SB 79 (Gov. Code §§ 65912.155–65912.162) — what SB 79 allows on this parcel</p>
   <div class="card verdict ${esc(regime.regime)}">
     <h3>${esc(regime.headline)}</h3>
     <p class="muted">${esc(regime.detail)}</p>
@@ -300,6 +263,62 @@ export function renderReport(r, { standardsDoc } = {}) {
   ${fireCard(r)}
 
   ${exclusionsCard(r)}
+`;
+}
+
+/** The SB 79 tab where SB 79 does not apply (not an urban transit county, § 65912.156(q)). */
+function sb79NotApplicableCard(r, warnings) {
+  const g = r.regime;
+  return `<div class="card verdict not-applicable">
+    <h3>${esc(g.headline)}</h3>
+    <p class="muted">${esc(g.detail)}</p>
+    ${g.source ? `<p class="fine">Source: ${link(g.source.url, g.source.title)}; ${link('https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65912.156', 'Gov. Code § 65912.156(q)')}.</p>` : ''}
+    ${warnings.map((w) => `<p class="warn">${esc(w)}</p>`).join('')}
+    <p>AB 2011, the site exclusions it applies (including fire hazard zones), and local zoning still apply here: see the <b>AB 2011</b> tab and the zoning card above.</p>
+  </div>`;
+}
+
+export function renderReport(r, { standardsDoc } = {}) {
+  const p = r.parcel;
+  const regime = r.regime;
+  const zoning = r.zoning?.code ? `<dt>Zoning</dt><dd>${esc(r.zoning.code)} <span class="fine">(details below)</span></dd>` : '';
+  const warnings = [
+    ...(p.stale ? p.sourceNotes : []),
+    ...(r.mpo?.draft ? [`${r.mpo.name} labels its SB 79 map as DRAFT.`] : []),
+    ...(regime.notes || []),
+    ...(r.zonesRemovedByPopulation?.length ? ['The ½-mile band was removed because the city has fewer than 35,000 residents.'] : []),
+    ...(r.zones.some((z) => z.flags?.includes('commuter-rail-hcd-method')) ? ['CR* = commuter-rail zone qualifying under HCD’s advisory method (all services at a station counted together). The statute’s per-service reading may differ.'] : []),
+    ...(r.zones.some((z) => z.flags?.includes('computed-adjacency')) ? ['200-ft adjacency computed from the MPO’s stop points, because this MPO does not publish a 200-ft layer.'] : []),
+  ];
+  const otherRules = r.provisions
+    .filter((pv) => pv.id !== 'unincorporated' || !r.jurisdiction.incorporated)
+    .map((pv) => `<li>${esc(pv.text)} <span class="cite">${esc(pv.cite)}</span></li>`)
+    .join('');
+
+  return `
+  <div class="card">
+    <p class="addr">${esc(p.address || r.input.geocoded?.label || 'Parcel')}</p>
+    ${r.input.geocoded ? `<p class="matched">Your search “${esc(r.input.geocoded.query || '')}” matched <b>${esc(r.input.geocoded.label)}</b> (${esc(r.input.geocoded.type || 'match')}, score ${Math.round(r.input.geocoded.score)}).</p>` : ''}
+    <dl class="kv">
+      <dt>APN</dt><dd>${esc(p.apn || p.id || '—')}</dd>
+      <dt>Jurisdiction</dt><dd>${esc(r.jurisdiction.name)}</dd>
+      <dt>County</dt><dd>${esc(r.county.name)}</dd>
+      <dt>Lot area</dt><dd>${fmt(p.lotSqFt)} sq ft</dd>
+      ${p.use ? `<dt>Assessor use</dt><dd>${esc(p.use)}</dd>` : ''}
+      ${zoning}
+    </dl>
+  </div>
+
+  ${zoningCard(r.zoning)}
+
+  <div class="lawtabs" role="tablist">
+    <button role="tab" data-law="sb79" aria-selected="true">SB 79<span class="sub">${r.mpo ? 'Transit-oriented development' : 'Does not apply in this county'}</span></button>
+    <button role="tab" data-law="ab2011" aria-selected="false">AB 2011<span class="sub">Housing on commercial corridors</span><span class="tabbadge" id="ab2011-tabbadge"></span></button>
+  </div>
+
+  <section class="law" data-law="sb79" role="tabpanel">
+  <p class="lawhead">SB 79 (Gov. Code §§ 65912.155–65912.162) — what SB 79 allows on this parcel</p>
+  ${r.mpo ? sb79Body(r, { regime, warnings, otherRules, standardsDoc }) : sb79NotApplicableCard(r, warnings)}
   </section>
 
   <section class="law" data-law="ab2011" role="tabpanel" hidden>
@@ -310,7 +329,7 @@ export function renderReport(r, { standardsDoc } = {}) {
   <div class="card"><h2>Sources queried</h2>
     <ul class="plain fine">
       <li>Parcel: ${link(p.sourceUrl, p.publisher)}</li>
-      <li>TOD zones &amp; stops: ${link(r.mpo.mapPage, r.mpo.name)}</li>
+      ${r.mpo ? `<li>TOD zones &amp; stops: ${link(r.mpo.mapPage, r.mpo.name)}</li>` : '<li>TOD zones: none (SB 79 does not apply in this county)</li>'}
       <li>City/county limits: California Department of Technology</li>
       <li>Fire hazard zones: CAL FIRE — Office of the State Fire Marshal</li>
       <li>Site exclusions: Coastal Commission, Department of Conservation (FMMP, California Geological Survey), USFWS, DTSC, FEMA, CDFW — linked from each result</li>

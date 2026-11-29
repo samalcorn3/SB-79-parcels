@@ -70,7 +70,7 @@ a { color: var(--accent); }
 .verdict { border-left: 4px solid var(--accent); background: var(--info-bg); }
 .verdict.statute { border-color: var(--ok); background: var(--ok-bg); }
 .verdict.excluded, .verdict.not-yet-applicable { border-color: var(--warn); background: var(--warn-bg); }
-.verdict.not-in-zone { border-color: var(--ink-3); background: var(--bg); }
+.verdict.not-in-zone, .verdict.not-applicable { border-color: var(--ink-3); background: var(--bg); }
 .verdict.error { border-color: var(--bad); background: var(--bad-bg); }
 .verdict.statute-unless-excluded { border-color: var(--warn); background: var(--warn-bg); }
 

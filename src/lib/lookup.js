@@ -209,6 +209,31 @@ async function localZoning(data, countyId, parcel, cityName) {
   }
 }
 
+/** Does SB 79 apply in this county? Only urban transit counties have an MPO SB 79 map (§ 65912.156(q)). */
+export function sb79Applies(countyConfig) {
+  return !!countyConfig?.mpo && countyConfig.sb79Status !== 'not-applicable';
+}
+
+/** SB 79 verdict for a county that is not an urban transit county. */
+export function sb79NotApplicable(sources, countyConfig) {
+  const a = sources.sb79Applicability || {};
+  return {
+    regime: 'not-applicable',
+    headline: 'SB 79 does not apply in this county',
+    detail: countyConfig.statusNote || a.note || 'This county is not an urban transit county (§ 65912.156(q)).',
+    source: a.source,
+    instruments: [],
+    notes: [],
+  };
+}
+
+/** Message for a county the site has no parcel source for. */
+export function outOfCoverageMessage(sources, countyName) {
+  const covered = sources.counties.map((c) => c.name.replace(/ County$/, '')).sort();
+  const list = covered.length > 2 ? `${covered.slice(0, -1).join(', ')} and ${covered.at(-1)}` : covered.join(' and ');
+  return `${countyName ? `${countyName}${/county$/i.test(countyName) ? '' : ' County'}` : 'This location'} is not covered yet: the site has no live parcel layer from that county. Counties covered: ${list}.`;
+}
+
 /**
  * Build the full report for a WGS84 point.
  * @param {{sources, standards, registry}} data  the three data/*.json documents
@@ -219,9 +244,11 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
 
   const county = await countyAtPoint(sources, [lon, lat]);
   if (!county.config) {
-    return { ok: false, reason: 'out-of-coverage', message: `${county.name || 'This location'} is not one of the counties this tool covers (${sources.counties.map((c) => c.name).join(', ')}).`, county: county.name };
+    return { ok: false, reason: 'out-of-coverage', message: outOfCoverageMessage(sources, county.name), county: county.name };
   }
-  const mpo = sources.mpos.find((m) => m.id === county.config.mpo);
+  // Counties outside SB 79 (not urban transit counties) have no MPO map: AB 2011, site
+  // exclusions and local zoning still run; the SB 79 zone and standards queries are skipped.
+  const mpo = sb79Applies(county.config) ? sources.mpos.find((m) => m.id === county.config.mpo) : null;
 
   const parcel = pickParcel(await parcelsAtPoint(county.config, [lon, lat]));
   if (!parcel) {
@@ -231,11 +258,11 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
   const interior = turf.pointOnFeature(parcel).geometry;
   const [city, zonesRaw, stops, fire] = await Promise.all([
     cityAtPoint(sources, interior.coordinates),
-    zonesForParcel(mpo, parcel.geometry).catch((e) => {
+    !mpo ? [] : zonesForParcel(mpo, parcel.geometry).catch((e) => {
       errors.push(`TOD zones (${mpo.name}): ${e.message}`);
       return null;
     }),
-    nearbyStops(mpo, parcel.geometry).catch((e) => {
+    !mpo ? [] : nearbyStops(mpo, parcel.geometry).catch((e) => {
       errors.push(`Nearby stops: ${e.message}`);
       return [];
     }),
@@ -248,7 +275,9 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
   const { zones, removed } = applyPopulationRule(zonesRaw || [], city?.population, standards.halfMileMinPopulation);
   const jurisdiction = city ? findJurisdiction(registry, city.name) : null;
   const coverage = await coverageFor(jurisdiction, interior, fire);
-  const regime = zonesRaw == null
+  const regime = !mpo
+    ? sb79NotApplicable(sources, county.config)
+    : zonesRaw == null
     ? { regime: 'error', headline: 'Could not reach the MPO’s TOD-zone service', detail: errors.join(' '), instruments: [], notes: [] }
     : determineRegime({ zones, county: county.config, jurisdiction, cityName: city?.name || null, coverage });
   const std = computeStandards(standards, zones);
@@ -260,7 +289,8 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
     generatedAt: new Date().toISOString(),
     input: { lon, lat, geocoded },
     county: { id: county.config.id, name: county.config.name, sb79Status: county.config.sb79Status, statusNote: county.config.statusNote },
-    mpo: { id: mpo.id, name: mpo.name, mapPage: mpo.mapPage, draft: !!mpo.draft, notes: mpo.notes || [] },
+    sb79Applies: !!mpo,
+    mpo: mpo ? { id: mpo.id, name: mpo.name, mapPage: mpo.mapPage, draft: !!mpo.draft, notes: mpo.notes || [] } : null,
     parcel: {
       ...parcel.properties,
       raw: undefined,
@@ -280,7 +310,7 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
     instrumentSummary: summarizeInstruments(regime),
     standards: std && { ...std, lot: projectRequirements(standards, std, lotSqFt) },
     zoning,
-    ab2011Context: { parcel, countyId: county.config.id, city, fire, zones, zoning, lotSqFt },
+    ab2011Context: { parcel, countyId: county.config.id, city, fire, zones, sb79Map: !!mpo, zoning, lotSqFt },
     provisions: standards.provisions,
     registryReviewed: registry.lastReviewed,
     errors,
