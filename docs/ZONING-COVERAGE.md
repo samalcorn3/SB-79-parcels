@@ -5,12 +5,12 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | County | Cities covered | Unincorporated area |
 |---|---|---|
 | Alameda County | 11 of 14 | no |
-| Los Angeles County | 50 of 88 | yes |
+| Los Angeles County | 51 of 88 | yes |
 | Orange County | 24 of 34 | yes |
 | Sacramento County | 5 of 7 | yes |
 | San Diego County | 18 of 18 | yes |
 | San Francisco | 1 of 1 | n/a |
-| San Mateo County | 14 of 20 | yes |
+| San Mateo County | 15 of 20 | yes |
 | Santa Clara County | 12 of 15 | yes |
 
 | County | City or area | Layer last updated | Notes |
@@ -86,7 +86,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Los Angeles County | Monrovia | 2018-11-14 | older layer, 2018 |
 | Los Angeles County | Montebello | — | **not covered** |
 | Los Angeles County | Monterey Park | 2025-10-08 | current, city-published |
-| Los Angeles County | Norwalk | — | **not covered** |
+| Los Angeles County | Norwalk | 2026-03-12 | third-party host |
 | Los Angeles County | Palmdale | 2018-07-02 | older layer, 2018 |
 | Los Angeles County | Palos Verdes Estates | — | **not covered** |
 | Los Angeles County | Paramount | — | **not covered** |
@@ -191,7 +191,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | San Mateo County | East Palo Alto | 2025-01-30 | current, city-published |
 | San Mateo County | Foster City | — | no update date |
 | San Mateo County | Half Moon Bay | 2026-06-02 | third-party host |
-| San Mateo County | Hillsborough | — | **not covered** |
+| San Mateo County | Hillsborough | 2022-11-14 | third-party host; older layer, 2022 |
 | San Mateo County | Menlo Park | 2018-11-15 | older layer, 2018 |
 | San Mateo County | Millbrae | — | **not covered** |
 | San Mateo County | Pacifica | — | **not covered** |
