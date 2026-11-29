@@ -1,0 +1,37 @@
+{
+  "id": "oxnard",
+  "name": "City of Oxnard",
+  "jurisdictions": [
+    "Oxnard"
+  ],
+  "publisher": "City of Oxnard GIS — Planning Layers: Zoning",
+  "url": "https://maps.oxnard.org/arcgis/rest/services/PlanningLayers/MapServer/5",
+  "fields": {
+    "code": "Zone2030",
+    "description": "ZoneDescription2030"
+  },
+  "codeName": "Oxnard City Code, Chapter 16 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(CNTY|CR|HCI|CVC|EC)$",
+      "class": "unknown",
+      "why": "County land, community reserve, harbor, coastal visitor-serving or energy facility zone: check Chapter 16."
+    },
+    {
+      "match": "^(R\\d|RB)",
+      "class": "residential",
+      "cite": "Oxnard City Code ch. 16 (residential zones)"
+    },
+    {
+      "match": "^DT-E$",
+      "class": "mixed-residential",
+      "cite": "Oxnard Downtown Code (DT-E downtown edge)"
+    },
+    {
+      "match": "^ESM-RW$",
+      "class": "transportation",
+      "cite": "Oxnard City Code ch. 16 (easement/right-of-way)"
+    }
+  ]
+}

@@ -232,6 +232,13 @@
       ]
     },
     {
+      "id": "bakersfield",
+      "name": "City of Bakersfield",
+      "jurisdictions": [
+        "Bakersfield"
+      ]
+    },
+    {
       "id": "bell",
       "name": "City of Bell",
       "jurisdictions": [
@@ -873,6 +880,13 @@
       ]
     },
     {
+      "id": "oxnard",
+      "name": "City of Oxnard",
+      "jurisdictions": [
+        "Oxnard"
+      ]
+    },
+    {
       "id": "palmdale",
       "name": "City of Palmdale",
       "jurisdictions": [
@@ -995,6 +1009,11 @@
       "id": "sacramento-county",
       "name": "Unincorporated Sacramento County",
       "unincorporatedOf": "sacramento"
+    },
+    {
+      "id": "san-bernardino-county",
+      "name": "Unincorporated San Bernardino County",
+      "unincorporatedOf": "san-bernardino"
     },
     {
       "id": "san-bruno",
@@ -1196,10 +1215,24 @@
       ]
     },
     {
+      "id": "thousand-oaks",
+      "name": "City of Thousand Oaks",
+      "jurisdictions": [
+        "Thousand Oaks"
+      ]
+    },
+    {
       "id": "torrance",
       "name": "City of Torrance",
       "jurisdictions": [
         "Torrance"
+      ]
+    },
+    {
+      "id": "tulare-city",
+      "name": "City of Tulare",
+      "jurisdictions": [
+        "Tulare"
       ]
     },
     {

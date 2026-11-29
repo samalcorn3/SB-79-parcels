@@ -1,0 +1,48 @@
+{
+  "id": "tulare-city",
+  "name": "City of Tulare",
+  "jurisdictions": [
+    "Tulare"
+  ],
+  "publisher": "City of Tulare — Zoning (by parcel)",
+  "url": "https://maps.tulare.ca.gov/server/rest/services/Planning/Zoning/MapServer/0",
+  "fields": {
+    "code": "ZONING",
+    "link": "MuniCode"
+  },
+  "updatedField": "last_edited_date",
+  "codeName": "Tulare Municipal Code, Title 10 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C-1|C-2|C-3|C-4|C-5)$",
+      "class": "commercial",
+      "cite": "Tulare Municipal Code Title 10 (C-1 through C-5 commercial zones)"
+    },
+    {
+      "match": "^(M-1|M-2)$",
+      "class": "industrial",
+      "cite": "Tulare Municipal Code Title 10 (M-1, M-2 industrial zones)"
+    },
+    {
+      "match": "^(R-1|RA|RM)",
+      "class": "residential",
+      "cite": "Tulare Municipal Code Title 10 (residential zones)"
+    },
+    {
+      "match": "^A$",
+      "class": "agriculture",
+      "cite": "Tulare Municipal Code Title 10 (A agriculture)"
+    },
+    {
+      "match": "^PL$",
+      "class": "public",
+      "cite": "Tulare Municipal Code Title 10 (PL public lands)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "Urban reserve, trail, county or unclassified parcel: check Title 10."
+    }
+  ]
+}

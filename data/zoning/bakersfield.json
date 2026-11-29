@@ -1,0 +1,52 @@
+{
+  "id": "bakersfield",
+  "name": "City of Bakersfield",
+  "jurisdictions": [
+    "Bakersfield"
+  ],
+  "publisher": "City of Bakersfield — Zoning (Land Use service)",
+  "url": "https://gis.bakersfieldcity.us/webmaps/rest/services/General/LandUse/FeatureServer/7",
+  "fields": {
+    "code": "ZONE",
+    "description": "DESCRIPTION"
+  },
+  "codeName": "Bakersfield Municipal Code, Title 17 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(R-\\d|E\\b|E-|E \\d|MH\\b)",
+      "class": "residential",
+      "cite": "Bakersfield Municipal Code Title 17 (residential and estate zones; a parking overlay does not change the base use)"
+    },
+    {
+      "match": "P\\.C\\.D\\.",
+      "class": "planned",
+      "cite": "Bakersfield Municipal Code Title 17 (P.C.D. planned commercial development combining zone: development plan approval required)"
+    },
+    {
+      "match": "^(C-1|C-2|C-B|C-C)\\b",
+      "class": "commercial",
+      "cite": "Bakersfield Municipal Code Title 17 (C-1 neighborhood, C-2 regional, C-B central business, C-C commercial center zones)"
+    },
+    {
+      "match": "^C-O\\b",
+      "class": "office",
+      "cite": "Bakersfield Municipal Code Title 17 (C-O commercial and professional office)"
+    },
+    {
+      "match": "^MX-",
+      "class": "mixed-residential",
+      "cite": "Bakersfield Municipal Code Title 17 (MX-1 mixed-use neighborhood, MX-2 mixed-use transit)"
+    },
+    {
+      "match": "^M-\\d",
+      "class": "industrial",
+      "cite": "Bakersfield Municipal Code Title 17 (M-1, M-2, M-3 manufacturing zones)"
+    },
+    {
+      "match": "^(DI|HOSP|FP-)",
+      "class": "unknown",
+      "why": "Drill island, hospital or flood plain zone: check Title 17."
+    }
+  ]
+}

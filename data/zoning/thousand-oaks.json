@@ -1,0 +1,61 @@
+{
+  "id": "thousand-oaks",
+  "name": "City of Thousand Oaks",
+  "jurisdictions": [
+    "Thousand Oaks"
+  ],
+  "publisher": "City of Thousand Oaks Community Development — Zoning",
+  "url": "https://gis.toaks.gov/server/rest/services/CDD/Zoning/MapServer/9",
+  "fields": {
+    "code": "PRIMARY_ZO"
+  },
+  "codeName": "Thousand Oaks Municipal Code, Title 9 (Planning and Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C-1|C-2|C-3|C-4)$",
+      "class": "commercial",
+      "cite": "Thousand Oaks Municipal Code Title 9, ch. 4 (C-1 through C-4 commercial zones)"
+    },
+    {
+      "match": "^C-O",
+      "class": "office",
+      "cite": "Thousand Oaks Municipal Code Title 9 (C-O commercial office)"
+    },
+    {
+      "match": "^(MU|Mixed-Use)",
+      "class": "mixed-residential",
+      "cite": "Thousand Oaks Municipal Code Title 9 (mixed-use zones)"
+    },
+    {
+      "match": "^(M-1|M-2)$",
+      "class": "industrial",
+      "cite": "Thousand Oaks Municipal Code Title 9 (M-1, M-2 industrial)"
+    },
+    {
+      "match": "^(R-1|R-2|R-3|R-A|R-E|RPD|HPD)$",
+      "class": "residential",
+      "cite": "Thousand Oaks Municipal Code Title 9 (residential and residential/hillside planned development zones)"
+    },
+    {
+      "match": "^R-O$",
+      "class": "mixed-residential",
+      "cite": "Thousand Oaks Municipal Code Title 9 (R-O residential-office)"
+    },
+    {
+      "match": "^(CPD|TPD|SP|SP-\\d+)$",
+      "class": "planned",
+      "cite": "Thousand Oaks Municipal Code Title 9 (commercial and TO Blvd planned development; specific plans)"
+    },
+    {
+      "match": "^O-S$",
+      "class": "open-space",
+      "cite": "Thousand Oaks Municipal Code Title 9 (O-S open space)"
+    },
+    {
+      "match": "^P-L$",
+      "class": "public",
+      "cite": "Thousand Oaks Municipal Code Title 9 (P-L public lands)"
+    }
+  ]
+}

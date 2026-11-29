@@ -1,0 +1,66 @@
+{
+  "id": "san-bernardino-county",
+  "name": "Unincorporated San Bernardino County",
+  "unincorporatedOf": "san-bernardino",
+  "publisher": "County of San Bernardino — zoning on the county parcel layer (Land Use Services)",
+  "url": "https://services.arcgis.com/aA3snZwJfFkVyDuP/ArcGIS/rest/services/Parcels_for_San_Bernardino_County/FeatureServer/0",
+  "fields": {
+    "code": "Zoning",
+    "description": "ZoningDescription"
+  },
+  "codeName": "San Bernardino County Development Code",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^CITY OF",
+      "class": "unknown",
+      "why": "The county's parcel record names an incorporated city here, not a county zone."
+    },
+    {
+      "match": "/SP|SP-|/SD",
+      "class": "planned",
+      "cite": "San Bernardino County Development Code (specific plans and special development districts)"
+    },
+    {
+      "match": "(^|/)CO(\\b|-)",
+      "class": "office",
+      "cite": "San Bernardino County Development Code, ch. 82.05 (CO office commercial)"
+    },
+    {
+      "match": "(^|/)(CG|CN|CS|CR|CH)(\\b|-)",
+      "class": "commercial",
+      "cite": "San Bernardino County Development Code, ch. 82.05 (CG general, CN neighborhood, CS service, CR rural, CH highway commercial)"
+    },
+    {
+      "match": "(^|/)(IC|IR)(\\b|-)",
+      "class": "industrial",
+      "cite": "San Bernardino County Development Code, ch. 82.06 (IC community and IR regional industrial)"
+    },
+    {
+      "match": "(^|/)(RS|RL|RM)(\\b|-)",
+      "class": "residential",
+      "cite": "San Bernardino County Development Code, ch. 82.04 (RL rural living, RS single, RM multiple residential)"
+    },
+    {
+      "match": "(^|/)AG(\\b|-)",
+      "class": "agriculture",
+      "cite": "San Bernardino County Development Code, ch. 82.03 (AG agriculture)"
+    },
+    {
+      "match": "(^|/)(RC|OS)(\\b|-)",
+      "class": "open-space",
+      "cite": "San Bernardino County Development Code (RC resource conservation; open space)"
+    },
+    {
+      "match": "(^|/)IN(\\b|-)",
+      "class": "public",
+      "cite": "San Bernardino County Development Code (IN institutional)"
+    },
+    {
+      "match": "(^|/)FW(\\b|-)",
+      "class": "open-space",
+      "cite": "San Bernardino County Development Code (FW floodway)"
+    }
+  ],
+  "note": "The county publishes zoning as a field on its parcel layer; parcels in cities carry the city's name instead of a zone."
+}
