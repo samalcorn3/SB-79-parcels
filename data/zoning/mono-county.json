@@ -1,0 +1,54 @@
+{
+  "id": "mono-county",
+  "name": "Unincorporated Mono County",
+  "unincorporatedOf": "mono",
+  "publisher": "Mono County — land use designation on the county tax parcel layer",
+  "url": "https://gis.mono.ca.gov/webgis/rest/services/OpenData/Cadastral/MapServer/1",
+  "fields": {
+    "code": "Zoning"
+  },
+  "codeName": "Mono County General Plan Land Use Element (land use designations serve as zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C-1|C2)$",
+      "class": "commercial",
+      "cite": "Mono County General Plan Land Use Element (commercial designations)"
+    },
+    {
+      "match": "^I$",
+      "class": "industrial",
+      "cite": "Mono County General Plan (industrial)"
+    },
+    {
+      "match": "^(R|RM|RMF-?\\d|RR.*|RSF|MHP)$",
+      "class": "residential",
+      "cite": "Mono County General Plan (residential designations)"
+    },
+    {
+      "match": "^(A|AG 10)$",
+      "class": "agriculture",
+      "cite": "Mono County General Plan (agriculture)"
+    },
+    {
+      "match": "^(OS|OSSC)$",
+      "class": "open-space",
+      "cite": "Mono County General Plan (open space)"
+    },
+    {
+      "match": "^P-QP$",
+      "class": "public",
+      "cite": "Mono County General Plan (public and quasi-public)"
+    },
+    {
+      "match": "^(NVSP|SP)$",
+      "class": "planned",
+      "cite": "Mono County specific plans"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A designation the site has no rule for (e.g. mixed lodging/residential, resource management): check the Land Use Element."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "lake-county",
+  "name": "Unincorporated Lake County",
+  "unincorporatedOf": "lake",
+  "publisher": "County of Lake — base zone on the county parcel layer",
+  "url": "https://services.arcgis.com/W9F9wfM5YRkBzUKB/arcgis/rest/services/Parcels/FeatureServer/0",
+  "fields": {
+    "code": "BASE_ZONE"
+  },
+  "codeName": "Lake County Zoning Ordinance",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C1|C2|C3|CH)$",
+      "class": "commercial",
+      "cite": "Lake County Zoning Ordinance (C1 local, C2 community, C3 service and CH highway commercial)"
+    },
+    {
+      "match": "^(M1|M2)$",
+      "class": "industrial",
+      "cite": "Lake County Zoning Ordinance (M1, M2 industrial)"
+    },
+    {
+      "match": "^(R1|R2|R3|RR|SR)$",
+      "class": "residential",
+      "cite": "Lake County Zoning Ordinance (residential districts)"
+    },
+    {
+      "match": "^(A|APZ|RL)$",
+      "class": "agriculture",
+      "cite": "Lake County Zoning Ordinance (agriculture, agricultural preserve and rural lands)"
+    },
+    {
+      "match": "^(O|TPZ)$",
+      "class": "open-space",
+      "cite": "Lake County Zoning Ordinance (open space, timber preserve)"
+    },
+    {
+      "match": "^(PDC|PDR)$",
+      "class": "planned",
+      "cite": "Lake County Zoning Ordinance (planned development districts)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "Resort commercial, split-zoned or city parcel: check the county zoning map."
+    }
+  ]
+}

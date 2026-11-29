@@ -1,0 +1,55 @@
+{
+  "id": "humboldt-county",
+  "name": "Unincorporated Humboldt County",
+  "unincorporatedOf": "humboldt",
+  "publisher": "County of Humboldt — zoning on the county parcel layer",
+  "url": "https://webgis.co.humboldt.ca.us/arcgis/rest/services/Parcels_no_APN_labels/MapServer/0",
+  "fields": {
+    "code": "ZONING"
+  },
+  "split": ";",
+  "codeName": "Humboldt County Code, Title III, Division 1 (Zoning Regulations)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "(-Q\\b|/Q\\b)",
+      "class": "unknown",
+      "why": "Q (qualified) combining zone: the ordinance that applied it may limit the permitted uses; check it."
+    },
+    {
+      "match": "^(C-1|C-2|CN|CG)\\b",
+      "class": "commercial",
+      "cite": "Humboldt County Zoning Regulations (neighborhood and community commercial)"
+    },
+    {
+      "match": "^(MG|ML|MB|MC)\\b",
+      "class": "industrial",
+      "cite": "Humboldt County Zoning Regulations (industrial and business park zones)"
+    },
+    {
+      "match": "^(R-\\d|RA|RS|RM|RE)\\b",
+      "class": "residential",
+      "cite": "Humboldt County Zoning Regulations (residential zones)"
+    },
+    {
+      "match": "^(AE|AG|A-|AE-)",
+      "class": "agriculture",
+      "cite": "Humboldt County Zoning Regulations (agriculture exclusive and general)"
+    },
+    {
+      "match": "^(TPZ|TC|NR|FR)\\b",
+      "class": "open-space",
+      "cite": "Humboldt County Zoning Regulations (timber, natural resources and forestry zones)"
+    },
+    {
+      "match": "^PF",
+      "class": "public",
+      "cite": "Humboldt County Zoning Regulations (public facility)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for (e.g. C-3 industrial commercial, unclassified): check the Zoning Regulations."
+    }
+  ]
+}

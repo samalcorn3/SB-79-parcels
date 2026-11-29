@@ -25,7 +25,7 @@ for (const id of process.argv.slice(2)) {
   if (r.error) { console.log(`## ${id}: ${r.error}`); continue; }
   const by = {};
   const seen = new Set();
-  const feats = s.split ? r.features.flatMap((ft) => String(ft.attributes[f.code] ?? '').split(s.split).map((c) => ({ attributes: { ...ft.attributes, [f.code]: c.trim() } }))) : r.features;
+  const feats = s.split ? r.features.flatMap((ft) => String(ft.attributes[f.code] ?? '').split(s.split).map((c) => ({ attributes: { ...ft.attributes, [f.code]: c.trim(), ...(f.description && f.description === f.code ? {} : {}) } }))) : r.features;
   for (const ft of feats) {
     const z = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, ft.attributes[v]]));
     const key = JSON.stringify(z);

@@ -1,0 +1,65 @@
+{
+  "id": "calaveras-county",
+  "name": "Unincorporated Calaveras County",
+  "unincorporatedOf": "calaveras",
+  "publisher": "County of Calaveras — zoning on the county parcel layer",
+  "url": "https://gisportal.calaverascounty.gov/server/rest/services/PARCELS/MapServer/0",
+  "fields": {
+    "code": "ZONING"
+  },
+  "split": "/",
+  "codeName": "Calaveras County Code, Title 17 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "-PD\\b",
+      "class": "planned",
+      "cite": "Calaveras County Code Title 17 (PD planned development combining zone)"
+    },
+    {
+      "match": "^(C1|C2)\\b",
+      "class": "commercial",
+      "cite": "Calaveras County Code Title 17 (C1 local and C2 general commercial)"
+    },
+    {
+      "match": "^(M1|M2|M4)\\b",
+      "class": "industrial",
+      "cite": "Calaveras County Code Title 17 (industrial zones)"
+    },
+    {
+      "match": "^MU\\b",
+      "class": "mixed-residential",
+      "cite": "Calaveras County Code Title 17 (mixed use)"
+    },
+    {
+      "match": "^(R1|R2|R3|RA|RE|RR|RM)\\b",
+      "class": "residential",
+      "cite": "Calaveras County Code Title 17 (residential and rural residential zones)"
+    },
+    {
+      "match": "^(A1|AP|GF)\\b",
+      "class": "agriculture",
+      "cite": "Calaveras County Code Title 17 (agriculture, agricultural preserve and general forest)"
+    },
+    {
+      "match": "^RC\\b",
+      "class": "open-space",
+      "cite": "Calaveras County Code Title 17 (resource conservation)"
+    },
+    {
+      "match": "^PS\\b",
+      "class": "public",
+      "cite": "Calaveras County Code Title 17 (public service)"
+    },
+    {
+      "match": "^ROW$",
+      "class": "transportation",
+      "cite": "right of way"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for (e.g. professional commercial, recreation): check Title 17."
+    }
+  ]
+}

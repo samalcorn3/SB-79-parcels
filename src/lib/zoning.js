@@ -197,7 +197,7 @@ export async function zoningForParcel(data, { countyId, cityName, parcel }) {
   if (source.split) {
     raw = raw.flatMap((z) => {
       const parts = String(z.code ?? '').split(source.split).map((x) => x.trim()).filter(Boolean);
-      return parts.length > 1 ? parts.map((code) => ({ ...z, code, description: null })) : [z];
+      return parts.length > 1 ? parts.map((code) => ({ ...z, code, description: z.description === z.code ? code : null })) : [z];
     });
   }
   const seen = new Set();

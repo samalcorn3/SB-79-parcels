@@ -1,0 +1,50 @@
+{
+  "id": "sutter-county",
+  "name": "Unincorporated Sutter County",
+  "unincorporatedOf": "sutter",
+  "publisher": "Sutter County — zoning on the county tax parcel layer",
+  "url": "https://services6.arcgis.com/rHMUPKWdiOvdGXkw/arcgis/rest/services/Tax_Parcels_DS/FeatureServer/0",
+  "fields": {
+    "code": "ZONING"
+  },
+  "split": "/",
+  "codeName": "Sutter County Zoning Code",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(GC|NC)\\b",
+      "class": "commercial",
+      "cite": "Sutter County Zoning Code (GC general and NC neighborhood commercial)"
+    },
+    {
+      "match": "-PD$",
+      "class": "planned",
+      "cite": "Sutter County Zoning Code (planned development combining district)"
+    },
+    {
+      "match": "^(M-1|M-2|CM)\\b",
+      "class": "industrial",
+      "cite": "Sutter County Zoning Code (industrial and commercial-manufacturing districts)"
+    },
+    {
+      "match": "^(R-|E1|E2|ER|HDR|MDR|LDR)",
+      "class": "residential",
+      "cite": "Sutter County Zoning Code (residential and estate districts)"
+    },
+    {
+      "match": "^AG\\b",
+      "class": "agriculture",
+      "cite": "Sutter County Zoning Code (AG general agriculture)"
+    },
+    {
+      "match": "^OS$",
+      "class": "open-space",
+      "cite": "Sutter County Zoning Code (open space)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A district the site has no rule for, or a city parcel: check the county zoning code."
+    }
+  ]
+}

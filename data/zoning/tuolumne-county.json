@@ -1,0 +1,60 @@
+{
+  "id": "tuolumne-county",
+  "name": "Unincorporated Tuolumne County",
+  "unincorporatedOf": "tuolumne",
+  "publisher": "Tuolumne County — zoning on the county parcel layer",
+  "url": "https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Parcels_WithSiteAddress_view/FeatureServer/2",
+  "fields": {
+    "code": "ZONING"
+  },
+  "split": "&",
+  "codeName": "Tuolumne County Ordinance Code, Title 17 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": ":PD",
+      "class": "planned",
+      "cite": "Tuolumne County Code Title 17 (PD planned development combining)"
+    },
+    {
+      "match": "^C-1\\b",
+      "class": "commercial",
+      "cite": "Tuolumne County Code Title 17 (C-1 general commercial)"
+    },
+    {
+      "match": "^(M-1|M-2|BP)\\b",
+      "class": "industrial",
+      "cite": "Tuolumne County Code Title 17 (industrial and business park)"
+    },
+    {
+      "match": "^MU\\b",
+      "class": "mixed-residential",
+      "cite": "Tuolumne County Code Title 17 (mixed use)"
+    },
+    {
+      "match": "^(R-|RE-)",
+      "class": "residential",
+      "cite": "Tuolumne County Code Title 17 (residential and residential estate)"
+    },
+    {
+      "match": "^(A-|AE-)",
+      "class": "agriculture",
+      "cite": "Tuolumne County Code Title 17 (agricultural and exclusive agricultural)"
+    },
+    {
+      "match": "^(O|O-1|TPZ)\\b",
+      "class": "open-space",
+      "cite": "Tuolumne County Code Title 17 (open space and timber production)"
+    },
+    {
+      "match": "^P\\b",
+      "class": "public",
+      "cite": "Tuolumne County Code Title 17 (public)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check Title 17."
+    }
+  ]
+}

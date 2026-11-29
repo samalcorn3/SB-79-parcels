@@ -302,6 +302,11 @@
       ]
     },
     {
+      "id": "calaveras-county",
+      "name": "Unincorporated Calaveras County",
+      "unincorporatedOf": "calaveras"
+    },
+    {
       "id": "campbell",
       "name": "City of Campbell",
       "jurisdictions": [
@@ -356,6 +361,11 @@
       "jurisdictions": [
         "Colma"
       ]
+    },
+    {
+      "id": "colusa-county",
+      "name": "Unincorporated Colusa County",
+      "unincorporatedOf": "colusa"
     },
     {
       "id": "coronado",
@@ -608,6 +618,11 @@
       ]
     },
     {
+      "id": "humboldt-county",
+      "name": "Unincorporated Humboldt County",
+      "unincorporatedOf": "humboldt"
+    },
+    {
       "id": "huntington-beach",
       "name": "City of Huntington Beach",
       "jurisdictions": [
@@ -716,6 +731,11 @@
       ]
     },
     {
+      "id": "lake-county",
+      "name": "Unincorporated Lake County",
+      "unincorporatedOf": "lake"
+    },
+    {
       "id": "lake-forest",
       "name": "City of Lake Forest",
       "jurisdictions": [
@@ -819,6 +839,11 @@
       "jurisdictions": [
         "Milpitas"
       ]
+    },
+    {
+      "id": "mono-county",
+      "name": "Unincorporated Mono County",
+      "unincorporatedOf": "mono"
     },
     {
       "id": "monrovia",
@@ -1067,6 +1092,11 @@
       "unincorporatedOf": "sacramento"
     },
     {
+      "id": "san-benito-county",
+      "name": "Unincorporated San Benito County",
+      "unincorporatedOf": "san-benito"
+    },
+    {
       "id": "san-bernardino-county",
       "name": "Unincorporated San Bernardino County",
       "unincorporatedOf": "san-bernardino"
@@ -1288,6 +1318,11 @@
       ]
     },
     {
+      "id": "sutter-county",
+      "name": "Unincorporated Sutter County",
+      "unincorporatedOf": "sutter"
+    },
+    {
       "id": "temple-city",
       "name": "City of Temple City",
       "jurisdictions": [
@@ -1319,6 +1354,11 @@
       "id": "tulare-county",
       "name": "Unincorporated Tulare County",
       "unincorporatedOf": "tulare"
+    },
+    {
+      "id": "tuolumne-county",
+      "name": "Unincorporated Tuolumne County",
+      "unincorporatedOf": "tuolumne"
     },
     {
       "id": "tustin",

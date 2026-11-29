@@ -1,0 +1,30 @@
+{
+  "id": "colusa-county",
+  "name": "Unincorporated Colusa County",
+  "unincorporatedOf": "colusa",
+  "publisher": "Colusa County Public Works — zoning on the county tax parcel layer",
+  "url": "https://services5.arcgis.com/RHVBVx0fVmUtvfJV/arcgis/rest/services/Colusa_County_Tax_Parcels/FeatureServer/0",
+  "fields": {
+    "code": "ZONING_COD",
+    "description": "ZONING_DES"
+  },
+  "codeName": "Colusa County Zoning Code",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(C-R|R-S|SFA|T-L|U-T|F-M)$",
+      "class": "unknown",
+      "why": "Resort commercial, rural services, agency, tribal, transition or flood management zone: check the county zoning code."
+    },
+    {
+      "match": "^R-4$",
+      "class": "mixed-residential",
+      "cite": "Colusa County Zoning Code (R-4 apartment–professional)"
+    },
+    {
+      "match": "^(G-R|FMR)$",
+      "class": "open-space",
+      "cite": "Colusa County Zoning Code (general recreation; forest management and recreation)"
+    }
+  ]
+}

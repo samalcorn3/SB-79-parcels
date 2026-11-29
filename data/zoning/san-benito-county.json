@@ -1,0 +1,37 @@
+{
+  "id": "san-benito-county",
+  "name": "Unincorporated San Benito County",
+  "unincorporatedOf": "san-benito",
+  "publisher": "San Benito County — county zone on the open-data parcel layer",
+  "url": "https://services2.arcgis.com/NjMFCzThTMQy3AJa/ArcGIS/rest/services/Open_Data_Parcels/FeatureServer/0",
+  "fields": {
+    "code": "CountyZone",
+    "description": "CountyZone"
+  },
+  "split": "/",
+  "codeName": "San Benito County Code, Title 25 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^City of",
+      "class": "unknown",
+      "why": "The county's parcel record names a city here."
+    },
+    {
+      "match": "Agricultural (Productive|Rangeland)",
+      "class": "agriculture",
+      "cite": "San Benito County Code Title 25 (agricultural productive and rangeland)"
+    },
+    {
+      "match": "^Mineral Resource",
+      "class": "open-space",
+      "cite": "San Benito County Code Title 25 (mineral resource)"
+    },
+    {
+      "match": "^(FP|EMERGENCY SHELTER)",
+      "class": "unknown",
+      "why": "Flood plain or emergency shelter overlay: check Title 25.",
+      "flags": "i"
+    }
+  ]
+}
