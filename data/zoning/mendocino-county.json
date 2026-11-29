@@ -1,0 +1,51 @@
+{
+  "id": "mendocino-county",
+  "name": "Unincorporated Mendocino County",
+  "unincorporatedOf": "mendocino",
+  "publisher": "Mendocino County — Zoning",
+  "url": "https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Zoning/FeatureServer/0",
+  "fields": {
+    "code": "BASEZONE1",
+    "description": "ZONE_TEXT",
+    "link": "SEC_URL"
+  },
+  "codeName": "Mendocino County Code, Title 20 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C|C1|C2)$",
+      "class": "commercial",
+      "cite": "Mendocino County Code Title 20 (commercial districts)"
+    },
+    {
+      "match": "^(I|I1|I2|GI)$",
+      "class": "industrial",
+      "cite": "Mendocino County Code Title 20 (industrial districts)"
+    },
+    {
+      "match": "^(R1|R2|R3|RR|RL|RMR|SR|MRR|MSR|MTR)$",
+      "class": "residential",
+      "cite": "Mendocino County Code Title 20 (residential districts, including the Town of Mendocino)"
+    },
+    {
+      "match": "^(AG|AV)$",
+      "class": "agriculture",
+      "cite": "Mendocino County Code Title 20 (agriculture)"
+    },
+    {
+      "match": "^(FL|TP|OS|MOS)$",
+      "class": "open-space",
+      "cite": "Mendocino County Code Title 20 (forest lands, timberland production and open space)"
+    },
+    {
+      "match": "^(PF|MPF|PI)$",
+      "class": "public",
+      "cite": "Mendocino County Code Title 20 (public facilities)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check Mendocino County Code Title 20 (e.g. rural community, mixed use or visitor zones)."
+    }
+  ]
+}

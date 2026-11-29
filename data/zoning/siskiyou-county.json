@@ -1,0 +1,54 @@
+{
+  "id": "siskiyou-county",
+  "name": "Unincorporated Siskiyou County",
+  "unincorporatedOf": "siskiyou",
+  "publisher": "Siskiyou County Community Development — Zoning Districts",
+  "url": "https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/CDD_Zoning_Districts_Public/FeatureServer/0",
+  "fields": {
+    "code": "zoning"
+  },
+  "codeName": "Siskiyou County Code, Title 10, Chapter 6 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^Incorporated",
+      "class": "unknown",
+      "why": "The county's layer marks this as city land."
+    },
+    {
+      "match": "^PD",
+      "class": "planned",
+      "cite": "Siskiyou County Code (planned development)"
+    },
+    {
+      "match": "^(C-C|C-H)",
+      "class": "commercial",
+      "cite": "Siskiyou County Code (C-C community commercial, C-H highway commercial)"
+    },
+    {
+      "match": "^M-(L|M|H)",
+      "class": "industrial",
+      "cite": "Siskiyou County Code (light, medium and heavy industrial)"
+    },
+    {
+      "match": "^(R-|RES)",
+      "class": "residential",
+      "cite": "Siskiyou County Code (residential districts)"
+    },
+    {
+      "match": "^AG-",
+      "class": "agriculture",
+      "cite": "Siskiyou County Code (agricultural districts)"
+    },
+    {
+      "match": "^O$",
+      "class": "open-space",
+      "cite": "Siskiyou County Code (open space)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check Siskiyou County Code (e.g. C-U, C-R)."
+    }
+  ]
+}

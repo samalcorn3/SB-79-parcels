@@ -1,0 +1,49 @@
+{
+  "id": "imperial-county",
+  "name": "Unincorporated Imperial County",
+  "unincorporatedOf": "imperial",
+  "publisher": "Imperial County Planning and Development Services — Zoning (2026 update)",
+  "url": "https://services1.arcgis.com/fwUrSNrE506Uxp7v/arcgis/rest/services/Zoning2026Update/FeatureServer/0",
+  "fields": {
+    "code": "Zone_"
+  },
+  "codeName": "Imperial County Land Use Ordinance, Title 9",
+  "generic": false,
+  "rules": [
+    {
+      "match": "SPA",
+      "class": "planned",
+      "cite": "Imperial County specific plan areas"
+    },
+    {
+      "match": "^C-[123]\\b",
+      "class": "commercial",
+      "cite": "Imperial County Land Use Ordinance Title 9 (C-1 neighborhood, C-2 general, C-3 heavy commercial)"
+    },
+    {
+      "match": "^M-\\d",
+      "class": "industrial",
+      "cite": "Imperial County Land Use Ordinance Title 9 (industrial zones)"
+    },
+    {
+      "match": "^(R-|RE)",
+      "class": "residential",
+      "cite": "Imperial County Land Use Ordinance Title 9 (residential zones)"
+    },
+    {
+      "match": "^A-\\d",
+      "class": "agriculture",
+      "cite": "Imperial County Land Use Ordinance Title 9 (agricultural zones)"
+    },
+    {
+      "match": "^S-\\d",
+      "class": "open-space",
+      "cite": "Imperial County Land Use Ordinance Title 9 (open space and preservation zones)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check Imperial County Title 9."
+    }
+  ]
+}

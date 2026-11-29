@@ -1,0 +1,54 @@
+{
+  "id": "shasta-county",
+  "name": "Unincorporated Shasta County",
+  "unincorporatedOf": "shasta",
+  "publisher": "Shasta County — Zoning",
+  "url": "https://services2.arcgis.com/22p1CUjMjjRWlw6O/arcgis/rest/services/Zoning/FeatureServer/0",
+  "fields": {
+    "code": "ZONING"
+  },
+  "codeName": "Shasta County Code, Title 17 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C-1|C-2|C-H)\\b",
+      "class": "commercial",
+      "cite": "Shasta County Code Title 17 (C-1 neighborhood, C-2 community, C-H highway commercial)"
+    },
+    {
+      "match": "^C-O\\b",
+      "class": "office",
+      "cite": "Shasta County Code Title 17 (C-O commercial office)"
+    },
+    {
+      "match": "^(C-M|M-L|M-H|M-\\d)\\b",
+      "class": "industrial",
+      "cite": "Shasta County Code Title 17 (commercial-light industrial and industrial districts)"
+    },
+    {
+      "match": "^(R-|RR|ER)",
+      "class": "residential",
+      "cite": "Shasta County Code Title 17 (residential districts)"
+    },
+    {
+      "match": "^(A-1|EA)\\b",
+      "class": "agriculture",
+      "cite": "Shasta County Code Title 17 (agricultural districts)"
+    },
+    {
+      "match": "^(TP|OS)\\b",
+      "class": "open-space",
+      "cite": "Shasta County Code Title 17 (timber production and open space)"
+    },
+    {
+      "match": "^PF\\b",
+      "class": "public",
+      "cite": "Shasta County Code Title 17 (public facilities)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check Shasta County Code Title 17 (e.g. C-R recreation commercial, F-1 floodway)."
+    }
+  ]
+}

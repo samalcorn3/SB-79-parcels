@@ -1,0 +1,35 @@
+{
+  "id": "yolo-county",
+  "name": "Unincorporated Yolo County",
+  "unincorporatedOf": "yolo",
+  "publisher": "Yolo County — Zoning (Open Data)",
+  "url": "https://services2.arcgis.com/RETsakmE0SJfZXCd/arcgis/rest/services/Yolo_County_Open_Data_Zoning/FeatureServer/2",
+  "fields": {
+    "code": "zoning",
+    "description": "Descript"
+  },
+  "codeName": "Yolo County Code, Title 8, Chapter 2 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^City$",
+      "class": "unknown",
+      "why": "The county's layer marks this as city land."
+    },
+    {
+      "match": "^A-C$",
+      "class": "unknown",
+      "why": "Agricultural commercial zone: check the county code for retail and office uses."
+    },
+    {
+      "match": "^A-I$",
+      "class": "industrial",
+      "cite": "Yolo County Code (A-I agricultural industrial)"
+    },
+    {
+      "match": "^A-[NXR]$",
+      "class": "agriculture",
+      "cite": "Yolo County Code (agricultural zones)"
+    }
+  ]
+}

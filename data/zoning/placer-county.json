@@ -1,0 +1,54 @@
+{
+  "id": "placer-county",
+  "name": "Unincorporated Placer County",
+  "unincorporatedOf": "placer",
+  "publisher": "Placer County Community Development — Countywide Zoning",
+  "url": "https://services9.arcgis.com/NENkjkswKTzMfG3A/arcgis/rest/services/Countywide_Zoning/FeatureServer/0",
+  "fields": {
+    "code": "ZONING"
+  },
+  "codeName": "Placer County Code, Chapter 17 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^CPD|MIXED USE",
+      "class": "planned",
+      "cite": "Placer County Code ch. 17 (commercial planned development; mixed-use plan areas)"
+    },
+    {
+      "match": "^(C1|C2|C3|HS)\\b",
+      "class": "commercial",
+      "cite": "Placer County Code ch. 17 (C1 neighborhood, C2 general, C3 heavy commercial; HS highway service)"
+    },
+    {
+      "match": "^OP\\b",
+      "class": "office",
+      "cite": "Placer County Code ch. 17 (OP office and professional)"
+    },
+    {
+      "match": "^(BP|IN|INP)\\b",
+      "class": "industrial",
+      "cite": "Placer County Code ch. 17 (business park and industrial)"
+    },
+    {
+      "match": "^(RS|RM|RA|RF)\\b",
+      "class": "residential",
+      "cite": "Placer County Code ch. 17 (residential districts)"
+    },
+    {
+      "match": "^(AE|F|FOR|AG)\\b",
+      "class": "agriculture",
+      "cite": "Placer County Code ch. 17 (agricultural, farm and forestry districts)"
+    },
+    {
+      "match": "^(O|OS|TPZ|W)\\b",
+      "class": "open-space",
+      "cite": "Placer County Code ch. 17 (open space, timberland and water influence)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check Placer County Code ch. 17."
+    }
+  ]
+}

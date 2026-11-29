@@ -1,0 +1,54 @@
+{
+  "id": "alpine-county",
+  "name": "Unincorporated Alpine County",
+  "unincorporatedOf": "alpine",
+  "publisher": "County of Alpine — Zoning Districts",
+  "url": "https://services1.arcgis.com/9z9tEfqo0TExR9C8/arcgis/rest/services/Zoning_districts/FeatureServer/0",
+  "fields": {
+    "code": "ZONE"
+  },
+  "codeName": "Alpine County Code, Title 18 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C|C-DH|NC)$",
+      "class": "commercial",
+      "cite": "Alpine County Code Title 18 (commercial and neighborhood commercial)"
+    },
+    {
+      "match": "^IND$",
+      "class": "industrial",
+      "cite": "Alpine County Code Title 18 (industrial)"
+    },
+    {
+      "match": "^(RE|RN)",
+      "class": "residential",
+      "cite": "Alpine County Code Title 18 (residential estate and residential neighborhood)"
+    },
+    {
+      "match": "^AG",
+      "class": "agriculture",
+      "cite": "Alpine County Code Title 18 (agriculture)"
+    },
+    {
+      "match": "^TP$",
+      "class": "open-space",
+      "cite": "Alpine County Code Title 18 (timberland preserve)"
+    },
+    {
+      "match": "^INS$",
+      "class": "public",
+      "cite": "Alpine County Code Title 18 (institutional)"
+    },
+    {
+      "match": "^PD$",
+      "class": "planned",
+      "cite": "Alpine County Code Title 18 (planned development)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check Alpine County Code Title 18 (e.g. recreation commercial)."
+    }
+  ]
+}
