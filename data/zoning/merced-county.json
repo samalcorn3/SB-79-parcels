@@ -1,0 +1,25 @@
+{
+  "id": "merced-county",
+  "name": "Unincorporated Merced County",
+  "unincorporatedOf": "merced",
+  "publisher": "County of Merced — Zoning Designations",
+  "url": "https://gis.countyofmerced.com/server/rest/services/County_of_Merced_Zoning_Designations/FeatureServer/0",
+  "fields": {
+    "code": "ZONE",
+    "description": "ZONENAME"
+  },
+  "codeName": "Merced County Zoning Code (Code Title 18)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(H-I-C|HWY99|AM)$",
+      "class": "unknown",
+      "why": "Highway interchange, highway or aviation/manufacturing district: check Title 18."
+    },
+    {
+      "match": "^C-P$",
+      "class": "office",
+      "cite": "Merced County Zoning Code (C-P commercial professional)"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "contra-costa-county",
+  "name": "Unincorporated Contra Costa County",
+  "unincorporatedOf": "contra-costa",
+  "publisher": "Contra Costa County Department of Conservation and Development — Zoning",
+  "url": "https://ccmap.cccounty.us/arcgis/rest/services/_Authoritative/Zoning/FeatureServer/39",
+  "fields": {
+    "code": "ZONING"
+  },
+  "codeName": "Contra Costa County Ordinance Code, Title 8 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C|R-B|N-B)$",
+      "class": "commercial",
+      "cite": "Contra Costa County Code Title 8 (C general commercial, R-B retail business, N-B neighborhood business)"
+    },
+    {
+      "match": "^(C-M|L-I|H-I|W-3)$",
+      "class": "industrial",
+      "cite": "Contra Costa County Code Title 8 (controlled manufacturing, light, heavy and controlled heavy industrial)"
+    },
+    {
+      "match": "^(R-\\d+|M-\\d+|D-1|T-1)$",
+      "class": "residential",
+      "cite": "Contra Costa County Code Title 8 (single-family, multiple-family, two-family and mobile home districts)"
+    },
+    {
+      "match": "^A-\\d+$",
+      "class": "agriculture",
+      "cite": "Contra Costa County Code Title 8 (agricultural districts)"
+    },
+    {
+      "match": "^(F-R)$",
+      "class": "open-space",
+      "cite": "Contra Costa County Code Title 8 (forestry recreational)"
+    },
+    {
+      "match": "^P-1$",
+      "class": "planned",
+      "cite": "Contra Costa County Code Title 8 (P-1 planned unit district)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A district the site has no rule for (e.g. unrestricted, water recreational, HE-C): check Title 8."
+    }
+  ]
+}

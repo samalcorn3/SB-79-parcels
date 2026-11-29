@@ -1,0 +1,50 @@
+{
+  "id": "monterey-county",
+  "name": "Unincorporated Monterey County",
+  "unincorporatedOf": "monterey",
+  "publisher": "County of Monterey Housing and Community Development — Zoning",
+  "url": "https://maps.co.monterey.ca.us/server/rest/services/Land_Use/Zoning/FeatureServer/0",
+  "fields": {
+    "code": "ZONE_CATEG",
+    "link": "CodeURL"
+  },
+  "codeName": "Monterey County Code, Title 20 (coastal) and Title 21 (inland) Zoning",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(LC|HC|CGC)$",
+      "class": "commercial",
+      "cite": "Monterey County Code Titles 20–21 (LC light commercial, HC heavy commercial, CGC coastal general commercial)"
+    },
+    {
+      "match": "^(LI|HI|AI)$",
+      "class": "industrial",
+      "cite": "Monterey County Code Titles 20–21 (light, heavy and agricultural industrial)"
+    },
+    {
+      "match": "^(LDR|MDR|HDR|RDR|CRD|MDR/)",
+      "class": "residential",
+      "cite": "Monterey County Code Titles 20–21 (residential districts)"
+    },
+    {
+      "match": "^(AC|CAP|F|PG|RG|FAR)$",
+      "class": "agriculture",
+      "cite": "Monterey County Code Titles 20–21 (farmland, grazing, agricultural conservation and preserve districts)"
+    },
+    {
+      "match": "^RC$",
+      "class": "open-space",
+      "cite": "Monterey County Code Titles 20–21 (RC resource conservation)"
+    },
+    {
+      "match": "^PQP$",
+      "class": "public",
+      "cite": "Monterey County Code Titles 20–21 (public/quasi-public)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A district the site has no rule for (e.g. visitor-serving, coastal planned or special treatment): check Titles 20–21."
+    }
+  ]
+}

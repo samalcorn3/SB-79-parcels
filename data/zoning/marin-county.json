@@ -1,0 +1,40 @@
+{
+  "id": "marin-county",
+  "name": "Unincorporated Marin County",
+  "unincorporatedOf": "marin",
+  "publisher": "Marin County Community Development Agency — Zoning",
+  "url": "https://gis.marinpublic.com/arcgis/rest/services/CDA/ZoningGeneralPlan/MapServer/7",
+  "fields": {
+    "code": "Zoning",
+    "description": "ZoningDescription"
+  },
+  "codeName": "Marin County Code, Title 22 (Development Code)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(C-)?OA",
+      "class": "open-space",
+      "cite": "Marin County Development Code (OA open area; C- prefix marks the coastal zone version)"
+    },
+    {
+      "match": "^(C-)?(RCR|H1)",
+      "class": "unknown",
+      "why": "Resort/commercial recreation or limited roadside business district: check Title 22 for the uses permitted by right."
+    },
+    {
+      "match": "^(C-)?RF",
+      "class": "unknown",
+      "why": "Floating home marina district: check Title 22."
+    },
+    {
+      "match": "^(ARP|RSP|RMP|RMPC|RX|PD)",
+      "class": "planned",
+      "cite": "Marin County Development Code (planned districts)"
+    },
+    {
+      "match": "^AP\\b",
+      "class": "office",
+      "cite": "Marin County Development Code (AP administrative and professional)"
+    }
+  ]
+}
