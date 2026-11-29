@@ -2,7 +2,7 @@
 
 Last updated 2026-11-29 (fifth session). Read this first, then README.md and docs/METHODOLOGY.md.
 
-**Current task (user, 2026-11-29): expand AB 2011 and local zoning to the rest of California, outside the eight SB 79 counties.** Started in the fifth session: the code now handles counties with no SB 79 map, 36 counties' parcels are added (44 counties in all), and 11 zoning files cover the first cities and unincorporated areas there. Continue from item 0 under Open work.
+**Current task (user, 2026-11-29): expand AB 2011 and local zoning to the rest of California, outside the eight SB 79 counties.** Started in the fifth session: the code now handles counties with no SB 79 map, 39 counties' parcels are added (47 counties in all), and 79 zoning files cover 48 cities and unincorporated land in 31 counties there. Continue from item 0 under Open work.
 
 ## Repository and branches
 
@@ -43,7 +43,7 @@ Last updated 2026-11-29 (fifth session). Read this first, then README.md and doc
 | Zoning | `data/zoning/<id>.json` (one file per jurisdiction: layer, fields, rules); `data/zoning.json` (shared classes and description rules, plus the index built by `npm run zoning:index`; 143 jurisdictions); `src/lib/wfs.js` (GeoServer/WFS sources); `scripts/zoning-coverage.mjs` (docs/ZONING-COVERAGE.md); `scripts/zoning-classify.mjs`; `scripts/zoning-discovery/`; `src/lib/zoning.js`; `scripts/check-zoning.mjs` (daily newer-layer watch; `reviewedAlternatives` records reviewed non-replacements) |
 | Assessor land use (75% urban perimeter, industrial neighbours, 1–4 units) | `src/lib/landuse.js`; `sources.json` → `counties[].parcels.landUse`. Los Angeles and Sacramento counties only, since San Diego and Alameda publish numeric codes with no legend. |
 | UI | `src/ui/{app,report,maplayers}.js`, `assets/app.css` |
-| Tests | `npm test` (67 pass); `scripts/browser-smoke.mjs` (Playwright; set `SMOKE_BASE=<url>` to test the published preview); `scripts/check-sources.mjs` |
+| Tests | `npm test` (67 pass); `scripts/zoning-spot.mjs` (live spot check of a zoning file); `scripts/browser-smoke.mjs` (Playwright; set `SMOKE_BASE=<url>` to test the published preview); `scripts/check-sources.mjs` |
 
 In this cloud environment, Node scripts need `NODE_USE_ENV_PROXY=1`. Network hosts are allow-listed in the environment settings, so add a host before querying a new city server.
 
@@ -55,22 +55,30 @@ In this cloud environment, Node scripts need `NODE_USE_ENV_PROXY=1`. Network hos
      - All are the county's own layer (assessor, county GIS or IT), current, with CORS.
      - Riverside uses the Assessor-Clerk-Recorder's layer in the county's ArcGIS Online organisation (last edited 2025-01-31). `gis.countyofriverside.us` is behind a Cloudflare challenge (not bypassed).
      - Kern's Assessor publishes a new layer each year (`Assessor_Parcels_Land_2026_gdb`); update the URL when the 2027 layer appears.
-   - **Not covered yet (14 counties).**
-     - Santa Cruz (`sccgis.santacruzcountyca.gov/server/rest/services/data/MapServer/2`), Merced (`gis.countyofmerced.com/server/rest/services/Assessment_Parcels/FeatureServer`) and Calaveras (`gisportal.calaverascounty.gov/server/rest/services/PARCELS/MapServer`): add these hosts to the environment allowlist, then profile and add.
+   - **Done (later in the session): Santa Cruz, Merced, Calaveras** after their county servers were allowlisted (47 counties in all).
+   - **Not covered yet (11 counties).**
      - Nevada (`gis.nevcounty.net`) and Inyo (`gis.inyoco.com`) did not answer; retry.
      - Kings, Butte, Glenn, Plumas, Modoc, Sierra, Trinity, Tehama, Amador: only others' copies were found (Tehama Transportation Commission, Trinity RCD, Amador Fire Safe Council, university accounts). Try web searches for each county's own GIS server.
    - **Tools.** `scripts/parcel-discovery/by-county.py "<County>"` (ArcGIS Online search with each layer's owning organisation), `profile.py <layer>` (fields, edit date, CORS), `scripts/add-county.py <entries.json>`, `scripts/check-counties.mjs [ids]`. An ArcGIS Online account `GDITAdmin` indexes "Parcels - CA - <County>" items pointing at county servers. It was a good starting list, but many of its links are stale.
-   - **Done: zoning (11 files).** Cities: Fresno (parcel-based, `Zoning_GIS_Hub`), Ontario, Rancho Cucamonga (form-based Center and Corridor zones set to confirm; rules key on the code because the layer's category field is unreliable), Vacaville, Visalia, Fairfield, Santa Maria. Unincorporated: Kern, Stanislaus (the layer labels city areas by name), Solano, Fresno County. Fresno County's `REGIONAL_ZONING_VW` holds three agencies (`CY` county, `FR` City of Fresno, `CL` Clovis), so the county file uses the new `where` option.
-   - **Zoning leads found but not yet added** (from `by-org.py`; check ownership with the item's organisation before use):
-     - Menifee (city parcels with `Zoning`, `services.arcgis.com/RjTKod25O4b8SbZx/.../Menifee_Parcels/FeatureServer/0`).
-     - Fontana (city `Zoning_Map` service, `services1.arcgis.com/XhE4Nx2bBPScQrhF`; find the zoning layer in it).
-     - Perris (`services7.arcgis.com/LNp9QekVQ7pNnS4Q/.../Zoning/FeatureServer/0`, owner CityofPerris, 2026-11).
-     - Modesto: none of its own found. Stanislaus County's layer labels it "City of Modesto".
-     - Ventura County hosts zoning for Ventura, Oxnard, Moorpark and Ojai in `Zoning_Ventura_Cities` (`services2.arcgis.com/XJ5Tb7dTYtAMoyYT`). Use it only as a labelled `thirdParty` last resort unless the county maintains it for those cities.
-     - Clovis: in Fresno County's regional layer (`AGENCY_CODE = 'CL'`); check whether Clovis publishes its own first.
-     - Several county parcel layers carry a zone for unincorporated land (San Bernardino `Zoning`/`ZoningDescription`, Lake, Humboldt, Sutter, Tuolumne, Mono, Yuba, San Benito, Colusa). These can be read with `fromParcel` (add `zoning`/`zoningDescription` to the county's parcel `fields`) or by pointing a zoning file at the parcel layer.
-     - Thousand Oaks's hit was a consultant's account, and "Hesperia" was Hayward's layer (already covered); both rejected.
-   - **Next, in order:** the leads above; then the remaining large cities (Bakersfield, Riverside, Santa Rosa, Oxnard, Moreno Valley, San Bernardino, Corona, Salinas, Victorville, Concord, Roseville, Vallejo, Thousand Oaks, Murrieta, Temecula, Ventura, Antioch, Richmond, Simi Valley, Stockton, Modesto…) with `by-name.py`, `by-org.py` and web searches for city GIS servers; then the counties' unincorporated zoning. New city hosts need the allowlist (`update_environment`, at most 20 hosts added or removed per call).
+   - **Done: zoning (79 files outside the SB 79 counties).** `docs/ZONING-COVERAGE.md` lists them.
+     - 48 cities, each from the city's own ArcGIS Online organisation or server (Delano is labelled third-party: QK Inc. staffs its planning department).
+     - Unincorporated land in 31 counties, from each county's own layer. Several counties publish zoning only on their parcel layer (San Bernardino, Santa Cruz, Lake, Colusa, Calaveras, Sutter, Tuolumne, San Benito, Mono, Humboldt).
+     - New zoning-file options: `where` (Fresno County's regional layer holds three agencies; the county file reads `AGENCY_CODE = 'CY'`) and `split` (a field that packs several zones, e.g. `"C-1; PR"`, is classified zone by zone).
+     - Zones without a confident rule end in a catch-all `unknown` rule, so they show "check" rather than a decision.
+   - **Method that worked.**
+     - `by-name.py` and `by-org.py` (ArcGIS Online) for most cities.
+     - Web searches for city GIS servers, which turned up Bakersfield, Oxnard, Thousand Oaks, Tulare, Stockton and San Bernardino.
+     - **Always run `scripts/zoning-spot.mjs "<id>::<where>"`** before committing. It looks up a parcel inside a chosen zone. It caught Ripon (Wisconsin), the Bakersfield parking-overlay misread and Napa's "downtown" generic misread. Same-named places rejected: Ripon WI, Auburn AL, Sanger TX, Lodi WI, Ephraim UT ("Eureka"), Arlington TX ("Lake Elsinore").
+   - **Zoning still to do (leads):**
+     - **Stockton:** `gisportal.stocktonca.gov` (allowlisted) returned 404 for its `Hosted/Zoning_Update` service; retry.
+     - **San Bernardino city:** `gisweb.sbcity.org/arcgis/rest/services/Zoning/Zoning_2023/MapServer` (allowlisted). The server reset connections; the zoning polygons are in the group layers (e.g. `ZoningDynamic/MapServer/34` sublayers 35–36).
+     - **Corona** (`gis.coronaca.gov`) and **San Ramon** (`gis.sanramon.ca.gov/server/rest/services/Planning`, `Energov/Combined2/MapServer/2`): need allowlisting.
+     - **Orinda, Walnut Creek, Morro Bay:** layers found, but the owner is not identified.
+     - **County-hosted city copies, usable only as labelled `thirdParty`:** Merced/Atwater (Merced County `zoning_data` layers 18, 19), Novato (Marin County open data), Hollister (San Benito County), Petaluma and Rohnert Park (Sonoma County `OWTSPublic` static copies), and Ventura County's `Zoning_Ventura_Cities` (Moorpark, Ojai, Simi Valley).
+     - **Pittsburg:** its server carries a no-redistribution notice; left out.
+     - **Ukiah** (partial layer), **Yuba City** (no zone field), **Los Banos** (UC Davis copy), **Madera** (KML-style layer): not used.
+     - **No layer found yet:** Santa Rosa, Moreno Valley, Salinas, Concord, Roseville, Temecula, Antioch, Richmond, Simi Valley, Modesto, Jurupa Valley, Rialto, Hesperia, Chino Hills, Upland, Hemet, Indio, Tracy, Turlock, Davis, Woodland, Petaluma and others. `docs/ZONING-COVERAGE.md` lists every city.
+     - **Unincorporated still to do:** Riverside County (server behind Cloudflare; its ArcGIS Online organisation has no zoning layer), San Joaquin (its `Zoning_Designation` layer is empty), El Dorado (`Zoning` last edited 2021; check `ZoningAll`), San Luis Obispo, Madera, Del Norte (zoning split into coastal and non-coastal layers, but a file takes one URL), Lassen, Yuba.
    - **Coverage doc.** `npm run zoning:coverage` now lists every city in all 44 counties (several hundred rows). Consider splitting it by county.
    - Excluded compilations, as before: the state's "California Statewide Zoning" datasets (LCI/OPR) and SCAG/MTC zoning are never sources, only discovery aids.
 1. **Zoning for the eight SB 79 counties (done as far as public sources allow; reference for the method).**

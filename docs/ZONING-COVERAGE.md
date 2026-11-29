@@ -5,46 +5,49 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | County | Cities covered | Unincorporated area |
 |---|---|---|
 | Alameda County | 11 of 14 | no |
-| Colusa County | 0 of 2 | no |
-| Contra Costa County | 0 of 19 | no |
+| Calaveras County | 0 of 1 | yes |
+| Colusa County | 0 of 2 | yes |
+| Contra Costa County | 3 of 19 | yes |
 | Del Norte County | 0 of 1 | no |
 | El Dorado County | 0 of 2 | no |
-| Fresno County | 1 of 15 | yes |
-| Humboldt County | 0 of 7 | no |
-| Imperial County | 0 of 7 | no |
-| Kern County | 0 of 11 | yes |
-| Lake County | 0 of 2 | no |
+| Fresno County | 3 of 15 | yes |
+| Humboldt County | 1 of 7 | yes |
+| Imperial County | 1 of 7 | yes |
+| Kern County | 2 of 11 | yes |
+| Lake County | 0 of 2 | yes |
 | Lassen County | 0 of 1 | no |
 | Los Angeles County | 51 of 88 | yes |
 | Madera County | 0 of 2 | no |
-| Marin County | 0 of 11 | no |
-| Mendocino County | 0 of 4 | no |
-| Mono County | 0 of 1 | no |
-| Monterey County | 0 of 12 | no |
-| Napa County | 0 of 5 | no |
+| Marin County | 1 of 11 | yes |
+| Mendocino County | 0 of 4 | yes |
+| Merced County | 0 of 6 | yes |
+| Mono County | 0 of 1 | yes |
+| Monterey County | 0 of 12 | yes |
+| Napa County | 1 of 5 | yes |
 | Orange County | 24 of 34 | yes |
-| Placer County | 0 of 6 | no |
-| Riverside County | 0 of 28 | no |
+| Placer County | 1 of 6 | yes |
+| Riverside County | 10 of 28 | no |
 | Sacramento County | 5 of 7 | yes |
-| San Benito County | 0 of 2 | no |
-| San Bernardino County | 2 of 24 | no |
+| San Benito County | 0 of 2 | yes |
+| San Bernardino County | 8 of 24 | yes |
 | San Diego County | 18 of 18 | yes |
 | San Francisco | 1 of 1 | n/a |
-| San Joaquin County | 0 of 8 | no |
-| San Luis Obispo County | 0 of 7 | no |
+| San Joaquin County | 1 of 8 | no |
+| San Luis Obispo County | 2 of 7 | no |
 | San Mateo County | 15 of 20 | yes |
-| Santa Barbara County | 1 of 8 | no |
+| Santa Barbara County | 1 of 8 | yes |
 | Santa Clara County | 12 of 15 | yes |
-| Shasta County | 0 of 3 | no |
-| Siskiyou County | 0 of 9 | no |
-| Solano County | 2 of 7 | yes |
-| Sonoma County | 0 of 9 | no |
+| Santa Cruz County | 1 of 4 | yes |
+| Shasta County | 1 of 3 | yes |
+| Siskiyou County | 0 of 9 | yes |
+| Solano County | 3 of 7 | yes |
+| Sonoma County | 0 of 9 | yes |
 | Stanislaus County | 0 of 9 | yes |
-| Sutter County | 0 of 2 | no |
-| Tulare County | 1 of 8 | no |
-| Tuolumne County | 0 of 1 | no |
-| Ventura County | 0 of 10 | no |
-| Yolo County | 0 of 4 | no |
+| Sutter County | 0 of 2 | yes |
+| Tulare County | 3 of 8 | yes |
+| Tuolumne County | 0 of 1 | yes |
+| Ventura County | 5 of 10 | yes |
+| Yolo County | 0 of 4 | yes |
 | Yuba County | 0 of 2 | no |
 
 | County | City or area | Layer last updated | Notes |
@@ -64,9 +67,11 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Alameda County | San Leandro | 2025-02-05 | current, city-published |
 | Alameda County | Union City | 2026-10-05 | current, city-published |
 | Alameda County | Unincorporated | — | **not covered** |
+| Calaveras County | Angels | — | **not covered** |
+| Calaveras County | Unincorporated | — | no update date |
 | Colusa County | Colusa | — | **not covered** |
 | Colusa County | Williams | — | **not covered** |
-| Colusa County | Unincorporated | — | **not covered** |
+| Colusa County | Unincorporated | 2026-08-31 | current, county-published |
 | Contra Costa County | Antioch | — | **not covered** |
 | Contra Costa County | Brentwood | — | **not covered** |
 | Contra Costa County | Clayton | — | **not covered** |
@@ -77,22 +82,22 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Contra Costa County | Lafayette | — | **not covered** |
 | Contra Costa County | Martinez | — | **not covered** |
 | Contra Costa County | Moraga | — | **not covered** |
-| Contra Costa County | Oakley | — | **not covered** |
+| Contra Costa County | Oakley | 2026-06-30 | current, city-published |
 | Contra Costa County | Orinda | — | **not covered** |
-| Contra Costa County | Pinole | — | **not covered** |
+| Contra Costa County | Pinole | 2026-07-30 | current, city-published |
 | Contra Costa County | Pittsburg | — | **not covered** |
-| Contra Costa County | Pleasant Hill | — | **not covered** |
+| Contra Costa County | Pleasant Hill | 2026-06-26 | current, city-published |
 | Contra Costa County | Richmond | — | **not covered** |
 | Contra Costa County | San Pablo | — | **not covered** |
 | Contra Costa County | San Ramon | — | **not covered** |
 | Contra Costa County | Walnut Creek | — | **not covered** |
-| Contra Costa County | Unincorporated | — | **not covered** |
+| Contra Costa County | Unincorporated | — | no update date |
 | Del Norte County | Crescent City | — | **not covered** |
 | Del Norte County | Unincorporated | — | **not covered** |
 | El Dorado County | Placerville | — | **not covered** |
 | El Dorado County | South Lake Tahoe | — | **not covered** |
 | El Dorado County | Unincorporated | — | **not covered** |
-| Fresno County | Clovis | — | **not covered** |
+| Fresno County | Clovis | 2026-11-27 | current, city-published |
 | Fresno County | Coalinga | — | **not covered** |
 | Fresno County | Firebaugh | — | **not covered** |
 | Fresno County | Fowler | — | **not covered** |
@@ -103,31 +108,31 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Fresno County | Mendota | — | **not covered** |
 | Fresno County | Orange Cove | — | **not covered** |
 | Fresno County | Parlier | — | **not covered** |
-| Fresno County | Reedley | — | **not covered** |
+| Fresno County | Reedley | 2026-10-15 | current, city-published |
 | Fresno County | San Joaquin | — | **not covered** |
 | Fresno County | Sanger | — | **not covered** |
 | Fresno County | Selma | — | **not covered** |
 | Fresno County | Unincorporated | 2026-11-20 | current, county-published |
-| Humboldt County | Arcata | — | **not covered** |
+| Humboldt County | Arcata | 2023-09-07 | current, city-published |
 | Humboldt County | Blue Lake | — | **not covered** |
 | Humboldt County | Eureka | — | **not covered** |
 | Humboldt County | Ferndale | — | **not covered** |
 | Humboldt County | Fortuna | — | **not covered** |
 | Humboldt County | Rio Dell | — | **not covered** |
 | Humboldt County | Trinidad | — | **not covered** |
-| Humboldt County | Unincorporated | — | **not covered** |
+| Humboldt County | Unincorporated | — | no update date |
 | Imperial County | Brawley | — | **not covered** |
 | Imperial County | Calexico | — | **not covered** |
 | Imperial County | Calipatria | — | **not covered** |
-| Imperial County | El Centro | — | **not covered** |
+| Imperial County | El Centro | 2026-03-26 | current, city-published |
 | Imperial County | Holtville | — | **not covered** |
 | Imperial County | Imperial | — | **not covered** |
 | Imperial County | Westmorland | — | **not covered** |
-| Imperial County | Unincorporated | — | **not covered** |
+| Imperial County | Unincorporated | 2026-09-15 | current, county-published |
 | Kern County | Arvin | — | **not covered** |
-| Kern County | Bakersfield | — | **not covered** |
+| Kern County | Bakersfield | — | no update date |
 | Kern County | California | — | **not covered** |
-| Kern County | Delano | — | **not covered** |
+| Kern County | Delano | 2025-12-18 | third-party host |
 | Kern County | Maricopa | — | **not covered** |
 | Kern County | McFarland | — | **not covered** |
 | Kern County | Ridgecrest | — | **not covered** |
@@ -138,7 +143,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Kern County | Unincorporated | 2026-09-11 | current, county-published |
 | Lake County | Clearlake | — | **not covered** |
 | Lake County | Lakeport | — | **not covered** |
-| Lake County | Unincorporated | — | **not covered** |
+| Lake County | Unincorporated | 2026-11-28 | current, county-published |
 | Lassen County | Susanville | — | **not covered** |
 | Lassen County | Unincorporated | — | **not covered** |
 | Los Angeles County | Agoura Hills | 2025-10-11 | current, city-published |
@@ -229,7 +234,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Los Angeles County | West Hollywood | — | no update date |
 | Los Angeles County | Westlake Village | 2026-10-30 | current, city-published |
 | Los Angeles County | Whittier | 2026-08-06 | current, city-published |
-| Los Angeles County | Unincorporated | — | no update date |
+| Los Angeles County | Unincorporated | 2026-10-14 | current, county-published |
 | Madera County | Chowchilla | — | **not covered** |
 | Madera County | Madera | — | **not covered** |
 | Madera County | Unincorporated | — | **not covered** |
@@ -241,17 +246,24 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Marin County | Novato | — | **not covered** |
 | Marin County | Ross | — | **not covered** |
 | Marin County | San Anselmo | — | **not covered** |
-| Marin County | San Rafael | — | **not covered** |
+| Marin County | San Rafael | 2024-03-07 | current, city-published |
 | Marin County | Sausalito | — | **not covered** |
 | Marin County | Tiburon | — | **not covered** |
-| Marin County | Unincorporated | — | **not covered** |
+| Marin County | Unincorporated | — | no update date |
 | Mendocino County | Fort Bragg | — | **not covered** |
 | Mendocino County | Point Arena | — | **not covered** |
 | Mendocino County | Ukiah | — | **not covered** |
 | Mendocino County | Willits | — | **not covered** |
-| Mendocino County | Unincorporated | — | **not covered** |
+| Mendocino County | Unincorporated | 2026-04-20 | current, county-published |
+| Merced County | Atwater | — | **not covered** |
+| Merced County | Dos Palos | — | **not covered** |
+| Merced County | Gustine | — | **not covered** |
+| Merced County | Livingston | — | **not covered** |
+| Merced County | Los Banos | — | **not covered** |
+| Merced County | Merced | — | **not covered** |
+| Merced County | Unincorporated | — | no update date |
 | Mono County | Mammoth Lakes | — | **not covered** |
-| Mono County | Unincorporated | — | **not covered** |
+| Mono County | Unincorporated | — | no update date |
 | Monterey County | Carmel-by-the-Sea | — | **not covered** |
 | Monterey County | Del Rey Oaks | — | **not covered** |
 | Monterey County | Gonzales | — | **not covered** |
@@ -264,13 +276,13 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Monterey County | Sand City | — | **not covered** |
 | Monterey County | Seaside | — | **not covered** |
 | Monterey County | Soledad | — | **not covered** |
-| Monterey County | Unincorporated | — | **not covered** |
+| Monterey County | Unincorporated | — | no update date |
 | Napa County | American Canyon | — | **not covered** |
 | Napa County | Calistoga | — | **not covered** |
-| Napa County | Napa | — | **not covered** |
+| Napa County | Napa | 2026-11-28 | current, city-published |
 | Napa County | St. Helena | — | **not covered** |
 | Napa County | Yountville | — | **not covered** |
-| Napa County | Unincorporated | — | **not covered** |
+| Napa County | Unincorporated | 2026-10-07 | current, county-published |
 | Orange County | Aliso Viejo | 2025-11-13 | current, city-published |
 | Orange County | Anaheim | 2026-07-31 | current, city-published |
 | Orange County | Brea | 2026-10-02 | current, city-published |
@@ -308,36 +320,36 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Orange County | Unincorporated | — | no update date |
 | Placer County | Auburn | — | **not covered** |
 | Placer County | Colfax | — | **not covered** |
-| Placer County | Lincoln | — | **not covered** |
+| Placer County | Lincoln | 2026-10-07 | current, city-published |
 | Placer County | Loomis | — | **not covered** |
 | Placer County | Rocklin | — | **not covered** |
 | Placer County | Roseville | — | **not covered** |
-| Placer County | Unincorporated | — | **not covered** |
+| Placer County | Unincorporated | 2026-10-28 | current, county-published |
 | Riverside County | Banning | — | **not covered** |
-| Riverside County | Beaumont | — | **not covered** |
+| Riverside County | Beaumont | 2024-12-12 | current, city-published |
 | Riverside County | Blythe | — | **not covered** |
 | Riverside County | Calimesa | — | **not covered** |
 | Riverside County | Canyon Lake | — | **not covered** |
 | Riverside County | Cathedral City | — | **not covered** |
 | Riverside County | Coachella | — | **not covered** |
 | Riverside County | Corona | — | **not covered** |
-| Riverside County | Desert Hot Springs | — | **not covered** |
-| Riverside County | Eastvale | — | **not covered** |
+| Riverside County | Desert Hot Springs | 2026-04-29 | current, city-published |
+| Riverside County | Eastvale | 2026-04-01 | current, city-published |
 | Riverside County | Hemet | — | **not covered** |
 | Riverside County | Indian Wells | — | **not covered** |
 | Riverside County | Indio | — | **not covered** |
 | Riverside County | Jurupa Valley | — | **not covered** |
-| Riverside County | La Quinta | — | **not covered** |
+| Riverside County | La Quinta | 2026-10-08 | current, city-published |
 | Riverside County | Lake Elsinore | — | **not covered** |
-| Riverside County | Menifee | — | **not covered** |
+| Riverside County | Menifee | 2025-05-14 | current, city-published |
 | Riverside County | Moreno Valley | — | **not covered** |
-| Riverside County | Murrieta | — | **not covered** |
+| Riverside County | Murrieta | 2025-08-07 | current, city-published |
 | Riverside County | Norco | — | **not covered** |
-| Riverside County | Palm Desert | — | **not covered** |
-| Riverside County | Palm Springs | — | **not covered** |
-| Riverside County | Perris | — | **not covered** |
+| Riverside County | Palm Desert | 2026-02-19 | current, city-published |
+| Riverside County | Palm Springs | 2026-10-19 | current, city-published |
+| Riverside County | Perris | 2026-11-04 | current, city-published |
 | Riverside County | Rancho Mirage | — | **not covered** |
-| Riverside County | Riverside | — | **not covered** |
+| Riverside County | Riverside | 2026-09-09 | current, city-published |
 | Riverside County | San Jacinto | — | **not covered** |
 | Riverside County | Temecula | — | **not covered** |
 | Riverside County | Wildomar | — | **not covered** |
@@ -352,32 +364,32 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Sacramento County | Unincorporated | 2026-11-22 | current, county-published |
 | San Benito County | Hollister | — | **not covered** |
 | San Benito County | San Juan Bautista | — | **not covered** |
-| San Benito County | Unincorporated | — | **not covered** |
+| San Benito County | Unincorporated | 2026-11-19 | current, county-published |
 | San Bernardino County | Adelanto | — | **not covered** |
 | San Bernardino County | Apple Valley | — | **not covered** |
 | San Bernardino County | Barstow | — | **not covered** |
 | San Bernardino County | Big Bear Lake | — | **not covered** |
-| San Bernardino County | Chino | — | **not covered** |
+| San Bernardino County | Chino | 2025-03-10 | current, city-published |
 | San Bernardino County | Chino Hills | — | **not covered** |
-| San Bernardino County | Colton | — | **not covered** |
+| San Bernardino County | Colton | 2026-10-26 | current, city-published |
 | San Bernardino County | Fontana | — | **not covered** |
 | San Bernardino County | Grand Terrace | — | **not covered** |
 | San Bernardino County | Hesperia | — | **not covered** |
-| San Bernardino County | Highland | — | **not covered** |
+| San Bernardino County | Highland | 2025-04-18 | current, city-published |
 | San Bernardino County | Loma Linda | — | **not covered** |
-| San Bernardino County | Montclair | — | **not covered** |
+| San Bernardino County | Montclair | 2026-11-05 | current, city-published |
 | San Bernardino County | Needles | — | **not covered** |
 | San Bernardino County | Ontario | 2026-11-29 | current, city-published |
 | San Bernardino County | Rancho Cucamonga | 2026-11-01 | current, city-published |
-| San Bernardino County | Redlands | — | **not covered** |
+| San Bernardino County | Redlands | 2026-10-22 | current, city-published |
 | San Bernardino County | Rialto | — | **not covered** |
 | San Bernardino County | San Bernardino | — | **not covered** |
 | San Bernardino County | Twentynine Palms | — | **not covered** |
 | San Bernardino County | Upland | — | **not covered** |
-| San Bernardino County | Victorville | — | **not covered** |
+| San Bernardino County | Victorville | 2024-02-13 | current, city-published |
 | San Bernardino County | Yucaipa | — | **not covered** |
 | San Bernardino County | Yucca Valley | — | **not covered** |
-| San Bernardino County | Unincorporated | — | **not covered** |
+| San Bernardino County | Unincorporated | 2026-11-13 | current, county-published |
 | San Diego County | Carlsbad | — | no update date |
 | San Diego County | Chula Vista | 2026-10-19 | current, city-published |
 | San Diego County | Coronado | 2026-04-10 | current, city-published |
@@ -401,19 +413,19 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | San Joaquin County | Escalon | — | **not covered** |
 | San Joaquin County | Lathrop | — | **not covered** |
 | San Joaquin County | Lodi | — | **not covered** |
-| San Joaquin County | Manteca | — | **not covered** |
+| San Joaquin County | Manteca | 2025-11-06 | current, city-published |
 | San Joaquin County | Mountain House | — | **not covered** |
 | San Joaquin County | Ripon | — | **not covered** |
 | San Joaquin County | Stockton | — | **not covered** |
 | San Joaquin County | Tracy | — | **not covered** |
 | San Joaquin County | Unincorporated | — | **not covered** |
 | San Luis Obispo County | Arroyo Grande | — | **not covered** |
-| San Luis Obispo County | Atascadero | — | **not covered** |
+| San Luis Obispo County | Atascadero | 2026-11-29 | current, city-published |
 | San Luis Obispo County | Grover Beach | — | **not covered** |
 | San Luis Obispo County | Morro Bay | — | **not covered** |
 | San Luis Obispo County | Paso Robles | — | **not covered** |
 | San Luis Obispo County | Pismo Beach | — | **not covered** |
-| San Luis Obispo County | San Luis Obispo | — | **not covered** |
+| San Luis Obispo County | San Luis Obispo | 2025-06-10 | current, city-published |
 | San Luis Obispo County | Unincorporated | — | **not covered** |
 | San Mateo County | Atherton | 2025-01-21 | current, city-published |
 | San Mateo County | Belmont | — | no update date |
@@ -444,7 +456,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Santa Barbara County | Santa Barbara | — | **not covered** |
 | Santa Barbara County | Santa Maria | 2026-06-17 | current, city-published |
 | Santa Barbara County | Solvang | — | **not covered** |
-| Santa Barbara County | Unincorporated | — | **not covered** |
+| Santa Barbara County | Unincorporated | 2025-11-18 | current, county-published |
 | Santa Clara County | Campbell | 2024-10-15 | current, city-published |
 | Santa Clara County | Cupertino | 2026-09-15 | current, city-published |
 | Santa Clara County | Gilroy | 2021-04-09 | third-party host; older layer, 2021 |
@@ -461,10 +473,15 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Santa Clara County | Saratoga | 2026-11-13 | current, city-published |
 | Santa Clara County | Sunnyvale | 2026-10-29 | current, city-published |
 | Santa Clara County | Unincorporated | 2026-11-25 | current, county-published |
+| Santa Cruz County | Capitola | — | **not covered** |
+| Santa Cruz County | Santa Cruz | — | **not covered** |
+| Santa Cruz County | Scotts Valley | 2026-09-15 | current, city-published |
+| Santa Cruz County | Watsonville | — | **not covered** |
+| Santa Cruz County | Unincorporated | — | no update date |
 | Shasta County | Anderson | — | **not covered** |
-| Shasta County | Redding | — | **not covered** |
+| Shasta County | Redding | 2025-06-13 | current, city-published |
 | Shasta County | Shasta Lake | — | **not covered** |
-| Shasta County | Unincorporated | — | **not covered** |
+| Shasta County | Unincorporated | 2026-09-10 | current, county-published |
 | Siskiyou County | Dorris | — | **not covered** |
 | Siskiyou County | Dunsmuir | — | **not covered** |
 | Siskiyou County | Etna | — | **not covered** |
@@ -474,8 +491,8 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Siskiyou County | Tulelake | — | **not covered** |
 | Siskiyou County | Weed | — | **not covered** |
 | Siskiyou County | Yreka | — | **not covered** |
-| Siskiyou County | Unincorporated | — | **not covered** |
-| Solano County | Benicia | — | **not covered** |
+| Siskiyou County | Unincorporated | 2026-02-06 | current, county-published |
+| Solano County | Benicia | 2025-10-08 | current, city-published |
 | Solano County | Dixon | — | **not covered** |
 | Solano County | Fairfield | 2026-09-16 | current, city-published |
 | Solano County | Rio Vista | — | **not covered** |
@@ -492,7 +509,7 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Sonoma County | Sebastopol | — | **not covered** |
 | Sonoma County | Sonoma | — | **not covered** |
 | Sonoma County | Windsor | — | **not covered** |
-| Sonoma County | Unincorporated | — | **not covered** |
+| Sonoma County | Unincorporated | 2026-10-31 | current, county-published |
 | Stanislaus County | Ceres | — | **not covered** |
 | Stanislaus County | Hughson | — | **not covered** |
 | Stanislaus County | Modesto | — | **not covered** |
@@ -505,34 +522,34 @@ Generated 2026-11-29 by `npm run zoning:coverage` (reads each layer's update dat
 | Stanislaus County | Unincorporated | 2026-11-23 | current, county-published |
 | Sutter County | Live Oak | — | **not covered** |
 | Sutter County | Yuba City | — | **not covered** |
-| Sutter County | Unincorporated | — | **not covered** |
+| Sutter County | Unincorporated | 2026-11-29 | current, county-published |
 | Tulare County | Dinuba | — | **not covered** |
 | Tulare County | Exeter | — | **not covered** |
 | Tulare County | Farmersville | — | **not covered** |
 | Tulare County | Lindsay | — | **not covered** |
-| Tulare County | Porterville | — | **not covered** |
-| Tulare County | Tulare | — | **not covered** |
+| Tulare County | Porterville | 2025-02-14 | current, city-published |
+| Tulare County | Tulare | 2024-11-25 | current, city-published |
 | Tulare County | Visalia | 2025-08-01 | current, city-published |
 | Tulare County | Woodlake | — | **not covered** |
-| Tulare County | Unincorporated | — | **not covered** |
+| Tulare County | Unincorporated | 2026-11-01 | current, county-published |
 | Tuolumne County | Sonora | — | **not covered** |
-| Tuolumne County | Unincorporated | — | **not covered** |
-| Ventura County | Camarillo | — | **not covered** |
+| Tuolumne County | Unincorporated | 2026-05-22 | current, county-published |
+| Ventura County | Camarillo | 2026-09-28 | current, city-published |
 | Ventura County | Fillmore | — | **not covered** |
 | Ventura County | Moorpark | — | **not covered** |
 | Ventura County | Ojai | — | **not covered** |
-| Ventura County | Oxnard | — | **not covered** |
-| Ventura County | Port Hueneme | — | **not covered** |
+| Ventura County | Oxnard | — | no update date |
+| Ventura County | Port Hueneme | 2025-02-20 | current, city-published |
 | Ventura County | Santa Paula | — | **not covered** |
 | Ventura County | Simi Valley | — | **not covered** |
-| Ventura County | Thousand Oaks | — | **not covered** |
-| Ventura County | Ventura | — | **not covered** |
-| Ventura County | Unincorporated | — | **not covered** |
+| Ventura County | Thousand Oaks | — | no update date |
+| Ventura County | Ventura | 2026-11-11 | current, city-published |
+| Ventura County | Unincorporated | 2026-11-19 | current, county-published |
 | Yolo County | Davis | — | **not covered** |
 | Yolo County | West Sacramento | — | **not covered** |
 | Yolo County | Winters | — | **not covered** |
 | Yolo County | Woodland | — | **not covered** |
-| Yolo County | Unincorporated | — | **not covered** |
+| Yolo County | Unincorporated | 2025-08-23 | current, county-published |
 | Yuba County | Marysville | — | **not covered** |
 | Yuba County | Wheatland | — | **not covered** |
 | Yuba County | Unincorporated | — | **not covered** |
