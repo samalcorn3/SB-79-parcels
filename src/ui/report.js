@@ -278,6 +278,132 @@ function sb79NotApplicableCard(r, warnings) {
   </div>`;
 }
 
+
+// ---------- Housing element compliance (HCD) and AB 1893's builder's remedy ----------
+const HE_BADGE = { compliant: 'meets', out: 'fails', unknown: 'confirm' };
+const leginfo = (sec, text) => link(`https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=${sec}`, text || `Gov. Code § ${sec}`);
+const titled = (s) => String(s || '').toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase());
+
+/** One line for the parcel summary: HCD's finding on the jurisdiction's housing element. */
+export function housingElementLine(he) {
+  if (!he) return '';
+  const src = he.source ? link(he.source.dataset, 'HCD Housing Element Compliance Report') : 'HCD';
+  if (he.error) return `<dt>Housing element</dt><dd><span class="ab-badge confirm">Unknown</span> <span class="fine">${esc(he.error)}</span></dd>`;
+  if (he.missing) return `<dt>Housing element</dt><dd><span class="ab-badge confirm">Not listed</span> <span class="fine">${esc(titled(he.name))} is not on ${src}.</span></dd>`;
+  const st = he.compliant == null ? 'unknown' : he.compliant ? 'compliant' : 'out';
+  const detail = [
+    he.cycle,
+    he.recordType && `${he.recordType.toLowerCase()} element`,
+    he.reviewStatus === 'In Review' ? `received ${he.received}, HCD review under way` : he.reviewed ? `HCD reviewed ${he.reviewed}` : he.received ? `received ${he.received}` : null,
+  ].filter(Boolean).join(' · ');
+  return `<dt>Housing element</dt><dd><span class="ab-badge ${HE_BADGE[st]}">${esc(he.label)}</span> <span class="fine">${esc(detail)}. Source: ${src}, queried live${he.updated ? `; HCD last updated it ${esc(he.updated)}` : ''}.</span></dd>`;
+}
+
+export function ab1893TabBadge(r) {
+  const b = r.builderRemedy;
+  if (!b) return '';
+  return b.status === 'out' ? '<span class="ab-badge meets">Available</span>' : b.status === 'compliant' ? '<span class="ab-badge fails">Not available</span>' : '<span class="ab-badge confirm">Unknown</span>';
+}
+
+function densityTable(b) {
+  const d = b.density;
+  const rows = d.candidates.map((c) => `<tr><th>${esc(c.label)}<div class="from">${esc(c.basis)} — ${esc(c.cite)}</div>${c.note ? `<div class="from">${esc(c.note)}</div>` : ''}</th><td class="num">${c.value == null ? '—' : `${fmt(c.value)} du/ac`}</td></tr>`).join('');
+  return `<table class="std">${rows}
+    <tr><th>Plus, near transit or in a high-resource area<div class="from">${esc(d.bump.cite)}: ${d.bump.status === 'yes' ? esc(d.bump.reasons.join(' ')) : 'applies if any part of the site is within ½ mile of a major transit stop, in a very low vehicle travel area, or in a high or highest resource tract'}</div></th><td class="num">${d.bump.status === 'yes' ? '+35 du/ac' : '+35 du/ac if it applies'}</td></tr>
+    </table>`;
+}
+
+function capSummary(b) {
+  const d = b.density;
+  const lot = b.lot;
+  if (!d.base) return '<p class="warn">The density cap could not be worked out: the jurisdiction is not in HCD’s default-density list and the zoning layer gives no density.</p>';
+  const atLeast = d.lowerBoundOnly ? 'at least ' : '';
+  const main = `<p><b>Maximum density before any density bonus: ${atLeast}${fmt(d.cap)} du/ac</b>${lot.units != null ? ` — <b>${atLeast}${fmt(lot.units)} units</b> on this ${fmt(lot.sqFt)} sq ft lot (${lot.acres} acres)` : ''}. <span class="cite">${esc(d.base.cite)}${d.bump.status === 'yes' ? `, ${esc(d.bump.cite)}` : ''}</span></p>`;
+  const ifBump = d.capIfBump ? `<p class="fine">If the +35 du/ac applies: ${atLeast}${fmt(d.capIfBump)} du/ac${lot.unitsIfBump != null ? ` (${atLeast}${fmt(lot.unitsIfBump)} units)` : ''}.</p>` : '';
+  const withState = d.capWithState ? `<p class="fine">Counting SB 79’s density as state law: ${fmt(d.capWithState)} du/ac${lot.unitsWithState != null ? ` (${fmt(lot.unitsWithState)} units)` : ''}.</p>` : '';
+  const lower = d.lowerBoundOnly ? '<p class="fine">“At least”: three times the zoning’s density may be higher still; the zoning layer does not publish the zone’s density, so look it up in the zoning code and multiply by three.</p>' : '';
+  return main + ifBump + withState + lower;
+}
+
+function unchecked(b) {
+  return b.density.bump.status === 'yes' ? '' : `<ul class="plain fine">${b.density.bump.unchecked.map((u) => `<li>○ ${esc(u)}</li>`).join('')}</ul>`;
+}
+
+const AFFORDABILITY = (b) => `<ul class="plain">
+    <li><b>100% lower income</b> — every unit (except managers’ units) for lower income households, deed-restricted 55 years (rental) or 45 years (ownership). <span class="cite">§ 65589.5(h)(3)(B)</span></li>
+    <li><b>Mixed income</b> — at least 7% of units for extremely low income, <i>or</i> 10% for very low income, <i>or</i> 13% for lower income households, kept affordable 55 / 45 years. <span class="cite">§ 65589.5(h)(3)(C)(i)(I)–(III), (ii)</span></li>
+    ${b.lot.underOneAcre ? `<li><b>Small project</b> — this lot is under one acre, so 10 or fewer units at a density of at least 10 du/ac qualifies with no affordable units (on this lot, ${fmt(b.lot.smallProjectMinUnits)}–10 units). <span class="cite">§ 65589.5(h)(3)(C)(i)(IV)</span></li>` : ''}
+    <li><b>100% moderate income</b> — every unit sold or rented to moderate-income households, deed-restricted 55 / 45 years. <span class="cite">§ 65589.5(h)(3)(D)</span></li>
+  </ul>`;
+
+/** The AB 1893 tab. */
+export function ab1893Card(r) {
+  const b = r.builderRemedy;
+  const he = r.housingElement;
+  if (!b) return '';
+  const name = titled(b.jurisdiction || r.jurisdiction.name);
+  const statuteLine = `<p class="fine">Statute: ${leginfo('65589.5', 'Gov. Code § 65589.5')} (Housing Accountability Act), as amended by AB 1893 (Stats. 2024, ch. 268) and, most recently, SB 838 (Stats. 2025, ch. 789). Text checked against the Legislative Counsel’s database.</p>`;
+  if (b.status === 'unknown') {
+    return `<div class="card verdict not-yet-applicable"><h3>Builder’s remedy: depends on the housing element, which could not be read</h3>
+      <p class="muted">${esc(he?.error || (he?.missing ? `${name} is not on HCD’s compliance report.` : 'HCD’s compliance status for this jurisdiction is not one the site recognises.'))}</p>
+      <p>Check the jurisdiction’s status on ${he?.source ? link(he.source.dataset, 'HCD’s Housing Element Compliance Report') : 'HCD’s Housing Element Compliance Report'}. If its element is out of compliance, the builder’s remedy below applies; if in compliance, it does not.</p></div>
+      ${outOfComplianceCards(r, b)}${statuteLine}`;
+  }
+  if (b.status === 'compliant') return compliantCards(r, b, name) + statuteLine;
+  return `<div class="card verdict statute"><h3>Builder’s remedy available: ${esc(name)}’s housing element is out of compliance</h3>
+    <p class="muted">HCD lists ${esc(name)} as “${esc(he.raw)}”${he.reviewed ? ` (reviewed ${esc(he.reviewed)})` : ''}. Until HCD finds its element compliant, a qualifying affordable or mixed-income project can be built at the densities below even where the zoning and general plan do not allow it, and the city cannot deny it for that inconsistency. <span class="cite">§ 65589.5(d)(5)–(6), (h)(11)</span></p>
+    ${he.reviewStatus === 'In Review' ? `<p class="warn">HCD is reviewing a submission received ${esc(he.received)}. If it finds the element compliant before your application is deemed complete, the remedy is no longer available; it is locked in by a preliminary application filed first. <span class="cite">§ 65589.5(h)(5), (h)(11)(B)</span></p>` : ''}
+  </div>
+  ${outOfComplianceCards(r, b)}${statuteLine}`;
+}
+
+function outOfComplianceCards(r, b) {
+  return `
+  <div class="card"><h2>What can be built on this parcel</h2>
+    ${capSummary(b)}
+    ${densityTable(b)}
+    ${unchecked(b)}
+    <p class="fine">The cap is the greatest of the three densities, counted before any state density bonus. A density bonus (§ 65915) is then calculated on this density as the base, with two incentives or concessions beyond the usual number. <span class="cite">§ 65589.5(f)(6)(C)</span></p>
+    ${b.density.minFloor ? `<p class="fine">If the site has a minimum density, the project must reach it within ½ mile of a commuter or heavy rail station; elsewhere it must reach the lower of the local minimum and ${fmt(b.density.minFloor)} du/ac (half the default density). <span class="cite">§ 65589.5(h)(11)(D)</span></p>` : ''}
+  </div>
+
+  <div class="card"><h2>Who it must house: one of</h2>${AFFORDABILITY(b)}
+    <p class="fine">A local inclusionary rule applies only if it was in force on January 1, 2024 and demanded more; even then it cannot require more than 20% affordable units, and not deeper than lower income at 20%. <span class="cite">§ 65589.5(f)(6)(G)</span></p>
+  </div>
+
+  <div class="card"><h2>How the city must treat it</h2><ul class="plain">
+    <li>No rezoning, general plan or specific plan amendment, or other legislative approval may be required. <span class="cite">§ 65589.5(f)(6)(D)(i)</span></li>
+    <li>Only the objective standards of a zone that allows the proposed density and unit type apply; if the city has none, the applicant picks the standards of another zone that facilitates them. <span class="cite">§ 65589.5(f)(6)(A)</span></li>
+    <li>Standards cannot, alone or together, make the project infeasible or prevent it being built as proposed (with any density bonus, incentives and waivers). The city bears the burden of proof. <span class="cite">§ 65589.5(f)(6)(B)</span></li>
+    <li>No extra fees, inclusionary requirements or procedures because it is a builder’s remedy project. <span class="cite">§ 65589.5(f)(6)(E)</span></li>
+    <li>It counts as meeting AB 2011’s density standards and SB 35’s objective zoning, subdivision and design standards, so it can combine with those streamlined approvals. <span class="cite">§ 65589.5(f)(6)(F)</span></li>
+    <li>The city can still deny it only on the findings in § 65589.5(d)(1)–(4): a specific, adverse impact on public health or safety that cannot be mitigated, a conflict with state or federal law, land zoned for agriculture surrounded by farmland, or inadequate water or sewer.</li>
+  </ul></div>
+
+  <div class="card"><h2>Also required</h2><ul class="plain">
+    <li>A housing development project: residential, or mixed use with at least two-thirds residential floor area (no hotel), transitional or supportive housing, or farmworker housing. <span class="cite">§ 65589.5(h)(2)</span></li>
+    <li>The site must not abut one where more than a third of the floor area was used in the past three years for heavy industrial or Title V industrial use (not checked). <span class="cite">§ 65589.5(h)(11)(E)</span></li>
+    <li>Timing: the jurisdiction must lack a compliant housing element when the application is deemed complete. A preliminary application under § 65941.1 counts and freezes the rules in force that day. <span class="cite">§ 65589.5(h)(5), (h)(11)(B), (o)</span></li>
+    <li>CEQA and the Coastal Act still apply. <span class="cite">§ 65589.5(e)</span></li>
+  </ul></div>`;
+}
+
+function compliantCards(r, b, name) {
+  const he = r.housingElement;
+  return `<div class="card verdict not-applicable"><h3>No builder’s remedy: ${esc(name)}’s housing element is in compliance</h3>
+    <p class="muted">HCD lists ${esc(name)} as “${esc(he.raw)}”${he.reviewed ? ` (reviewed ${esc(he.reviewed)})` : ''}${he.cycle ? `, ${esc(he.cycle)}` : ''}. The builder’s remedy is open only where the jurisdiction lacks a compliant element, so here AB 1893 adds no density beyond the local zoning. <span class="cite">§ 65589.5(h)(11)(B)</span></p>
+    ${he.raw === 'Conditional' ? '<p class="warn">HCD’s finding is conditional: it depends on the city completing actions (usually rezonings) by a deadline. If HCD later finds it out of compliance, or revokes its finding (§ 65585(i)), the builder’s remedy becomes available for applications deemed complete after that.</p>' : '<p class="fine">If HCD later finds the element out of compliance or revokes its finding (§ 65585(i)), the builder’s remedy becomes available for applications deemed complete after that.</p>'}
+  </div>
+
+  <div class="card"><h2>What the Housing Accountability Act still gives beyond zoning</h2><ul class="plain">
+    <li><b>Housing element sites.</b> If this parcel is in the housing element’s inventory of sites for lower- or moderate-income housing, a project at the density the element specifies is treated much like a builder’s remedy project even if the zoning and general plan have not been changed: no rezoning or plan amendment required, only the standards of a zone that allows that density, and no standards that make it infeasible. Whether this parcel is such a site is not checked. <span class="cite">§ 65589.5(d)(5)(A), (f)(8)</span></li>
+    <li><b>Affordable projects.</b> A project for very low, low or moderate income households (the same definitions as above) can be denied, or conditioned into infeasibility, only on the findings in § 65589.5(d). Once the element is compliant, one of those findings is that the project conflicts with <i>both</i> the zoning and the general plan. <span class="cite">§ 65589.5(d)(5)</span></li>
+    <li><b>Projects that meet the zoning.</b> A project that complies with the objective general plan, zoning, subdivision and design standards cannot be denied or cut in density without findings of a specific, adverse impact on public health or safety that cannot be mitigated. <span class="cite">§ 65589.5(j)</span></li>
+    <li><b>Frozen rules.</b> A preliminary application (§ 65941.1) fixes the ordinances, policies and standards in force on the day it is filed. <span class="cite">§ 65589.5(o)</span></li>
+  </ul>
+  <p class="fine">Density beyond the zoning comes from other state laws: the density bonus (§ 65915), SB 79 and AB 2011 (see their tabs), and SB 35 (§ 65913.4).</p></div>`;
+}
+
 export function renderReport(r, { standardsDoc } = {}) {
   const p = r.parcel;
   const regime = r.regime;
@@ -306,6 +432,7 @@ export function renderReport(r, { standardsDoc } = {}) {
       <dt>Lot area</dt><dd>${fmt(p.lotSqFt)} sq ft</dd>
       ${p.use ? `<dt>Assessor use</dt><dd>${esc(p.use)}</dd>` : ''}
       ${zoning}
+      ${housingElementLine(r.housingElement)}
     </dl>
   </div>
 
@@ -314,6 +441,7 @@ export function renderReport(r, { standardsDoc } = {}) {
   <div class="lawtabs" role="tablist">
     <button role="tab" data-law="sb79" aria-selected="true">SB 79<span class="sub">${r.mpo ? 'Transit-oriented development' : 'Does not apply in this county'}</span></button>
     <button role="tab" data-law="ab2011" aria-selected="false">AB 2011<span class="sub">Housing on commercial corridors</span><span class="tabbadge" id="ab2011-tabbadge"></span></button>
+    <button role="tab" data-law="ab1893" aria-selected="false">AB 1893<span class="sub">Builder’s remedy</span><span class="tabbadge">${ab1893TabBadge(r)}</span></button>
   </div>
 
   <section class="law" data-law="sb79" role="tabpanel">
@@ -326,6 +454,11 @@ export function renderReport(r, { standardsDoc } = {}) {
   ${ab2011Card(r)}
   </section>
 
+  <section class="law" data-law="ab1893" role="tabpanel" hidden>
+  <p class="lawhead">AB 1893 (Gov. Code § 65589.5, the builder’s remedy) — turns on whether HCD has found the housing element compliant</p>
+  ${ab1893Card(r)}
+  </section>
+
   <div class="card"><h2>Sources queried</h2>
     <ul class="plain fine">
       <li>Parcel: ${link(p.sourceUrl, p.publisher)}</li>
@@ -333,6 +466,7 @@ export function renderReport(r, { standardsDoc } = {}) {
       <li>City/county limits: California Department of Technology</li>
       <li>Fire hazard zones: CAL FIRE — Office of the State Fire Marshal</li>
       <li>Site exclusions: Coastal Commission, Department of Conservation (FMMP, California Geological Survey), USFWS, DTSC, FEMA, CDFW — linked from each result</li>
+      <li>Housing element: ${r.housingElement?.source ? link(r.housingElement.source.dataset, 'HCD Housing Element Compliance Report (data.ca.gov)') : 'HCD'}; default densities: ${link('https://www.hcd.ca.gov/community-development/housing-element/housing-element-memos/docs/defaultdensity2020censusupdate.pdf', 'HCD memo of Mar. 21, 2022')}</li>
       <li>Zoning: ${r.zoning?.source ? link(r.zoning.source.url, r.zoning.source.publisher) : 'none available for this jurisdiction'}</li>
       <li>AB 2011: county parcels (street widths), Caltrans road classification, Census Bureau urban areas — linked in the AB 2011 tab</li>
       <li>Generated ${esc(new Date(r.generatedAt).toLocaleString())}</li>

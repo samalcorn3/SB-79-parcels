@@ -1,0 +1,138 @@
+// Housing element compliance (HCD) and the builder's remedy (Gov. Code § 65589.5, AB 1893).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { loadData } from '../scripts/load-data.mjs';
+import { hcdJurisdictionName, interpretCompliance, densityFromLimit, builderRemedyFor } from '../src/lib/ab1893.js';
+import { ab1893Card, ab1893TabBadge, housingElementLine } from '../src/ui/report.js';
+
+const data = await loadData();
+const text = await readFile(new URL('../data/statute/GOV-65589.5.txt', import.meta.url), 'utf8');
+const defaults = data.hcdDefaults;
+
+test('the figures the builder’s remedy uses match the statute text', () => {
+  assert.match(text, /“Builder’s remedy project” means/);
+  assert.match(text, /\(I\)Fifty percent greater than the minimum density deemed appropriate to accommodate housing for that jurisdiction as specified in subparagraph \(B\) of paragraph \(3\) of subdivision \(c\) of Section 65583\.2/);
+  assert.match(text, /\(II\)Three times the density allowed by the general plan, zoning ordinance, or state law, whichever is greater/);
+  assert.match(text, /the greatest allowable density shall be 35 units per acre more than the amount allowable pursuant to clause \(i\)/);
+  assert.match(text, /One-half mile of a major transit stop/);
+  assert.match(text, /high or highest resource census tract/);
+  const pcts = [...text.matchAll(/at least (\d+) percent of the total units/g)].map((m) => Number(m[1]));
+  assert.deepEqual(pcts.slice(0, 3), [7, 10, 13]);
+  assert.match(text, /10 or fewer total units[^.]*smaller than one acre[^.]*minimum density of 10 units per acre/);
+  assert.match(text, /shall not be applied to require housing for mixed-income households to dedicate more than 20 percent/);
+  assert.match(text, /shall receive two incentives or concessions in addition to those/);
+  assert.match(text, /one-half of the minimum density deemed {1,2}appropriate/);
+  assert.match(data.sources.housingElement.compliance.api, /^https:\/\/data\.ca\.gov\/api\/3\/action\/datastore_search$/);
+});
+
+test('every city in HCD’s list has a default density; the table matches HCD’s memo classes', () => {
+  const j = defaults.jurisdictions;
+  assert.equal(Object.keys(j).length, 540); // 482 cities + 57 counties + San Francisco
+  for (const [n, v] of Object.entries(j)) assert.ok([10, 15, 20, 30].includes(v.density), n);
+  // Spot checks against Appendix 1 of HCD's memo of March 21, 2022.
+  const expect = { ALAMEDA: 30, ALBANY: 20, BIGGS: 20, BISHOP: 15, 'INYO COUNTY': 10, CLOVIS: 30, 'MARIN COUNTY': 20, 'LOS ANGELES COUNTY': 30, EUREKA: 15, CARMEL: 20, VENTURA: 30, 'SAN FRANCISCO': 30 };
+  for (const [n, d] of Object.entries(expect)) assert.equal(j[n]?.density, d, n);
+});
+
+test('CDT city and county names map to HCD’s spelling', () => {
+  assert.equal(hcdJurisdictionName({ cityName: 'Berkeley' }), 'BERKELEY');
+  assert.equal(hcdJurisdictionName({ cityName: 'Carmel-by-the-Sea' }), 'CARMEL');
+  assert.equal(hcdJurisdictionName({ cityName: 'La Cañada Flintridge' }), 'LA CANADA FLINTRIDGE');
+  assert.equal(hcdJurisdictionName({ cityName: 'St. Helena' }), 'SAINT HELENA');
+  assert.equal(hcdJurisdictionName({ cityName: 'California' }), 'CALIFORNIA CITY');
+  assert.equal(hcdJurisdictionName({ cityName: null, countyName: 'Monterey County' }), 'MONTEREY COUNTY');
+  assert.equal(hcdJurisdictionName({ cityName: null, countyName: 'San Francisco County' }), 'SAN FRANCISCO');
+  for (const c of data.sources.counties) {
+    if (c.id === 'san-francisco') continue;
+    assert.ok(defaults.jurisdictions[hcdJurisdictionName({ countyName: c.name })], c.name);
+  }
+});
+
+test('HCD statuses: In and Conditional are compliant; Out and Enforcement Out are not', () => {
+  const row = (s) => ({ Jurisdiction: 'X', 'Compliance Status': s, 'Reviewed Date': '2024-10-18T00:00:00.000' });
+  assert.equal(interpretCompliance(row('In')).compliant, true);
+  assert.equal(interpretCompliance(row('Conditional')).compliant, true);
+  assert.equal(interpretCompliance(row('Out')).compliant, false);
+  assert.equal(interpretCompliance(row('Enforcement Out')).compliant, false);
+  assert.equal(interpretCompliance(row('Something new')).compliant, null);
+  assert.equal(interpretCompliance(row('In')).reviewed, '2024-10-18');
+});
+
+test('zoning densities are read only when they are stated per acre', () => {
+  assert.equal(densityFromLimit({ label: 'Density', value: 'up to 30 units per acre' }), 30);
+  assert.equal(densityFromLimit({ label: 'Density', value: '20–35 units per acre' }), 35);
+  assert.equal(densityFromLimit({ label: 'Density', value: '3' }), null);
+  assert.equal(densityFromLimit({ label: 'Lot area per unit', value: '1,452 sq ft' }), 30);
+  assert.equal(densityFromLimit({ label: 'Maximum density (housing element site)', value: '55' }), 55);
+  assert.equal(densityFromLimit({ label: 'Maximum height', value: '35 ft' }), null);
+});
+
+const he = (raw, compliant, name = 'TURLOCK') => ({ name, raw, compliant, label: raw, reviewed: '2026-10-26', reviewStatus: 'Out', recordType: 'Adopted', cycle: '6th Cycle', source: data.sources.housingElement.compliance });
+const base = (over = {}) => ({
+  jurisdiction: { name: 'Turlock', incorporated: true },
+  parcel: { lotSqFt: 43560 },
+  regime: { regime: 'not-applicable' },
+  zones: [],
+  sb79Applies: false,
+  zoning: { zones: [{ code: 'RM', limits: [{ label: 'Density', value: 'up to 15 units per acre', from: 'name' }] }] },
+  ...over,
+});
+
+test('out of compliance: the cap is the greatest of 1.5 × default and 3 × zoning; +35 shown as conditional', () => {
+  const r = base({ housingElement: he('Out', false) });
+  const b = builderRemedyFor(r, defaults);
+  assert.equal(b.status, 'out');
+  assert.equal(b.defaultDensity, 20);
+  assert.equal(b.density.candidates.find((c) => c.id === 'default').value, 30);
+  assert.equal(b.density.candidates.find((c) => c.id === 'zoning').value, 45);
+  assert.equal(b.density.cap, 45);
+  assert.equal(b.density.bump.status, 'unknown');
+  assert.equal(b.density.capIfBump, 80);
+  assert.equal(b.lot.units, 45);
+  assert.equal(b.lot.underOneAcre, false);
+  r.builderRemedy = b;
+  const html = ab1893Card(r);
+  assert.match(html, /Builder’s remedy available/);
+  assert.match(html, /45 du\/ac/);
+  assert.match(html, /45 units/);
+  assert.match(ab1893TabBadge(r), /Available/);
+});
+
+test('in an SB 79 TOD zone the +35 du/ac applies; SB 79 density is shown separately, not folded into the cap', () => {
+  const r = base({
+    housingElement: he('Enforcement Out', false, 'BRISBANE'),
+    zones: [{ tier: 1, band: 'quarter' }],
+    sb79Applies: true,
+    regime: { regime: 'statute' },
+    standards: { max: { densityDuAc: { value: 120 } } },
+    zoning: { zones: [] },
+    parcel: { lotSqFt: 10000 },
+  });
+  const b = builderRemedyFor(r, defaults);
+  assert.equal(b.density.bump.status, 'yes');
+  assert.equal(b.density.cap, 30 + 35);
+  assert.equal(b.density.capWithState, 360 + 35);
+  assert.equal(b.density.lowerBoundOnly, true);
+  assert.equal(b.lot.underOneAcre, true);
+});
+
+test('in compliance: no builder’s remedy; the tab explains what the HAA still gives', () => {
+  const r = base({ housingElement: he('Conditional', true, 'BERKELEY') });
+  r.builderRemedy = builderRemedyFor(r, defaults);
+  assert.equal(r.builderRemedy.status, 'compliant');
+  const html = ab1893Card(r);
+  assert.match(html, /No builder’s remedy/);
+  assert.match(html, /conditional/);
+  assert.match(html, /65589\.5\(j\)/);
+  assert.match(ab1893TabBadge(r), /Not available/);
+  assert.match(housingElementLine(r.housingElement), /Conditional|In compliance/);
+});
+
+test('HCD unreachable: status unknown, never a guess', () => {
+  const r = base({ housingElement: { name: 'TURLOCK', error: 'HCD’s compliance report did not respond (timeout).', source: data.sources.housingElement.compliance } });
+  r.builderRemedy = builderRemedyFor(r, defaults);
+  assert.equal(r.builderRemedy.status, 'unknown');
+  assert.match(ab1893Card(r), /could not be read/);
+  assert.match(housingElementLine(r.housingElement), /Unknown/);
+});

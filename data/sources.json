@@ -8,6 +8,23 @@
       "url": "https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/sb-79-mpo-advisory.pdf"
     }
   },
+  "housingElement": {
+    "note": "Housing element compliance is read live from HCD's own Housing Element Compliance Report on the state open data portal (one row per city and county; HCD refreshes it as it completes reviews). HCD's Power BI dashboard shows the same report and is not used.",
+    "compliance": {
+      "publisher": "California Department of Housing and Community Development (HCD)",
+      "title": "Housing Element Compliance Report",
+      "dataset": "https://data.ca.gov/dataset/housing-element-compliance-report",
+      "api": "https://data.ca.gov/api/3/action/datastore_search",
+      "resourceShow": "https://data.ca.gov/api/3/action/resource_show",
+      "resourceId": "2dcd1cd4-1348-4fc5-9c9c-219f82daac00",
+      "dictionary": "https://data.ca.gov/dataset/55537b9f-0c54-456d-b76a-90c157718975/resource/26635ebe-ce18-4621-8f7d-3becec936f33/download/data-dictionary-housing-element-compliance-report.pdf",
+      "hcdPage": "https://www.hcd.ca.gov/planning-and-community-development/housing-elements"
+    },
+    "opportunityMap": {
+      "title": "CTCAC/HCD Opportunity Map (California Tax Credit Allocation Committee)",
+      "url": "https://www.treasurer.ca.gov/ctcac/opportunity.asp"
+    }
+  },
   "boundaries": {
     "cities": {
       "publisher": "California Department of Technology (CDT)",

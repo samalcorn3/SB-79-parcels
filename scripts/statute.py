@@ -25,13 +25,19 @@ import zipfile
 from datetime import datetime, timezone
 
 ARCHIVE = "https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip"
+# Each session export holds only the sections enacted or amended in that session. A section
+# last amended earlier is read from the previous session's export (sections found in the
+# current export always win, so a later amendment is never missed).
+OLDER_ARCHIVES = ["https://downloads.leginfo.legislature.ca.gov/pubinfo_2023.zip"]
 SECTIONS = [f"65912.{n}" for n in range(155, 163)]
 # Sections SB 79 incorporates by reference, kept so the site can quote them.
 #   § 65913.4  streamlined ministerial approval (SB 79 § 65912.159 points to it)
 #   § 51178 / § 51179  very high fire hazard severity zones (cited in § 65912.161)
 #   Pub. Resources Code § 4102  state responsibility area (cited in § 65912.161)
 #   § 65583.2  "metropolitan jurisdiction" (cited in AB 2011 § 65912.123)
-RELATED = [("GOV", "65913.4"), ("GOV", "51178"), ("GOV", "51179"), ("PRC", "4102"), ("GOV", "65583.2")]
+#   § 65589.5  Housing Accountability Act, including the builder's remedy (AB 1893 report panel)
+#   § 65585  HCD review of housing elements; when an element is in substantial compliance (AB 1886)
+RELATED = [("GOV", "65913.4"), ("GOV", "51178"), ("GOV", "51179"), ("PRC", "4102"), ("GOV", "65583.2"), ("GOV", "65589.5"), ("GOV", "65585")]
 WANTED = {("GOV", s) for s in SECTIONS} | set(RELATED)
 
 
@@ -97,19 +103,20 @@ def lob_to_text(raw):
     return "\n".join(line.strip() for line in t.split("\n") if line.strip())
 
 
-def fetch():
-    src = HttpRangeFile(ARCHIVE)
+def read_archive(url, out, only=None):
+    src = HttpRangeFile(url)
     zf = zipfile.ZipFile(io.BufferedReader(src, buffer_size=1 << 20))
     table = zf.read("LAW_SECTION_TBL.dat").decode("utf-8", "ignore")
-    out = {}
     for row in table.split("\n"):
         cols = [c.strip("`") for c in row.split("\t")]
         if len(cols) < 15 or not wanted(cols[1], cols[2].rstrip(".")):
             continue
         code, sec = cols[1], cols[2].rstrip(".")
+        if only is not None and key(code, sec) not in only:
+            continue
         # Some sections have two versions in force on different dates (e.g. one
         # "operative December 31, 2028"). Keep the version operative today.
-        op = re.search(r"operative ([A-Z][a-z]+ \d{1,2}, \d{4})", cols[13])
+        op = re.search(r"(?<![A-Za-z])[Oo]perative ([A-Z][a-z]+ \d{1,2}, \d{4})", cols[13])  # not "Inoperative …"
         if op and datetime.strptime(op.group(1), "%B %d, %Y").date() > datetime.now(timezone.utc).date():
             continue
         text = lob_to_text(zf.read(cols[14]))
@@ -120,13 +127,24 @@ def fetch():
             "effective": cols[6][:10],
             "sha256": hashlib.sha256(text.encode()).hexdigest(),
             "text": text,
+            "archive": url.rsplit("/", 1)[-1],
         }
+    return src.modified
+
+
+def fetch():
+    out = {}
+    modified = read_archive(ARCHIVE, out)
+    for url in OLDER_ARCHIVES:
+        missing = {key(c, s) for c, s in WANTED if key(c, s) not in out}
+        if missing:
+            read_archive(url, out, only=missing)
     missing = [key(c, s) for c, s in WANTED if key(c, s) not in out]
     if not any(k.startswith("65912.1") and k.split(".")[1][:3] in ("100", "101") for k in out):
         missing.append("AB 2011 chapter (65912.100+)")
     if missing:
         raise SystemExit(f"Sections not found in leginfo export: {missing}")
-    return out, src.modified
+    return out, modified
 
 
 def main():

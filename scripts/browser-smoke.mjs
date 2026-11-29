@@ -116,7 +116,7 @@ const tabsBefore = await page.evaluate(() => [...document.querySelectorAll('sect
 await page.click('.lawtabs [data-law="ab2011"]').catch(() => null);
 const tabsAfter = await page.evaluate(() => [...document.querySelectorAll('section.law')].map((s) => `${s.dataset.law}:${s.hidden ? 'hidden' : 'shown'}`).join(' '));
 const tabBadge = await page.textContent('#ab2011-tabbadge').catch(() => '');
-results.push({ name: 'SB 79 and AB 2011 on separate tabs', ok: tabsBefore === 'sb79:shown ab2011:hidden' && tabsAfter === 'sb79:hidden ab2011:shown' && /eligible/i.test(tabBadge || ''), tabsBefore, tabsAfter, tabBadge });
+results.push({ name: 'SB 79 and AB 2011 on separate tabs', ok: tabsBefore === 'sb79:shown ab2011:hidden ab1893:hidden' && tabsAfter === 'sb79:hidden ab2011:shown ab1893:hidden' && /eligible/i.test(tabBadge || ''), tabsBefore, tabsAfter, tabBadge });
 await page.screenshot({ path: join(outDir, 'ab2011-wilshire.png') });
 const abText = await page.$$eval('.ab-path summary', (els) => els.map((e) => e.textContent.trim())).catch(() => []);
 results.push({ name: 'AB 2011: mixed-income path possibly eligible on Wilshire', ok: abText.some((t) => /Possibly eligible\s+Mixed-income/.test(t)), abText });
@@ -135,7 +135,18 @@ const outside = await page.evaluate(() => ({
   saved: (() => { try { return localStorage.getItem('lawTab'); } catch { return null; } })(),
   todCard: [...document.querySelectorAll('.card h2')].some((h) => h.textContent === 'TOD zone'),
 }));
-results.push({ name: 'outside SB 79: verdict, AB 2011 tab open, saved tab kept', ok: /does not apply/.test(outside.verdict || '') && outside.tabs === 'sb79:hidden ab2011:shown' && outside.saved === 'sb79' && !outside.todCard, ...outside });
+results.push({ name: 'outside SB 79: verdict, AB 2011 tab open, saved tab kept', ok: /does not apply/.test(outside.verdict || '') && outside.tabs === 'sb79:hidden ab2011:shown ab1893:hidden' && outside.saved === 'sb79' && !outside.todCard, ...outside });
+// AB 1893: HCD's live compliance list drives the builder's remedy tab (Turlock: out of compliance).
+await check('builder’s remedy (Turlock, out of compliance)', '?pt=-120.8466,37.4947', () => document.querySelector('[data-law="ab1893"] .verdict h3'), null);
+await page.click('.lawtabs [data-law="ab1893"]').catch(() => null);
+const br = await page.evaluate(() => ({
+  line: [...document.querySelectorAll('.kv dt')].find((d) => d.textContent === 'Housing element')?.nextElementSibling?.textContent || '',
+  verdict: document.querySelector('[data-law="ab1893"] .verdict h3')?.textContent || '',
+  shown: !document.querySelector('section.law[data-law="ab1893"]').hidden,
+  cap: document.querySelector('[data-law="ab1893"] .card p b')?.textContent || '',
+}));
+results.push({ name: 'AB 1893 tab: HCD status line and builder’s remedy for an out-of-compliance city', ok: /Out of compliance/.test(br.line) && /HCD/.test(br.line) && /Builder’s remedy available/.test(br.verdict) && br.shown && /du\/ac/.test(br.cap), ...br });
+await page.screenshot({ path: join(outDir, 'ab1893-turlock.png') });
 await page.setViewportSize({ width: 1400, height: 900 });
 await check('parcel layer (downtown LA, z17)', '#17/34.04870/-118.25860', () => /(in a TOD zone|Parcels:|parcels: )/.test(document.getElementById('map-status')?.textContent || ''), 'parcels-la.png');
 const parcelStatus = await page.textContent('#map-status').catch(() => null);

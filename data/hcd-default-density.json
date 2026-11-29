@@ -1,0 +1,2174 @@
+{
+ "source": {
+  "title": "HCD, Default Density Standard Option – 2020 Census Update (Mar. 21, 2022), Appendix 1",
+  "url": "https://www.hcd.ca.gov/community-development/housing-element/housing-element-memos/docs/defaultdensity2020censusupdate.pdf",
+  "statute": "Gov. Code § 65583.2(c)(3)(B), (d)–(f)"
+ },
+ "note": "Minimum density HCD deems appropriate to accommodate lower-income housing, by jurisdiction (du/ac). Applies to housing elements due after January 1, 2022; seventh-cycle changes take effect with the 2030 Census (memo, p. 2).",
+ "jurisdictions": {
+  "ADELANTO": {
+   "density": 30,
+   "pop2020": 38046
+  },
+  "AGOURA HILLS": {
+   "density": 20,
+   "pop2020": 20299
+  },
+  "ALAMEDA": {
+   "density": 30,
+   "pop2020": 78280
+  },
+  "ALAMEDA COUNTY": {
+   "density": 30,
+   "pop2020": 152107
+  },
+  "ALBANY": {
+   "density": 20,
+   "pop2020": 20271
+  },
+  "ALHAMBRA": {
+   "density": 30,
+   "pop2020": 82868
+  },
+  "ALISO VIEJO": {
+   "density": 30,
+   "pop2020": 52176
+  },
+  "ALPINE COUNTY": {
+   "density": 10,
+   "pop2020": 1204
+  },
+  "ALTURAS": {
+   "density": 15,
+   "pop2020": 2715
+  },
+  "AMADOR": {
+   "density": 15,
+   "pop2020": 200
+  },
+  "AMADOR COUNTY": {
+   "density": 10,
+   "pop2020": 26390
+  },
+  "AMERICAN CANYON": {
+   "density": 20,
+   "pop2020": 21837
+  },
+  "ANAHEIM": {
+   "density": 30,
+   "pop2020": 346824
+  },
+  "ANDERSON": {
+   "density": 20,
+   "pop2020": 11323
+  },
+  "ANGELS CAMP": {
+   "density": 15,
+   "pop2020": 3667
+  },
+  "ANTIOCH": {
+   "density": 30,
+   "pop2020": 115291
+  },
+  "APPLE VALLEY": {
+   "density": 30,
+   "pop2020": 75791
+  },
+  "ARCADIA": {
+   "density": 30,
+   "pop2020": 56681
+  },
+  "ARCATA": {
+   "density": 15,
+   "pop2020": 18857
+  },
+  "ARROYO GRANDE": {
+   "density": 20,
+   "pop2020": 18441
+  },
+  "ARTESIA": {
+   "density": 20,
+   "pop2020": 16395
+  },
+  "ARVIN": {
+   "density": 20,
+   "pop2020": 19495
+  },
+  "ATASCADERO": {
+   "density": 20,
+   "pop2020": 29773
+  },
+  "ATHERTON": {
+   "density": 20,
+   "pop2020": 7188
+  },
+  "ATWATER": {
+   "density": 20,
+   "pop2020": 31970
+  },
+  "AUBURN": {
+   "density": 20,
+   "pop2020": 13776
+  },
+  "AVALON": {
+   "density": 20,
+   "pop2020": 3460
+  },
+  "AVENAL": {
+   "density": 20,
+   "pop2020": 13696
+  },
+  "AZUSA": {
+   "density": 30,
+   "pop2020": 50000
+  },
+  "BAKERSFIELD": {
+   "density": 30,
+   "pop2020": 403455
+  },
+  "BALDWIN PARK": {
+   "density": 30,
+   "pop2020": 72176
+  },
+  "BANNING": {
+   "density": 30,
+   "pop2020": 29505
+  },
+  "BARSTOW": {
+   "density": 30,
+   "pop2020": 25415
+  },
+  "BEAUMONT": {
+   "density": 30,
+   "pop2020": 53036
+  },
+  "BELL": {
+   "density": 30,
+   "pop2020": 33559
+  },
+  "BELL GARDENS": {
+   "density": 30,
+   "pop2020": 39501
+  },
+  "BELLFLOWER": {
+   "density": 30,
+   "pop2020": 79190
+  },
+  "BELMONT": {
+   "density": 30,
+   "pop2020": 28335
+  },
+  "BELVEDERE": {
+   "density": 20,
+   "pop2020": 2126
+  },
+  "BENICIA": {
+   "density": 20,
+   "pop2020": 27131
+  },
+  "BERKELEY": {
+   "density": 30,
+   "pop2020": 124321
+  },
+  "BEVERLY HILLS": {
+   "density": 30,
+   "pop2020": 32701
+  },
+  "BIG BEAR LAKE": {
+   "density": 20,
+   "pop2020": 5046
+  },
+  "BIGGS": {
+   "density": 20,
+   "pop2020": 1964
+  },
+  "BISHOP": {
+   "density": 15,
+   "pop2020": 3819
+  },
+  "BLUE LAKE": {
+   "density": 15,
+   "pop2020": 1208
+  },
+  "BLYTHE": {
+   "density": 20,
+   "pop2020": 18317
+  },
+  "BRADBURY": {
+   "density": 20,
+   "pop2020": 921
+  },
+  "BRAWLEY": {
+   "density": 20,
+   "pop2020": 26416
+  },
+  "BREA": {
+   "density": 30,
+   "pop2020": 47325
+  },
+  "BRENTWOOD": {
+   "density": 30,
+   "pop2020": 64292
+  },
+  "BRISBANE": {
+   "density": 20,
+   "pop2020": 4851
+  },
+  "BUELLTON": {
+   "density": 20,
+   "pop2020": 5161
+  },
+  "BUENA PARK": {
+   "density": 30,
+   "pop2020": 84034
+  },
+  "BURBANK": {
+   "density": 30,
+   "pop2020": 107337
+  },
+  "BURLINGAME": {
+   "density": 30,
+   "pop2020": 31386
+  },
+  "BUTTE COUNTY": {
+   "density": 20,
+   "pop2020": 75966
+  },
+  "CALABASAS": {
+   "density": 20,
+   "pop2020": 23241
+  },
+  "CALAVERAS COUNTY": {
+   "density": 10,
+   "pop2020": 41625
+  },
+  "CALEXICO": {
+   "density": 20,
+   "pop2020": 38633
+  },
+  "CALIFORNIA CITY": {
+   "density": 20,
+   "pop2020": 14973
+  },
+  "CALIMESA": {
+   "density": 20,
+   "pop2020": 10026
+  },
+  "CALIPATRIA": {
+   "density": 20,
+   "pop2020": 6515
+  },
+  "CALISTOGA": {
+   "density": 20,
+   "pop2020": 5228
+  },
+  "CAMARILLO": {
+   "density": 20,
+   "pop2020": 70741
+  },
+  "CAMPBELL": {
+   "density": 30,
+   "pop2020": 43959
+  },
+  "CANYON LAKE": {
+   "density": 20,
+   "pop2020": 11082
+  },
+  "CAPITOLA": {
+   "density": 20,
+   "pop2020": 9938
+  },
+  "CARLSBAD": {
+   "density": 30,
+   "pop2020": 114746
+  },
+  "CARMEL": {
+   "density": 20,
+   "pop2020": 3220
+  },
+  "CARPINTERIA": {
+   "density": 20,
+   "pop2020": 13264
+  },
+  "CARSON": {
+   "density": 30,
+   "pop2020": 95558
+  },
+  "CATHEDRAL": {
+   "density": 30,
+   "pop2020": 51493
+  },
+  "CERES": {
+   "density": 20,
+   "pop2020": 49302
+  },
+  "CERRITOS": {
+   "density": 30,
+   "pop2020": 49578
+  },
+  "CHICO": {
+   "density": 30,
+   "pop2020": 101475
+  },
+  "CHINO": {
+   "density": 30,
+   "pop2020": 91403
+  },
+  "CHINO HILLS": {
+   "density": 30,
+   "pop2020": 78411
+  },
+  "CHOWCHILLA": {
+   "density": 20,
+   "pop2020": 19039
+  },
+  "CHULA VISTA": {
+   "density": 30,
+   "pop2020": 275487
+  },
+  "CITRUS HEIGHTS": {
+   "density": 30,
+   "pop2020": 87583
+  },
+  "CLAREMONT": {
+   "density": 30,
+   "pop2020": 37266
+  },
+  "CLAYTON": {
+   "density": 20,
+   "pop2020": 11070
+  },
+  "CLEARLAKE": {
+   "density": 15,
+   "pop2020": 16685
+  },
+  "CLOVERDALE": {
+   "density": 20,
+   "pop2020": 8996
+  },
+  "CLOVIS": {
+   "density": 30,
+   "pop2020": 120124
+  },
+  "COACHELLA": {
+   "density": 30,
+   "pop2020": 41941
+  },
+  "COALINGA": {
+   "density": 20,
+   "pop2020": 17590
+  },
+  "COLFAX": {
+   "density": 20,
+   "pop2020": 1995
+  },
+  "COLMA": {
+   "density": 20,
+   "pop2020": 1507
+  },
+  "COLTON": {
+   "density": 30,
+   "pop2020": 53909
+  },
+  "COLUSA": {
+   "density": 15,
+   "pop2020": 6411
+  },
+  "COLUSA COUNTY": {
+   "density": 10,
+   "pop2020": 9890
+  },
+  "COMMERCE": {
+   "density": 20,
+   "pop2020": 12378
+  },
+  "COMPTON": {
+   "density": 30,
+   "pop2020": 95740
+  },
+  "CONCORD": {
+   "density": 30,
+   "pop2020": 125410
+  },
+  "CONTRA COSTA COUNTY": {
+   "density": 30,
+   "pop2020": 178527
+  },
+  "CORCORAN": {
+   "density": 20,
+   "pop2020": 22339
+  },
+  "CORNING": {
+   "density": 15,
+   "pop2020": 8244
+  },
+  "CORONA": {
+   "density": 30,
+   "pop2020": 157136
+  },
+  "CORONADO": {
+   "density": 20,
+   "pop2020": 20192
+  },
+  "CORTE MADERA": {
+   "density": 20,
+   "pop2020": 10222
+  },
+  "COSTA MESA": {
+   "density": 30,
+   "pop2020": 111918
+  },
+  "COTATI": {
+   "density": 20,
+   "pop2020": 7584
+  },
+  "COVINA": {
+   "density": 30,
+   "pop2020": 51268
+  },
+  "CRESCENT CITY": {
+   "density": 15,
+   "pop2020": 6673
+  },
+  "CUDAHY": {
+   "density": 20,
+   "pop2020": 22811
+  },
+  "CULVER CITY": {
+   "density": 30,
+   "pop2020": 40779
+  },
+  "CUPERTINO": {
+   "density": 30,
+   "pop2020": 60381
+  },
+  "CYPRESS": {
+   "density": 30,
+   "pop2020": 50151
+  },
+  "DALY CITY": {
+   "density": 30,
+   "pop2020": 104901
+  },
+  "DANA POINT": {
+   "density": 30,
+   "pop2020": 33107
+  },
+  "DANVILLE": {
+   "density": 30,
+   "pop2020": 43582
+  },
+  "DAVIS": {
+   "density": 30,
+   "pop2020": 66850
+  },
+  "DEL MAR": {
+   "density": 20,
+   "pop2020": 3954
+  },
+  "DEL NORTE COUNTY": {
+   "density": 15,
+   "pop2020": 21070
+  },
+  "DEL REY OAKS": {
+   "density": 20,
+   "pop2020": 1592
+  },
+  "DELANO": {
+   "density": 20,
+   "pop2020": 51428
+  },
+  "DESERT HOT SPRINGS": {
+   "density": 30,
+   "pop2020": 32512
+  },
+  "DIAMOND BAR": {
+   "density": 30,
+   "pop2020": 55072
+  },
+  "DINUBA": {
+   "density": 20,
+   "pop2020": 24563
+  },
+  "DIXON": {
+   "density": 20,
+   "pop2020": 18988
+  },
+  "DORRIS": {
+   "density": 15,
+   "pop2020": 860
+  },
+  "DOS PALOS": {
+   "density": 20,
+   "pop2020": 5798
+  },
+  "DOWNEY": {
+   "density": 30,
+   "pop2020": 114355
+  },
+  "DUARTE": {
+   "density": 20,
+   "pop2020": 21727
+  },
+  "DUBLIN": {
+   "density": 30,
+   "pop2020": 72589
+  },
+  "DUNSMUIR": {
+   "density": 15,
+   "pop2020": 1707
+  },
+  "EAST PALO ALTO": {
+   "density": 30,
+   "pop2020": 30034
+  },
+  "EASTVALE": {
+   "density": 30,
+   "basis": "Not in HCD's memo (Appendix 1). Riverside County is class IV (MSA of 2 million or more) in the memo's Table A and Eastvale has more than 25,000 residents, so it is metropolitan under § 65583.2(f)."
+  },
+  "EL CAJON": {
+   "density": 30,
+   "pop2020": 106215
+  },
+  "EL CENTRO": {
+   "density": 20,
+   "pop2020": 44322
+  },
+  "EL CERRITO": {
+   "density": 30,
+   "pop2020": 25962
+  },
+  "EL DORADO COUNTY": {
+   "density": 30,
+   "pop2020": 159108
+  },
+  "EL MONTE": {
+   "density": 30,
+   "pop2020": 109450
+  },
+  "EL SEGUNDO": {
+   "density": 20,
+   "pop2020": 17272
+  },
+  "ELK GROVE": {
+   "density": 30,
+   "pop2020": 176124
+  },
+  "EMERYVILLE": {
+   "density": 20,
+   "pop2020": 12905
+  },
+  "ENCINITAS": {
+   "density": 30,
+   "pop2020": 62007
+  },
+  "ESCALON": {
+   "density": 20,
+   "pop2020": 7472
+  },
+  "ESCONDIDO": {
+   "density": 30,
+   "pop2020": 151038
+  },
+  "ETNA": {
+   "density": 15,
+   "pop2020": 678
+  },
+  "EUREKA": {
+   "density": 15,
+   "pop2020": 26512
+  },
+  "EXETER": {
+   "density": 20,
+   "pop2020": 10321
+  },
+  "FAIRFAX": {
+   "density": 20,
+   "pop2020": 7605
+  },
+  "FAIRFIELD": {
+   "density": 30,
+   "pop2020": 119881
+  },
+  "FARMERSVILLE": {
+   "density": 20,
+   "pop2020": 10397
+  },
+  "FERNDALE": {
+   "density": 15,
+   "pop2020": 1398
+  },
+  "FILLMORE": {
+   "density": 20,
+   "pop2020": 16419
+  },
+  "FIREBAUGH": {
+   "density": 20,
+   "pop2020": 8096
+  },
+  "FOLSOM": {
+   "density": 30,
+   "pop2020": 80454
+  },
+  "FONTANA": {
+   "density": 30,
+   "pop2020": 208393
+  },
+  "FORT BRAGG": {
+   "density": 15,
+   "pop2020": 6983
+  },
+  "FORT JONES": {
+   "density": 15,
+   "pop2020": 695
+  },
+  "FORTUNA": {
+   "density": 15,
+   "pop2020": 12516
+  },
+  "FOSTER CITY": {
+   "density": 30,
+   "pop2020": 33805
+  },
+  "FOUNTAIN VALLEY": {
+   "density": 30,
+   "pop2020": 57047
+  },
+  "FOWLER": {
+   "density": 20,
+   "pop2020": 6700
+  },
+  "FREMONT": {
+   "density": 30,
+   "pop2020": 230504
+  },
+  "FRESNO": {
+   "density": 30,
+   "pop2020": 542107
+  },
+  "FRESNO COUNTY": {
+   "density": 20,
+   "pop2020": 162396
+  },
+  "FULLERTON": {
+   "density": 30,
+   "pop2020": 143617
+  },
+  "GALT": {
+   "density": 30,
+   "pop2020": 25383,
+   "sixthCycleIfDueBefore2022": 20
+  },
+  "GARDEN GROVE": {
+   "density": 30,
+   "pop2020": 171949
+  },
+  "GARDENA": {
+   "density": 30,
+   "pop2020": 61027
+  },
+  "GILROY": {
+   "density": 30,
+   "pop2020": 59520
+  },
+  "GLENDALE": {
+   "density": 30,
+   "pop2020": 196543
+  },
+  "GLENDORA": {
+   "density": 30,
+   "pop2020": 52558
+  },
+  "GLENN COUNTY": {
+   "density": 10,
+   "pop2020": 14326
+  },
+  "GOLETA": {
+   "density": 20,
+   "pop2020": 32690
+  },
+  "GONZALES": {
+   "density": 20,
+   "pop2020": 8647
+  },
+  "GRAND TERRACE": {
+   "density": 20,
+   "pop2020": 13150
+  },
+  "GRASS VALLEY": {
+   "density": 15,
+   "pop2020": 14016
+  },
+  "GREENFIELD": {
+   "density": 20,
+   "pop2020": 18937
+  },
+  "GRIDLEY": {
+   "density": 20,
+   "pop2020": 7421
+  },
+  "GROVER BEACH": {
+   "density": 20,
+   "pop2020": 12701
+  },
+  "GUADALUPE": {
+   "density": 20,
+   "pop2020": 8057
+  },
+  "GUSTINE": {
+   "density": 20,
+   "pop2020": 6110
+  },
+  "HALF MOON BAY": {
+   "density": 20,
+   "pop2020": 11795
+  },
+  "HANFORD": {
+   "density": 20,
+   "pop2020": 57990
+  },
+  "HAWAIIAN GARDENS": {
+   "density": 20,
+   "pop2020": 14149
+  },
+  "HAWTHORNE": {
+   "density": 30,
+   "pop2020": 88083
+  },
+  "HAYWARD": {
+   "density": 30,
+   "pop2020": 162954
+  },
+  "HEALDSBURG": {
+   "density": 20,
+   "pop2020": 11340
+  },
+  "HEMET": {
+   "density": 30,
+   "pop2020": 89833
+  },
+  "HERCULES": {
+   "density": 30,
+   "pop2020": 26016
+  },
+  "HERMOSA BEACH": {
+   "density": 20,
+   "pop2020": 19728
+  },
+  "HESPERIA": {
+   "density": 30,
+   "pop2020": 99818
+  },
+  "HIDDEN HILLS": {
+   "density": 20,
+   "pop2020": 1725
+  },
+  "HIGHLAND": {
+   "density": 30,
+   "pop2020": 56999
+  },
+  "HILLSBOROUGH": {
+   "density": 20,
+   "pop2020": 11387
+  },
+  "HOLLISTER": {
+   "density": 30,
+   "pop2020": 41678
+  },
+  "HOLTVILLE": {
+   "density": 20,
+   "pop2020": 5605
+  },
+  "HUGHSON": {
+   "density": 20,
+   "pop2020": 7481
+  },
+  "HUMBOLDT COUNTY": {
+   "density": 15,
+   "pop2020": 72286
+  },
+  "HUNTINGTON BEACH": {
+   "density": 30,
+   "pop2020": 198711
+  },
+  "HUNTINGTON PARK": {
+   "density": 30,
+   "pop2020": 54883
+  },
+  "HURON": {
+   "density": 20,
+   "pop2020": 6206
+  },
+  "IMPERIAL": {
+   "density": 20,
+   "pop2020": 20263
+  },
+  "IMPERIAL BEACH": {
+   "density": 30,
+   "pop2020": 26137
+  },
+  "IMPERIAL COUNTY": {
+   "density": 20,
+   "pop2020": 35934
+  },
+  "INDIAN WELLS": {
+   "density": 20,
+   "pop2020": 4757
+  },
+  "INDIO": {
+   "density": 30,
+   "pop2020": 89137
+  },
+  "INDUSTRY": {
+   "density": 20,
+   "pop2020": 264
+  },
+  "INGLEWOOD": {
+   "density": 30,
+   "pop2020": 107762
+  },
+  "INYO COUNTY": {
+   "density": 10,
+   "pop2020": 15197,
+   "sixthCycleIfDueBefore2022": 15
+  },
+  "IONE": {
+   "density": 15,
+   "pop2020": 5141
+  },
+  "IRVINE": {
+   "density": 30,
+   "pop2020": 307670
+  },
+  "IRWINDALE": {
+   "density": 20,
+   "pop2020": 1472
+  },
+  "ISLETON": {
+   "density": 20,
+   "pop2020": 794
+  },
+  "JACKSON": {
+   "density": 15,
+   "pop2020": 5019
+  },
+  "JURUPA VALLEY": {
+   "density": 30,
+   "basis": "Not in HCD's memo (Appendix 1). Riverside County is class IV (MSA of 2 million or more) in the memo's Table A and Jurupa Valley has more than 25,000 residents, so it is metropolitan under § 65583.2(f)."
+  },
+  "KERMAN": {
+   "density": 20,
+   "pop2020": 16016
+  },
+  "KERN COUNTY": {
+   "density": 20,
+   "pop2020": 308253
+  },
+  "KING CITY": {
+   "density": 20,
+   "pop2020": 13332
+  },
+  "KINGS COUNTY": {
+   "density": 20,
+   "pop2020": 31423
+  },
+  "KINGSBURG": {
+   "density": 20,
+   "pop2020": 12380
+  },
+  "LA CANADA FLINTRIDGE": {
+   "density": 20,
+   "pop2020": 20573
+  },
+  "LA HABRA": {
+   "density": 30,
+   "pop2020": 63097
+  },
+  "LA HABRA HEIGHTS": {
+   "density": 20,
+   "pop2020": 5682
+  },
+  "LA MESA": {
+   "density": 30,
+   "pop2020": 61121
+  },
+  "LA MIRADA": {
+   "density": 30,
+   "pop2020": 48008
+  },
+  "LA PALMA": {
+   "density": 20,
+   "pop2020": 15581
+  },
+  "LA PUENTE": {
+   "density": 30,
+   "pop2020": 38062
+  },
+  "LA QUINTA": {
+   "density": 30,
+   "pop2020": 37558
+  },
+  "LA VERNE": {
+   "density": 30,
+   "pop2020": 31334
+  },
+  "LAFAYETTE": {
+   "density": 30,
+   "pop2020": 25391
+  },
+  "LAGUNA BEACH": {
+   "density": 20,
+   "pop2020": 23032
+  },
+  "LAGUNA HILLS": {
+   "density": 30,
+   "pop2020": 31374
+  },
+  "LAGUNA NIGUEL": {
+   "density": 30,
+   "pop2020": 64355
+  },
+  "LAGUNA WOODS": {
+   "density": 20,
+   "pop2020": 17644
+  },
+  "LAKE COUNTY": {
+   "density": 15,
+   "pop2020": 46452
+  },
+  "LAKE ELSINORE": {
+   "density": 30,
+   "pop2020": 70265
+  },
+  "LAKE FOREST": {
+   "density": 30,
+   "pop2020": 85858
+  },
+  "LAKEPORT": {
+   "density": 15,
+   "pop2020": 5026
+  },
+  "LAKEWOOD": {
+   "density": 30,
+   "pop2020": 82496
+  },
+  "LANCASTER": {
+   "density": 30,
+   "pop2020": 173516
+  },
+  "LARKSPUR": {
+   "density": 20,
+   "pop2020": 13064
+  },
+  "LASSEN COUNTY": {
+   "density": 15,
+   "pop2020": 16002
+  },
+  "LATHROP": {
+   "density": 20,
+   "pop2020": 28701
+  },
+  "LAWNDALE": {
+   "density": 30,
+   "pop2020": 31807
+  },
+  "LEMON GROVE": {
+   "density": 30,
+   "pop2020": 27627
+  },
+  "LEMOORE": {
+   "density": 20,
+   "pop2020": 27038
+  },
+  "LINCOLN": {
+   "density": 30,
+   "pop2020": 49757
+  },
+  "LINDSAY": {
+   "density": 20,
+   "pop2020": 12659
+  },
+  "LIVE OAK": {
+   "density": 20,
+   "pop2020": 9106
+  },
+  "LIVERMORE": {
+   "density": 30,
+   "pop2020": 87955
+  },
+  "LIVINGSTON": {
+   "density": 20,
+   "pop2020": 14172
+  },
+  "LODI": {
+   "density": 20,
+   "pop2020": 66348
+  },
+  "LOMA LINDA": {
+   "density": 20,
+   "pop2020": 24791
+  },
+  "LOMITA": {
+   "density": 20,
+   "pop2020": 20921
+  },
+  "LOMPOC": {
+   "density": 20,
+   "pop2020": 44444
+  },
+  "LONG BEACH": {
+   "density": 30,
+   "pop2020": 466742
+  },
+  "LOOMIS": {
+   "density": 20,
+   "pop2020": 6836
+  },
+  "LOS ALAMITOS": {
+   "density": 20,
+   "pop2020": 11780
+  },
+  "LOS ALTOS": {
+   "density": 30,
+   "pop2020": 31625
+  },
+  "LOS ALTOS HILLS": {
+   "density": 20,
+   "pop2020": 8489
+  },
+  "LOS ANGELES": {
+   "density": 30,
+   "pop2020": 3898747
+  },
+  "LOS ANGELES COUNTY": {
+   "density": 30,
+   "pop2020": 1022167
+  },
+  "LOS BANOS": {
+   "density": 20,
+   "pop2020": 45532
+  },
+  "LOS GATOS": {
+   "density": 30,
+   "pop2020": 33529
+  },
+  "LOYALTON": {
+   "density": 15,
+   "pop2020": 740
+  },
+  "LYNWOOD": {
+   "density": 30,
+   "pop2020": 67265
+  },
+  "MADERA": {
+   "density": 20,
+   "pop2020": 66224
+  },
+  "MADERA COUNTY": {
+   "density": 20,
+   "pop2020": 70992
+  },
+  "MALIBU": {
+   "density": 20,
+   "pop2020": 10654
+  },
+  "MAMMOTH LAKES": {
+   "density": 15,
+   "pop2020": 7191
+  },
+  "MANHATTAN BEACH": {
+   "density": 30,
+   "pop2020": 35506
+  },
+  "MANTECA": {
+   "density": 20,
+   "pop2020": 83498
+  },
+  "MARICOPA": {
+   "density": 20,
+   "pop2020": 1026
+  },
+  "MARIN COUNTY": {
+   "density": 20,
+   "pop2020": 68994
+  },
+  "MARINA": {
+   "density": 20,
+   "pop2020": 22359
+  },
+  "MARIPOSA COUNTY": {
+   "density": 10,
+   "pop2020": 17131
+  },
+  "MARTINEZ": {
+   "density": 30,
+   "pop2020": 37287
+  },
+  "MARYSVILLE": {
+   "density": 20,
+   "pop2020": 12844
+  },
+  "MAYWOOD": {
+   "density": 30,
+   "pop2020": 25138
+  },
+  "MCFARLAND": {
+   "density": 20,
+   "pop2020": 14161
+  },
+  "MENDOCINO COUNTY": {
+   "density": 15,
+   "pop2020": 62563
+  },
+  "MENDOTA": {
+   "density": 20,
+   "pop2020": 12595
+  },
+  "MENIFEE": {
+   "density": 30,
+   "pop2020": 102527
+  },
+  "MENLO PARK": {
+   "density": 30,
+   "pop2020": 33780
+  },
+  "MERCED": {
+   "density": 20,
+   "pop2020": 86333
+  },
+  "MERCED COUNTY": {
+   "density": 20,
+   "pop2020": 91287
+  },
+  "MILL VALLEY": {
+   "density": 20,
+   "pop2020": 14231
+  },
+  "MILLBRAE": {
+   "density": 20,
+   "pop2020": 23216
+  },
+  "MILPITAS": {
+   "density": 30,
+   "pop2020": 80273
+  },
+  "MISSION VIEJO": {
+   "density": 30,
+   "pop2020": 93653
+  },
+  "MODESTO": {
+   "density": 30,
+   "pop2020": 218464
+  },
+  "MODOC COUNTY": {
+   "density": 10,
+   "pop2020": 5985
+  },
+  "MONO COUNTY": {
+   "density": 10,
+   "pop2020": 6004
+  },
+  "MONROVIA": {
+   "density": 30,
+   "pop2020": 37931
+  },
+  "MONTAGUE": {
+   "density": 15,
+   "pop2020": 1226
+  },
+  "MONTCLAIR": {
+   "density": 30,
+   "pop2020": 37865
+  },
+  "MONTE SERENO": {
+   "density": 20,
+   "pop2020": 3479
+  },
+  "MONTEBELLO": {
+   "density": 30,
+   "pop2020": 62640
+  },
+  "MONTEREY": {
+   "density": 20,
+   "pop2020": 30218
+  },
+  "MONTEREY COUNTY": {
+   "density": 20,
+   "pop2020": 104482
+  },
+  "MONTEREY PARK": {
+   "density": 30,
+   "pop2020": 61096
+  },
+  "MOORPARK": {
+   "density": 20,
+   "pop2020": 36284
+  },
+  "MORAGA": {
+   "density": 20,
+   "pop2020": 16870
+  },
+  "MORENO VALLEY": {
+   "density": 30,
+   "pop2020": 208634
+  },
+  "MORGAN HILL": {
+   "density": 30,
+   "pop2020": 45483
+  },
+  "MORRO BAY": {
+   "density": 20,
+   "pop2020": 10757
+  },
+  "MOUNT SHASTA": {
+   "density": 15,
+   "pop2020": 3223
+  },
+  "MOUNTAIN HOUSE": {
+   "density": 20,
+   "basis": "Not in HCD's memo (Appendix 1; the city incorporated in 2024). San Joaquin County is class III (MSA under 2 million) in the memo's Table A and Mountain House has fewer than 100,000 residents, so it is suburban under § 65583.2(e)."
+  },
+  "MOUNTAIN VIEW": {
+   "density": 30,
+   "pop2020": 82376
+  },
+  "MURRIETA": {
+   "density": 30,
+   "pop2020": 110949
+  },
+  "NAPA": {
+   "density": 20,
+   "pop2020": 79246
+  },
+  "NAPA COUNTY": {
+   "density": 20,
+   "pop2020": 22842
+  },
+  "NATIONAL CITY": {
+   "density": 30,
+   "pop2020": 56173
+  },
+  "NEEDLES": {
+   "density": 20,
+   "pop2020": 4931
+  },
+  "NEVADA CITY": {
+   "density": 15,
+   "pop2020": 3152
+  },
+  "NEVADA COUNTY": {
+   "density": 15,
+   "pop2020": 68344
+  },
+  "NEWARK": {
+   "density": 30,
+   "pop2020": 47529
+  },
+  "NEWMAN": {
+   "density": 20,
+   "pop2020": 12351
+  },
+  "NEWPORT BEACH": {
+   "density": 30,
+   "pop2020": 85239
+  },
+  "NORCO": {
+   "density": 30,
+   "pop2020": 26316
+  },
+  "NORWALK": {
+   "density": 30,
+   "pop2020": 102773
+  },
+  "NOVATO": {
+   "density": 20,
+   "pop2020": 53225
+  },
+  "OAKDALE": {
+   "density": 20,
+   "pop2020": 23181
+  },
+  "OAKLAND": {
+   "density": 30,
+   "pop2020": 440646
+  },
+  "OAKLEY": {
+   "density": 30,
+   "pop2020": 43357
+  },
+  "OCEANSIDE": {
+   "density": 30,
+   "pop2020": 174068
+  },
+  "OJAI": {
+   "density": 20,
+   "pop2020": 7637
+  },
+  "ONTARIO": {
+   "density": 30,
+   "pop2020": 175265
+  },
+  "ORANGE": {
+   "density": 30,
+   "pop2020": 139911
+  },
+  "ORANGE COUNTY": {
+   "density": 30,
+   "pop2020": 132877
+  },
+  "ORANGE COVE": {
+   "density": 20,
+   "pop2020": 9649
+  },
+  "ORINDA": {
+   "density": 20,
+   "pop2020": 19514
+  },
+  "ORLAND": {
+   "density": 15,
+   "pop2020": 8298
+  },
+  "OROVILLE": {
+   "density": 20,
+   "pop2020": 20042
+  },
+  "OXNARD": {
+   "density": 30,
+   "pop2020": 202063
+  },
+  "PACIFIC GROVE": {
+   "density": 20,
+   "pop2020": 15090
+  },
+  "PACIFICA": {
+   "density": 30,
+   "pop2020": 38640
+  },
+  "PALM DESERT": {
+   "density": 30,
+   "pop2020": 51163
+  },
+  "PALM SPRINGS": {
+   "density": 30,
+   "pop2020": 44575
+  },
+  "PALMDALE": {
+   "density": 30,
+   "pop2020": 169450
+  },
+  "PALO ALTO": {
+   "density": 30,
+   "pop2020": 68572
+  },
+  "PALOS VERDES ESTATES": {
+   "density": 20,
+   "pop2020": 13347
+  },
+  "PARADISE": {
+   "density": 20,
+   "pop2020": 4764
+  },
+  "PARAMOUNT": {
+   "density": 30,
+   "pop2020": 53733
+  },
+  "PARLIER": {
+   "density": 20,
+   "pop2020": 14576
+  },
+  "PASADENA": {
+   "density": 30,
+   "pop2020": 138699
+  },
+  "PASO ROBLES": {
+   "density": 20,
+   "pop2020": 31490
+  },
+  "PATTERSON": {
+   "density": 20,
+   "pop2020": 23781
+  },
+  "PERRIS": {
+   "density": 30,
+   "pop2020": 78700
+  },
+  "PETALUMA": {
+   "density": 20,
+   "pop2020": 59776
+  },
+  "PICO RIVERA": {
+   "density": 30,
+   "pop2020": 62088
+  },
+  "PIEDMONT": {
+   "density": 20,
+   "pop2020": 11270
+  },
+  "PINOLE": {
+   "density": 20,
+   "pop2020": 19022
+  },
+  "PISMO BEACH": {
+   "density": 20,
+   "pop2020": 8072
+  },
+  "PITTSBURG": {
+   "density": 30,
+   "pop2020": 76416
+  },
+  "PLACENTIA": {
+   "density": 30,
+   "pop2020": 51824
+  },
+  "PLACER COUNTY": {
+   "density": 30,
+   "pop2020": 113001
+  },
+  "PLACERVILLE": {
+   "density": 20,
+   "pop2020": 10747
+  },
+  "PLEASANT HILL": {
+   "density": 30,
+   "pop2020": 34613
+  },
+  "PLEASANTON": {
+   "density": 30,
+   "pop2020": 79871
+  },
+  "PLUMAS COUNTY": {
+   "density": 10,
+   "pop2020": 17690
+  },
+  "PLYMOUTH": {
+   "density": 15,
+   "pop2020": 1078
+  },
+  "POINT ARENA": {
+   "density": 15,
+   "pop2020": 460
+  },
+  "POMONA": {
+   "density": 30,
+   "pop2020": 151713
+  },
+  "PORT HUENEME": {
+   "density": 20,
+   "pop2020": 21954
+  },
+  "PORTERVILLE": {
+   "density": 20,
+   "pop2020": 62623
+  },
+  "PORTOLA": {
+   "density": 15,
+   "pop2020": 2100
+  },
+  "PORTOLA VALLEY": {
+   "density": 20,
+   "pop2020": 4456
+  },
+  "POWAY": {
+   "density": 30,
+   "pop2020": 48841
+  },
+  "RANCHO CORDOVA": {
+   "density": 30,
+   "pop2020": 79332
+  },
+  "RANCHO CUCAMONGA": {
+   "density": 30,
+   "pop2020": 174453
+  },
+  "RANCHO MIRAGE": {
+   "density": 20,
+   "pop2020": 16999
+  },
+  "RANCHO PALOS VERDES": {
+   "density": 30,
+   "pop2020": 42287
+  },
+  "RANCHO SANTA MARGARITA": {
+   "density": 30,
+   "pop2020": 47949
+  },
+  "RED BLUFF": {
+   "density": 15,
+   "pop2020": 14710
+  },
+  "REDDING": {
+   "density": 20,
+   "pop2020": 93611
+  },
+  "REDLANDS": {
+   "density": 30,
+   "pop2020": 73168
+  },
+  "REDONDO BEACH": {
+   "density": 30,
+   "pop2020": 71576
+  },
+  "REDWOOD CITY": {
+   "density": 30,
+   "pop2020": 84292
+  },
+  "REEDLEY": {
+   "density": 20,
+   "pop2020": 25227
+  },
+  "RIALTO": {
+   "density": 30,
+   "pop2020": 104026
+  },
+  "RICHMOND": {
+   "density": 30,
+   "pop2020": 116448
+  },
+  "RIDGECREST": {
+   "density": 20,
+   "pop2020": 27959
+  },
+  "RIO DELL": {
+   "density": 15,
+   "pop2020": 3379
+  },
+  "RIO VISTA": {
+   "density": 20,
+   "pop2020": 10005
+  },
+  "RIPON": {
+   "density": 20,
+   "pop2020": 16013
+  },
+  "RIVERBANK": {
+   "density": 20,
+   "pop2020": 24865
+  },
+  "RIVERSIDE": {
+   "density": 30,
+   "pop2020": 314998
+  },
+  "RIVERSIDE COUNTY": {
+   "density": 30,
+   "pop2020": 391140
+  },
+  "ROCKLIN": {
+   "density": 30,
+   "pop2020": 71601
+  },
+  "ROHNERT PARK": {
+   "density": 20,
+   "pop2020": 44390
+  },
+  "ROLLING HILLS": {
+   "density": 20,
+   "pop2020": 1739
+  },
+  "ROLLING HILLS ESTATES": {
+   "density": 20,
+   "pop2020": 8280
+  },
+  "ROSEMEAD": {
+   "density": 30,
+   "pop2020": 51185
+  },
+  "ROSEVILLE": {
+   "density": 30,
+   "pop2020": 147773
+  },
+  "ROSS": {
+   "density": 20,
+   "pop2020": 2338
+  },
+  "SACRAMENTO": {
+   "density": 30,
+   "pop2020": 524943
+  },
+  "SACRAMENTO COUNTY": {
+   "density": 30,
+   "pop2020": 610442
+  },
+  "SAINT HELENA": {
+   "density": 20,
+   "pop2020": 5430
+  },
+  "SALINAS": {
+   "density": 30,
+   "pop2020": 163542
+  },
+  "SAN ANSELMO": {
+   "density": 20,
+   "pop2020": 12830
+  },
+  "SAN BENITO COUNTY": {
+   "density": 20,
+   "pop2020": 20442
+  },
+  "SAN BERNARDINO": {
+   "density": 30,
+   "pop2020": 222101
+  },
+  "SAN BERNARDINO COUNTY": {
+   "density": 30,
+   "pop2020": 300478
+  },
+  "SAN BRUNO": {
+   "density": 30,
+   "pop2020": 43908
+  },
+  "SAN CARLOS": {
+   "density": 30,
+   "pop2020": 30722
+  },
+  "SAN CLEMENTE": {
+   "density": 30,
+   "pop2020": 64293
+  },
+  "SAN DIEGO": {
+   "density": 30,
+   "pop2020": 1386932
+  },
+  "SAN DIEGO COUNTY": {
+   "density": 30,
+   "pop2020": 517904
+  },
+  "SAN DIMAS": {
+   "density": 30,
+   "pop2020": 34924
+  },
+  "SAN FERNANDO": {
+   "density": 20,
+   "pop2020": 23946
+  },
+  "SAN FRANCISCO": {
+   "density": 30,
+   "pop2020": 873965
+  },
+  "SAN GABRIEL": {
+   "density": 30,
+   "pop2020": 39568
+  },
+  "SAN JACINTO": {
+   "density": 30,
+   "pop2020": 53898
+  },
+  "SAN JOAQUIN": {
+   "density": 20,
+   "pop2020": 3701
+  },
+  "SAN JOAQUIN COUNTY": {
+   "density": 20,
+   "pop2020": 163397
+  },
+  "SAN JOSE": {
+   "density": 30,
+   "pop2020": 1013240
+  },
+  "SAN JUAN BAUTISTA": {
+   "density": 20,
+   "pop2020": 2089
+  },
+  "SAN JUAN CAPISTRANO": {
+   "density": 30,
+   "pop2020": 35196
+  },
+  "SAN LEANDRO": {
+   "density": 30,
+   "pop2020": 91008
+  },
+  "SAN LUIS OBISPO": {
+   "density": 20,
+   "pop2020": 47063
+  },
+  "SAN LUIS OBISPO COUNTY": {
+   "density": 20,
+   "pop2020": 124127
+  },
+  "SAN MARCOS": {
+   "density": 30,
+   "pop2020": 94833
+  },
+  "SAN MARINO": {
+   "density": 20,
+   "pop2020": 12513
+  },
+  "SAN MATEO": {
+   "density": 30,
+   "pop2020": 105661
+  },
+  "SAN MATEO COUNTY": {
+   "density": 30,
+   "pop2020": 63164
+  },
+  "SAN PABLO": {
+   "density": 30,
+   "pop2020": 32127
+  },
+  "SAN RAFAEL": {
+   "density": 20,
+   "pop2020": 61271
+  },
+  "SAN RAMON": {
+   "density": 30,
+   "pop2020": 84605
+  },
+  "SAND CITY": {
+   "density": 20,
+   "pop2020": 325
+  },
+  "SANGER": {
+   "density": 20,
+   "pop2020": 26617
+  },
+  "SANTA ANA": {
+   "density": 30,
+   "pop2020": 310227
+  },
+  "SANTA BARBARA": {
+   "density": 20,
+   "pop2020": 88665
+  },
+  "SANTA BARBARA COUNTY": {
+   "density": 20,
+   "pop2020": 140115
+  },
+  "SANTA CLARA": {
+   "density": 30,
+   "pop2020": 127647
+  },
+  "SANTA CLARA COUNTY": {
+   "density": 30,
+   "pop2020": 90830
+  },
+  "SANTA CLARITA": {
+   "density": 30,
+   "pop2020": 228673
+  },
+  "SANTA CRUZ": {
+   "density": 20,
+   "pop2020": 62956
+  },
+  "SANTA CRUZ COUNTY": {
+   "density": 20,
+   "pop2020": 133153
+  },
+  "SANTA FE SPRINGS": {
+   "density": 20,
+   "pop2020": 19219
+  },
+  "SANTA MARIA": {
+   "density": 30,
+   "pop2020": 109707
+  },
+  "SANTA MONICA": {
+   "density": 30,
+   "pop2020": 93076
+  },
+  "SANTA PAULA": {
+   "density": 20,
+   "pop2020": 30657
+  },
+  "SANTA ROSA": {
+   "density": 30,
+   "pop2020": 178127
+  },
+  "SANTEE": {
+   "density": 30,
+   "pop2020": 60037
+  },
+  "SARATOGA": {
+   "density": 30,
+   "pop2020": 31051
+  },
+  "SAUSALITO": {
+   "density": 20,
+   "pop2020": 7269
+  },
+  "SCOTTS VALLEY": {
+   "density": 20,
+   "pop2020": 12224
+  },
+  "SEAL BEACH": {
+   "density": 30,
+   "pop2020": 25242,
+   "sixthCycleIfDueBefore2022": 20
+  },
+  "SEASIDE": {
+   "density": 20,
+   "pop2020": 32366
+  },
+  "SEBASTOPOL": {
+   "density": 20,
+   "pop2020": 7521
+  },
+  "SELMA": {
+   "density": 20,
+   "pop2020": 24674
+  },
+  "SHAFTER": {
+   "density": 20,
+   "pop2020": 19953
+  },
+  "SHASTA COUNTY": {
+   "density": 20,
+   "pop2020": 66850
+  },
+  "SHASTA LAKE": {
+   "density": 20,
+   "pop2020": 10371
+  },
+  "SIERRA COUNTY": {
+   "density": 10,
+   "pop2020": 2496
+  },
+  "SIERRA MADRE": {
+   "density": 20,
+   "pop2020": 11268
+  },
+  "SIGNAL HILL": {
+   "density": 20,
+   "pop2020": 11848
+  },
+  "SIMI VALLEY": {
+   "density": 30,
+   "pop2020": 126356
+  },
+  "SISKIYOU COUNTY": {
+   "density": 10,
+   "pop2020": 24116
+  },
+  "SOLANA BEACH": {
+   "density": 20,
+   "pop2020": 12941
+  },
+  "SOLANO COUNTY": {
+   "density": 20,
+   "pop2020": 19492
+  },
+  "SOLEDAD": {
+   "density": 20,
+   "pop2020": 24925
+  },
+  "SOLVANG": {
+   "density": 20,
+   "pop2020": 6126
+  },
+  "SONOMA": {
+   "density": 20,
+   "pop2020": 10739
+  },
+  "SONOMA COUNTY": {
+   "density": 20,
+   "pop2020": 134046
+  },
+  "SONORA": {
+   "density": 15,
+   "pop2020": 5003
+  },
+  "SOUTH EL MONTE": {
+   "density": 20,
+   "pop2020": 19567
+  },
+  "SOUTH GATE": {
+   "density": 30,
+   "pop2020": 92726
+  },
+  "SOUTH LAKE TAHOE": {
+   "density": 20,
+   "pop2020": 21330
+  },
+  "SOUTH PASADENA": {
+   "density": 30,
+   "pop2020": 26943
+  },
+  "SOUTH SAN FRANCISCO": {
+   "density": 30,
+   "pop2020": 66105
+  },
+  "STANISLAUS COUNTY": {
+   "density": 20,
+   "pop2020": 111593
+  },
+  "STANTON": {
+   "density": 30,
+   "pop2020": 37962
+  },
+  "STOCKTON": {
+   "density": 30,
+   "pop2020": 320804
+  },
+  "SUISUN CITY": {
+   "density": 20,
+   "pop2020": 29518
+  },
+  "SUNNYVALE": {
+   "density": 30,
+   "pop2020": 155805
+  },
+  "SUSANVILLE": {
+   "density": 15,
+   "pop2020": 16728
+  },
+  "SUTTER COUNTY": {
+   "density": 20,
+   "pop2020": 20410
+  },
+  "SUTTER CREEK": {
+   "density": 15,
+   "pop2020": 2646
+  },
+  "TAFT": {
+   "density": 20,
+   "pop2020": 8546
+  },
+  "TEHACHAPI": {
+   "density": 20,
+   "pop2020": 12939
+  },
+  "TEHAMA": {
+   "density": 15,
+   "pop2020": 435
+  },
+  "TEHAMA COUNTY": {
+   "density": 15,
+   "pop2020": 42440
+  },
+  "TEMECULA": {
+   "density": 30,
+   "pop2020": 110003
+  },
+  "TEMPLE CITY": {
+   "density": 30,
+   "pop2020": 36494
+  },
+  "THOUSAND OAKS": {
+   "density": 30,
+   "pop2020": 126966
+  },
+  "TIBURON": {
+   "density": 20,
+   "pop2020": 9146
+  },
+  "TORRANCE": {
+   "density": 30,
+   "pop2020": 147067
+  },
+  "TRACY": {
+   "density": 20,
+   "pop2020": 93000
+  },
+  "TRINIDAD": {
+   "density": 15,
+   "pop2020": 307
+  },
+  "TRINITY COUNTY": {
+   "density": 10,
+   "pop2020": 16112
+  },
+  "TRUCKEE": {
+   "density": 15,
+   "pop2020": 16729
+  },
+  "TULARE": {
+   "density": 20,
+   "pop2020": 68875
+  },
+  "TULARE COUNTY": {
+   "density": 20,
+   "pop2020": 134876
+  },
+  "TULELAKE": {
+   "density": 15,
+   "pop2020": 902
+  },
+  "TUOLUMNE COUNTY": {
+   "density": 15,
+   "pop2020": 50617
+  },
+  "TURLOCK": {
+   "density": 20,
+   "pop2020": 72740
+  },
+  "TUSTIN": {
+   "density": 30,
+   "pop2020": 80276
+  },
+  "TWENTYNINE PALMS": {
+   "density": 30,
+   "pop2020": 28065
+  },
+  "UKIAH": {
+   "density": 15,
+   "pop2020": 16607
+  },
+  "UNION CITY": {
+   "density": 30,
+   "pop2020": 70143
+  },
+  "UPLAND": {
+   "density": 30,
+   "pop2020": 79040
+  },
+  "VACAVILLE": {
+   "density": 30,
+   "pop2020": 102386
+  },
+  "VALLEJO": {
+   "density": 30,
+   "pop2020": 126090
+  },
+  "VENTURA": {
+   "density": 30,
+   "pop2020": 110763
+  },
+  "VENTURA COUNTY": {
+   "density": 20,
+   "pop2020": 94003
+  },
+  "VERNON": {
+   "density": 20,
+   "pop2020": 222
+  },
+  "VICTORVILLE": {
+   "density": 30,
+   "pop2020": 134810
+  },
+  "VILLA PARK": {
+   "density": 20,
+   "pop2020": 5843
+  },
+  "VISALIA": {
+   "density": 30,
+   "pop2020": 141384
+  },
+  "VISTA": {
+   "density": 30,
+   "pop2020": 98381
+  },
+  "WALNUT": {
+   "density": 30,
+   "pop2020": 28430
+  },
+  "WALNUT CREEK": {
+   "density": 30,
+   "pop2020": 70127
+  },
+  "WASCO": {
+   "density": 20,
+   "pop2020": 27047
+  },
+  "WATERFORD": {
+   "density": 20,
+   "pop2020": 9120
+  },
+  "WATSONVILLE": {
+   "density": 20,
+   "pop2020": 52590
+  },
+  "WEED": {
+   "density": 15,
+   "pop2020": 2862
+  },
+  "WEST COVINA": {
+   "density": 30,
+   "pop2020": 109501
+  },
+  "WEST HOLLYWOOD": {
+   "density": 30,
+   "pop2020": 35757
+  },
+  "WEST SACRAMENTO": {
+   "density": 30,
+   "pop2020": 53915
+  },
+  "WESTLAKE VILLAGE": {
+   "density": 20,
+   "pop2020": 8029
+  },
+  "WESTMINSTER": {
+   "density": 30,
+   "pop2020": 90911
+  },
+  "WESTMORLAND": {
+   "density": 20,
+   "pop2020": 2014
+  },
+  "WHEATLAND": {
+   "density": 20,
+   "pop2020": 3712
+  },
+  "WHITTIER": {
+   "density": 30,
+   "pop2020": 87306
+  },
+  "WILDOMAR": {
+   "density": 30,
+   "pop2020": 36875
+  },
+  "WILLIAMS": {
+   "density": 15,
+   "pop2020": 5538
+  },
+  "WILLITS": {
+   "density": 15,
+   "pop2020": 4988
+  },
+  "WILLOWS": {
+   "density": 15,
+   "pop2020": 6293
+  },
+  "WINDSOR": {
+   "density": 20,
+   "pop2020": 26344
+  },
+  "WINTERS": {
+   "density": 20,
+   "pop2020": 7115
+  },
+  "WOODLAKE": {
+   "density": 20,
+   "pop2020": 7419
+  },
+  "WOODLAND": {
+   "density": 30,
+   "pop2020": 61032
+  },
+  "WOODSIDE": {
+   "density": 20,
+   "pop2020": 5309
+  },
+  "YOLO COUNTY": {
+   "density": 30,
+   "pop2020": 27491,
+   "sixthCycleIfDueBefore2022": 20
+  },
+  "YORBA LINDA": {
+   "density": 30,
+   "pop2020": 68336
+  },
+  "YOUNTVILLE": {
+   "density": 20,
+   "pop2020": 3436
+  },
+  "YREKA": {
+   "density": 15,
+   "pop2020": 7807
+  },
+  "YUBA CITY": {
+   "density": 20,
+   "pop2020": 70117
+  },
+  "YUBA COUNTY": {
+   "density": 20,
+   "pop2020": 65019
+  },
+  "YUCAIPA": {
+   "density": 30,
+   "pop2020": 54542
+  },
+  "YUCCA VALLEY": {
+   "density": 20,
+   "pop2020": 21738
+  }
+ }
+}

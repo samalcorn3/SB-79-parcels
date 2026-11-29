@@ -23,10 +23,10 @@ async function loadData() {
     if (!r.ok) throw new Error(`Could not load data/${n}`);
     return r.json();
   });
-  const [sources, standards, registry, zoning] = await Promise.all([get('sources.json'), get('standards.json'), get('jurisdictions.json'), get('zoning.json')]);
+  const [sources, standards, registry, zoning, hcdDefaults] = await Promise.all([get('sources.json'), get('standards.json'), get('jurisdictions.json'), get('zoning.json'), get('hcd-default-density.json')]);
   // Each jurisdiction's zoning layer and rules are fetched only when a parcel there is looked up.
   zoning.loadSource = (id) => get(`zoning/${encodeURIComponent(id)}.json`);
-  return { sources, standards, registry, zoning };
+  return { sources, standards, registry, zoning, hcdDefaults };
 }
 
 const statusParts = { zones: '', parcels: '' };
@@ -252,7 +252,8 @@ async function run(promise, label) {
     showParcel(r.parcel.geometry);
     lastFrontages = [];
     // Where SB 79 does not apply, open AB 2011 without changing the visitor's saved tab.
-    selectLaw(r.sb79Applies === false ? 'ab2011' : savedLaw(), { remember: r.sb79Applies !== false });
+    const saved = savedLaw();
+    selectLaw(r.sb79Applies === false && saved === 'sb79' ? 'ab2011' : saved, { remember: false });
     // Site exclusions and AB 2011 query more servers; fill them in when ready.
     const token = ++lookupToken;
     const ex = exclusionsForReport(data, r);
@@ -279,11 +280,12 @@ let frontageGroup = null;
 let lookupToken = 0;
 let lastFrontages = [];
 
-// ---------- SB 79 / AB 2011 tabs ----------
+// ---------- SB 79 / AB 2011 / AB 1893 tabs ----------
 let currentLaw = 'sb79';
 function savedLaw() {
   try {
-    return localStorage.getItem('lawTab') === 'ab2011' ? 'ab2011' : 'sb79';
+    const t = localStorage.getItem('lawTab');
+    return ['ab2011', 'ab1893'].includes(t) ? t : 'sb79';
   } catch {
     return 'sb79';
   }

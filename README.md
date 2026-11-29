@@ -17,6 +17,7 @@ A map and address lookup for every parcel in California's SB 79 urban transit co
 | City and county limits | **California Department of Technology** | Jurisdiction, and incorporated vs. unincorporated |
 | Local exclusion parcels | City-published layers (San Francisco, Los Angeles) | Whether an ordinance covers this exact parcel |
 | Fire hazard severity zones | **CAL FIRE — Office of the State Fire Marshal** (LRA 2025 maps; SRA v23.3) | VHFHSZ / State Responsibility Area status and the fire-zone exclusions cities adopt |
+| Housing element compliance | **HCD** Housing Element Compliance Report (data.ca.gov, refreshed by HCD as reviews finish) | Whether the city or county has a compliant housing element, and so whether the builder's remedy (AB 1893) is available |
 | Site exclusions, § 65913.4(a)(6) | **Coastal Commission** (coastal zone, LCP certification); **Dept. of Conservation** (Important Farmland, newest survey found live; ag easements); **California Geological Survey** (Alquist-Priolo fault zones); **FEMA** (National Flood Hazard Layer); **USFWS** (National Wetlands Inventory; critical habitat); **DTSC** (EnviroStor, updated daily); **CDFW** (NCCP/HCP plan areas) | Whether the site clears the exclusions that apply to SB 79 streamlining and to AB 2011 |
 | Ordinances, TODAPs, HCD findings | [`data/jurisdictions.json`](data/jurisdictions.json), a curated registry citing HCD letters | Which instrument governs |
 
@@ -230,6 +231,19 @@ What it computes:
 - **Density and height (§ 65912.123).** Shown from the measured corridor width and whether the parcel is within ½ mile of an SB 79 TOD stop. Every TOD stop is a major transit stop (§ 65912.156(p)).
 
 `tests/ab2011.test.mjs` checks every AB 2011 figure against the statute text.
+
+## Housing element compliance and AB 1893 (builder's remedy)
+
+Every parcel report lists **whether HCD has found the jurisdiction's housing element in compliance**, read live on each lookup from HCD's own [Housing Element Compliance Report](https://data.ca.gov/dataset/housing-element-compliance-report) on the state open data portal. It has one row per city and county, HCD refreshes it as reviews are completed, and data.ca.gov's API is open to browsers. HCD's Power BI dashboard shows the same report and is not used. For unincorporated land the county's element is reported; the seven places where the state's city-limit names differ from HCD's spelling (for example Carmel-by-the-Sea / "CARMEL") are mapped in [`src/lib/ab1893.js`](src/lib/ab1893.js).
+
+A third tab, **AB 1893**, applies the builder's remedy (Gov. Code § 65589.5 as amended by AB 1893, Stats. 2024 ch. 268; current text, amended by SB 838 in 2025, is in [`data/statute/GOV-65589.5.txt`](data/statute/GOV-65589.5.txt)):
+
+- **Out of compliance** (HCD: "Out" or "Enforcement Out"): the tab computes the builder's-remedy density for the parcel: the greatest of 50% above the jurisdiction's default density (§ 65583.2(c)(3)(B)), three times the density the zoning allows (where the city's layer publishes it), and the density the housing element gives the site (where the layer publishes it), plus 35 du/ac near a major transit stop, in a very low vehicle travel area or in a high-resource tract (§ 65589.5(h)(11)(C)). It turns that into units on the lot, then lists the affordability options (§ 65589.5(h)(3)), how the city must treat the project (§ 65589.5(f)(6)) and the remaining conditions.
+- **In compliance** ("In" or "Conditional"): the builder's remedy is not available, so AB 1893 adds no density beyond zoning. The tab lists what the Housing Accountability Act still protects: housing element sites (§ 65589.5(f)(8)), affordable projects (§ 65589.5(d)), code-compliant projects (§ 65589.5(j)) and vesting by preliminary application (§ 65589.5(o)).
+
+**Default densities** come from Appendix 1 of HCD's memo [*Default Density Standard Option – 2020 Census Update*](https://www.hcd.ca.gov/community-development/housing-element/housing-element-memos/docs/defaultdensity2020censusupdate.pdf) (Mar. 21, 2022). HCD publishes that list only as a PDF and it changes once a decade (with the 2030 Census), so it is transcribed into [`data/hcd-default-density.json`](data/hcd-default-density.json) by `python3 scripts/hcd-default-density.py`, which reads the PDF's word positions to tell the 10 / 15 / 20 / 30 du/ac columns apart. The memo omits Eastvale, Jurupa Valley and Mountain House; their class follows from the memo's county table and § 65583.2(e)–(f), and the report says so.
+
+**Not checked yet:** the +35 du/ac bump outside SB 79 TOD zones (no live major-transit-stop layer statewide, no live CTCAC/HCD Opportunity Map from CTCAC or HCD, no very-low-VMT map), and whether the parcel is in the housing element's sites inventory. Each is listed on the tab as not checked, and the cap is shown both with and without the bump. `tests/ab1893.test.mjs` checks each figure against the statute text.
 
 ## Previews, merging, and undoing
 
