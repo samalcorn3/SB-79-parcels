@@ -1669,6 +1669,33 @@
         }
       },
       "sb79Status": "not-applicable"
+    },
+    {
+      "id": "san-joaquin",
+      "name": "San Joaquin County",
+      "match": [
+        "San Joaquin County",
+        "San Joaquin"
+      ],
+      "parcels": {
+        "type": "arcgis",
+        "publisher": "San Joaquin County GIS (Public Works) — Parcels",
+        "url": "https://services2.arcgis.com/GQhSReJEO6f7tsvy/arcgis/rest/services/Parcels/FeatureServer/0",
+        "maxRecordCount": 2000,
+        "fields": {
+          "apn": "APN",
+          "id": "OBJECTID",
+          "address": [
+            "SITUSNUMBER",
+            "SITUSDIRECTION",
+            "SITUSTREET",
+            "SITUSTYPE",
+            "SITUSCITY"
+          ],
+          "use": "USECODE"
+        }
+      },
+      "sb79Status": "not-applicable"
     }
   ]
 }
