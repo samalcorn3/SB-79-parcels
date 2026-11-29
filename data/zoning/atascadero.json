@@ -1,0 +1,67 @@
+{
+  "id": "atascadero",
+  "name": "City of Atascadero",
+  "jurisdictions": [
+    "Atascadero"
+  ],
+  "publisher": "City of Atascadero — Parcels with zoning",
+  "url": "https://services2.arcgis.com/N2rywTnpbBhelXvy/arcgis/rest/services/Parcels_Colony_Zoning/FeatureServer/3",
+  "fields": {
+    "code": "ZONING"
+  },
+  "split": ",",
+  "codeName": "Atascadero Municipal Code, Title 9 (Planning and Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(DC|CS)$",
+      "class": "commercial",
+      "cite": "Atascadero Municipal Code Title 9 (DC downtown commercial, CS commercial service)"
+    },
+    {
+      "match": "^DO$",
+      "class": "office",
+      "cite": "Atascadero Municipal Code Title 9 (DO downtown office)"
+    },
+    {
+      "match": "^MU-",
+      "class": "mixed-residential",
+      "cite": "Atascadero Municipal Code Title 9 (mixed-use zones)"
+    },
+    {
+      "match": "^I$",
+      "class": "industrial",
+      "cite": "Atascadero Municipal Code Title 9 (I industrial)"
+    },
+    {
+      "match": "^(RS|RSF|RMF|RSL|RR)",
+      "class": "residential",
+      "cite": "Atascadero Municipal Code Title 9 (residential zones)"
+    },
+    {
+      "match": "^OS$",
+      "class": "open-space",
+      "cite": "Atascadero Municipal Code Title 9 (open space)"
+    },
+    {
+      "match": "^AG$",
+      "class": "agriculture",
+      "cite": "Atascadero Municipal Code Title 9 (agriculture)"
+    },
+    {
+      "match": "^P$",
+      "class": "public",
+      "cite": "Atascadero Municipal Code Title 9 (public facilities)"
+    },
+    {
+      "match": "^R\\.O\\.W\\.$",
+      "class": "transportation",
+      "cite": "right of way"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for (e.g. commercial infill, commercial professional, retail commercial): check Title 9."
+    }
+  ]
+}

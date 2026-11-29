@@ -1,0 +1,32 @@
+{
+  "id": "port-hueneme",
+  "name": "City of Port Hueneme",
+  "jurisdictions": [
+    "Port Hueneme"
+  ],
+  "publisher": "City of Port Hueneme Public Works — Zoning (by parcel)",
+  "url": "https://services5.arcgis.com/vow2JQrQyQruqkp7/arcgis/rest/services/Zoning_and_NIO_Overlay___Map_Package_WFL1/FeatureServer/2",
+  "fields": {
+    "code": "Zoning",
+    "description": "Zoning"
+  },
+  "codeName": "Port Hueneme Municipal Code, Title 10 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^CS ",
+      "class": "unknown",
+      "why": "Special commercial zone: check Title 10."
+    },
+    {
+      "match": "^(M-PR|Military)",
+      "class": "unknown",
+      "why": "Port-related or military land: check Title 10."
+    },
+    {
+      "match": "^R-4",
+      "class": "mixed-residential",
+      "cite": "Port Hueneme Municipal Code Title 10 (R-4 mixed use)"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "benicia",
+  "name": "City of Benicia",
+  "jurisdictions": [
+    "Benicia"
+  ],
+  "publisher": "City of Benicia — Zoning and Land Use (Public)",
+  "url": "https://services5.arcgis.com/eclQh1J6mUFYeV4m/arcgis/rest/services/Zoning_and_Landuse_(Public)/FeatureServer/0",
+  "fields": {
+    "code": "ZONING",
+    "description": "ZONING"
+  },
+  "codeName": "Benicia Municipal Code, Title 17 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "NEIGHBORHOOD GENERAL",
+      "on": "code",
+      "class": "unknown",
+      "why": "Downtown form-based neighborhood general zone: check the Downtown Mixed Use Master Plan."
+    },
+    {
+      "match": "HOUSING OPPORTUNITY",
+      "class": "unknown",
+      "why": "Housing opportunity zone: check Title 17."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "pinole",
+  "name": "City of Pinole",
+  "jurisdictions": [
+    "Pinole"
+  ],
+  "publisher": "City of Pinole — City Zoning",
+  "url": "https://services8.arcgis.com/L15BgLPVa1Qgrw5x/arcgis/rest/services/CityZoning_/FeatureServer/0",
+  "fields": {
+    "code": "ZONING",
+    "description": "Zoning_Txt",
+    "link": "ZoningCodeGeneralLink"
+  },
+  "codeName": "Pinole Municipal Code, Title 17 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^OIMU$",
+      "class": "industrial",
+      "cite": "Pinole Municipal Code Title 17 (office industrial mixed use)"
+    },
+    {
+      "match": "^OPMU$",
+      "class": "office",
+      "cite": "Pinole Municipal Code Title 17 (office professional mixed use)"
+    },
+    {
+      "match": "^SPBCA$",
+      "class": "open-space",
+      "cite": "Pinole Municipal Code Title 17 (San Pablo Bay conservation area)"
+    }
+  ]
+}

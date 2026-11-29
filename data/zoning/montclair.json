@@ -1,0 +1,42 @@
+{
+  "id": "montclair",
+  "name": "City of Montclair",
+  "jurisdictions": [
+    "Montclair"
+  ],
+  "publisher": "City of Montclair — Zoning Designations (by parcel)",
+  "url": "https://services1.arcgis.com/vF4wC8Mk0gLgtCtB/arcgis/rest/services/Zoning/FeatureServer/2",
+  "fields": {
+    "code": "ZONING",
+    "link": "URL"
+  },
+  "codeName": "Montclair Municipal Code, Title 11 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "City SOI",
+      "class": "unknown",
+      "why": "Outside the city: county zoning in the city's sphere of influence."
+    },
+    {
+      "match": "Specific Plan|Corridors",
+      "class": "planned",
+      "cite": "Montclair specific plans (North Montclair Downtown, Montclair Place District, AHMUD, Montclair Corridors)"
+    },
+    {
+      "match": "^(R1|R2|R3)$",
+      "class": "residential",
+      "cite": "Montclair Municipal Code Title 11 (R1, R2, R3 residential)"
+    },
+    {
+      "match": "^ROW$",
+      "class": "transportation",
+      "cite": "right of way"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for: check Title 11."
+    }
+  ]
+}

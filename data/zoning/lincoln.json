@@ -1,0 +1,36 @@
+{
+  "id": "lincoln",
+  "name": "City of Lincoln",
+  "jurisdictions": [
+    "Lincoln"
+  ],
+  "publisher": "City of Lincoln — General Plan and Zoning Data",
+  "url": "https://services6.arcgis.com/ojAwglArv2d3JM03/arcgis/rest/services/Lincoln_General_Plan_and_Zoning_Data/FeatureServer/8",
+  "fields": {
+    "code": "ZONING"
+  },
+  "codeName": "Lincoln Municipal Code, Title 18 (Zoning), and adopted General Development Plans",
+  "generic": true,
+  "rules": [
+    {
+      "match": "PD$|\\)PD",
+      "class": "planned",
+      "cite": "Lincoln Municipal Code Title 18 (planned development)"
+    },
+    {
+      "match": "^(COMM|C|CC|CH|GC|GC-\\d)$",
+      "class": "commercial",
+      "cite": "Lincoln Municipal Code Title 18 and General Development Plans (commercial zones)"
+    },
+    {
+      "match": "^(B-P|BP)",
+      "class": "industrial",
+      "cite": "Lincoln Municipal Code Title 18 (business and professional / business park)"
+    },
+    {
+      "match": "^A-D$",
+      "class": "unknown",
+      "why": "Airport district: check Title 18."
+    }
+  ]
+}

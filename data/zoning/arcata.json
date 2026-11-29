@@ -1,0 +1,61 @@
+{
+  "id": "arcata",
+  "name": "City of Arcata",
+  "jurisdictions": [
+    "Arcata"
+  ],
+  "publisher": "City of Arcata — Land Use Code Zoning (Public)",
+  "url": "https://services7.arcgis.com/jU4YVDLdY8n9WFKw/arcgis/rest/services/LUC_Zoning_(Public)/FeatureServer/0",
+  "fields": {
+    "code": "ZONE6_2017"
+  },
+  "codeName": "Arcata Land Use Code (Municipal Code Title IX)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(CC|CG)$",
+      "class": "commercial",
+      "cite": "Arcata Land Use Code, Art. 2 (CC central commercial, CG general commercial)"
+    },
+    {
+      "match": "^CM$",
+      "class": "mixed-residential",
+      "cite": "Arcata Land Use Code (CM commercial mixed use)"
+    },
+    {
+      "match": "^CVS$",
+      "class": "unknown",
+      "why": "Commercial visitor-serving zone: check the Land Use Code."
+    },
+    {
+      "match": "^(IG|IL)$",
+      "class": "industrial",
+      "cite": "Arcata Land Use Code (industrial zones)"
+    },
+    {
+      "match": "^(RH|RL|RM|RVL)$",
+      "class": "residential",
+      "cite": "Arcata Land Use Code (residential zones)"
+    },
+    {
+      "match": "^(AE|AR)$",
+      "class": "agriculture",
+      "cite": "Arcata Land Use Code (agriculture zones)"
+    },
+    {
+      "match": "^NR-",
+      "class": "open-space",
+      "cite": "Arcata Land Use Code (natural resource zones)"
+    },
+    {
+      "match": "^PF$",
+      "class": "public",
+      "cite": "Arcata Land Use Code (public facility)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "Check the Land Use Code."
+    }
+  ]
+}

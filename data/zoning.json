@@ -204,10 +204,24 @@
       ]
     },
     {
+      "id": "arcata",
+      "name": "City of Arcata",
+      "jurisdictions": [
+        "Arcata"
+      ]
+    },
+    {
       "id": "artesia",
       "name": "City of Artesia",
       "jurisdictions": [
         "Artesia"
+      ]
+    },
+    {
+      "id": "atascadero",
+      "name": "City of Atascadero",
+      "jurisdictions": [
+        "Atascadero"
       ]
     },
     {
@@ -257,6 +271,13 @@
       "name": "City of Belmont",
       "jurisdictions": [
         "Belmont"
+      ]
+    },
+    {
+      "id": "benicia",
+      "name": "City of Benicia",
+      "jurisdictions": [
+        "Benicia"
       ]
     },
     {
@@ -421,6 +442,13 @@
       "name": "City of Delano",
       "jurisdictions": [
         "Delano"
+      ]
+    },
+    {
+      "id": "desert-hot-springs",
+      "name": "City of Desert Hot Springs",
+      "jurisdictions": [
+        "Desert Hot Springs"
       ]
     },
     {
@@ -771,6 +799,13 @@
       ]
     },
     {
+      "id": "lincoln",
+      "name": "City of Lincoln",
+      "jurisdictions": [
+        "Lincoln"
+      ]
+    },
+    {
       "id": "livermore",
       "name": "City of Livermore",
       "jurisdictions": [
@@ -853,6 +888,13 @@
       ]
     },
     {
+      "id": "montclair",
+      "name": "City of Montclair",
+      "jurisdictions": [
+        "Montclair"
+      ]
+    },
+    {
       "id": "monterey-park",
       "name": "City of Monterey Park",
       "jurisdictions": [
@@ -911,6 +953,13 @@
       "name": "City of Oakland",
       "jurisdictions": [
         "Oakland"
+      ]
+    },
+    {
+      "id": "oakley",
+      "name": "City of Oakley",
+      "jurisdictions": [
+        "Oakley"
       ]
     },
     {
@@ -996,10 +1045,24 @@
       ]
     },
     {
+      "id": "pinole",
+      "name": "City of Pinole",
+      "jurisdictions": [
+        "Pinole"
+      ]
+    },
+    {
       "id": "placentia",
       "name": "City of Placentia",
       "jurisdictions": [
         "Placentia"
+      ]
+    },
+    {
+      "id": "pleasant-hill",
+      "name": "City of Pleasant Hill",
+      "jurisdictions": [
+        "Pleasant Hill"
       ]
     },
     {
@@ -1014,6 +1077,13 @@
       "name": "City of Pomona",
       "jurisdictions": [
         "Pomona"
+      ]
+    },
+    {
+      "id": "port-hueneme",
+      "name": "City of Port Hueneme",
+      "jurisdictions": [
+        "Port Hueneme"
       ]
     },
     {

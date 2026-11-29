@@ -1,0 +1,32 @@
+{
+  "id": "desert-hot-springs",
+  "name": "City of Desert Hot Springs",
+  "jurisdictions": [
+    "Desert Hot Springs"
+  ],
+  "publisher": "City of Desert Hot Springs — Zoning",
+  "url": "https://services9.arcgis.com/RW9zgSBVIaMvWfEq/arcgis/rest/services/ZONING_NEW/FeatureServer/0",
+  "fields": {
+    "code": "ZONING_CODE",
+    "description": "ZONING_DESCRIPTION"
+  },
+  "codeName": "Desert Hot Springs Zoning Ordinance (Municipal Code Title 17)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^VS-",
+      "class": "unknown",
+      "why": "Visitor-serving zone: check Title 17 for retail and office uses."
+    },
+    {
+      "match": "^C-BP$",
+      "class": "industrial",
+      "cite": "Desert Hot Springs Zoning Ordinance (C-BP business park)"
+    },
+    {
+      "match": "^OS-",
+      "class": "open-space",
+      "cite": "Desert Hot Springs Zoning Ordinance (open space zones)"
+    }
+  ]
+}

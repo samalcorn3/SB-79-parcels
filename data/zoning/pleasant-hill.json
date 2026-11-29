@@ -1,0 +1,33 @@
+{
+  "id": "pleasant-hill",
+  "name": "City of Pleasant Hill",
+  "jurisdictions": [
+    "Pleasant Hill"
+  ],
+  "publisher": "City of Pleasant Hill — Zoning",
+  "url": "https://services6.arcgis.com/XbzAj96XFjVnq4ZS/arcgis/rest/services/PLEASANT_HILL_ZONING/FeatureServer/1",
+  "fields": {
+    "code": "ZONING",
+    "description": "ZONING_DESCRIPTION",
+    "link": "ZONING_ORD_LINK"
+  },
+  "codeName": "Pleasant Hill Municipal Code, Title 18 (Zoning)",
+  "generic": true,
+  "rules": [
+    {
+      "match": "^(RB|NB|CC|C)$",
+      "class": "commercial",
+      "cite": "Pleasant Hill Municipal Code Title 18 (retail business, neighborhood business and commercial districts)"
+    },
+    {
+      "match": "^PAO$",
+      "class": "office",
+      "cite": "Pleasant Hill Municipal Code Title 18 (professional and administrative office)"
+    },
+    {
+      "match": "^(PPD|PUD|HPUD)",
+      "class": "planned",
+      "cite": "Pleasant Hill Municipal Code Title 18 (planned unit development and precise plan districts)"
+    }
+  ]
+}

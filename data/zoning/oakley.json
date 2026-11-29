@@ -1,0 +1,46 @@
+{
+  "id": "oakley",
+  "name": "City of Oakley",
+  "jurisdictions": [
+    "Oakley"
+  ],
+  "publisher": "City of Oakley GIS — Zoning (by parcel)",
+  "url": "https://services8.arcgis.com/ql5SF28UZRL4qU2a/arcgis/rest/services/Zoning/FeatureServer/7",
+  "fields": {
+    "code": "Zoning"
+  },
+  "codeName": "Oakley Municipal Code, Title 9 (Zoning)",
+  "generic": false,
+  "rules": [
+    {
+      "match": "^(C|RB)$",
+      "class": "commercial",
+      "cite": "Oakley Municipal Code Title 9 (C general commercial, RB retail business)"
+    },
+    {
+      "match": "^(BPL|LI)$",
+      "class": "industrial",
+      "cite": "Oakley Municipal Code Title 9 (business park and light industrial)"
+    },
+    {
+      "match": "^(R-\\d+|M-\\d+|M-H)$",
+      "class": "residential",
+      "cite": "Oakley Municipal Code Title 9 (single-family, multiple-family and mobile home zones)"
+    },
+    {
+      "match": "^(A-4|AL)$",
+      "class": "agriculture",
+      "cite": "Oakley Municipal Code Title 9 (agricultural zones)"
+    },
+    {
+      "match": "^(P-1|SP-1|DSP|Downtown Specific)",
+      "class": "planned",
+      "cite": "Oakley Municipal Code Title 9 (planned unit development; specific plans)"
+    },
+    {
+      "match": ".",
+      "class": "unknown",
+      "why": "A zone the site has no rule for (or a split or unknown parcel): check Title 9."
+    }
+  ]
+}
