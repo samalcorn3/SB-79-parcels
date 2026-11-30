@@ -30,6 +30,12 @@ export async function demolitionsForParcel(sources, parcel, where) {
       const lot = apn.slice(4);
       if (!block || !lot) return { source: c, permits: [], note: 'no block/lot on the parcel record' };
       rows = await getJSON(c.url, { $where: `${c.fields.block} = '${esc(block)}' AND ${c.fields.lot} = '${esc(lot)}' AND ${c.demolitionWhere} AND ${c.fields.date} >= '${since()}'`, $limit: 50 });
+    } else if (c.type === 'socrata' && c.match === 'apn') {
+      const apn = String(parcel.properties.apn || '').replace(/[^0-9]/g, '');
+      if (!apn) return { source: c, permits: [], note: 'no APN on the parcel record' };
+      const urls = c.urls || [c.url];
+      const sets = await Promise.all(urls.map((u) => getJSON(u, { $where: `${c.fields.apn} = '${esc(apn)}' AND ${c.demolitionWhere} AND ${c.fields.date} >= '${since()}'`, $limit: 50 })));
+      rows = sets.flat();
     } else if (c.type === 'arcgis') {
       rows = await queryIntersecting(c.url, toEsriGeometry(innerGeometry(parcel)), { where: `${c.demolitionWhere}`, outFields: ['*'], request: { timeoutMs: 15000, retries: 1 } });
       rows = rows.filter((r) => { const d = r[c.fields.date]; return d && new Date(typeof d === 'number' ? d : String(d)).toISOString().slice(0, 10) >= since(); });
@@ -40,10 +46,12 @@ export async function demolitionsForParcel(sources, parcel, where) {
       date: r[f.date] ? new Date(typeof r[f.date] === 'number' ? r[f.date] : String(r[f.date])).toISOString().slice(0, 10) : null,
       status: r[f.status] ?? null,
       existingUse: r[f.existingUse] ?? null,
-      existingUnits: r[f.existingUnits] != null && r[f.existingUnits] !== '' ? Number(r[f.existingUnits]) : null,
+      existingUnits: f.unitsChanged && r[f.unitsChanged] != null && r[f.unitsChanged] !== '' ? Math.max(0, -Number(r[f.unitsChanged])) || null
+        : r[f.existingUnits] != null && r[f.existingUnits] !== '' ? Number(r[f.existingUnits]) : null,
       description: r[f.description] ? String(r[f.description]).slice(0, 160) : null,
+      subType: f.subType ? r[f.subType] ?? null : null,
     }));
-    const residential = permits.filter((p) => (p.existingUnits || 0) > 0 || /resid|dwelling|apartment|family|house|duplex|flat|condo/i.test(`${p.existingUse} ${p.description}`));
+    const residential = permits.filter((p) => (p.existingUnits || 0) > 0 || /resid|dwelling|apartment|family|house|duplex|flat|condo/i.test(`${p.existingUse} ${p.subType || ''}`) && !/garage|accessory|shed|carport|pool|fence|wall|sign/i.test(String(p.existingUse || '')));
     return { source: c, permits, residential, years: YEARS };
   } catch (e) {
     return { source: c, error: `${c.publisher} did not respond (${e.message}).` };

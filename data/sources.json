@@ -2983,6 +2983,29 @@
         "existingUnits": "existing_units",
         "description": "description"
       }
+    },
+    {
+      "id": "la-ladbs",
+      "city": "Los Angeles",
+      "type": "socrata",
+      "match": "apn",
+      "publisher": "Los Angeles Department of Building and Safety — Building Permits (data.lacity.org)",
+      "urls": [
+        "https://data.lacity.org/resource/pi9x-tg5x.json",
+        "https://data.lacity.org/resource/dyxf-7hc4.json"
+      ],
+      "page": "https://data.lacity.org/d/pi9x-tg5x",
+      "demolitionWhere": "permit_type like '%Demolition'",
+      "fields": {
+        "apn": "apn",
+        "date": "issue_date",
+        "number": "permit_nbr",
+        "status": "status_desc",
+        "existingUse": "use_desc",
+        "unitsChanged": "du_changed",
+        "subType": "permit_sub_type",
+        "description": "work_desc"
+      }
     }
   ]
 }
