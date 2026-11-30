@@ -2918,6 +2918,32 @@
       "classify": "sf-ludb",
       "fields": {},
       "note": "Existing land use for every parcel (dwelling units and floor area by use: retail, office, PDR, medical, institutional, visitor), refreshed by SF Planning (last 2026-08-17). Unit counts decide the 1–4-unit test."
+    },
+    {
+      "id": "mtc-elu",
+      "counties": [
+        "santa-clara",
+        "san-mateo",
+        "contra-costa",
+        "marin",
+        "napa"
+      ],
+      "allJurisdictions": true,
+      "join": "point",
+      "publisher": "MTC / ABAG — Existing Land Use 2020 (MTC parcel database, refined with SFEI)",
+      "url": "https://services3.arcgis.com/i2dkYWmb4wHvYPda/arcgis/rest/services/sfei_elu_2020_rel1/FeatureServer/0",
+      "outFields": [
+        "elu_description",
+        "Historical_Industrial",
+        "Old_Industrial"
+      ],
+      "recorder": "MTC’s 2020 existing land use inventory",
+      "roll": "MTC’s 2020 existing land use inventory",
+      "fields": {
+        "description": "elu_description"
+      },
+      "rules": "default",
+      "note": "MTC's own refinement of its regional parcel database (with the San Francisco Estuary Institute), land use as of 2020. Used only where the county's parcel layer carries no use; older than SANDAG's and SCAG's inventories, so the report gives its year."
     }
   ],
   "siteRecords": {

@@ -182,6 +182,9 @@ export function housingCriterion(uses, zoning, lihtc) {
     const zoned = zoning?.zones?.length ? ` It is zoned ${zoning.zones.map((z) => z.code).join(' / ')}.` : '';
     return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${uses.recorder === 'the assessor' ? 'no improvements' : 'it as vacant'} on this parcel.${zoned} Vacant land zoned for housing but not multifamily is excluded (§ 65912.121(h)(5)).`), uses);
   }
+  if (site.class === 'unknown' || site.class === 'other') {
+    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || site.label} on this parcel, which does not say whether there is housing on it.${restricted}`), uses);
+  }
   return withSrc(C('existing-housing', cite, text, 'none-mapped',
     `${cap(uses.recorder)} records ${site.description || site.label} on this parcel${site.units ? `, with ${site.units} dwelling unit${site.units === 1 ? '' : 's'}` : uses.recorder === 'the assessor' || !uses.recorder ? ', with no dwelling units' : ''}: no housing to demolish.${restricted} Housing demolished here in the past 10 years would also exclude the site (§ 65912.121(h)(2)); demolition permits are not yet read for this city.`), uses);
 }
