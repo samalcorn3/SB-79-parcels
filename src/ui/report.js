@@ -325,16 +325,16 @@ function capSummary(b) {
   return main + ifBump + withState + lower;
 }
 
-const OPP_MARK = { yes: '✓', no: '✗', confirm: '?', unknown: '○' };
-/** The three ways to the +35 du/ac: what was decided and what was not checked. */
+const TEST_MARK = { yes: '✓', no: '✗', confirm: '?', unknown: '○' };
+const TEST_SRC = {
+  transit: (x) => (x.source ? ` Source: ${link(x.source.item, 'Caltrans High Quality Transit Stops')}, queried live.` : ''),
+  vmt: (x) => (x.source ? ` Source: ${link(x.source.url, `${x.source.name}, ${x.source.title}`)}, queried live${x.source.kind !== 'flag' ? '; urban area from the Census Bureau' : ''}.` : ''),
+  opportunity: (x) => (x.areas ? ` Designations from ${link('https://www.treasurer.ca.gov/ctcac/opportunity.asp', 'CTCAC’s Opportunity Map')} (${link('https://belonging.berkeley.edu/2026-ctcachcd-affh-mapping-tool', 'mapping tool')}); tract and block group from the Census Bureau, queried live.` : ''),
+};
+/** The three ways to the +35 du/ac, each decided, flagged, or marked not checked. */
 function unchecked(b) {
-  const bump = b.density.bump;
-  const o = bump.opportunity;
-  const src = o?.areas ? ` Designations from ${link('https://www.treasurer.ca.gov/ctcac/opportunity.asp', 'CTCAC’s Opportunity Map')} (${link('https://belonging.berkeley.edu/2026-ctcachcd-affh-mapping-tool', 'mapping tool')}); tract and block group from the Census Bureau, queried live.` : '';
-  const oppLine = o && o.status !== 'unknown' ? `<li>${OPP_MARK[o.status]} ${esc(o.text)} <span class="cite">${esc(o.cite)}</span>${src}</li>` : '';
-  const rest = bump.status === 'yes' ? [] : bump.unchecked.filter((u) => !o || u !== o.text || o.status === 'unknown');
-  const items = [oppLine, ...rest.map((u) => `<li>○ ${esc(u)}</li>`)].filter(Boolean).join('');
-  return items ? `<ul class="plain fine">${items}</ul>` : '';
+  const tests = b.density.bump.tests || [];
+  return `<ul class="plain fine">${tests.map((x) => `<li>${TEST_MARK[x.status]} ${esc(x.text)} <span class="cite">${esc(x.cite)}</span>${TEST_SRC[x.id]?.(x) || ''}</li>`).join('')}</ul>`;
 }
 
 const AFFORDABILITY = (b) => `<ul class="plain">
@@ -474,6 +474,7 @@ export function renderReport(r, { standardsDoc } = {}) {
       <li>City/county limits: California Department of Technology</li>
       <li>Fire hazard zones: CAL FIRE — Office of the State Fire Marshal</li>
       <li>Site exclusions: Coastal Commission, Department of Conservation (FMMP, California Geological Survey), USFWS, DTSC, FEMA, CDFW — linked from each result</li>
+      <li>Major transit stops: Caltrans (statewide, from transit agencies’ GTFS schedules); very low vehicle travel areas: the MPO’s VMT layer (MTC, SACOG, SANDAG) or the City of Los Angeles</li>
       <li>High-resource areas: CTCAC/HCD Opportunity Map${r.opportunity?.source?.edition ? `, ${esc(r.opportunity.source.edition)} edition` : ''} (${link('https://www.treasurer.ca.gov/ctcac/opportunity.asp', 'CTCAC')}); census tracts and block groups: U.S. Census Bureau TIGERweb</li>
       <li>Housing element: ${r.housingElement?.source ? link(r.housingElement.source.dataset, 'HCD Housing Element Compliance Report (data.ca.gov)') : 'HCD'}; default densities: ${link('https://www.hcd.ca.gov/community-development/housing-element/housing-element-memos/docs/defaultdensity2020censusupdate.pdf', 'HCD memo of Mar. 21, 2022')}</li>
       <li>Zoning: ${r.zoning?.source ? link(r.zoning.source.url, r.zoning.source.publisher) : 'none available for this jurisdiction'}</li>

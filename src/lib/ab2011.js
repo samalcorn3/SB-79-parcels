@@ -14,6 +14,7 @@
 //   'none-mapped'         the agency's map shows nothing, but the statutory test is
 //                         broader than the map (see exclusions.js)
 //   'not-evaluated'       the source could not be queried
+import { vmtTest } from './ab1893.js';
 import * as turf from '@turf/turf';
 import { queryIntersecting, toEsriGeometry, getJSON } from './arcgis.js';
 import { measureFrontages, corridorTest } from './row.js';
@@ -174,8 +175,6 @@ export function housingCriterion(uses, zoning) {
 export async function ab2011ForParcel(data, ctx) {
   const { sources } = data;
   const { parcel, county, city, zones, zoning, lotSqFt, exclusions } = ctx;
-  // Without an SB 79 map (counties that are not urban transit counties) no layer here shows major transit stops.
-  const transitMapped = ctx.sb79Map !== false;
   const errors = [];
   const soft = (label, p) => p.catch((e) => {
     errors.push(`${label}: ${e.message}`);
@@ -273,9 +272,17 @@ export async function ab2011ForParcel(data, ctx) {
 
   // ---- standards (§ 65912.123), shown when the corridor is known ----
   const coastalItem = exclusions?.find((x) => x.id === 'coastal' && x.inCoastalZone != null);
-  const nearTransit = (zones || []).length > 0; // inside an SB 79 TOD zone ⇒ within ½ mile of a TOD stop, which is a major transit stop (§ 65912.156(p))
-  const transitUnknown = !transitMapped
-    ? ' This county has no SB 79 map, so whether the site is within ½ mile of a major transit stop (Pub. Resources Code § 21064.3) or in a very low vehicle travel area is not checked. If it is, density rises to 80 du/ac (metropolitan) or 70 du/ac (§ 65912.123(b)(1)(E), (2)(E)), and height to 65 ft in a city of over 100,000 outside the coastal zone (§ 65912.123(c)(4)).'
+  // Within ½ mile of a major transit stop: an SB 79 TOD zone (every TOD stop is one, § 65912.156(p)) or
+  // Caltrans's statewide layer of existing major transit stops (Pub. Resources Code § 21064.3).
+  const mts = (zones || []).length > 0 || (ctx.transitStops?.stops?.length ?? 0) > 0;
+  const vlvta = vmtTest(ctx.vmt).status === 'yes';
+  const nearTransit = mts || vlvta; // § 65912.123(b)(1)(E), (2)(E); the height rule (c)(4) needs the transit stop
+  const unchecked = [
+    !mts && (!ctx.transitStops || ctx.transitStops.error) ? 'whether the site is within ½ mile of a major transit stop (Pub. Resources Code § 21064.3)' : null,
+    !vlvta && vmtTest(ctx.vmt).status === 'unknown' ? 'whether it is in a very low vehicle travel area (§ 65589.5.1(b)(6))' : null,
+  ].filter(Boolean);
+  const transitUnknown = !nearTransit && unchecked.length
+    ? ` Not checked: ${unchecked.join('; ')}. If either applies, density rises to 80 du/ac (metropolitan) or 70 du/ac (§ 65912.123(b)(1)(E), (2)(E)); near a major transit stop, height can rise to 65 ft in a city of over 100,000 outside the coastal zone (§ 65912.123(c)(4)).`
     : '';
   const d = AB2011.density;
   const pick = (t) => (nearTransit ? t.transitOrCampus : acres < 1 ? t.smallSite : width != null && width >= AB2011.corridor.wideFt ? t.wideCorridor : t.narrowCorridor);
@@ -284,14 +291,14 @@ export async function ab2011ForParcel(data, ctx) {
     density: {
       metropolitan: pick(d.metropolitan),
       other: pick(d.other),
-      basis: nearTransit ? 'within ½ mile of a major transit stop' : acres < 1 ? 'site under one acre' : `corridor ${width >= AB2011.corridor.wideFt ? '≥' : '<'} 100 ft`,
+      basis: mts ? 'within ½ mile of a major transit stop' : vlvta ? 'in a very low vehicle travel area' : acres < 1 ? 'site under one acre' : `corridor ${width >= AB2011.corridor.wideFt ? '≥' : '<'} 100 ft`,
       note: `Or the local maximum density, if greater. “Metropolitan” jurisdictions (§ 65583.2(f): in a metropolitan statistical area of 2,000,000+, unless under 25,000 residents) use the first figure; others the second. Before 2027 projects must reach 50% of it (75% near rail/BRT or in a campus zone); from 2027, 75% (§ 65912.123(b)(3)).${transitUnknown}`,
       cite: '§ 65912.123(b)',
     },
     heightFt: {
       value: width >= AB2011.corridor.wideFt ? AB2011.height.wideCorridor : AB2011.height.narrowCorridor,
-      transitValue: nearTransit ? AB2011.height.transit : null,
-      note: nearTransit
+      transitValue: mts ? AB2011.height.transit : null,
+      note: mts
         ? `65 ft applies instead if the city has more than 100,000 residents${city?.population ? ` (${city.name}: ${city.population.toLocaleString('en-US')})` : ''} and the site is not in the coastal zone${coastalItem ? (coastalItem.inCoastalZone ? ' (this site is in it)' : ' (this site is outside it)') : ''} (§ 65912.123(c)(4)). Or the local height limit, if greater.`
         : 'Or the local height limit, if greater.',
       cite: '§ 65912.123(c)',

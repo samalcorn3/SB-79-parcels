@@ -116,7 +116,8 @@ export async function opportunityForParcel(sources, parcel, loadOpportunity) {
   if (!c.tracts2020 || !c.blockGroups2020 || !loadOpportunity) return null;
   try {
     const geom = innerGeometry(parcel);
-    const q = (layer) => queryIntersecting(layer.url, toEsriGeometry(geom), { outFields: ['GEOID'], request: { timeoutMs: 15000, retries: 1 } })
+    // TIGERweb now and then stalls on a single request; short timeouts with retries beat one long wait.
+    const q = (layer) => queryIntersecting(layer.url, toEsriGeometry(geom), { outFields: ['GEOID'], request: { timeoutMs: 5000, retries: 2 } })
       .catch(() => queryIntersecting(layer.url, toEsriGeometry(turf.pointOnFeature(parcel).geometry), { outFields: ['GEOID'] }));
     const [map, tracts, groups] = await Promise.all([loadOpportunity(), q(c.tracts2020), q(c.blockGroups2020)]);
     const areas = [];
@@ -132,6 +133,91 @@ export async function opportunityForParcel(sources, parcel, loadOpportunity) {
     return { areas, source: map.source, missing: !areas.length };
   } catch (e) {
     return { error: `Census tract lookup or Opportunity Map failed (${e.message}).` };
+  }
+}
+
+const FT_PER_MILE = 5280;
+
+/**
+ * Existing major transit stops (Pub. Resources Code § 21064.3) within ½ mile of any part of the
+ * parcel, from Caltrans's statewide layer. Never throws.
+ */
+export async function majorTransitStopsNear(sources, parcel) {
+  const c = sources.housingElement?.majorTransitStops;
+  if (!c) return null;
+  try {
+    const rows = await queryIntersecting(c.url, toEsriGeometry(parcel.geometry), {
+      where: c.where,
+      outFields: ['agency_primary', 'hqta_type', 'hqta_details', 'stop_id'],
+      distanceFeet: FT_PER_MILE / 2,
+      returnGeometry: true,
+      request: { timeoutMs: 15000, retries: 1 },
+    });
+    const edge = turf.polygonToLine(parcel);
+    const lines = edge.type === 'FeatureCollection' ? edge.features : [edge];
+    const stops = rows.map((f) => {
+      const p = f.geometry;
+      const inside = p && turf.booleanPointInPolygon(p, parcel);
+      const ft = !p ? null : inside ? 0 : Math.round(Math.min(...lines.map((l) => turf.pointToLineDistance(p, l, { units: 'feet' }))));
+      const a = f.properties || {};
+      return { agency: a.agency_primary, type: a.hqta_type, details: a.hqta_details, stopId: a.stop_id, distanceFt: ft };
+    }).filter((s) => s.distanceFt == null || s.distanceFt <= FT_PER_MILE / 2)
+      .sort((a, b) => (a.distanceFt ?? 1e9) - (b.distanceFt ?? 1e9));
+    return { stops, source: c };
+  } catch (e) {
+    return { error: `Caltrans major transit stops did not respond (${e.message}).`, source: c };
+  }
+}
+
+const mtcRegional = new Map(); // url -> Promise<number>
+async function regionalPerCapita(c) {
+  if (!mtcRegional.has(c.url)) {
+    mtcRegional.set(c.url, getJSON(`${c.url}/query`, { where: '1=1', outFields: `${c.valueField},${c.popField}`, returnGeometry: false, resultRecordCount: 5000, f: 'json' })
+      .then((j) => {
+        let vmt = 0;
+        let pop = 0;
+        for (const f of j.features || []) {
+          const v = Number(f.attributes[c.valueField]);
+          const n = Number(f.attributes[c.popField]);
+          if (Number.isFinite(v) && n > 0) { vmt += v * n; pop += n; }
+        }
+        if (!pop) throw new Error('no population in the layer');
+        return vmt / pop;
+      })
+      .catch((e) => { mtcRegional.delete(c.url); throw e; }));
+  }
+  return mtcRegional.get(c.url);
+}
+
+/**
+ * Very low vehicle travel area (§ 65589.5.1(b)(6)): an urbanized area whose existing residential
+ * VMT per capita is below 85% of the regional (or city) figure, by travel analysis zone,
+ * hexagon or grid, from the MPO's (or city's) own layer. Never throws.
+ */
+export async function vmtForParcel(sources, parcel, { countyId, cityName } = {}) {
+  const list = sources.housingElement?.vmtAreas || [];
+  const c = list.find((x) => x.city && x.city === cityName) || list.find((x) => (x.counties || []).includes(countyId));
+  if (!c) return null;
+  try {
+    const geom = toEsriGeometry(innerGeometry(parcel));
+    const ua = sources.census?.urbanAreas;
+    const [urban, rows, regional] = await Promise.all([
+      ua ? queryIntersecting(ua.url, geom, { outFields: ua.fields }).catch(() => null) : null,
+      queryIntersecting(c.url, geom, { where: c.where || '1=1', outFields: [c.idField, c.valueField, c.ratioField, c.popField, c.flagField, c.yearField].filter(Boolean), request: { timeoutMs: 15000, retries: 1 } }),
+      c.kind === 'perCapita' ? regionalPerCapita(c) : null,
+    ]);
+    const areas = rows.map((a) => {
+      const id = a[c.idField];
+      if (c.kind === 'flag') return { id, qualifies: String(a[c.flagField]) === c.flagYes };
+      const ratio = c.kind === 'ratio' ? Number(a[c.ratioField]) : Number(a[c.valueField]) / regional;
+      const pop = c.popField ? Number(a[c.popField]) : null;
+      const value = a[c.valueField] == null ? null : Number(a[c.valueField]);
+      const valid = Number.isFinite(ratio) && ratio > 0 && (pop == null || pop > 0);
+      return { id, value, ratio: valid ? Math.round(ratio * 1000) / 1000 : null, qualifies: valid && ratio < 0.85 };
+    });
+    return { config: c, areas, urban: urban == null ? null : urban.length > 0, regional };
+  } catch (e) {
+    return { config: c, error: `${c.name} VMT layer did not respond (${e.message}).` };
   }
 }
 
@@ -198,22 +284,15 @@ export function builderRemedyFor(r, defaults) {
 
   // (h)(11)(C)(ii): +35 du/ac if any portion is within ½ mile of a major transit stop, in a very
   // low vehicle travel area, or in a high/highest resource tract.
-  const inTodZone = (r.zones || []).length > 0;
-  const opp = opportunityTest(r.opportunity);
-  const reasons = [];
-  if (inTodZone) reasons.push('The parcel is in an SB 79 TOD zone, so part of it is within ½ mile of a TOD stop, which is a major transit stop (§ 65912.156(p); Pub. Resources Code § 21064.3).');
-  if (opp.status === 'yes') reasons.push(opp.text);
-  const unchecked = [
-    ...(inTodZone ? [] : [r.sb79Applies ? 'Within ½ mile of a major transit stop (Pub. Resources Code § 21064.3): the parcel is outside every SB 79 TOD zone, but a frequent bus intersection can also be a major transit stop; not checked.' : 'Within ½ mile of a major transit stop (Pub. Resources Code § 21064.3): this county has no SB 79 map of stops; not checked.']),
-    'In a very low vehicle travel area (§ 65589.5.1(b)): not checked.',
-  ];
+  const tests = [transitTest(r), vmtTest(r.vmt), opportunityTest(r.opportunity)];
+  const met = tests.filter((x) => x.status === 'yes');
   const bump = {
     value: 35,
     cite: '§ 65589.5(h)(11)(C)(ii)',
-    status: reasons.length ? 'yes' : 'unknown',
-    reasons,
-    opportunity: opp,
-    unchecked: opp.status === 'yes' ? unchecked : [...unchecked, opp.text],
+    status: met.length ? 'yes' : 'unknown',
+    reasons: met.map((x) => x.text),
+    tests,
+    opportunity: tests[2],
   };
   const cap = base ? base.value + (bump.status === 'yes' ? bump.value : 0) : null;
   const capIfBump = base && bump.status !== 'yes' ? base.value + bump.value : null;
@@ -248,19 +327,66 @@ export function builderRemedyFor(r, defaults) {
   };
 }
 
+const MTS_LABEL = {
+  major_stop_rail: 'rail station',
+  major_stop_brt: 'bus rapid transit station',
+  major_stop_ferry: 'ferry terminal',
+  major_stop_bus: 'intersection of frequent bus routes',
+};
+
+/** § 65589.5(h)(11)(C)(ii)(I): any part of the site within ½ mile of a major transit stop. */
+export function transitTest(r) {
+  const cite = '§ 65589.5(h)(11)(C)(ii)(I)';
+  const m = r.transitStops;
+  if ((r.zones || []).length) {
+    return { id: 'transit', status: 'yes', cite, text: 'Within ½ mile of a major transit stop: the parcel is in an SB 79 TOD zone, and every TOD stop is a major transit stop (§ 65912.156(p); Pub. Resources Code § 21064.3).' };
+  }
+  if (!m) return { id: 'transit', status: 'unknown', cite, text: 'Within ½ mile of a major transit stop (Pub. Resources Code § 21064.3): not checked.' };
+  if (m.error) return { id: 'transit', status: 'unknown', cite, text: `Within ½ mile of a major transit stop: ${m.error}`, source: m.source };
+  if (m.stops.length) {
+    const s = m.stops[0];
+    const what = `${MTS_LABEL[s.type] || 'major transit stop'}${s.agency ? ` (${s.agency})` : ''}`;
+    return { id: 'transit', status: 'yes', cite, source: m.source, stops: m.stops, text: `Within ½ mile of a major transit stop: ${s.distanceFt === 0 ? 'on the site' : `${s.distanceFt.toLocaleString('en-US')} ft away`}, ${/^[aeiou]/i.test(what) ? 'an' : 'a'} ${what}${m.stops.length > 1 ? `, and ${m.stops.length - 1} more within ½ mile` : ''}.` };
+  }
+  return { id: 'transit', status: 'no', cite, source: m.source, text: 'No existing major transit stop within ½ mile of any part of the site on Caltrans’s statewide map (rail, bus rapid transit and ferry stations, and intersections of bus routes running every 20 minutes or better at peak).' };
+}
+
+/** § 65589.5(h)(11)(C)(ii)(II): any part of the site in a very low vehicle travel area. */
+export function vmtTest(v) {
+  const cite = '§ 65589.5(h)(11)(C)(ii)(II); § 65589.5.1(b)(6)';
+  if (!v) return { id: 'vmt', status: 'unknown', cite, text: 'In a very low vehicle travel area (§ 65589.5.1(b)(6)): not checked. No VMT layer from this region’s MPO (or the city) has been added.' };
+  const c = v.config;
+  if (v.error) return { id: 'vmt', status: 'unknown', cite, source: c, text: `In a very low vehicle travel area: ${v.error}` };
+  if (v.urban === false) return { id: 'vmt', status: 'no', cite, source: c, text: 'Not in a very low vehicle travel area: the site is outside every Census Bureau urban area, and the definition covers only urbanized areas.' };
+  const hit = v.areas.filter((a) => a.qualifies);
+  const zone = c.kind === 'flag' ? 'zone' : c.id === 'sacog' ? 'grid cell' : 'travel analysis zone';
+  if (c.kind === 'flag') {
+    return hit.length
+      ? { id: 'vmt', status: 'yes', cite, source: c, text: `In a very low vehicle travel area: ${c.name} maps ${zone} ${hit.map((a) => a.id).join(', ')} as one.` }
+      : { id: 'vmt', status: 'no', cite, source: c, text: `Not in a very low vehicle travel area on ${c.name}’s map.` };
+  }
+  const pct = (a) => `${Math.round(a.ratio * 100)}%`;
+  const listed = v.areas.filter((a) => a.ratio != null);
+  if (hit.length) {
+    return { id: 'vmt', status: 'yes', cite, source: c, text: `In a very low vehicle travel area: residents of ${zone} ${hit[0].id} drive ${pct(hit[0])} of the regional average VMT per capita (${c.name}, ${c.year}), below the 85% threshold.` };
+  }
+  if (!listed.length) return { id: 'vmt', status: 'unknown', cite, source: c, text: `In a very low vehicle travel area: ${c.name}’s layer has no residential VMT figure for this site’s ${zone}.` };
+  return { id: 'vmt', status: 'unknown', cite, source: c, text: `Not below 85% of the regional average: residents of ${zone} ${listed.map((a) => `${a.id} (${pct(a)})`).join(', ')} (${c.name}, ${c.year}). The statute also allows comparison with the city’s own average, which is not checked.` };
+}
+
 /** § 65589.5(h)(11)(C)(ii)(III): is any part of the site in a high or highest resource tract? */
 export function opportunityTest(o) {
   const cite = '§ 65589.5(h)(11)(C)(ii)(III)';
-  if (!o) return { status: 'unknown', cite, text: 'In a high or highest resource census tract (CTCAC/HCD Opportunity Map): not checked.' };
-  if (o.error) return { status: 'unknown', cite, text: `In a high or highest resource census tract: ${o.error}` };
-  if (o.missing) return { status: 'unknown', cite, text: 'In a high or highest resource census tract: the parcel’s tract is not on the CTCAC/HCD Opportunity Map.' };
+  if (!o) return { id: 'opportunity', status: 'unknown', cite, text: 'In a high or highest resource census tract (CTCAC/HCD Opportunity Map): not checked.' };
+  if (o.error) return { id: 'opportunity', status: 'unknown', cite, text: `In a high or highest resource census tract: ${o.error}` };
+  if (o.missing) return { id: 'opportunity', status: 'unknown', cite, text: 'In a high or highest resource census tract: the parcel’s tract is not on the CTCAC/HCD Opportunity Map.' };
   const ed = o.source?.edition ? `${o.source.edition} ` : '';
   const desc = (a) => `${a.level} ${a.geoid} (${a.category})`;
   const highTract = o.areas.filter((a) => a.level === 'tract' && a.code >= 3);
-  if (highTract.length) return { status: 'yes', cite, areas: o.areas, text: `Part of the site is in census ${highTract.map(desc).join(', ')} on the ${ed}CTCAC/HCD Opportunity Map.` };
+  if (highTract.length) return { id: 'opportunity', status: 'yes', cite, areas: o.areas, text: `Part of the site is in census ${highTract.map(desc).join(', ')} on the ${ed}CTCAC/HCD Opportunity Map.` };
   const highGroup = o.areas.filter((a) => a.level === 'block group' && a.code >= 3);
-  if (highGroup.length) return { status: 'confirm', cite, areas: o.areas, text: `In a rural area the ${ed}CTCAC/HCD Opportunity Map designates block groups, not tracts: part of the site is in ${highGroup.map(desc).join(', ')}. The statute speaks of a high or highest resource “census tract”, so whether a high-resource rural block group qualifies is not settled.` };
-  return { status: 'no', cite, areas: o.areas, text: `Not in a high or highest resource area: the site is in ${o.areas.map(desc).join(', ')} on the ${ed}CTCAC/HCD Opportunity Map.` };
+  if (highGroup.length) return { id: 'opportunity', status: 'confirm', cite, areas: o.areas, text: `In a rural area the ${ed}CTCAC/HCD Opportunity Map designates block groups, not tracts: part of the site is in ${highGroup.map(desc).join(', ')}. The statute speaks of a high or highest resource “census tract”, so whether a high-resource rural block group qualifies is not settled.` };
+  return { id: 'opportunity', status: 'no', cite, areas: o.areas, text: `Not in a high or highest resource area: the site is in ${o.areas.map(desc).join(', ')} on the ${ed}CTCAC/HCD Opportunity Map.` };
 }
 
 function titleCase(s) {

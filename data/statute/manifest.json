@@ -2,7 +2,7 @@
   "source": "Legislative Counsel of California \u2014 leginfo database export",
   "archive": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip",
   "archiveLastModified": "Mon, 23 Nov 2026 05:26:07 GMT",
-  "retrieved": "2026-11-29T22:32:56+00:00",
+  "retrieved": "2026-11-30T03:08:47+00:00",
   "web": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=GOV&division=1.&title=7.&part=&chapter=4.1.5.&article=",
   "sections": {
     "PRC-4102": {
@@ -211,6 +211,22 @@
       "history": "Amended by Stats. 2025, Ch. 789, Sec. 1.5.   (SB 838)   Effective January 1, 2026.   Inoperative January 1, 2031, pursuant to Sec. 1 of Stats. 2023, Ch. 768.",
       "effective": "2026-01-01",
       "sha256": "53585a9c653b66dbeea0607bb1abea243980b154bfaaa09bf431f78745d6775a",
+      "archive": "pubinfo_2025.zip"
+    },
+    "GOV-65589.5.1": {
+      "code": "GOV",
+      "section": "65589.5.1",
+      "history": "Added by Stats. 2024, Ch. 265, Sec. 2.   (AB 1413)   Effective January 1, 2025.   Repealed as of January 1, 2031, by its own provisions.",
+      "effective": "2025-01-01",
+      "sha256": "837f12e326e0c24014a0e77296a77facacf62fde46bd9f4d1ba0627dbed637c8",
+      "archive": "pubinfo_2025.zip"
+    },
+    "PRC-21064.3": {
+      "code": "PRC",
+      "section": "21064.3",
+      "history": "Amended by Stats. 2024, Ch. 275, Sec. 2.   (AB 2553)   Effective January 1, 2025.",
+      "effective": "2025-01-01",
+      "sha256": "0504e13c7e1fb7f386efa2ef2f257d2d0e99c214e41d648d32f7011ff2cc0ef3",
       "archive": "pubinfo_2025.zip"
     },
     "GOV-51178": {

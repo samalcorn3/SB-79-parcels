@@ -27,7 +27,89 @@
       "file": "https://www.treasurer.ca.gov/sites/default/files/2025-11/summary_file.zip",
       "data": "data/opportunity-map.json",
       "note": "Designations transcribed from CTCAC's summary workbook by scripts/opportunity-map.py (CTCAC publishes no query service; one edition a year). The parcel's tract and block group are found live from the Census Bureau."
-    }
+    },
+    "majorTransitStops": {
+      "publisher": "Caltrans (Cal-ITP), High Quality Transit Stops",
+      "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHrailroad/CA_HQ_Transit_Stops/FeatureServer/0",
+      "item": "https://www.arcgis.com/home/item.html?id=f6c30480f0e84be699383192c099a6a4",
+      "method": "https://github.com/cal-itp/data-analyses/tree/main/high_quality_transit_areas",
+      "where": "hqta_type LIKE 'major_stop%' AND hqta_details <> 'mpo_rtp_planned_major_stop'",
+      "note": "Existing major transit stops (rail, bus rapid transit, ferry, and intersections of two or more bus routes at 20-minute peak headways), computed by Caltrans from transit agencies' GTFS schedules. Planned stops from MPO regional plans are excluded: Pub. Resources Code § 21064.3, as amended by AB 2553 (2024), no longer counts them."
+    },
+    "vmtAreas": [
+      {
+        "id": "la-city",
+        "name": "City of Los Angeles, Department of City Planning",
+        "title": "Low VMT areas (AB 2334), 2026",
+        "city": "Los Angeles",
+        "url": "https://services1.arcgis.com/tzwalEyxl2rpamKs/arcgis/rest/services/Low_VMT_2026/FeatureServer/0",
+        "kind": "flag",
+        "flagField": "ab_2334_eligibility",
+        "flagYes": "Yes",
+        "idField": "taz",
+        "yearField": "year",
+        "note": "The City's map of very low vehicle travel areas for the density bonus (AB 2334, Gov. Code § 65915(o)), which uses the same definition as § 65589.5.1(b)(6). It lists only qualifying zones (SCAG travel analysis zones)."
+      },
+      {
+        "id": "mtc",
+        "name": "Metropolitan Transportation Commission (MTC/ABAG)",
+        "title": "Vehicle Miles Traveled (Plan Bay Area 2050+), 2023 base year",
+        "counties": [
+          "alameda",
+          "contra-costa",
+          "marin",
+          "napa",
+          "san-francisco",
+          "san-mateo",
+          "santa-clara",
+          "solano",
+          "sonoma"
+        ],
+        "url": "https://services3.arcgis.com/i2dkYWmb4wHvYPda/arcgis/rest/services/mtc_vmt_home_work_pba2050p/FeatureServer/0",
+        "kind": "perCapita",
+        "valueField": "home_vmt_2023by",
+        "popField": "home_totpop_2023by",
+        "idField": "taz1454",
+        "year": 2023,
+        "note": "Home-based VMT per resident by travel analysis zone, 2023 base year. The regional figure is the population-weighted mean of all zones, computed live."
+      },
+      {
+        "id": "sacog",
+        "name": "Sacramento Area Council of Governments (SACOG)",
+        "title": "VMT Per Capita 2020",
+        "counties": [
+          "sacramento",
+          "placer",
+          "el-dorado",
+          "yolo",
+          "sutter",
+          "yuba"
+        ],
+        "url": "https://services.sacog.org/gisppa/rest/services/Layers/VMT_Per_Capita_2020/FeatureServer/0",
+        "kind": "ratio",
+        "ratioField": "VMTVAVG20",
+        "valueField": "VMT_CAP20",
+        "idField": "GRID_ID",
+        "year": 2020,
+        "note": "Residential VMT per capita on SACOG's grid, 2020 model year, with each cell's ratio to the regional average (VMTVAVG20)."
+      },
+      {
+        "id": "sandag",
+        "name": "San Diego Association of Governments (SANDAG)",
+        "title": "San Diego Region SB 743 VMT Maps (2021 Regional Plan model, base year 2016)",
+        "counties": [
+          "san-diego"
+        ],
+        "url": "https://services1.arcgis.com/HG80xaIVT1z1OdO5/arcgis/rest/services/SB743_VMT/FeatureServer/0",
+        "kind": "ratio",
+        "ratioField": "pctmean",
+        "valueField": "vmt_per_capita",
+        "idField": "geo_id",
+        "year": 2016,
+        "where": "version = 'ABM2+ / 2021 RP' AND vmt_year = 2016 AND geo = 'Traffic Analysis Zone' AND vmt_type = 'Residents'",
+        "note": "Resident VMT per capita by travel analysis zone as a share of the regional mean, from SANDAG's 2021 Regional Plan model at its base year (2016), the model's estimate of existing development."
+      }
+    ]
   },
   "boundaries": {
     "cities": {

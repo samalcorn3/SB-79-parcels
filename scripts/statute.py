@@ -37,7 +37,9 @@ SECTIONS = [f"65912.{n}" for n in range(155, 163)]
 #   § 65583.2  "metropolitan jurisdiction" (cited in AB 2011 § 65912.123)
 #   § 65589.5  Housing Accountability Act, including the builder's remedy (AB 1893 report panel)
 #   § 65585  HCD review of housing elements; when an element is in substantial compliance (AB 1886)
-RELATED = [("GOV", "65913.4"), ("GOV", "51178"), ("GOV", "51179"), ("PRC", "4102"), ("GOV", "65583.2"), ("GOV", "65589.5"), ("GOV", "65585")]
+#   § 65589.5.1  "very low vehicle travel area" (builder's remedy +35 du/ac)
+#   Pub. Resources Code § 21064.3  "major transit stop"
+RELATED = [("GOV", "65913.4"), ("GOV", "51178"), ("GOV", "51179"), ("PRC", "4102"), ("GOV", "65583.2"), ("GOV", "65589.5"), ("GOV", "65585"), ("GOV", "65589.5.1"), ("PRC", "21064.3")]
 WANTED = {("GOV", s) for s in SECTIONS} | set(RELATED)
 
 

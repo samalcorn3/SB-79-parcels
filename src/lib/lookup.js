@@ -12,7 +12,7 @@ import { fireForParcel, fireCriterionStatus } from './fire.js';
 import { ab2011ForParcel } from './ab2011.js';
 import { zoningForParcel } from './zoning.js';
 import { siteExclusionsForParcel, exclusionsFor } from './exclusions.js';
-import { complianceFor, hcdJurisdictionName, builderRemedyFor, opportunityForParcel } from './ab1893.js';
+import { complianceFor, hcdJurisdictionName, builderRemedyFor, opportunityForParcel, majorTransitStopsNear, vmtForParcel } from './ab1893.js';
 
 const SQFT_PER_SQM = 10.7639;
 const FEET_PER_MILE = 5280;
@@ -284,10 +284,12 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
   const std = computeStandards(standards, zones);
   const lotSqFt = Math.round(turf.area(parcel) * SQFT_PER_SQM);
   const heName = hcdJurisdictionName({ cityName: city?.name, countyName: county.config.name });
-  const [zoning, housingElement, opportunity] = await Promise.all([
+  const [zoning, housingElement, opportunity, transitStops, vmt] = await Promise.all([
     localZoning(data, county.config.id, parcel, city?.name),
     complianceFor(sources, heName),
     opportunityForParcel(sources, parcel, data.loadOpportunity),
+    majorTransitStopsNear(sources, parcel),
+    vmtForParcel(sources, parcel, { countyId: county.config.id, cityName: city?.name }),
   ]);
 
   const report = {
@@ -318,7 +320,9 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
     zoning,
     housingElement,
     opportunity,
-    ab2011Context: { parcel, countyId: county.config.id, city, fire, zones, sb79Map: !!mpo, zoning, lotSqFt },
+    transitStops,
+    vmt,
+    ab2011Context: { parcel, countyId: county.config.id, city, fire, zones, sb79Map: !!mpo, zoning, lotSqFt, transitStops, vmt },
     provisions: standards.provisions,
     registryReviewed: registry.lastReviewed,
     errors,

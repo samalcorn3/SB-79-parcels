@@ -171,3 +171,46 @@ test('a high-resource tract adds 35 du/ac even outside any TOD zone', () => {
   r.builderRemedy = b;
   assert.match(ab1893Card(r), /Highest Resource/);
 });
+
+import { transitTest, vmtTest } from '../src/lib/ab1893.js';
+
+test('major transit stops: Caltrans layer filtered to existing stops, per § 21064.3 as amended', async () => {
+  const t = await readFile(new URL('../data/statute/PRC-21064.3.txt', import.meta.url), 'utf8');
+  assert.match(t, /intersection of two or more major bus routes with a frequency of service interval of 20 minutes or less/);
+  assert.doesNotMatch(t, /regional transportation plan/i); // planned stops no longer count
+  const c = data.sources.housingElement.majorTransitStops;
+  assert.match(c.where, /major_stop%/);
+  assert.match(c.where, /<> 'mpo_rtp_planned_major_stop'/);
+  const near = transitTest({ zones: [], transitStops: { source: c, stops: [{ agency: 'City of Fresno', type: 'major_stop_bus', distanceFt: 249 }, { type: 'major_stop_rail', distanceFt: 900 }] } });
+  assert.equal(near.status, 'yes');
+  assert.match(near.text, /249 ft away, an intersection of frequent bus routes \(City of Fresno\), and 1 more/);
+  assert.equal(transitTest({ zones: [], transitStops: { source: c, stops: [] } }).status, 'no');
+  assert.equal(transitTest({ zones: [{ tier: 1 }], transitStops: null }).status, 'yes');
+  assert.equal(transitTest({ zones: [], transitStops: { error: 'timeout' } }).status, 'unknown');
+});
+
+test('very low vehicle travel area: 85% of regional VMT per capita, urban areas only; statute wording', async () => {
+  const t = await readFile(new URL('../data/statute/GOV-65589.5.1.txt', import.meta.url), 'utf8');
+  assert.match(t, /below 85 percent of either regional vehicle miles traveled per capita or city vehicle miles traveled per capita/);
+  assert.match(t, /“area” may include a travel analysis zone, hexagon, or grid/);
+  const [la, mtc, sacog] = ['la-city', 'mtc', 'sacog'].map((id) => data.sources.housingElement.vmtAreas.find((x) => x.id === id));
+  assert.equal(vmtTest({ config: sacog, urban: true, areas: [{ id: 'DF-140', ratio: 0.7, qualifies: true }] }).status, 'yes');
+  const above = vmtTest({ config: mtc, urban: true, areas: [{ id: 208, ratio: 1.16, qualifies: false }] });
+  assert.equal(above.status, 'unknown'); // the city-average comparison is not checked
+  assert.match(above.text, /116%/);
+  assert.equal(vmtTest({ config: sacog, urban: false, areas: [{ id: 'X', ratio: 0.5, qualifies: true }] }).status, 'no');
+  assert.equal(vmtTest({ config: la, urban: true, areas: [] }).status, 'no');
+  assert.equal(vmtTest({ config: la, urban: true, areas: [{ id: '20411100', qualifies: true }] }).status, 'yes');
+  assert.equal(vmtTest(null).status, 'unknown');
+  // Each MPO layer covers only its own counties, and every county id exists.
+  const ids = new Set(data.sources.counties.map((c) => c.id));
+  for (const v of data.sources.housingElement.vmtAreas) for (const c of v.counties || []) assert.ok(ids.has(c), `${v.id}: ${c}`);
+});
+
+test('any one of the three tests adds 35 du/ac', () => {
+  const r = base({ housingElement: he('Out', false), transitStops: { stops: [{ type: 'major_stop_rail', distanceFt: 0 }] } });
+  const b = builderRemedyFor(r, defaults);
+  assert.equal(b.density.bump.status, 'yes');
+  assert.equal(b.density.cap, 45 + 35);
+  assert.deepEqual(b.density.bump.tests.map((x) => x.id), ['transit', 'vmt', 'opportunity']);
+});
