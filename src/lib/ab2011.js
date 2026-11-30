@@ -21,6 +21,7 @@ import { measureFrontages, corridorTest } from './row.js';
 import { parcelsInBBox } from './parcels.js';
 import { useTests, landUseParcels, CLASS_LABEL } from './landuse.js';
 import { getField } from './spec.js';
+import { nationalRegisterForParcel, lihtcForParcel } from './siterecords.js';
 
 export const AB2011 = {
   corridor: { minFt: 70, maxFt: 150, minFrontageFt: 50, wideFt: 100, cite: '§ 65912.101(c); § 65912.121(c)(1)' },
@@ -100,6 +101,13 @@ async function urbanArea(sources, point) {
   return rows[0] ? getField(rows[0], 'NAME') : null;
 }
 
+/** Is the whole parcel inside one urban area? (§ 65912.111(b)(2): "wholly within the boundaries of an urbanized area") */
+async function parcelWithinUrbanArea(sources, parcel) {
+  const u = sources.census.urbanAreas;
+  const rows = await queryIntersecting(u.url, toEsriGeometry(parcel.geometry), { outFields: ['NAME'], extra: { spatialRel: 'esriSpatialRelWithin' } });
+  return rows.length > 0;
+}
+
 async function cityInUrbanArea(sources, cityName) {
   const b = sources.boundaries.cities;
   const json = await getJSON(`${b.url}/query`, {
@@ -146,28 +154,54 @@ export function industrialCriterion(uses, zoning) {
 }
 
 /** § 65912.121(h)(1)–(2), (4)–(5): existing housing on a mixed-income site. */
-export function housingCriterion(uses, zoning) {
+export function housingCriterion(uses, zoning, lihtc) {
   const cite = '§ 65912.121(h)(1)–(2), (4)–(5)';
   const text = 'No demolition of rent-restricted, rent-controlled, or recently tenant-occupied housing; not a property with 1–4 units; not vacant land zoned for housing but not multifamily';
-  const tenants = 'Demolishing housing that is rent-restricted, rent-controlled, or was tenant-occupied in the past 10 years is barred, as is a site whose tenant-occupied housing was demolished in the past 10 years.';
+  const lihtcSrc = lihtc?.source ? { name: lihtc.source.publisher, url: lihtc.source.page } : undefined;
+  // Rent-restricted housing on the site (HUD's LIHTC database): demolition is barred outright.
+  if (lihtc?.projects?.length) {
+    const p = lihtc.projects[0];
+    return { ...C('existing-housing', cite, text, 'fails', `Rent-restricted housing stands on this site: ${p.name} (${p.address}${p.lowIncomeUnits ? `, ${p.lowIncomeUnits} low-income units` : ''}${p.placedInService ? `, in service since ${p.placedInService}` : ''}), a federal low-income housing tax credit project. Demolishing rent-restricted housing is barred (§ 65912.121(h)(1)).`), source: lihtcSrc };
+  }
+  const restricted = lihtc && !lihtc.error ? ' No tax-credit (rent-restricted) project is recorded on the site (HUD).' : '';
+  const tenancy = ' Whether units were rent-controlled or tenant-occupied in the past 10 years is not in any public statewide record.';
   const site = uses?.site;
-  if (!site) return C('existing-housing', cite, text, 'confirm', `The county's parcel record does not say what is on the site. ${tenants}`);
+  if (!site) return { ...C('existing-housing', cite, text, 'confirm', `No public record of what is on this site was found: the county's parcel layer publishes no use.${restricted}`), source: lihtcSrc };
   const units = site.units ? ` (${site.units} unit${site.units === 1 ? '' : 's'})` : '';
   if (site.class === 'residential-small') {
     return withSrc(C('existing-housing', cite, text, 'fails', `${cap(uses.recorder)} records ${site.description || 'housing'}${units} on this parcel; a property with one to four dwelling units is excluded (§ 65912.121(h)(4)).`), uses);
   }
   if (site.class === 'residential-density') {
-    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'} on this parcel, a density category rather than a unit count: a property with one to four dwelling units is excluded (§ 65912.121(h)(4)). ${tenants}`), uses);
+    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'} on this parcel, a density category rather than a unit count, so whether it has one to four units (excluded, § 65912.121(h)(4)) is not recorded.${restricted}${tenancy}`), uses);
   }
   if (site.class === 'residential') {
-    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'}${units} on this parcel. ${tenants}`), uses);
+    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'}${units} on this parcel: existing apartments.${restricted}${tenancy}`), uses);
   }
   if (site.class === 'vacant') {
     const zoned = zoning?.zones?.length ? ` It is zoned ${zoning.zones.map((z) => z.code).join(' / ')}.` : '';
-    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${uses.recorder === 'the assessor' ? 'no improvements' : 'it as vacant'} on this parcel.${zoned} Vacant land zoned for housing but not for multifamily housing is excluded (§ 65912.121(h)(5)); so is a site where tenant-occupied housing was demolished in the past 10 years.`), uses);
+    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${uses.recorder === 'the assessor' ? 'no improvements' : 'it as vacant'} on this parcel.${zoned} Vacant land zoned for housing but not multifamily is excluded (§ 65912.121(h)(5)).`), uses);
   }
   return withSrc(C('existing-housing', cite, text, 'none-mapped',
-    `${cap(uses.recorder)} records ${site.description || site.label} on this parcel${site.units ? `, with ${site.units} dwelling unit${site.units === 1 ? '' : 's'}` : uses.recorder === 'the assessor' || !uses.recorder ? ', with no dwelling units' : ''}. Check that no tenant-occupied housing on the site was demolished in the past 10 years.`), uses);
+    `${cap(uses.recorder)} records ${site.description || site.label} on this parcel${site.units ? `, with ${site.units} dwelling unit${site.units === 1 ? '' : 's'}` : uses.recorder === 'the assessor' || !uses.recorder ? ', with no dwelling units' : ''}: no housing to demolish.${restricted} Housing demolished here in the past 10 years would also exclude the site (§ 65912.121(h)(2)); demolition permits are not yet read for this city.`), uses);
+}
+
+/** § 65912.111(f) / § 65912.121(h)(3), (6): no demolition of a registered historic structure; not a mobilehome or RV park. */
+export function historicCriterion(uses, nr) {
+  const cite = '§ 65912.111(f); § 65912.121(h)(3), (6)';
+  const text = 'Does not demolish a historic structure on a national, state, or local register; not a mobilehome or RV park';
+  const nrSrc = nr?.source ? { name: nr.source.publisher, url: nr.source.page } : undefined;
+  if (uses?.site?.class === 'mobilehome-park') return withSrc(C('historic-mobilehome', cite, text, 'fails', `${cap(uses.recorder)} records this parcel as a mobilehome park (${uses.site.description}).`), uses);
+  const use = uses?.site ? `Not a mobilehome park (${uses.recorder === 'the assessor' || !uses.recorder ? 'assessor use' : 'recorded use'}: ${uses.site.description || uses.site.label}). ` : '';
+  if (nr?.properties?.length) {
+    const p = nr.properties[0];
+    return { ...C('historic-mobilehome', cite, text, 'confirm', `${use}On the National Register: ${p.name}${p.listed ? ` (listed ${p.listed})` : ''}. A project that demolishes it is barred; one that keeps it is not.`), source: nrSrc };
+  }
+  if (nr?.districts?.length) {
+    const d = nr.districts[0];
+    return { ...C('historic-mobilehome', cite, text, 'confirm', `${use}Inside the ${d.name}${d.listed ? ` (listed ${d.listed})` : ''}, a National Register historic district; a building that contributes to the district counts as listed, and contributor lists are not published as data.`), source: nrSrc };
+  }
+  const nrText = nr && !nr.error ? 'No National Register property or district on the site (National Park Service).' : nr?.error || '';
+  return { ...C('historic-mobilehome', cite, text, uses?.site ? 'none-mapped' : 'confirm', `${use}${nrText} The California Register and local registers are not published as statewide data.`), source: nrSrc };
 }
 
 /**
@@ -210,8 +244,10 @@ export async function ab2011ForParcel(data, ctx) {
     f.freeway = f.test.rowInRange ? await soft('Caltrans road class', frontageFreeway(sources, f)) : null;
   }));
 
+  const [nr, lihtc] = await Promise.all([nationalRegisterForParcel(sources, parcel), lihtcForParcel(sources, parcel)]);
   const interior = turf.pointOnFeature(parcel).geometry.coordinates;
   const ua = await soft('Census urban areas', urbanArea(sources, interior));
+  const wholly = !city && ua ? await soft('Census urban areas (whole parcel)', parcelWithinUrbanArea(sources, parcel)) : null;
   const [cityUa, nearFreeway] = await Promise.all([
     // If the parcel itself is in an urban area, its city's boundaries necessarily include part of one.
     city ? (ua ? Promise.resolve(ua) : soft('Census urban areas', cityInUrbanArea(sources, city.name))) : null,
@@ -237,8 +273,8 @@ export async function ab2011ForParcel(data, ctx) {
           ? C('urbanized', '§ 65912.111(b)(1); § 65912.121(b)(1)', 'City boundaries include some portion of an urbanized area', 'meets', `${ua ? `The parcel is in the ${ua}, so ${city.name}'s boundaries include part of it` : `${city.name} overlaps the ${cityUa}`} (U.S. Census Bureau 2020 Urban Areas). The statute says “urbanized area”; since 2020 the Census Bureau designates “Urban Areas”.`)
           : C('urbanized', '§ 65912.111(b)(1); § 65912.121(b)(1)', 'City boundaries include some portion of an urbanized area', cityUa === false ? 'fails' : 'not-evaluated', cityUa === false ? `${city.name} does not overlap any 2020 Census Urban Area.` : 'Census urban-area check unavailable.');
       }
-      return C('urbanized', '§ 65912.111(b)(2); § 65912.121(b)(2)', 'Unincorporated parcel wholly within an urbanized area', ua ? 'confirm' : 'fails',
-        ua ? `Parcel interior is in the ${ua}; confirm the whole parcel lies within it.` : 'Parcel is not in a 2020 Census Urban Area.');
+      return C('urbanized', '§ 65912.111(b)(2); § 65912.121(b)(2)', 'Unincorporated parcel wholly within an urbanized area', ua ? (wholly === true ? 'meets' : wholly === false ? 'fails' : 'not-evaluated') : 'fails',
+        ua ? (wholly === true ? `The whole parcel lies within the ${ua} (U.S. Census Bureau 2020 Urban Areas).` : wholly === false ? `Part of the parcel lies outside the ${ua}; the statute requires the whole site to be within it.` : 'The Census Bureau did not answer the whole-parcel check.') : 'Parcel is not in a 2020 Census Urban Area.');
     })(),
     urbanUsesCriterion(uses),
     industrialCriterion(uses, zoning),
@@ -252,12 +288,11 @@ export async function ab2011ForParcel(data, ctx) {
         links: x.links,
       }))
       : [C('a6', '§ 65912.111(e); § 65912.121(g) → § 65913.4(a)(6)', 'Site exclusions: coastal zone, farmland, wetlands, fire, hazardous waste, fault zone, flood, conservation lands, habitat, easements', 'not-evaluated', 'Site-exclusion check unavailable.')]),
-    uses?.site?.class === 'mobilehome-park'
-      ? withSrc(C('historic-mobilehome', '§ 65912.111(f); § 65912.121(h)(3), (6)', 'Does not demolish a historic structure on a national, state, or local register; not a mobilehome or RV park', 'fails', `${cap(uses.recorder)} records this parcel as a mobilehome park (${uses.site.description}).`), uses)
-      : C('historic-mobilehome', '§ 65912.111(f); § 65912.121(h)(3), (6)', 'Does not demolish a historic structure on a national, state, or local register; not a mobilehome or RV park', 'confirm',
-        `${uses?.site ? `Not recorded as a mobilehome park (${uses.recorder === 'the assessor' || !uses.recorder ? 'assessor use' : 'recorded use'}: ${uses.site.description || uses.site.label}). ` : ''}Historic registers (national, state, and local) are not published as one statewide parcel layer; check the city's historic resources inventory.`),
-    C('neighborhood-plan', '§ 65912.111(g); § 65912.121(i)', 'If in a neighborhood plan area, the plan permits multifamily housing on the site', 'confirm', 'Check for a specific, area, community, or similar plan adopted before 2024 (§ 65912.101(t)).'),
-    C('tribal', '§ 65912.111(h)(1); § 65912.121(j)(1)', 'If vacant, no tribal cultural resources identified through AB 52 consultation that cannot be mitigated', 'confirm', 'Determined through consultation, not mapping.'),
+    historicCriterion(uses, nr),
+    C('neighborhood-plan', '§ 65912.111(g); § 65912.121(i)', 'If in a neighborhood plan area, the plan permits multifamily housing on the site', 'confirm', 'Specific, area and community plan boundaries are not yet checked for this jurisdiction (a plan adopted before 2024 counts, § 65912.101(t)).'),
+    uses?.site && uses.site.class !== 'vacant'
+      ? withSrc(C('tribal', '§ 65912.111(h)(1); § 65912.121(j)(1)', 'If vacant, no tribal cultural resources identified through AB 52 consultation that cannot be mitigated', 'meets', `Applies only to vacant sites; ${uses.recorder} records ${uses.site.description || uses.site.label} on this one.`), uses)
+      : C('tribal', '§ 65912.111(h)(1); § 65912.121(j)(1)', 'If vacant, no tribal cultural resources identified through AB 52 consultation that cannot be mitigated', 'confirm', 'Tribal cultural resources are identified in confidential consultation with tribes (AB 52), not published.'),
   ];
 
   // ---- Article 3 only ----
@@ -278,7 +313,7 @@ export async function ab2011ForParcel(data, ctx) {
   })();
   const size = C('size', '§ 65912.121(d)', `Site not greater than ${AB2011.maxAcres} acres (${AB2011.maxAcresRegionalMall} for a regional mall)`, acres <= AB2011.maxAcres ? 'meets' : acres <= AB2011.maxAcresRegionalMall ? 'confirm' : 'fails',
     `This parcel is ${acres.toFixed(2)} acres${acres > AB2011.maxAcres && acres <= AB2011.maxAcresRegionalMall ? ' — eligible only if the site is a regional mall (§ 65912.101(v))' : ''}. A project site combining several parcels is measured as a whole.`);
-  const housing = housingCriterion(uses, zoning);
+  const housing = housingCriterion(uses, zoning, lihtc);
 
   const statusOf = (list) => (list.some((c) => c.status === 'fails') ? 'fails' : list.every((c) => c.status === 'meets') ? 'meets' : 'confirm');
   const affordable = { title: '100% affordable (Article 2, § 65912.110–65912.114)', criteria: shared };

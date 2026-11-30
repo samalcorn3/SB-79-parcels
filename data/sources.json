@@ -2149,5 +2149,20 @@
       ],
       "note": "Existing land use on the City of Fresno's parcel layer (also covers parcels in the city's sphere of influence, mostly without a use). Residential categories are densities, not unit counts, so the site's own 1–4-unit test stays open. Open space, golf courses, freeways, roads and trails are left unclassified (not urban uses unless a park is surrounded by urban uses)."
     }
-  ]
+  ],
+  "siteRecords": {
+    "nationalRegister": {
+      "publisher": "National Park Service — National Register of Historic Places",
+      "points": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0",
+      "polygons": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+      "page": "https://www.nps.gov/subjects/nationalregister/database-research.htm",
+      "note": "Public, non-restricted listed properties (points and boundaries). Sensitive archaeological sites are withheld by NPS."
+    },
+    "lihtc": {
+      "publisher": "HUD — Low-Income Housing Tax Credit Properties",
+      "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0",
+      "page": "https://www.huduser.gov/portal/datasets/lihtc.html",
+      "note": "Every LIHTC project placed in service, geocoded to its address. California projects carry 55-year affordability covenants."
+    }
+  }
 }
