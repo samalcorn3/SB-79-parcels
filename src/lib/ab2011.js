@@ -19,7 +19,7 @@ import * as turf from '@turf/turf';
 import { queryIntersecting, toEsriGeometry, getJSON, queryGeoJSONInBBox } from './arcgis.js';
 import { measureFrontages, corridorTest } from './row.js';
 import { parcelsInBBox } from './parcels.js';
-import { useTests, landUseParcels, CLASS_LABEL } from './landuse.js';
+import { useTests, landUseParcels, landUseAt, CLASS_LABEL } from './landuse.js';
 import { getField } from './spec.js';
 import { nationalRegisterForParcel, lihtcForParcel } from './siterecords.js';
 
@@ -228,8 +228,19 @@ export async function ab2011ForParcel(data, ctx) {
   let uses = neighbours.length ? useTests(county.parcels.landUse, parcel, neighbours) : null;
   if (uses) Object.assign(uses, { url: county.parcels.url, recorder: 'the assessor', roll: 'the assessor roll' });
   // Where the county's parcel layer carries no use, a city's own existing-land-use layer can.
-  const lu = !uses && (sources.landUseLayers || []).find((l) => (l.city && l.city === city?.name) || (!l.city && (l.counties || []).includes(county.id) && !city));
-  if (lu) {
+  const lu = !uses && (sources.landUseLayers || []).find((l) => (l.city && l.city === city?.name) || (!l.city && (l.counties || []).includes(county.id) && (l.allJurisdictions || !city)));
+  if (lu?.join === 'point' && neighbours.length) {
+    // A land-use inventory whose shapes merge neighbouring parcels (SANDAG): keep the county's parcels and
+    // give each the use of the land-use shape its interior point falls in.
+    const bbox = [x0 - pad, y0 - pad, x1 + pad, y1 + pad];
+    const got = await soft(`Existing land use (${lu.publisher})`, queryGeoJSONInBBox(lu.url, bbox, { outFields: lu.outFields, maxFeatures: 3000 }));
+    if (got?.features?.length) {
+      const rawAt = (f) => landUseAt(got.features, turf.pointOnFeature(f).geometry.coordinates);
+      const withRaw = (f) => ({ ...f, properties: { ...f.properties, raw: rawAt(f) } });
+      uses = useTests(lu, withRaw(parcel), neighbours.map(withRaw));
+      if (uses) Object.assign(uses, { url: lu.url, recorder: lu.recorder, roll: lu.roll });
+    }
+  } else if (lu) {
     const bbox = [x0 - pad, y0 - pad, x1 + pad, y1 + pad];
     const got = await soft(`Existing land use (${lu.publisher})`, queryGeoJSONInBBox(lu.url, bbox, { outFields: lu.outFields, maxFeatures: 3000 }));
     if (got?.features?.length) {

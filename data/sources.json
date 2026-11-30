@@ -2363,6 +2363,28 @@
         }
       ],
       "note": "Existing land use on the City of Fresno's parcel layer (also covers parcels in the city's sphere of influence, mostly without a use). Residential categories are densities, not unit counts, so the site's own 1–4-unit test stays open. Open space, golf courses, freeways, roads and trails are left unclassified (not urban uses unless a park is surrounded by urban uses)."
+    },
+    {
+      "id": "sandag",
+      "counties": [
+        "san-diego"
+      ],
+      "allJurisdictions": true,
+      "join": "point",
+      "publisher": "SANDAG — Land Use 2025 (annual land use inventory)",
+      "url": "https://geo.sandag.org/server/rest/services/Hosted/Land_Use_2025/FeatureServer/0",
+      "outFields": [
+        "lu",
+        "description"
+      ],
+      "recorder": "SANDAG’s 2025 land use inventory",
+      "roll": "SANDAG’s 2025 land use inventory",
+      "fields": {
+        "description": "description",
+        "code": "lu"
+      },
+      "rules": "default",
+      "note": "SANDAG's annual inventory of existing land use (parcels from SanGIS as of January 1, updated from aerial photography and the County Assessor's master property records). Used in place of the Assessor's codes on the SanGIS parcel layer, which SanGIS itself describes as not reliable for other purposes. Adjacent parcels with the same use are merged, so each county parcel takes the use of the shape its interior point falls in. Update the year in the URL when SANDAG publishes the next inventory."
     }
   ],
   "siteRecords": {
