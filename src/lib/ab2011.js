@@ -17,6 +17,7 @@
 import { vmtTest } from './ab1893.js';
 import * as turf from '@turf/turf';
 import { queryIntersecting, toEsriGeometry, getJSON, queryGeoJSONInBBox } from './arcgis.js';
+import { socrataInBBox } from './socrata.js';
 import { measureFrontages, corridorTest } from './row.js';
 import { parcelsInBBox } from './parcels.js';
 import { useTests, landUseParcels, landUseAt, CLASS_LABEL } from './landuse.js';
@@ -233,7 +234,7 @@ export async function ab2011ForParcel(data, ctx) {
     // A land-use inventory whose shapes merge neighbouring parcels (SANDAG): keep the county's parcels and
     // give each the use of the land-use shape its interior point falls in.
     const bbox = [x0 - pad, y0 - pad, x1 + pad, y1 + pad];
-    const got = await soft(`Existing land use (${lu.publisher})`, queryGeoJSONInBBox(lu.url, bbox, { outFields: lu.outFields, maxFeatures: 3000 }));
+    const got = await soft(`Existing land use (${lu.publisher})`, lu.type === 'socrata' ? socrataInBBox(lu, bbox, { maxFeatures: 3000 }) : queryGeoJSONInBBox(lu.url, bbox, { outFields: lu.outFields, maxFeatures: 3000 }));
     if (got?.features?.length) {
       const rawAt = (f) => landUseAt(got.features, turf.pointOnFeature(f).geometry.coordinates);
       const withRaw = (f) => ({ ...f, properties: { ...f.properties, raw: rawAt(f) } });

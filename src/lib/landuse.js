@@ -52,9 +52,30 @@ export const DEFAULT_RULES = [
   ['residential-density', /RESID|DWELLING|\bRES\b|HOUSING|MULTI|\bHOMES?\b/],
 ];
 
+/** San Francisco Planning's land use database: units and floor area by use on each parcel. */
+function classifySF(raw) {
+  const n = (k) => Number(raw?.[k]) || 0;
+  const units = n('resunits');
+  const sq = { public: n('cie') + n('med'), office: n('mips'), retail: n('retail'), industrial: n('pdr'), visitor: n('visitor') };
+  const comm = Object.values(sq).reduce((a, b) => a + b, 0);
+  const flag = (k) => /^true$/i.test(String(raw?.[k] ?? ''));
+  const parts = [units ? 'housing' : null, ...Object.entries({ retail: 'retail', office: 'office', visitor: 'hotel', public: 'institutional/medical', industrial: 'PDR (industrial)' }).filter(([k]) => sq[k] > 0).map(([k, l]) => `${Math.round(sq[k]).toLocaleString('en-US')} sq ft ${l}`)].filter(Boolean);
+  let cls;
+  if (units > 0) cls = units <= 4 && comm === 0 ? 'residential-small' : 'residential';
+  else if (comm > 0) {
+    const top = Object.entries(sq).sort((a, b) => b[1] - a[1])[0][0];
+    cls = top === 'industrial' ? 'industrial' : top === 'public' ? 'public' : 'commercial';
+  } else if (flag('parking_lo') || flag('garage')) cls = 'parking';
+  else if (flag('open_space')) cls = 'park';
+  else cls = 'vacant';
+  if (units > 0 && units <= 4 && comm > 0) cls = 'residential-small';
+  return { class: cls, label: CLASS_LABEL[cls], description: parts.join(', ') || (cls === 'parking' ? 'parking' : cls === 'park' ? 'open space' : 'no recorded floor area'), units: units || null, industrialShare: comm + units ? sq.industrial / Math.max(1, comm) : 0 };
+}
+
 /** Classify one parcel's assessor record. Returns null when the county publishes no usable land-use field. */
 export function landUseOf(cfg, raw) {
   if (!cfg || !raw) return null;
+  if (cfg.classify === 'sf-ludb') return classifySF(raw);
   const v = Object.fromEntries(Object.entries(cfg.fields).map(([k, f]) => [k, Array.isArray(f) ? f.map((x) => getField(raw, x)) : getField(raw, f)]));
   // A county that publishes only codes: its published legend supplies the description.
   if (cfg.legend && v.code != null && v.description == null) v.description = cfg.legend[String(v.code).trim().padStart(cfg.legendPad || 0, '0')] ?? null;

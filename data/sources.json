@@ -2900,6 +2900,24 @@
         }
       ],
       "note": "SCAG's own parcel-level existing land use for 2024 (assessor data and imagery), used where the county's parcel layer carries no use. Codes are read at family level from SCAG's legend: 111x single-family, 112x multi-family, 113x mobile home parks, 12xx commercial/office and public facilities, 13xx industrial, 14xx transportation and utilities, 16xx mixed residential-commercial, 18xx open space and recreation (left undetermined: it mixes parks with preserves), 2xxx agriculture, 1900/3xxx vacant."
+    },
+    {
+      "id": "sf-landuse",
+      "counties": [
+        "san-francisco"
+      ],
+      "allJurisdictions": true,
+      "join": "point",
+      "type": "socrata",
+      "publisher": "San Francisco Planning — San Francisco Land Use (DataSF)",
+      "url": "https://data.sfgov.org/resource/c5ge-t6pj.json",
+      "geometryField": "the_geom",
+      "page": "https://data.sfgov.org/d/c5ge-t6pj",
+      "recorder": "San Francisco Planning’s land use database",
+      "roll": "San Francisco Planning’s land use database",
+      "classify": "sf-ludb",
+      "fields": {},
+      "note": "Existing land use for every parcel (dwelling units and floor area by use: retail, office, PDR, medical, institutional, visitor), refreshed by SF Planning (last 2026-08-17). Unit counts decide the 1–4-unit test."
     }
   ],
   "siteRecords": {
