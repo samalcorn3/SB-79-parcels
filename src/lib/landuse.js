@@ -14,11 +14,11 @@ import { projector, rings, pointInRings, rayHit } from './row.js';
 import { getField } from './spec.js';
 
 /** "Urban uses" (§ 65912.101(x)): residential, commercial, public institutional, park surrounded by urban uses, parking, transit, retail. */
-export const URBAN = new Set(['residential', 'residential-small', 'mobilehome-park', 'commercial', 'parking', 'public', 'park', 'transit']);
+export const URBAN = new Set(['residential', 'residential-small', 'residential-density', 'mobilehome-park', 'commercial', 'parking', 'public', 'park', 'transit']);
 /** Not urban uses, and decisive: they count against the 75% test. */
 export const NON_URBAN = new Set(['industrial', 'utility', 'agricultural']);
 export const CLASS_LABEL = {
-  residential: 'residential (5+ units)', 'residential-small': 'residential (1–4 units)', 'mobilehome-park': 'mobilehome park', commercial: 'commercial',
+  residential: 'residential (5+ units)', 'residential-small': 'residential (1–4 units)', 'residential-density': 'residential', 'mobilehome-park': 'mobilehome park', commercial: 'commercial',
   parking: 'parking', public: 'public or institutional', park: 'park', transit: 'transit', industrial: 'industrial', utility: 'utility',
   agricultural: 'agricultural', vacant: 'vacant', other: 'other', unknown: 'unclassified',
 };
@@ -105,6 +105,24 @@ export function adjoiningParcels(parcel, neighbors, { step = 5, probeFt = 3, max
     }
   }
   return { adjoining: [...byNeighbor.values()], unmatchedFt, perimeterFt };
+}
+
+/**
+ * Uses from a city's (or county's) own existing-land-use layer of parcel polygons, for counties whose
+ * assessor layer publishes no use. Returns { site, neighbours } as parcel-like Features whose
+ * properties.raw is the land-use record, ready for useTests(cfg, …).
+ * @param features  the land-use layer's polygons around the site (GeoJSON)
+ */
+export function landUseParcels(parcel, features, interiorPoint) {
+  let own = null;
+  const neighbours = [];
+  for (const f of features) {
+    if (!f.geometry) continue;
+    const pf = { type: 'Feature', geometry: f.geometry, properties: { raw: f.properties, apn: f.properties?.APN ?? null, address: null } };
+    if (!own && pointInRings(interiorPoint, rings(f.geometry))) own = pf;
+    else neighbours.push(pf);
+  }
+  return { site: own, neighbours };
 }
 
 /**

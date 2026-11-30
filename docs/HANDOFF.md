@@ -44,11 +44,13 @@ Last updated 2026-11-29 (fifth session). Read this first, then README.md and doc
 | Assessor land use (75% urban perimeter, industrial neighbours, 1–4 units) | `src/lib/landuse.js`; `sources.json` → `counties[].parcels.landUse`. Los Angeles and Sacramento counties only, since San Diego and Alameda publish numeric codes with no legend. |
 | Housing element / AB 1893 | `src/lib/ab1893.js` (HCD compliance, live from data.ca.gov; builder's-remedy density); `data/hcd-default-density.json` (from HCD's 2022 memo via `scripts/hcd-default-density.py`); `data/opportunity-map.json` (CTCAC/HCD Opportunity Map via `scripts/opportunity-map.py`); `data/statute/GOV-65589.5.txt`, `GOV-65585.txt`; `tests/ab1893.test.mjs` |
 | UI | `src/ui/{app,report,maplayers}.js`, `assets/app.css` |
-| Tests | `npm test` (84 pass); `scripts/zoning-spot.mjs` (live spot check of a zoning file); `scripts/browser-smoke.mjs` (Playwright; set `SMOKE_BASE=<url>` to test the published preview); `scripts/check-sources.mjs` |
+| Tests | `npm test` (85 pass); `scripts/zoning-spot.mjs` (live spot check of a zoning file); `scripts/browser-smoke.mjs` (Playwright; set `SMOKE_BASE=<url>` to test the published preview); `scripts/check-sources.mjs` |
 
 In this cloud environment, Node scripts need `NODE_USE_ENV_PROXY=1`. Network hosts are allow-listed in the environment settings, so add a host before querying a new city server.
 
 ## Open work
+
+- **AB 2011 neighbouring uses outside LA, Sacramento and Fresno city (user flagged a Fresno parcel where 100% of the perimeter is plainly developed but the test said "?").** Fixed for the City of Fresno with its Existing Land Use layer (`landUseLayers`). The other 44 covered counties' parcel layers carry no use, so the 75% test and the industrial-neighbour test stay "?" there. Next: look for city or county existing-land-use (or assessor use-code) layers, starting with the largest cities, and add them to `landUseLayers` with rules mapping their codes to the classes in `src/lib/landuse.js`.
 
 - **AB 1893 tab (sixth session): leads.**
   - **Done: CTCAC/HCD Opportunity Map (2026 edition).** CTCAC's summary workbook (`treasurer.ca.gov/.../2025-11/summary_file.zip`) → `data/opportunity-map.json` via `scripts/opportunity-map.py`; tract/block group live from TIGERweb. The mapping tool's own GeoJSON (belonging.berkeley.edu, 39 MB, no CORS) is not usable live. The 2027 edition is a draft; when CTCAC adopts it, update `SUMMARY`/`EDITION` in the script and rerun. (`www.treasurer.ca.gov` and `belonging.berkeley.edu` are now on the network allowlist.)

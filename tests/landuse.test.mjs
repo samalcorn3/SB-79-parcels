@@ -79,3 +79,26 @@ test('existing housing on a mixed-income site', () => {
   assert.equal(housingCriterion(at({ UseDescription: 'Stores', Roll_ImpValue: 0 }), null).status, 'confirm'); // vacant: (h)(5) depends on zoning
   assert.equal(housingCriterion(null, null).status, 'confirm');
 });
+
+// A city's own existing-land-use layer stands in where the county's parcel layer has no use (Fresno).
+import { landUseParcels } from '../src/lib/landuse.js';
+test('city existing-land-use layer: Fresno codes classify, and the site’s own record is separated from its neighbours', async () => {
+  const { loadData: load } = await import('../scripts/load-data.mjs');
+  const { sources } = await load();
+  const lu = sources.landUseLayers.find((l) => l.id === 'fresno-city');
+  const cls = (code) => landUseOf(lu, { ELU: code, ELUText: code })?.class;
+  assert.equal(cls('cgh'), 'commercial');
+  assert.equal(cls('rm'), 'residential-density');
+  assert.equal(cls('rmht'), 'mobilehome-park');
+  assert.equal(cls('cp'), 'parking');
+  assert.equal(cls('il'), 'industrial');
+  assert.equal(cls('v'), 'vacant');
+  assert.equal(cls('pse'), 'public');
+  assert.equal(cls('fwy'), 'unknown'); // freeways and roads are not urban uses
+  const sq = (x0, y0, x1, y1, props) => ({ type: 'Feature', properties: props, geometry: { type: 'Polygon', coordinates: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]] } });
+  const site = sq(0, 0, 0.001, 0.001, { APN: '1', ELU: 'cgh' });
+  const east = sq(0.001, 0, 0.002, 0.001, { APN: '2', ELU: 'rm' });
+  const { site: own, neighbours } = landUseParcels(site, [east, site], [0.0005, 0.0005]);
+  assert.equal(own.properties.raw.APN, '1');
+  assert.deepEqual(neighbours.map((n) => n.properties.raw.APN), ['2']);
+});

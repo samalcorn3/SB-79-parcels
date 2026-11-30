@@ -2005,5 +2005,83 @@
       },
       "sb79Status": "not-applicable"
     }
+  ],
+  "landUseLayers": [
+    {
+      "id": "fresno-city",
+      "city": "Fresno",
+      "publisher": "City of Fresno — Existing Land Use (parcels)",
+      "url": "https://services2.arcgis.com/WkBUojyNPhsWOk1W/arcgis/rest/services/Existing_Land_Use/FeatureServer/19",
+      "outFields": [
+        "APN",
+        "ELU",
+        "ELUText"
+      ],
+      "recorder": "the City of Fresno’s existing land use map",
+      "roll": "the City of Fresno’s existing land use map",
+      "asOf": "2024-02-07",
+      "fields": {
+        "description": "ELUText",
+        "code": "ELU"
+      },
+      "rules": [
+        {
+          "on": "code",
+          "match": "^rmht$",
+          "class": "mobilehome-park"
+        },
+        {
+          "on": "code",
+          "match": "^(rh|rmh|rm|rml|rl|rr|run|raur|rmx)$",
+          "class": "residential-density"
+        },
+        {
+          "on": "code",
+          "match": "^(v)$",
+          "class": "vacant"
+        },
+        {
+          "on": "code",
+          "match": "^cp$",
+          "class": "parking"
+        },
+        {
+          "on": "code",
+          "match": "^(co|cop|cn|cnl|cc|cr|cgh|cce|cmx|ccr|pnc|pacc|pcce)$",
+          "class": "commercial"
+        },
+        {
+          "on": "code",
+          "match": "^(pqch|pse|psm|psh|pshe|psem|pss|pspk|pc|pgo|pqp|pqmh|pqhc|pqmc|pf|pfs|ppo|pmce|phce|pm|pfg|pqcm)$",
+          "class": "public"
+        },
+        {
+          "on": "code",
+          "match": "^(orpn|orpc|orpr|orp|or|orbp)$",
+          "class": "park"
+        },
+        {
+          "on": "code",
+          "match": "^(pa|rail|hsr)$",
+          "class": "transit"
+        },
+        {
+          "on": "code",
+          "match": "^(il|ih|csl|osg)$",
+          "class": "industrial"
+        },
+        {
+          "on": "code",
+          "match": "^(pps|pqge|pqww|obp|pwrb|osc)$",
+          "class": "utility"
+        },
+        {
+          "on": "code",
+          "match": "^oa$",
+          "class": "agricultural"
+        }
+      ],
+      "note": "Parcel-level existing land use published by the City of Fresno (layer refreshed 2024-02-07). Residential categories are densities, not unit counts, so the site's own 1–4-unit test stays open. Open space, golf courses, freeways, roads and trails are left unclassified (not urban uses unless a park is surrounded by urban uses)."
+    }
   ]
 }

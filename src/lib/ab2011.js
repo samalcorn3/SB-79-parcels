@@ -16,10 +16,10 @@
 //   'not-evaluated'       the source could not be queried
 import { vmtTest } from './ab1893.js';
 import * as turf from '@turf/turf';
-import { queryIntersecting, toEsriGeometry, getJSON } from './arcgis.js';
+import { queryIntersecting, toEsriGeometry, getJSON, queryGeoJSONInBBox } from './arcgis.js';
 import { measureFrontages, corridorTest } from './row.js';
 import { parcelsInBBox } from './parcels.js';
-import { useTests, CLASS_LABEL } from './landuse.js';
+import { useTests, landUseParcels, CLASS_LABEL } from './landuse.js';
 import { getField } from './spec.js';
 
 export const AB2011 = {
@@ -113,6 +113,7 @@ async function cityInUrbanArea(sources, cityName) {
 }
 
 const pct = (x) => `${Math.round(x * 100)}%`;
+const cap = (s) => { const x = String(s || 'the assessor'); return x[0].toUpperCase() + x.slice(1); };
 const withSrc = (c, uses) => ({ ...c, source: uses ? { name: uses.publisher, url: uses.url } : undefined });
 
 /** § 65912.111(c) / § 65912.121(e): 75% of the perimeter adjoins urban uses. */
@@ -123,7 +124,7 @@ export function urbanUsesCriterion(uses) {
   const { share, byClass } = uses;
   const mix = Object.entries(byClass).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${CLASS_LABEL[k]} ${pct(v)}`).join(', ');
   const status = share.urban >= 0.75 ? 'meets' : share.urban + share.undetermined < 0.75 ? 'fails' : 'confirm';
-  const detail = `${pct(share.urban)} of the ${uses.perimeterFt}-ft perimeter adjoins urban uses on the assessor roll (${mix || 'no neighbours found'})${share.undetermined > 0.005 ? `; ${pct(share.undetermined)} adjoins vacant, unclassified, or no parcels within 250 ft` : ''}. Urban uses are residential, commercial, public institutional, parking, transit, retail, and parks surrounded by urban uses (§ 65912.101(x)); the 100% affordable path also counts former urban uses (§ 65912.111(c)).${status === 'confirm' ? ' The undetermined stretches decide it.' : ''}`;
+  const detail = `${pct(share.urban)} of the ${uses.perimeterFt}-ft perimeter adjoins urban uses in ${uses.roll || 'the assessor roll'} (${mix || 'no neighbours found'})${share.undetermined > 0.005 ? `; ${pct(share.undetermined)} adjoins vacant, unclassified, or no parcels within 250 ft` : ''}. Urban uses are residential, commercial, public institutional, parking, transit, retail, and parks surrounded by urban uses (§ 65912.101(x)); the 100% affordable path also counts former urban uses (§ 65912.111(c)).${status === 'confirm' ? ' The undetermined stretches decide it.' : ''}`;
   return withSrc(C('urban-uses', cite, text, status, detail), uses);
 }
 
@@ -137,11 +138,11 @@ export function industrialCriterion(uses, zoning) {
   const list = uses.industrialNeighbors.map((n) => `${n.address || n.apn || 'a parcel'}${n.acrossStreet ? ' (across the street)' : ''}: ${n.use.description || n.use.label}`);
   if (siteInd || list.length) {
     return withSrc(C('industrial', cite, text, 'confirm',
-      `${siteInd ? `The assessor records this parcel itself as ${uses.site.description || uses.site.label}. ` : ''}${list.length ? `Adjoining parcels recorded with industrial or utility uses: ${list.join('; ')}. ` : ''}The site fails if more than one-third of the square footage on any of these is actively in industrial use (manufacturing, warehousing, transportation storage and maintenance, utilities other than substations and conveyances, or air-district-permitted sources; § 65912.101(j)), or was so used and permitted within the past three years. ${gp}`), uses);
+      `${siteInd ? `${cap(uses.recorder)} records this parcel itself as ${uses.site.description || uses.site.label}. ` : ''}${list.length ? `Adjoining parcels recorded with industrial or utility uses: ${list.join('; ')}. ` : ''}The site fails if more than one-third of the square footage on any of these is actively in industrial use (manufacturing, warehousing, transportation storage and maintenance, utilities other than substations and conveyances, or air-district-permitted sources; § 65912.101(j)), or was so used and permitted within the past three years. ${gp}`), uses);
   }
   const zoneNote = zoning?.zones?.some((z) => z.class === 'industrial') ? ' The parcel is zoned industrial; check its current use.' : '';
   return withSrc(C('industrial', cite, text, 'none-mapped',
-    `No industrial or utility use is recorded on the assessor roll for this parcel or the ${uses.adjoiningCount} parcels adjoining it (including across the street).${zoneNote} ${gp}`), uses);
+    `No industrial or utility use is recorded in ${uses.roll || 'the assessor roll'} for this parcel or the ${uses.adjoiningCount} parcels adjoining it (including across the street).${zoneNote} ${gp}`), uses);
 }
 
 /** § 65912.121(h)(1)–(2), (4)–(5): existing housing on a mixed-income site. */
@@ -153,17 +154,20 @@ export function housingCriterion(uses, zoning) {
   if (!site) return C('existing-housing', cite, text, 'confirm', `The county's parcel record does not say what is on the site. ${tenants}`);
   const units = site.units ? ` (${site.units} unit${site.units === 1 ? '' : 's'})` : '';
   if (site.class === 'residential-small') {
-    return withSrc(C('existing-housing', cite, text, 'fails', `The assessor records ${site.description || 'housing'}${units} on this parcel; a property with one to four dwelling units is excluded (§ 65912.121(h)(4)).`), uses);
+    return withSrc(C('existing-housing', cite, text, 'fails', `${cap(uses.recorder)} records ${site.description || 'housing'}${units} on this parcel; a property with one to four dwelling units is excluded (§ 65912.121(h)(4)).`), uses);
+  }
+  if (site.class === 'residential-density') {
+    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'} on this parcel, a density category rather than a unit count: a property with one to four dwelling units is excluded (§ 65912.121(h)(4)). ${tenants}`), uses);
   }
   if (site.class === 'residential') {
-    return withSrc(C('existing-housing', cite, text, 'confirm', `The assessor records ${site.description || 'housing'}${units} on this parcel. ${tenants}`), uses);
+    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'}${units} on this parcel. ${tenants}`), uses);
   }
   if (site.class === 'vacant') {
     const zoned = zoning?.zones?.length ? ` It is zoned ${zoning.zones.map((z) => z.code).join(' / ')}.` : '';
-    return withSrc(C('existing-housing', cite, text, 'confirm', `The assessor records no improvements on this parcel.${zoned} Vacant land zoned for housing but not for multifamily housing is excluded (§ 65912.121(h)(5)); so is a site where tenant-occupied housing was demolished in the past 10 years.`), uses);
+    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${uses.recorder === 'the assessor' ? 'no improvements' : 'it as vacant'} on this parcel.${zoned} Vacant land zoned for housing but not for multifamily housing is excluded (§ 65912.121(h)(5)); so is a site where tenant-occupied housing was demolished in the past 10 years.`), uses);
   }
   return withSrc(C('existing-housing', cite, text, 'none-mapped',
-    `The assessor records ${site.description || site.label} on this parcel${site.units ? `, with ${site.units} dwelling unit${site.units === 1 ? '' : 's'}` : ', with no dwelling units'}. Check that no tenant-occupied housing on the site was demolished in the past 10 years.`), uses);
+    `${cap(uses.recorder)} records ${site.description || site.label} on this parcel${site.units ? `, with ${site.units} dwelling unit${site.units === 1 ? '' : 's'}` : uses.recorder === 'the assessor' || !uses.recorder ? ', with no dwelling units' : ''}. Check that no tenant-occupied housing on the site was demolished in the past 10 years.`), uses);
 }
 
 /**
@@ -187,8 +191,20 @@ export async function ab2011ForParcel(data, ctx) {
   const around = await soft('Neighbouring parcels', parcelsInBBox(county, [x0 - pad, y0 - pad, x1 + pad, y1 + pad], { maxFeatures: 3000, withLandUse: true }));
   const neighbours = around?.features || [];
   const frontages = neighbours.length ? measureFrontages(parcel, neighbours) : [];
-  const uses = neighbours.length ? useTests(county.parcels.landUse, parcel, neighbours) : null;
-  if (uses) uses.url = county.parcels.url;
+  let uses = neighbours.length ? useTests(county.parcels.landUse, parcel, neighbours) : null;
+  if (uses) Object.assign(uses, { url: county.parcels.url, recorder: 'the assessor', roll: 'the assessor roll' });
+  // Where the county's parcel layer carries no use, a city's own existing-land-use layer can.
+  const lu = !uses && (sources.landUseLayers || []).find((l) => (l.city && l.city === city?.name) || (!l.city && (l.counties || []).includes(county.id) && !city));
+  if (lu) {
+    const bbox = [x0 - pad, y0 - pad, x1 + pad, y1 + pad];
+    const got = await soft(`Existing land use (${lu.publisher})`, queryGeoJSONInBBox(lu.url, bbox, { outFields: lu.outFields, maxFeatures: 3000 }));
+    if (got?.features?.length) {
+      const { site, neighbours: luNeighbours } = landUseParcels(parcel, got.features, turf.pointOnFeature(parcel).geometry.coordinates);
+      const subject = { ...parcel, properties: { ...parcel.properties, raw: site?.properties.raw ?? null } };
+      uses = useTests(lu, subject, luNeighbours);
+      if (uses) Object.assign(uses, { url: lu.url, recorder: lu.recorder, roll: lu.roll, asOf: lu.asOf });
+    }
+  }
   await Promise.all(frontages.map(async (f) => {
     f.test = corridorTest(f, { min: AB2011.corridor.minFt, max: AB2011.corridor.maxFt, minFrontageFt: AB2011.corridor.minFrontageFt });
     f.freeway = f.test.rowInRange ? await soft('Caltrans road class', frontageFreeway(sources, f)) : null;
@@ -237,9 +253,9 @@ export async function ab2011ForParcel(data, ctx) {
       }))
       : [C('a6', '§ 65912.111(e); § 65912.121(g) → § 65913.4(a)(6)', 'Site exclusions: coastal zone, farmland, wetlands, fire, hazardous waste, fault zone, flood, conservation lands, habitat, easements', 'not-evaluated', 'Site-exclusion check unavailable.')]),
     uses?.site?.class === 'mobilehome-park'
-      ? withSrc(C('historic-mobilehome', '§ 65912.111(f); § 65912.121(h)(3), (6)', 'Does not demolish a historic structure on a national, state, or local register; not a mobilehome or RV park', 'fails', `The assessor records this parcel as a mobilehome park (${uses.site.description}).`), uses)
+      ? withSrc(C('historic-mobilehome', '§ 65912.111(f); § 65912.121(h)(3), (6)', 'Does not demolish a historic structure on a national, state, or local register; not a mobilehome or RV park', 'fails', `${cap(uses.recorder)} records this parcel as a mobilehome park (${uses.site.description}).`), uses)
       : C('historic-mobilehome', '§ 65912.111(f); § 65912.121(h)(3), (6)', 'Does not demolish a historic structure on a national, state, or local register; not a mobilehome or RV park', 'confirm',
-        `${uses?.site ? `Not recorded as a mobilehome park (assessor use: ${uses.site.description || uses.site.label}). ` : ''}Historic registers (national, state, and local) are not published as one statewide parcel layer; check the city's historic resources inventory.`),
+        `${uses?.site ? `Not recorded as a mobilehome park (${uses.recorder === 'the assessor' || !uses.recorder ? 'assessor use' : 'recorded use'}: ${uses.site.description || uses.site.label}). ` : ''}Historic registers (national, state, and local) are not published as one statewide parcel layer; check the city's historic resources inventory.`),
     C('neighborhood-plan', '§ 65912.111(g); § 65912.121(i)', 'If in a neighborhood plan area, the plan permits multifamily housing on the site', 'confirm', 'Check for a specific, area, community, or similar plan adopted before 2024 (§ 65912.101(t)).'),
     C('tribal', '§ 65912.111(h)(1); § 65912.121(j)(1)', 'If vacant, no tribal cultural resources identified through AB 52 consultation that cannot be mitigated', 'confirm', 'Determined through consultation, not mapping.'),
   ];
