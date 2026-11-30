@@ -1161,6 +1161,13 @@
             "SitusCity"
           ],
           "use": "UseCodeDescription"
+        },
+        "landUse": {
+          "publisher": "County of Sonoma — Parcels Public (use description on the parcel record)",
+          "fields": {
+            "description": "UseCodeDescription"
+          },
+          "rules": "default"
         }
       }
     },
@@ -1208,7 +1215,14 @@
         },
         "notes": [
           "The county's public parcel layer has no situs address; the report shows the geocoded address."
-        ]
+        ],
+        "landUse": {
+          "publisher": "Tulare County — Current Parcels (Public View) (use description on the parcel record)",
+          "fields": {
+            "description": "UseCodeDescription"
+          },
+          "rules": "default"
+        }
       }
     },
     {
@@ -1232,6 +1246,13 @@
             "sitecity"
           ],
           "use": "use_desc"
+        },
+        "landUse": {
+          "publisher": "Solano County DoIT GIS — Parcels Public (Aumentum) (use description on the parcel record)",
+          "fields": {
+            "description": "use_desc"
+          },
+          "rules": "default"
         }
       }
     },
@@ -1256,6 +1277,13 @@
             "Situs2"
           ],
           "use": "LandUse"
+        },
+        "landUse": {
+          "publisher": "County of Santa Barbara — Assessor Parcels Public (use description on the parcel record)",
+          "fields": {
+            "description": "LandUse"
+          },
+          "rules": "default"
         }
       }
     },
@@ -1278,6 +1306,16 @@
             "PRCL_ADDR"
           ],
           "use": "USE_CD_LITPRI"
+        },
+        "landUse": {
+          "publisher": "County of El Dorado — Parcels (use description on the parcel record)",
+          "fields": {
+            "description": "USE_CD_LITPRI",
+            "units": [
+              "DWELLING_UNITS"
+            ]
+          },
+          "rules": "default"
         }
       },
       "sb79Status": "not-applicable"
@@ -1440,6 +1478,13 @@
             "SITUS_2"
           ],
           "use": "LAND_USE_D"
+        },
+        "landUse": {
+          "publisher": "Colusa County Public Works — Tax Parcels (use description on the parcel record)",
+          "fields": {
+            "description": "LAND_USE_D"
+          },
+          "rules": "default"
         }
       },
       "sb79Status": "not-applicable"
@@ -1740,6 +1785,13 @@
             "CITY"
           ],
           "use": "LU_Descr"
+        },
+        "landUse": {
+          "publisher": "Yolo County — Parcels (use description on the parcel record)",
+          "fields": {
+            "description": "LU_Descr"
+          },
+          "rules": "default"
         }
       },
       "sb79Status": "not-applicable"
@@ -1880,6 +1932,13 @@
             "SitusAddressFull"
           ],
           "use": "UseCodeName"
+        },
+        "landUse": {
+          "publisher": "Placer County GIS Services — County Parcels (Public View) (use description on the parcel record)",
+          "fields": {
+            "description": "UseCodeName"
+          },
+          "rules": "default"
         }
       },
       "sb79Status": "not-applicable"
@@ -1953,6 +2012,13 @@
             "SITEADD2"
           ],
           "use": "USECDDESC"
+        },
+        "landUse": {
+          "publisher": "County of Santa Cruz GIS — Assessor Parcels (use description on the parcel record)",
+          "fields": {
+            "description": "USECDDESC"
+          },
+          "rules": "default"
         }
       },
       "sb79Status": "not-applicable"
