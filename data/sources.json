@@ -1224,6 +1224,14 @@
             "9910": "Museums, Historical Societies/Clubs",
             "9999": "P19 - Intergenerational Transfers"
           }
+        },
+        "aprApn": {
+          "pad": [
+            3,
+            4,
+            3,
+            2
+          ]
         }
       }
     },
@@ -1883,6 +1891,9 @@
           "address": [
             "SITUS"
           ]
+        },
+        "aprApn": {
+          "field": "APN10"
         }
       },
       "sb79Status": "not-applicable"
@@ -2961,51 +2972,64 @@
       "note": "Every LIHTC project placed in service, geocoded to its address. California projects carry 55-year affordability covenants."
     }
   },
-  "permits": [
-    {
-      "id": "sf-dbi",
-      "counties": [
-        "san-francisco"
-      ],
-      "type": "socrata",
-      "match": "blocklot",
-      "publisher": "San Francisco Department of Building Inspection — Building Permits (DataSF)",
-      "url": "https://data.sfgov.org/resource/i98e-djp9.json",
-      "page": "https://data.sfgov.org/d/i98e-djp9",
-      "demolitionWhere": "permit_type_definition = 'demolitions'",
-      "fields": {
-        "block": "block",
-        "lot": "lot",
-        "date": "filed_date",
-        "number": "permit_number",
-        "status": "status",
-        "existingUse": "existing_use",
-        "existingUnits": "existing_units",
-        "description": "description"
-      }
+  "permits": {
+    "note": "Demolitions in the past 10 years (§ 65912.121(h)(2)). The statewide source is HCD's Annual Progress Report Table A2: each city and county reports, for every housing project it entitles or permits, the units demolished or destroyed, by APN, and whether they were owner- or renter-occupied. It does not cover demolitions for non-housing projects, so a city's own permit records are read as well where it publishes them.",
+    "statewide": {
+      "id": "hcd-apr-a2",
+      "type": "ckan-sql",
+      "publisher": "HCD Housing Element Annual Progress Reports, Table A2 (data.ca.gov)",
+      "url": "https://data.ca.gov/api/3/action/datastore_search_sql",
+      "resource": "fe505d9b-8c36-42ba-ba30-08bc4f34e022",
+      "page": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+      "dictionary": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year/resource/354a375a-821d-4d4e-97ab-4d79c2925fce",
+      "years": "2018–2025"
     },
-    {
-      "id": "la-ladbs",
-      "city": "Los Angeles",
-      "type": "socrata",
-      "match": "apn",
-      "publisher": "Los Angeles Department of Building and Safety — Building Permits (data.lacity.org)",
-      "urls": [
-        "https://data.lacity.org/resource/pi9x-tg5x.json",
-        "https://data.lacity.org/resource/dyxf-7hc4.json"
-      ],
-      "page": "https://data.lacity.org/d/pi9x-tg5x",
-      "demolitionWhere": "permit_type like '%Demolition'",
-      "fields": {
-        "apn": "apn",
-        "date": "issue_date",
-        "number": "permit_nbr",
-        "status": "status_desc",
-        "existingUse": "use_desc",
-        "unitsChanged": "du_changed",
-        "subType": "permit_sub_type",
-        "description": "work_desc"
+    "cities": [
+      {
+        "id": "sf-dbi",
+        "counties": [
+          "san-francisco"
+        ],
+        "type": "socrata",
+        "match": "blocklot",
+        "publisher": "San Francisco Department of Building Inspection — Building Permits (DataSF)",
+        "url": "https://data.sfgov.org/resource/i98e-djp9.json",
+        "page": "https://data.sfgov.org/d/i98e-djp9",
+        "demolitionWhere": "permit_type_definition = 'demolitions'",
+        "fields": {
+          "block": "block",
+          "lot": "lot",
+          "date": "filed_date",
+          "number": "permit_number",
+          "status": "status",
+          "existingUse": "existing_use",
+          "existingUnits": "existing_units",
+          "description": "description"
+        }
+      },
+      {
+        "id": "la-ladbs",
+        "city": "Los Angeles",
+        "type": "socrata",
+        "match": "apn",
+        "publisher": "Los Angeles Department of Building and Safety — Building Permits (data.lacity.org)",
+        "urls": [
+          "https://data.lacity.org/resource/pi9x-tg5x.json",
+          "https://data.lacity.org/resource/dyxf-7hc4.json"
+        ],
+        "page": "https://data.lacity.org/d/pi9x-tg5x",
+        "demolitionWhere": "permit_type like '%Demolition'",
+        "fields": {
+          "apn": "apn",
+          "date": "issue_date",
+          "number": "permit_nbr",
+          "status": "status_desc",
+          "existingUse": "use_desc",
+          "unitsChanged": "du_changed",
+          "subType": "permit_sub_type",
+          "description": "work_desc"
+        }
       }
-    }
-  ]
+    ]
+  }
 }

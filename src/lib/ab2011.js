@@ -20,7 +20,7 @@ import { queryIntersecting, toEsriGeometry, getJSON, queryGeoJSONInBBox } from '
 import { socrataInBBox } from './socrata.js';
 import { measureFrontages, corridorTest } from './row.js';
 import { parcelsInBBox } from './parcels.js';
-import { useTests, landUseParcels, landUseAt, CLASS_LABEL } from './landuse.js';
+import { useTests, landUseParcels, landUseAt, landUseOf, CLASS_LABEL, URBAN } from './landuse.js';
 import { getField } from './spec.js';
 import { nationalRegisterForParcel, lihtcForParcel } from './siterecords.js';
 import { demolitionsForParcel } from './permits.js';
@@ -126,15 +126,55 @@ const pct = (x) => `${Math.round(x * 100)}%`;
 const cap = (s) => { const x = String(s || 'the assessor'); return x[0].toUpperCase() + x.slice(1); };
 const withSrc = (c, uses) => ({ ...c, source: uses ? { name: uses.publisher, url: uses.url } : undefined });
 
+const DESC_ONLY = { rules: 'default', fields: { description: 'd' } };
+
+/**
+ * "Urban uses" include former ones (§ 65912.101(x)). For each vacant neighbour, the demolition
+ * records say what stood there: HCD's reports (housing) and the city's permits (any building, with
+ * its use). Only positive evidence counts; an empty record leaves the stretch undetermined.
+ */
+export async function formerUrbanUses(sources, vacantNeighbors, where, max = 10) {
+  const list = vacantNeighbors.slice(0, max);
+  const checked = await Promise.all(list.map(async (v) => ({ v, d: await demolitionsForParcel(sources, v.neighbor, where) })));
+  const found = [];
+  for (const { v, d } of checked) {
+    const what = formerUseOf(d);
+    if (what) found.push({ apn: v.neighbor.properties.apn, address: v.neighbor.properties.address, lengthFt: v.lengthFt, ...what });
+  }
+  return { checked: list.length, of: vacantNeighbors.length, found };
+}
+
+/** What a demolition record says stood on a parcel, if it was an urban use. */
+export function formerUseOf(d) {
+  const apr = d?.apr?.rows?.[0];
+  if (apr) return { use: `${plural(apr.units, 'housing unit')} ${(apr.how || 'demolished').toLowerCase()} (reported by ${titleCase(apr.jurisdiction)} to HCD, ${apr.year})`, source: d.apr.source };
+  for (const p of d?.city?.permits || []) {
+    const u = p.existingUse && landUseOf(DESC_ONLY, { d: p.existingUse });
+    if (u && URBAN.has(u.class)) return { use: `${p.existingUse} (demolition permit ${p.number || ''} filed ${p.date})`, source: d.city.source };
+  }
+  return null;
+}
+
 /** § 65912.111(c) / § 65912.121(e): 75% of the perimeter adjoins urban uses. */
 export function urbanUsesCriterion(uses) {
   const cite = '§ 65912.111(c); § 65912.121(e)';
   const text = 'At least 75% of the site perimeter adjoins parcels developed with urban uses (parcels across a street count as adjoining)';
   if (!uses) return C('urban-uses', cite, text, 'confirm', 'This county\'s parcel layer does not publish land-use descriptions, so the neighbouring uses cannot be read from it.');
   const { share, byClass } = uses;
+  const found = uses.former?.found || [];
+  const formerFt = found.reduce((a, f) => a + f.lengthFt, 0);
+  const formerShare = uses.totalFt ? Math.min(formerFt / uses.totalFt, share.undetermined) : 0;
+  const urban = share.urban + formerShare;
+  const undetermined = share.undetermined - formerShare;
   const mix = Object.entries(byClass).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${CLASS_LABEL[k]} ${pct(v)}`).join(', ');
-  const status = share.urban >= 0.75 ? 'meets' : share.urban + share.undetermined < 0.75 ? 'fails' : 'confirm';
-  const detail = `${pct(share.urban)} of the ${uses.perimeterFt}-ft perimeter adjoins urban uses in ${uses.roll || 'the assessor roll'} (${mix || 'no neighbours found'})${share.undetermined > 0.005 ? `; ${pct(share.undetermined)} adjoins vacant, unclassified, or no parcels within 250 ft` : ''}. Urban uses are residential, commercial, public institutional, parking, transit, retail, and parks surrounded by urban uses (§ 65912.101(x)); the 100% affordable path also counts former urban uses (§ 65912.111(c)).${status === 'confirm' ? ' The undetermined stretches decide it.' : ''}`;
+  const status = urban >= 0.75 ? 'meets' : urban + undetermined < 0.75 ? 'fails' : 'confirm';
+  const formerText = found.length
+    ? ` Vacant now but formerly developed, which counts (“current or former” urban uses, § 65912.101(x)): ${found.map((f) => `${f.address || f.apn || 'a parcel'}, ${f.use}`).join('; ')} — ${pct(formerShare)} of the perimeter, for ${pct(urban)} in all.`
+    : '';
+  const vacantNote = uses.former && !found.length && share.undetermined > 0.005
+    ? ` The demolition records for the ${uses.former.checked === uses.former.of ? '' : `first ${uses.former.checked} of `}${uses.former.of} vacant neighbour${uses.former.of === 1 ? '' : 's'} show no former building.`
+    : '';
+  const detail = `${pct(share.urban)} of the ${uses.perimeterFt}-ft perimeter adjoins urban uses in ${uses.roll || 'the assessor roll'} (${mix || 'no neighbours found'})${share.undetermined > 0.005 ? `; ${pct(share.undetermined)} adjoins vacant, unclassified, or no parcels within 250 ft` : ''}.${formerText}${vacantNote} Urban uses are current or former residential, commercial, public institutional, parking, transit, retail, and parks surrounded by urban uses (§ 65912.101(x)).${status === 'confirm' ? ' The undetermined stretches decide it.' : ''}`;
   return withSrc(C('urban-uses', cite, text, status, detail), uses);
 }
 
@@ -155,8 +195,63 @@ export function industrialCriterion(uses, zoning) {
     `No industrial or utility use is recorded in ${uses.roll || 'the assessor roll'} for this parcel or the ${uses.adjoiningCount} parcels adjoining it (including across the street).${zoneNote} ${gp}`), uses);
 }
 
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+/**
+ * § 65912.121(h)(2) from the demolition records: HCD's statewide Annual Progress Reports (which say
+ * whether demolished units were renter-occupied) and the city's own permits (which do not).
+ * status: 'fails' (renter-occupied units demolished), 'confirm' (housing demolished, tenancy unknown),
+ * 'meets' (the city's full permit record shows none), null (only HCD's reports read, none found).
+ */
+export function demolitionText(demo) {
+  const city = demo?.city;
+  const apr = demo?.apr;
+  const years = demo?.years || 10;
+  const aprRows = apr && !apr.error ? apr.rows || [] : null;
+  const aprLine = (r) => `${plural(r.units, `${r.tenure ? `${r.tenure}-occupied ` : ''}unit`)} ${r.how ? r.how.toLowerCase() : 'demolished'}${r.address ? ` at ${r.address}` : ''}${r.project ? ` (${r.project})` : ''}, reported by ${titleCase(r.jurisdiction)} in ${r.year}${r.permitted ? `, project approved or permitted ${r.permitted}` : ''}`;
+  const aprSrc = apr?.source ? { name: apr.source.publisher, url: apr.source.page } : undefined;
+  // "Destroyed" units (fire, flood) were not demolished; (h)(2) speaks of demolition.
+  const renter = (aprRows || []).filter((r) => r.tenure === 'renter' && !/destroy/i.test(r.how || ''));
+  const renterLost = (aprRows || []).filter((r) => r.tenure === 'renter' && /destroy/i.test(r.how || ''));
+  if (renter.length) {
+    return { status: 'fails', source: aprSrc, text: ` HCD's Annual Progress Report records ${renter.map(aprLine).join('; ')}. A site whose tenant-occupied housing was demolished within 10 years is excluded (§ 65912.121(h)(2)).` };
+  }
+  const parts = [];
+  let status = null;
+  const unknownTenure = (aprRows || []).filter((r) => !r.tenure);
+  const owner = (aprRows || []).filter((r) => r.tenure === 'owner');
+  if (unknownTenure.length) { status = 'confirm'; parts.push(`HCD's Annual Progress Report records ${unknownTenure.map(aprLine).join('; ')}; the report does not say whether they were rented, and if they were the site is excluded (§ 65912.121(h)(2)).`); }
+  if (renterLost.length) { status = 'confirm'; parts.push(`HCD's Annual Progress Report records ${renterLost.map(aprLine).join('; ')}: destroyed (by fire or disaster, for instance) rather than demolished, which § 65912.121(h)(2) does not plainly reach.`); }
+  if (owner.length) parts.push(`HCD's Annual Progress Report records ${owner.map(aprLine).join('; ')}: owner-occupied, which § 65912.121(h)(2) does not reach.`);
+  if (aprRows && !aprRows.length) parts.push(`No units demolished on this parcel are reported in HCD's Annual Progress Reports (${apr.source.years}), which cover demolitions for housing projects.`);
+  if (apr?.error) parts.push(apr.error);
+  const cityRes = city && !city.error ? city.residential || [] : null;
+  if (cityRes?.length) {
+    status = 'confirm';
+    parts.push(`City permit records show housing demolished on this site: ${cityRes.slice(0, 3).map((x) => `permit ${x.number || ''} filed ${x.date}${x.existingUse ? ` (${x.existingUse}${x.existingUnits ? `, ${plural(x.existingUnits, 'unit')}` : ''})` : ''}`).join('; ')}${cityRes.length > 3 ? `; and ${cityRes.length - 3} more` : ''}. If tenants lived there, the site is excluded (§ 65912.121(h)(2)); tenancy is not in the permit record${owner.length ? ' (HCD’s report above says owner-occupied)' : ''}.`);
+  } else if (cityRes) {
+    parts.push(`No demolition of housing on this site in the past ${years} years in ${city.source.publisher}.`);
+    if (status == null) status = 'meets';
+  } else if (city?.error) {
+    parts.push(city.error);
+  } else {
+    parts.push('No city permit feed is read for this jurisdiction, so a demolition for a non-housing project is not checked.');
+  }
+  return { status, source: aprSrc, text: ` ${parts.join(' ')}` };
+}
+
+const titleCase = (s) => String(s || '').toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase());
+
 /** § 65912.121(h)(1)–(2), (4)–(5): existing housing on a mixed-income site. */
 export function housingCriterion(uses, zoning, lihtc, demo) {
+  const c = housingCriterionOnly(uses, zoning, lihtc, demo);
+  const links = [demo?.apr?.source, demo?.city?.source].filter(Boolean)
+    .filter((x) => x.page !== c.source?.url)
+    .map((x) => ({ url: x.page, label: x.publisher }));
+  return links.length ? { ...c, links } : c;
+}
+
+function housingCriterionOnly(uses, zoning, lihtc, demo) {
   const cite = '§ 65912.121(h)(1)–(2), (4)–(5)';
   const text = 'No demolition of rent-restricted, rent-controlled, or recently tenant-occupied housing; not a property with 1–4 units; not vacant land zoned for housing but not multifamily';
   const lihtcSrc = lihtc?.source ? { name: lihtc.source.publisher, url: lihtc.source.page } : undefined;
@@ -167,13 +262,9 @@ export function housingCriterion(uses, zoning, lihtc, demo) {
   }
   const restricted = lihtc && !lihtc.error ? ' No tax-credit (rent-restricted) project is recorded on the site (HUD).' : '';
   // § 65912.121(h)(2): tenant-occupied housing demolished on the site in the past 10 years.
-  const demoRes = demo && !demo.error ? demo.residential || [] : null;
-  const demoText = demoRes == null
-    ? (demo?.error ? ` ${demo.error}` : ' Housing demolished here in the past 10 years would also exclude the site (§ 65912.121(h)(2)); this city’s demolition permits are not yet read.')
-    : demoRes.length
-      ? ` City permit records show housing demolished on this site: ${demoRes.slice(0, 3).map((d) => `permit ${d.number || ''} filed ${d.date}${d.existingUse ? ` (${d.existingUse}${d.existingUnits ? `, ${d.existingUnits} unit${d.existingUnits === 1 ? '' : 's'}` : ''})` : ''}`).join('; ')}${demoRes.length > 3 ? `; and ${demoRes.length - 3} more` : ''}. If tenants lived there, the site is excluded (§ 65912.121(h)(2)); tenancy is not in the permit record.`
-      : ` No demolition of housing on this site in the past ${demo.years} years (${demo.source.publisher}).`;
-  const demoSrc = demo?.source ? { name: demo.source.publisher, url: demo.source.page } : undefined;
+  const d = demolitionText(demo);
+  if (d.status === 'fails') return { ...C('existing-housing', cite, text, 'fails', d.text.trim()), source: d.source };
+  const demoText = d.text;
   const tenancy = ' Whether units were rent-controlled or tenant-occupied in the past 10 years is not in any public statewide record.';
   const site = uses?.site;
   if (!site) return { ...C('existing-housing', cite, text, 'confirm', `No public record of what is on this site was found: the county's parcel layer publishes no use.${restricted}`), source: lihtcSrc };
@@ -185,7 +276,7 @@ export function housingCriterion(uses, zoning, lihtc, demo) {
     return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'} on this parcel, a density category rather than a unit count, so whether it has one to four units (excluded, § 65912.121(h)(4)) is not recorded.${restricted}${tenancy}`), uses);
   }
   if (site.class === 'residential') {
-    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'}${units} on this parcel: existing apartments.${restricted}${tenancy}${demoRes?.length ? demoText : ''}`), uses);
+    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'}${units} on this parcel: existing apartments.${restricted}${tenancy}${d.status === 'confirm' ? demoText : ''}`), uses);
   }
   if (site.class === 'vacant') {
     const zoned = zoning?.zones?.length ? ` It is zoned ${zoning.zones.map((z) => z.code).join(' / ')}.` : '';
@@ -194,7 +285,7 @@ export function housingCriterion(uses, zoning, lihtc, demo) {
   if (site.class === 'unknown' || site.class === 'other') {
     return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || site.label} on this parcel, which does not say whether there is housing on it.${restricted}`), uses);
   }
-  return withSrc(C('existing-housing', cite, text, demoRes == null ? 'none-mapped' : demoRes.length ? 'confirm' : 'meets',
+  return withSrc(C('existing-housing', cite, text, d.status === 'confirm' ? 'confirm' : d.status === 'meets' ? 'meets' : 'none-mapped',
     `${cap(uses.recorder)} records ${site.description || site.label} on this parcel${site.units ? `, with ${site.units} dwelling unit${site.units === 1 ? '' : 's'}` : uses.recorder === 'the assessor' || !uses.recorder ? ', with no dwelling units' : ''}: no housing to demolish.${restricted}${demoText}`), uses);
 }
 
@@ -268,7 +359,12 @@ export async function ab2011ForParcel(data, ctx) {
     f.freeway = f.test.rowInRange ? await soft('Caltrans road class', frontageFreeway(sources, f)) : null;
   }));
 
-  const [nr, lihtc, demo] = await Promise.all([nationalRegisterForParcel(sources, parcel), lihtcForParcel(sources, parcel), demolitionsForParcel(sources, parcel, { cityName: city?.name, countyId: county.id })]);
+  const where = { cityName: city?.name, countyId: county.id, countyName: county.name, county };
+  const [nr, lihtc, demo, former] = await Promise.all([
+    nationalRegisterForParcel(sources, parcel), lihtcForParcel(sources, parcel), demolitionsForParcel(sources, parcel, where),
+    uses?.vacantNeighbors?.length ? formerUrbanUses(sources, uses.vacantNeighbors, where) : null,
+  ]);
+  if (uses && former) uses.former = former;
   const interior = turf.pointOnFeature(parcel).geometry.coordinates;
   const ua = await soft('Census urban areas', urbanArea(sources, interior));
   const wholly = !city && ua ? await soft('Census urban areas (whole parcel)', parcelWithinUrbanArea(sources, parcel)) : null;

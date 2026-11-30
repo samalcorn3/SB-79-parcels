@@ -80,6 +80,62 @@ test('existing housing on a mixed-income site', () => {
   assert.equal(housingCriterion(null, null).status, 'confirm');
 });
 
+test('demolitions: HCD Annual Progress Report tenure decides § 65912.121(h)(2)', async () => {
+  const { demolitionText } = await import('../src/lib/ab2011.js');
+  const src = { publisher: 'HCD APR', page: 'https://data.ca.gov/x', years: '2018–2025' };
+  const row = (tenure, how = 'Demolished') => ({ jurisdiction: 'BERKELEY', year: 2024, address: '1 Main St', units: 8, tenure, how, permitted: '2024-09-16' });
+  const apr = (...rows) => ({ apr: { source: src, rows }, city: null, years: 10 });
+  assert.equal(demolitionText(apr(row('renter'))).status, 'fails');
+  assert.match(demolitionText(apr(row('renter'))).text, /8 renter-occupied units demolished at 1 Main St, reported by Berkeley in 2024/);
+  assert.equal(demolitionText(apr(row('renter', 'Destroyed'))).status, 'confirm'); // fire, not demolition
+  assert.equal(demolitionText(apr(row(null))).status, 'confirm'); // tenure not reported
+  assert.equal(demolitionText(apr(row('owner'))).status, null); // owner-occupied: (h)(2) does not reach it
+  assert.equal(demolitionText(apr()).status, null); // HCD only covers housing projects: not conclusive alone
+  const city = { source: { publisher: 'City permits', page: 'https://x' }, permits: [], residential: [] };
+  assert.equal(demolitionText({ apr: { source: src, rows: [] }, city, years: 10 }).status, 'meets');
+  // The whole criterion: an office site where renter-occupied housing was demolished fails.
+  const at = (raw) => useTests(la, rect(0, 0, 100, 100, raw), [west]);
+  const c = housingCriterion(at({ UseDescription: 'Office Buildings', Roll_ImpValue: 9 }), null, null, apr(row('renter')));
+  assert.equal(c.status, 'fails');
+  assert.equal(c.source.url, 'https://data.ca.gov/x');
+});
+
+test('APNs as HCD reports them: county formats, suffixes, lists', async () => {
+  const { aprKey, aprApnMatches } = await import('../src/lib/permits.js');
+  const alameda = sources.counties.find((c) => c.id === 'alameda');
+  const ventura = sources.counties.find((c) => c.id === 'ventura');
+  assert.equal(aprKey({ properties: { apn: '56-1928-22' } }, alameda), '0561928022');
+  assert.equal(aprKey({ properties: { apn: '680033012', raw: { APN10: '6800330125' } } }, ventura), '6800330125');
+  assert.ok(aprApnMatches('056 192802200', '0561928022')); // HCD adds the -00 sub-parcel
+  assert.ok(aprApnMatches('003-072-011', '003072011000')); // parcel layer adds -000
+  assert.ok(aprApnMatches(' 042-065-06-0', '04206506'));
+  assert.ok(aprApnMatches('258-0091-008-0000 & 258-0091-040-0000', '25800910400000'));
+  assert.ok(aprApnMatches('258-0091-008-0000, 258-0091-040-0000 258-0091-039-0000,', '25800910390000'));
+  assert.ok(!aprApnMatches('1234567891', '12345678')); // two extra digits: a different parcel
+  assert.ok(!aprApnMatches('5636007021', '5636007022'));
+});
+
+test('former urban uses: a vacant neighbour with a demolition record counts (§ 65912.101(x))', async () => {
+  const { formerUseOf } = await import('../src/lib/ab2011.js');
+  const src = { publisher: 'HCD APR', page: 'https://data.ca.gov/x' };
+  assert.match(formerUseOf({ apr: { source: src, rows: [{ units: 2, how: 'Demolished', jurisdiction: 'LOS ANGELES', year: 2023 }] } }).use, /2 housing units demolished/);
+  assert.ok(formerUseOf({ apr: { rows: [] }, city: { source: src, permits: [{ existingUse: 'Retail Sales', number: 'D1', date: '2020-01-01' }] } }));
+  assert.equal(formerUseOf({ apr: { rows: [] }, city: { source: src, permits: [{ existingUse: 'Light Manufacturing', number: 'D2', date: '2020-01-01' }] } }), null);
+  // Homes west, shops east, vacant lots north and south: 50% urban, the lots undetermined → confirm.
+  // The north lot's demolition record makes it a former urban use → 75% → meets.
+  const lotN = rect(0, 100, 100, 200, { UseDescription: 'Vacant Land', Roll_ImpValue: 0, addr: 'LOTN' });
+  const lotS = rect(-50, -180, 150, -80, { UseDescription: 'Vacant Land', Roll_ImpValue: 0, addr: 'LOTS' });
+  const u = useTests(la, subject, [west, lotN, east, lotS]);
+  assert.equal(u.vacantNeighbors.length, 2);
+  assert.equal(urbanUsesCriterion(u).status, 'confirm');
+  const n = u.vacantNeighbors.find((v) => v.neighbor.properties.address === 'LOTN');
+  u.former = { checked: 2, of: 2, found: [{ address: 'LOTN', lengthFt: n.lengthFt, use: '1 housing unit demolished' }] };
+  assert.equal(urbanUsesCriterion(u).status, 'meets');
+  assert.match(urbanUsesCriterion(u).detail, /formerly developed/);
+  u.former = { checked: 2, of: 2, found: [] };
+  assert.match(urbanUsesCriterion(u).detail, /2 vacant neighbours show no former building/);
+});
+
 // A city's own existing-land-use layer stands in where the county's parcel layer has no use (Fresno).
 import { landUseParcels } from '../src/lib/landuse.js';
 test('city existing-land-use layer: Fresno codes classify, and the site’s own record is separated from its neighbours', async () => {

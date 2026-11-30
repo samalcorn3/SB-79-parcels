@@ -87,7 +87,8 @@ export function landUseOf(cfg, raw) {
   if (cfg.vacantWhenNoImprovements && v.improvementValue != null && Number(v.improvementValue) === 0) cls = 'vacant';
   else {
     if (cfg.rules === 'default') {
-      const d = String(v.description ?? '').toUpperCase();
+      // "Residential Imps on Commercial Land": the improvements are the use, not the land's class.
+      const d = String(v.description ?? '').toUpperCase().replace(/\bIMP(?:S|ROVEMENTS?)? ON [A-Z ]*LAND\b/, '').trim();
       cls = (d.trim() && DEFAULT_RULES.find(([, re]) => re.test(d))?.[0]) || 'unknown';
     } else {
       const rule = cfg.rules.find((r) => v[r.on] != null && new RegExp(r.match).test(String(v[r.on]).trim()));
@@ -210,6 +211,7 @@ export function useTests(cfg, parcel, neighbors) {
   const lengths = { urban: 0, nonUrban: 0, undetermined: unmatchedFt };
   const byClass = {};
   const industrial = [];
+  const vacant = new Map();
   for (const a of adjoining) {
     const u = landUseOf(cfg, a.neighbor.properties.raw) || { class: 'unknown', label: CLASS_LABEL.unknown };
     a.use = u;
@@ -217,16 +219,24 @@ export function useTests(cfg, parcel, neighbors) {
     if (URBAN.has(u.class)) lengths.urban += a.lengthFt;
     else if (NON_URBAN.has(u.class)) lengths.nonUrban += a.lengthFt;
     else lengths.undetermined += a.lengthFt;
+    if (u.class === 'vacant') {
+      const v = vacant.get(a.neighbor) || { neighbor: a.neighbor, lengthFt: 0, acrossStreet: a.acrossStreet };
+      v.lengthFt += a.lengthFt;
+      vacant.set(a.neighbor, v);
+    }
     if (u.class === 'industrial' || u.class === 'utility') industrial.push({ address: a.neighbor.properties.address, apn: a.neighbor.properties.apn, use: u, acrossStreet: a.acrossStreet });
   }
   const total = lengths.urban + lengths.nonUrban + lengths.undetermined || 1;
   return {
+    lengths,
     publisher: cfg.publisher,
     site,
     perimeterFt: Math.round(perimeterFt),
     share: { urban: lengths.urban / total, nonUrban: lengths.nonUrban / total, undetermined: lengths.undetermined / total },
     byClass: Object.fromEntries(Object.entries(byClass).map(([k, v]) => [k, v / total])),
     industrialNeighbors: industrial,
+    vacantNeighbors: [...vacant.values()].sort((x, y) => y.lengthFt - x.lengthFt),
+    totalFt: total,
     adjoiningCount: adjoining.length,
   };
 }
