@@ -328,7 +328,7 @@ function capSummary(b) {
 const TEST_MARK = { yes: '✓', no: '✗', confirm: '?', unknown: '○' };
 const TEST_SRC = {
   transit: (x) => (x.source ? ` Source: ${link(x.source.item, 'Caltrans High Quality Transit Stops')}, queried live.` : ''),
-  vmt: (x) => (x.source ? ` Source: ${link(x.source.url, `${x.source.name}, ${x.source.title}`)}, queried live${x.source.kind !== 'flag' ? '; urban area from the Census Bureau' : ''}.` : ''),
+  vmt: (x) => (x.source ? ` Source: ${link(x.source.item || x.source.url, `${x.source.name}, ${x.source.title}`)}, queried live${x.source.kind !== 'flag' ? '; urban area from the Census Bureau' : ''}.` : ''),
   opportunity: (x) => (x.areas ? ` Designations from ${link('https://www.treasurer.ca.gov/ctcac/opportunity.asp', 'CTCAC’s Opportunity Map')} (${link('https://belonging.berkeley.edu/2026-ctcachcd-affh-mapping-tool', 'mapping tool')}); tract and block group from the Census Bureau, queried live.` : ''),
 };
 /** The three ways to the +35 du/ac, each decided, flagged, or marked not checked. */
@@ -474,7 +474,7 @@ export function renderReport(r, { standardsDoc } = {}) {
       <li>City/county limits: California Department of Technology</li>
       <li>Fire hazard zones: CAL FIRE — Office of the State Fire Marshal</li>
       <li>Site exclusions: Coastal Commission, Department of Conservation (FMMP, California Geological Survey), USFWS, DTSC, FEMA, CDFW — linked from each result</li>
-      <li>Major transit stops: Caltrans (statewide, from transit agencies’ GTFS schedules); very low vehicle travel areas: the MPO’s VMT layer (MTC, SACOG, SANDAG) or the City of Los Angeles</li>
+      <li>Major transit stops: Caltrans (statewide, from transit agencies’ GTFS schedules); very low vehicle travel areas: the MPO’s VMT layer (MTC, SACOG, SANDAG, Fresno COG, Madera CTC, BCAG, a Merced County tool), SBCTA’s city comparisons, or the City of Los Angeles</li>
       <li>High-resource areas: CTCAC/HCD Opportunity Map${r.opportunity?.source?.edition ? `, ${esc(r.opportunity.source.edition)} edition` : ''} (${link('https://www.treasurer.ca.gov/ctcac/opportunity.asp', 'CTCAC')}); census tracts and block groups: U.S. Census Bureau TIGERweb</li>
       <li>Housing element: ${r.housingElement?.source ? link(r.housingElement.source.dataset, 'HCD Housing Element Compliance Report (data.ca.gov)') : 'HCD'}; default densities: ${link('https://www.hcd.ca.gov/community-development/housing-element/housing-element-memos/docs/defaultdensity2020censusupdate.pdf', 'HCD memo of Mar. 21, 2022')}</li>
       <li>Zoning: ${r.zoning?.source ? link(r.zoning.source.url, r.zoning.source.publisher) : 'none available for this jurisdiction'}</li>

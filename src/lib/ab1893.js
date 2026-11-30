@@ -169,29 +169,86 @@ export async function majorTransitStopsNear(sources, parcel) {
   }
 }
 
-const mtcRegional = new Map(); // url -> Promise<number>
-async function regionalPerCapita(c) {
-  if (!mtcRegional.has(c.url)) {
-    mtcRegional.set(c.url, getJSON(`${c.url}/query`, { where: '1=1', outFields: `${c.valueField},${c.popField}`, returnGeometry: false, resultRecordCount: 5000, f: 'json' })
-      .then((j) => {
-        let vmt = 0;
-        let pop = 0;
-        for (const f of j.features || []) {
-          const v = Number(f.attributes[c.valueField]);
-          const n = Number(f.attributes[c.popField]);
-          if (Number.isFinite(v) && n > 0) { vmt += v * n; pop += n; }
-        }
-        if (!pop) throw new Error('no population in the layer');
-        return vmt / pop;
-      })
-      .catch((e) => { mtcRegional.delete(c.url); throw e; }));
+// ---- very low vehicle travel areas ----
+// Each entry of sources.housingElement.vmtAreas describes one MPO's (or city's) layer:
+//   valueField      residential VMT per capita of the zone
+//   ratioField      the zone's ratio to the regional average (SACOG, SANDAG), or
+//   regionalField   the regional average, repeated on every row (Fresno COG, BCAG, Merced), or
+//   regional: 'computed'  population-weighted mean of valueField over the whole layer (MTC, Madera)
+//   cityField       the city's average, on every row (SBCTA); cityNameField names the city
+//   webmap {item, layerTitle}  for a layer stored inside an ArcGIS Online web map (Madera)
+//   kind: 'flag'    a layer of qualifying zones only (City of Los Angeles)
+const num = (v) => {
+  const n = typeof v === 'number' ? v : Number(String(v ?? '').replace(/[^\d.-]/g, ''));
+  return v == null || v === '' || !Number.isFinite(n) ? null : n;
+};
+
+function weightedMean(rows, c) {
+  let vmt = 0;
+  let pop = 0;
+  for (const a of rows) {
+    const v = num(a[c.valueField]);
+    const n = num(a[c.popField]);
+    if (v != null && n > 0) { vmt += v * n; pop += n; }
   }
-  return mtcRegional.get(c.url);
+  if (!pop) throw new Error('no population in the layer');
+  return vmt / pop;
 }
+
+const layerCache = new Map(); // key -> Promise
+const cached = (key, make) => {
+  if (!layerCache.has(key)) layerCache.set(key, make().catch((e) => { layerCache.delete(key); throw e; }));
+  return layerCache.get(key);
+};
+
+/** Esri JSON rings (Web Mercator) -> GeoJSON MultiPolygon in WGS84: clockwise rings are outer, others holes. */
+function ringsToGeoJSON(rings, wkid) {
+  const polys = [];
+  for (const ring of rings || []) {
+    const outer = turf.booleanClockwise(ring);
+    if (outer || !polys.length) polys.push([ring]);
+    else polys[polys.length - 1].push(ring);
+  }
+  const g = { type: 'MultiPolygon', coordinates: polys };
+  return wkid === 102100 || wkid === 3857 ? turf.toWgs84(g) : g;
+}
+
+/** A layer stored in an ArcGIS Online web map, as GeoJSON features (cached per page). */
+function webmapLayer(c) {
+  return cached(`webmap:${c.webmap.item}:${c.webmap.layerTitle}`, async () => {
+    const d = await getJSON(`https://www.arcgis.com/sharing/rest/content/items/${c.webmap.item}/data`, { f: 'json' }, { timeoutMs: 30000, retries: 1 });
+    const op = (d.operationalLayers || []).find((l) => l.title === c.webmap.layerTitle);
+    const sub = op?.featureCollection?.layers?.[0];
+    if (!sub) throw new Error(`layer “${c.webmap.layerTitle}” not found in the web map`);
+    const wkid = sub.featureSet?.spatialReference?.wkid || sub.layerDefinition?.spatialReference?.wkid;
+    return sub.featureSet.features.map((f) => ({ type: 'Feature', properties: f.attributes, geometry: ringsToGeoJSON(f.geometry?.rings, wkid) }));
+  });
+}
+
+async function vmtRows(c, parcel) {
+  const inner = innerGeometry(parcel);
+  if (c.webmap) {
+    const feats = await webmapLayer(c);
+    const site = { type: 'Feature', geometry: inner, properties: {} };
+    const rows = feats.filter((f) => turf.booleanIntersects(f, site)).map((f) => f.properties);
+    return { rows, regional: c.regional === 'computed' ? weightedMean(feats.map((f) => f.properties), c) : null };
+  }
+  const fields = [c.idField, c.valueField, c.ratioField, c.regionalField, c.cityField, c.cityNameField, c.popField, c.flagField].filter(Boolean);
+  const [rows, regional] = await Promise.all([
+    queryIntersecting(c.url, toEsriGeometry(inner), { where: c.where || '1=1', outFields: fields, request: { timeoutMs: 15000, retries: 1 } }),
+    c.regional === 'computed'
+      ? cached(`regional:${c.url}`, () => getJSON(`${c.url}/query`, { where: c.where || '1=1', outFields: `${c.valueField},${c.popField}`, returnGeometry: false, resultRecordCount: 5000, f: 'json' })
+        .then((j) => weightedMean((j.features || []).map((f) => f.attributes), c)))
+      : null,
+  ]);
+  return { rows, regional };
+}
+
+const round3 = (x) => (x == null ? null : Math.round(x * 1000) / 1000);
 
 /**
  * Very low vehicle travel area (§ 65589.5.1(b)(6)): an urbanized area whose existing residential
- * VMT per capita is below 85% of the regional (or city) figure, by travel analysis zone,
+ * VMT per capita is below 85% of the regional or the city figure, by travel analysis zone,
  * hexagon or grid, from the MPO's (or city's) own layer. Never throws.
  */
 export async function vmtForParcel(sources, parcel, { countyId, cityName } = {}) {
@@ -199,21 +256,32 @@ export async function vmtForParcel(sources, parcel, { countyId, cityName } = {})
   const c = list.find((x) => x.city && x.city === cityName) || list.find((x) => (x.counties || []).includes(countyId));
   if (!c) return null;
   try {
-    const geom = toEsriGeometry(innerGeometry(parcel));
     const ua = sources.census?.urbanAreas;
-    const [urban, rows, regional] = await Promise.all([
-      ua ? queryIntersecting(ua.url, geom, { outFields: ua.fields }).catch(() => null) : null,
-      queryIntersecting(c.url, geom, { where: c.where || '1=1', outFields: [c.idField, c.valueField, c.ratioField, c.popField, c.flagField, c.yearField].filter(Boolean), request: { timeoutMs: 15000, retries: 1 } }),
-      c.kind === 'perCapita' ? regionalPerCapita(c) : null,
+    const [urban, { rows, regional }] = await Promise.all([
+      ua ? queryIntersecting(ua.url, toEsriGeometry(innerGeometry(parcel)), { outFields: ua.fields }).catch(() => null) : null,
+      vmtRows(c, parcel),
     ]);
     const areas = rows.map((a) => {
       const id = a[c.idField];
       if (c.kind === 'flag') return { id, qualifies: String(a[c.flagField]) === c.flagYes };
-      const ratio = c.kind === 'ratio' ? Number(a[c.ratioField]) : Number(a[c.valueField]) / regional;
-      const pop = c.popField ? Number(a[c.popField]) : null;
-      const value = a[c.valueField] == null ? null : Number(a[c.valueField]);
-      const valid = Number.isFinite(ratio) && ratio > 0 && (pop == null || pop > 0);
-      return { id, value, ratio: valid ? Math.round(ratio * 1000) / 1000 : null, qualifies: valid && ratio < 0.85 };
+      const value = num(a[c.valueField]);
+      const pop = c.popField ? num(a[c.popField]) : null;
+      const usable = value != null && value > 0 && (pop == null || pop > 0);
+      const reg = c.ratioField ? null : c.regionalField ? num(a[c.regionalField]) : regional;
+      const ratio = c.ratioField ? (usable || value == null ? num(a[c.ratioField]) : null) : usable && reg ? value / reg : null;
+      const cityAvg = c.cityField ? num(a[c.cityField]) : null;
+      const cityName = String(a[c.cityNameField] ?? '').trim();
+      const inCity = c.cityNameField ? !!cityName && !/unincorporated/i.test(cityName) : true;
+      const cityRatio = usable && cityAvg && inCity ? value / cityAvg : null;
+      const okRatio = ratio != null && ratio > 0 ? ratio : null;
+      return {
+        id,
+        value,
+        city: c.cityNameField ? a[c.cityNameField] : null,
+        ratio: round3(okRatio),
+        cityRatio: round3(cityRatio),
+        qualifies: (okRatio != null && okRatio < 0.85) || (cityRatio != null && cityRatio < 0.85),
+      };
     });
     return { config: c, areas, urban: urban == null ? null : urban.length > 0, regional };
   } catch (e) {
@@ -359,19 +427,31 @@ export function vmtTest(v) {
   if (v.error) return { id: 'vmt', status: 'unknown', cite, source: c, text: `In a very low vehicle travel area: ${v.error}` };
   if (v.urban === false) return { id: 'vmt', status: 'no', cite, source: c, text: 'Not in a very low vehicle travel area: the site is outside every Census Bureau urban area, and the definition covers only urbanized areas.' };
   const hit = v.areas.filter((a) => a.qualifies);
-  const zone = c.kind === 'flag' ? 'zone' : c.id === 'sacog' ? 'grid cell' : 'travel analysis zone';
+  const zone = c.zoneLabel || 'travel analysis zone';
+  const by = c.publisherNote ? ` ${c.publisherNote}` : '';
   if (c.kind === 'flag') {
     return hit.length
       ? { id: 'vmt', status: 'yes', cite, source: c, text: `In a very low vehicle travel area: ${c.name} maps ${zone} ${hit.map((a) => a.id).join(', ')} as one.` }
       : { id: 'vmt', status: 'no', cite, source: c, text: `Not in a very low vehicle travel area on ${c.name}’s map.` };
   }
-  const pct = (a) => `${Math.round(a.ratio * 100)}%`;
-  const listed = v.areas.filter((a) => a.ratio != null);
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const src = `${c.short || c.name}, ${c.year}`;
   if (hit.length) {
-    return { id: 'vmt', status: 'yes', cite, source: c, text: `In a very low vehicle travel area: residents of ${zone} ${hit[0].id} drive ${pct(hit[0])} of the regional average VMT per capita (${c.name}, ${c.year}), below the 85% threshold.` };
+    const a = hit[0];
+    const regional = a.ratio != null && a.ratio < 0.85;
+    return { id: 'vmt', status: 'yes', cite, source: c, text: `In a very low vehicle travel area: residents of ${zone} ${a.id} drive ${pct(regional ? a.ratio : a.cityRatio)} of ${regional ? 'the regional' : a.city ? `${a.city}’s` : 'the city’s'} average VMT per capita (${src}), below the 85% threshold.${by}` };
   }
-  if (!listed.length) return { id: 'vmt', status: 'unknown', cite, source: c, text: `In a very low vehicle travel area: ${c.name}’s layer has no residential VMT figure for this site’s ${zone}.` };
-  return { id: 'vmt', status: 'unknown', cite, source: c, text: `Not below 85% of the regional average: residents of ${zone} ${listed.map((a) => `${a.id} (${pct(a)})`).join(', ')} (${c.name}, ${c.year}). The statute also allows comparison with the city’s own average, which is not checked.` };
+  const listed = v.areas.filter((a) => a.ratio != null || a.cityRatio != null);
+  if (!listed.length) return { id: 'vmt', status: 'unknown', cite, source: c, text: `In a very low vehicle travel area: ${c.short || c.name}’s layer has no residential VMT figure for this site’s ${zone} (often a zone with no residents in the travel model).${by}` };
+  const hasRegional = !!(c.ratioField || c.regionalField || c.regional);
+  const desc = (a) => [a.ratio != null ? `${pct(a.ratio)} of the regional average` : null, a.cityRatio != null ? `${pct(a.cityRatio)} of ${a.city ? `${a.city}’s` : 'the city’s'} average` : null].filter(Boolean).join(', ');
+  const figures = `residents of ${zone} ${listed.map((a) => `${a.id} drive ${desc(a)}`).join('; ')} (${src})`;
+  const bothChecked = hasRegional && listed.every((a) => a.ratio != null) && v.areas.length === listed.length && listed.every((a) => a.cityRatio != null);
+  if (bothChecked) return { id: 'vmt', status: 'no', cite, source: c, text: `Not in a very low vehicle travel area: ${figures}, neither below 85%.${by}` };
+  const missing = !hasRegional
+    ? `The regional comparison (${c.regionName || 'the MPO region'}) is not available from this layer.`
+    : 'The statute also allows comparison with the city’s own average, which this layer does not give.';
+  return { id: 'vmt', status: 'unknown', cite, source: c, text: `Not below 85%: ${figures}. ${missing}${by}` };
 }
 
 /** § 65589.5(h)(11)(C)(ii)(III): is any part of the site in a high or highest resource tract? */

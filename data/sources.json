@@ -48,7 +48,9 @@
         "flagYes": "Yes",
         "idField": "taz",
         "yearField": "year",
-        "note": "The City's map of very low vehicle travel areas for the density bonus (AB 2334, Gov. Code § 65915(o)), which uses the same definition as § 65589.5.1(b)(6). It lists only qualifying zones (SCAG travel analysis zones)."
+        "note": "The City's map of very low vehicle travel areas for the density bonus (AB 2334, Gov. Code § 65915(o)), which uses the same definition as § 65589.5.1(b)(6). It lists only qualifying zones (SCAG travel analysis zones).",
+        "short": "City of Los Angeles",
+        "zoneLabel": "zone"
       },
       {
         "id": "mtc",
@@ -66,12 +68,15 @@
           "sonoma"
         ],
         "url": "https://services3.arcgis.com/i2dkYWmb4wHvYPda/arcgis/rest/services/mtc_vmt_home_work_pba2050p/FeatureServer/0",
-        "kind": "perCapita",
         "valueField": "home_vmt_2023by",
         "popField": "home_totpop_2023by",
         "idField": "taz1454",
         "year": 2023,
-        "note": "Home-based VMT per resident by travel analysis zone, 2023 base year. The regional figure is the population-weighted mean of all zones, computed live."
+        "note": "Home-based VMT per resident by travel analysis zone, 2023 base year. The regional figure is the population-weighted mean of all zones, computed live.",
+        "regional": "computed",
+        "short": "MTC",
+        "zoneLabel": "travel analysis zone",
+        "regionName": "the nine-county Bay Area"
       },
       {
         "id": "sacog",
@@ -86,12 +91,14 @@
           "yuba"
         ],
         "url": "https://services.sacog.org/gisppa/rest/services/Layers/VMT_Per_Capita_2020/FeatureServer/0",
-        "kind": "ratio",
         "ratioField": "VMTVAVG20",
         "valueField": "VMT_CAP20",
         "idField": "GRID_ID",
         "year": 2020,
-        "note": "Residential VMT per capita on SACOG's grid, 2020 model year, with each cell's ratio to the regional average (VMTVAVG20)."
+        "note": "Residential VMT per capita on SACOG's grid, 2020 model year, with each cell's ratio to the regional average (VMTVAVG20).",
+        "popField": "POP_TOT",
+        "short": "SACOG",
+        "zoneLabel": "grid cell"
       },
       {
         "id": "sandag",
@@ -101,13 +108,113 @@
           "san-diego"
         ],
         "url": "https://services1.arcgis.com/HG80xaIVT1z1OdO5/arcgis/rest/services/SB743_VMT/FeatureServer/0",
-        "kind": "ratio",
         "ratioField": "pctmean",
         "valueField": "vmt_per_capita",
         "idField": "geo_id",
         "year": 2016,
         "where": "version = 'ABM2+ / 2021 RP' AND vmt_year = 2016 AND geo = 'Traffic Analysis Zone' AND vmt_type = 'Residents'",
-        "note": "Resident VMT per capita by travel analysis zone as a share of the regional mean, from SANDAG's 2021 Regional Plan model at its base year (2016), the model's estimate of existing development."
+        "note": "Resident VMT per capita by travel analysis zone as a share of the regional mean, from SANDAG's 2021 Regional Plan model at its base year (2016), the model's estimate of existing development.",
+        "popField": "persons",
+        "short": "SANDAG",
+        "zoneLabel": "travel analysis zone"
+      },
+      {
+        "id": "fresno-cog",
+        "name": "Fresno Council of Governments (Fresno COG)",
+        "short": "Fresno COG",
+        "title": "Fresno County VMT Screening Application (2025)",
+        "counties": [
+          "fresno"
+        ],
+        "url": "https://gis1.lsa.net/gis/rest/services/Hosted/20241916_Fresno_County_VMT/FeatureServer/62",
+        "item": "https://www.arcgis.com/home/item.html?id=8c52b2d1f61b48f89312c904935f5d9b",
+        "where": "category = 'Residential'",
+        "valueField": "vmt_lb_dbl",
+        "regionalField": "vmt_mn",
+        "popField": "hh_pop",
+        "idField": "taz",
+        "year": 2025,
+        "zoneLabel": "travel analysis zone",
+        "publisherNote": "Fresno COG’s 2025 VMT screening tool is hosted by its consultant, LSA (the ArcGIS item credits “LSA, FCOG”).",
+        "note": "Residential VMT per capita by TAZ with the Fresno County average (Fresno COG's region is the county)."
+      },
+      {
+        "id": "madera-ctc",
+        "name": "Madera County Transportation Commission (MCTC)",
+        "short": "Madera CTC",
+        "title": "Madera County Vehicle Miles Traveled",
+        "counties": [
+          "madera"
+        ],
+        "url": "https://www.arcgis.com/apps/View/index.html?appid=9707889dc3e24dd28cf510d0772665d3",
+        "webmap": {
+          "item": "3a13fe2d981a4fd8941ca664eb1261da",
+          "layerTitle": "VMT PER CAPITA BY TAZ"
+        },
+        "valueField": "VMT_CAPITA",
+        "popField": "POP",
+        "regional": "computed",
+        "idField": "TAZ",
+        "year": 2023,
+        "zoneLabel": "travel analysis zone",
+        "note": "Stored in MCTC's own web map on ArcGIS Online (no feature service). The regional average is the population-weighted mean of all zones (10.0), matching the map's own “15% or more below average” flag."
+      },
+      {
+        "id": "mcag",
+        "name": "Merced County VMT screening tool (LSA)",
+        "short": "Merced County VMT tool",
+        "title": "VMT Screening for Merced County (2022)",
+        "counties": [
+          "merced"
+        ],
+        "url": "https://gis1.lsa.net/gis/rest/services/VMT/MCN2201_VMT_TAZ/MapServer/1",
+        "item": "https://www.arcgis.com/home/item.html?id=6dcb63304be14e4e99f7b67c145358e1",
+        "valueField": "VMT_CAP_LB",
+        "regionalField": "VMT_CAP_MN",
+        "idField": "TAZ_No",
+        "year": 2022,
+        "zoneLabel": "travel analysis zone",
+        "publisherNote": "Third-party host: LSA’s 2022 VMT screening tool for Merced County; the layer does not name its client, and no layer from MCAG itself was found.",
+        "note": "Residential VMT per capita by TAZ with the Merced County average (12.70); Merced County is MCAG's region."
+      },
+      {
+        "id": "bcag",
+        "name": "Butte County Association of Governments (BCAG)",
+        "short": "BCAG",
+        "title": "BCAG SB 743 VMT Screening Tool, 2020",
+        "counties": [
+          "butte"
+        ],
+        "url": "https://nspdcwebsrv.csuchico.edu/nspdcarcsrv01/rest/services/BCAG/RS183710_BCAG_SB743_VMT_BaseLayers/MapServer/2",
+        "item": "https://www.arcgis.com/home/item.html?id=b23211e157f04daa999f665f1ec98b40",
+        "valueField": "hb_vmt_pop_2020",
+        "regionalField": "region_hb_vmt_pop_2020",
+        "popField": "pop_2020",
+        "idField": "taz",
+        "year": 2020,
+        "zoneLabel": "travel analysis zone",
+        "publisherNote": "Hosted by CSU Chico’s North State Planning and Development Collective, which runs BCAG’s GIS.",
+        "note": "Home-based VMT per resident by TAZ with the BCAG regional average (14.9). Butte County parcels are not covered yet, so this applies once they are."
+      },
+      {
+        "id": "sbcta",
+        "name": "San Bernardino County Transportation Authority (SBCTA)",
+        "short": "SBCTA",
+        "title": "SBCTA VMT Screening Tool (SBTAM, 2019 base year)",
+        "counties": [
+          "san-bernardino"
+        ],
+        "url": "https://gis.gosbcta.com/server/rest/services/SBTAM_plus_base_data/MapServer/1",
+        "item": "https://www.arcgis.com/home/item.html?id=de21adda3c2a4e42972b5a430d9bfe03",
+        "valueField": "taz_pavmt_pop_2019",
+        "cityField": "city_pavmt_pop_2019",
+        "cityNameField": "CITYNAME",
+        "popField": "pop_2019",
+        "idField": "TAZ",
+        "year": 2019,
+        "zoneLabel": "travel analysis zone",
+        "regionName": "the SCAG region",
+        "note": "Home-based VMT per resident by TAZ with each city's average. SBCTA is a county transportation commission, not the MPO, so only the statute's city comparison is made; the regional (SCAG) comparison is not available. Unincorporated zones get neither."
       }
     ]
   },

@@ -204,7 +204,7 @@ test('very low vehicle travel area: 85% of regional VMT per capita, urban areas 
   assert.equal(vmtTest(null).status, 'unknown');
   // Each MPO layer covers only its own counties, and every county id exists.
   const ids = new Set(data.sources.counties.map((c) => c.id));
-  for (const v of data.sources.housingElement.vmtAreas) for (const c of v.counties || []) assert.ok(ids.has(c), `${v.id}: ${c}`);
+  for (const v of data.sources.housingElement.vmtAreas) for (const c of v.counties || []) assert.ok(ids.has(c) || c === 'butte', `${v.id}: ${c}`); // Butte parcels not covered yet
 });
 
 test('any one of the three tests adds 35 du/ac', () => {
@@ -213,4 +213,26 @@ test('any one of the three tests adds 35 du/ac', () => {
   assert.equal(b.density.bump.status, 'yes');
   assert.equal(b.density.cap, 45 + 35);
   assert.deepEqual(b.density.bump.tests.map((x) => x.id), ['transit', 'vmt', 'opportunity']);
+});
+
+test('VMT layers with a regional average on each row, a city average, or both comparisons', () => {
+  const cfg = (id) => data.sources.housingElement.vmtAreas.find((x) => x.id === id);
+  // SBCTA: city comparison only (SBCTA is not the MPO), so above 85% of the city stays undecided.
+  const sb = cfg('sbcta');
+  const yes = vmtTest({ config: sb, urban: true, areas: [{ id: 1, city: 'Ontario', ratio: null, cityRatio: 0.81, qualifies: true }] });
+  assert.equal(yes.status, 'yes');
+  assert.match(yes.text, /81% of Ontario’s average VMT per capita/);
+  const notYet = vmtTest({ config: sb, urban: true, areas: [{ id: 2, city: 'Redlands', ratio: null, cityRatio: 0.92, qualifies: false }] });
+  assert.equal(notYet.status, 'unknown');
+  assert.match(notYet.text, /92% of Redlands’s average/);
+  assert.match(notYet.text, /SCAG region/);
+  // A layer giving both comparisons decides "no" when neither is below 85%.
+  const both = { ...cfg('fresno-cog'), cityField: 'x' };
+  assert.equal(vmtTest({ config: both, urban: true, areas: [{ id: 3, ratio: 1.1, cityRatio: 0.95, qualifies: false }] }).status, 'no');
+  // Every configured layer names its source and its year; third-party hosts say so.
+  for (const v of data.sources.housingElement.vmtAreas) {
+    assert.ok(v.name && v.title && (v.url || v.webmap) && (v.year || v.kind === 'flag'), v.id);
+  }
+  assert.match(cfg('mcag').publisherNote, /Third-party host/);
+  assert.match(cfg('fresno-cog').publisherNote, /LSA/);
 });

@@ -247,9 +247,23 @@ A third tab, **AB 1893**, applies the builder's remedy (Gov. Code § 65589.5 as 
 
 **Major transit stops** (the second way to the +35 du/ac, and AB 2011's 80/70 du/ac tier) come live from **Caltrans's statewide [High Quality Transit Stops](https://www.arcgis.com/home/item.html?id=f6c30480f0e84be699383192c099a6a4)** layer, built by Caltrans (Cal-ITP) from every transit agency's GTFS schedule. Only existing major stops count: rail, bus rapid transit and ferry stations, and intersections of two or more bus routes running every 20 minutes or better at peak. The roughly 4,000 planned stops Caltrans takes from MPO regional plans are left out, because Pub. Resources Code § 21064.3, as amended by AB 2553 (2024), no longer counts them. Any stop within ½ mile of any part of the parcel qualifies; the report gives the nearest one and its distance.
 
-**Very low vehicle travel areas** (the third way, and also AB 2011's 80/70 du/ac tier) are urbanized areas where residents' VMT per capita is below 85% of the regional or city average, measured by travel analysis zone, hexagon or grid (§ 65589.5.1(b)(6); the density bonus law uses the same definition, § 65915(o)). They are read live from the MPO's own layer: **MTC** (Bay Area: home-based VMT per resident by zone, 2023 base year; the regional average is computed live from all 1,454 zones), **SACOG** (Sacramento region: VMT per capita on SACOG's grid, 2020, with each cell's ratio to the regional average), and **SANDAG** (San Diego: resident VMT per capita by zone as a share of the regional mean, 2021 Regional Plan model, base year 2016). Inside the City of Los Angeles the **Department of City Planning**'s own map of very low VMT zones for AB 2334 is used. The parcel must also be in a Census Bureau urban area. A site above 85% of the regional average is shown as not decided, because the statute also allows comparison with the city's average, which the MPO layers don't give.
+**Very low vehicle travel areas** (the third way, and also AB 2011's 80/70 du/ac tier) are urbanized areas where residents' VMT per capita is below 85% of the regional *or* the city average, measured by travel analysis zone, hexagon or grid (§ 65589.5.1(b)(6); the density bonus law uses the same definition, § 65915(o)). "Region" means the MPO's area, or the county where there is no MPO. Each is read live from the agency's own layer, and the parcel must also be in a Census Bureau urban area:
 
-**Not checked yet:** very low vehicle travel areas outside those four (SCAG publishes no VMT layer on its own servers that could be found, apart from the City of LA's; the San Joaquin Valley and other MPOs are not yet added), and whether the parcel is in the housing element's sites inventory. Each is listed on the tab as not checked, and the cap is shown both with and without the bump. `tests/ab1893.test.mjs` checks each figure against the statute text.
+| Region | Source | Geography, year | Comparison |
+|---|---|---|---|
+| Bay Area | MTC, Plan Bay Area 2050+ | TAZ, 2023 | regional (mean computed live from all 1,454 zones) |
+| Sacramento region | SACOG | grid, 2020 | regional (SACOG's ratio field) |
+| San Diego | SANDAG, 2021 Regional Plan model | TAZ, base year 2016 | regional (SANDAG's % of mean) |
+| Fresno County | Fresno COG's 2025 VMT screening tool, hosted by its consultant LSA (credited "LSA, FCOG") | TAZ, 2025 | regional (county mean on each row) |
+| Madera County | Madera CTC's web map (layer stored in the map; no feature service) | TAZ | regional (mean computed from the map, 10.0) |
+| Merced County | LSA's 2022 VMT screening tool for Merced County (client not named; **third-party host**, no MCAG layer found) | TAZ, 2022 | regional (county mean 12.70) |
+| Butte County | BCAG's SB 743 tool, hosted by CSU Chico's NSPDC | TAZ, 2020 | regional (applies once Butte parcels are covered) |
+| San Bernardino County | SBCTA's VMT screening tool (SBTAM) | TAZ, 2019 | city only: SBCTA is not the MPO, so the SCAG-wide comparison isn't available |
+| City of Los Angeles | Department of City Planning, AB 2334 map | SCAG TAZ | the City's own determination |
+
+Where a layer gives only one comparison and the site is above 85% on it, the test stays undecided, because the other comparison could still qualify it. A zone with no residents in the travel model has no figure.
+
+**Not checked yet:** very low vehicle travel areas in the rest of the SCAG region (SCAG publishes no VMT layer that could be found), and in the areas of Kern COG, TCAG, StanCOG, SJCOG, Kings CAG, AMBAG, SBCAG, SLOCOG, Shasta RTA and TRPA, none of which publishes a VMT layer that could be found; and whether the parcel is in the housing element's sites inventory. Each is listed on the tab as not checked, and the cap is shown both with and without the bump. `tests/ab1893.test.mjs` checks each figure against the statute text.
 
 ## Previews, merging, and undoing
 
