@@ -23,6 +23,7 @@ import { parcelsInBBox } from './parcels.js';
 import { useTests, landUseParcels, landUseAt, CLASS_LABEL } from './landuse.js';
 import { getField } from './spec.js';
 import { nationalRegisterForParcel, lihtcForParcel } from './siterecords.js';
+import { demolitionsForParcel } from './permits.js';
 
 export const AB2011 = {
   corridor: { minFt: 70, maxFt: 150, minFrontageFt: 50, wideFt: 100, cite: '§ 65912.101(c); § 65912.121(c)(1)' },
@@ -155,7 +156,7 @@ export function industrialCriterion(uses, zoning) {
 }
 
 /** § 65912.121(h)(1)–(2), (4)–(5): existing housing on a mixed-income site. */
-export function housingCriterion(uses, zoning, lihtc) {
+export function housingCriterion(uses, zoning, lihtc, demo) {
   const cite = '§ 65912.121(h)(1)–(2), (4)–(5)';
   const text = 'No demolition of rent-restricted, rent-controlled, or recently tenant-occupied housing; not a property with 1–4 units; not vacant land zoned for housing but not multifamily';
   const lihtcSrc = lihtc?.source ? { name: lihtc.source.publisher, url: lihtc.source.page } : undefined;
@@ -165,6 +166,14 @@ export function housingCriterion(uses, zoning, lihtc) {
     return { ...C('existing-housing', cite, text, 'fails', `Rent-restricted housing stands on this site: ${p.name} (${p.address}${p.lowIncomeUnits ? `, ${p.lowIncomeUnits} low-income units` : ''}${p.placedInService ? `, in service since ${p.placedInService}` : ''}), a federal low-income housing tax credit project. Demolishing rent-restricted housing is barred (§ 65912.121(h)(1)).`), source: lihtcSrc };
   }
   const restricted = lihtc && !lihtc.error ? ' No tax-credit (rent-restricted) project is recorded on the site (HUD).' : '';
+  // § 65912.121(h)(2): tenant-occupied housing demolished on the site in the past 10 years.
+  const demoRes = demo && !demo.error ? demo.residential || [] : null;
+  const demoText = demoRes == null
+    ? (demo?.error ? ` ${demo.error}` : ' Housing demolished here in the past 10 years would also exclude the site (§ 65912.121(h)(2)); this city’s demolition permits are not yet read.')
+    : demoRes.length
+      ? ` City permit records show housing demolished on this site: ${demoRes.slice(0, 3).map((d) => `permit ${d.number || ''} filed ${d.date}${d.existingUse ? ` (${d.existingUse}${d.existingUnits ? `, ${d.existingUnits} unit${d.existingUnits === 1 ? '' : 's'}` : ''})` : ''}`).join('; ')}${demoRes.length > 3 ? `; and ${demoRes.length - 3} more` : ''}. If tenants lived there, the site is excluded (§ 65912.121(h)(2)); tenancy is not in the permit record.`
+      : ` No demolition of housing on this site in the past ${demo.years} years (${demo.source.publisher}).`;
+  const demoSrc = demo?.source ? { name: demo.source.publisher, url: demo.source.page } : undefined;
   const tenancy = ' Whether units were rent-controlled or tenant-occupied in the past 10 years is not in any public statewide record.';
   const site = uses?.site;
   if (!site) return { ...C('existing-housing', cite, text, 'confirm', `No public record of what is on this site was found: the county's parcel layer publishes no use.${restricted}`), source: lihtcSrc };
@@ -176,17 +185,17 @@ export function housingCriterion(uses, zoning, lihtc) {
     return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'} on this parcel, a density category rather than a unit count, so whether it has one to four units (excluded, § 65912.121(h)(4)) is not recorded.${restricted}${tenancy}`), uses);
   }
   if (site.class === 'residential') {
-    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'}${units} on this parcel: existing apartments.${restricted}${tenancy}`), uses);
+    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'}${units} on this parcel: existing apartments.${restricted}${tenancy}${demoRes?.length ? demoText : ''}`), uses);
   }
   if (site.class === 'vacant') {
     const zoned = zoning?.zones?.length ? ` It is zoned ${zoning.zones.map((z) => z.code).join(' / ')}.` : '';
-    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${uses.recorder === 'the assessor' ? 'no improvements' : 'it as vacant'} on this parcel.${zoned} Vacant land zoned for housing but not multifamily is excluded (§ 65912.121(h)(5)).`), uses);
+    return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${uses.recorder === 'the assessor' ? 'no improvements' : 'it as vacant'} on this parcel.${zoned} Vacant land zoned for housing but not multifamily is excluded (§ 65912.121(h)(5)).${demoText}`), uses);
   }
   if (site.class === 'unknown' || site.class === 'other') {
     return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || site.label} on this parcel, which does not say whether there is housing on it.${restricted}`), uses);
   }
-  return withSrc(C('existing-housing', cite, text, 'none-mapped',
-    `${cap(uses.recorder)} records ${site.description || site.label} on this parcel${site.units ? `, with ${site.units} dwelling unit${site.units === 1 ? '' : 's'}` : uses.recorder === 'the assessor' || !uses.recorder ? ', with no dwelling units' : ''}: no housing to demolish.${restricted} Housing demolished here in the past 10 years would also exclude the site (§ 65912.121(h)(2)); demolition permits are not yet read for this city.`), uses);
+  return withSrc(C('existing-housing', cite, text, demoRes == null ? 'none-mapped' : demoRes.length ? 'confirm' : 'meets',
+    `${cap(uses.recorder)} records ${site.description || site.label} on this parcel${site.units ? `, with ${site.units} dwelling unit${site.units === 1 ? '' : 's'}` : uses.recorder === 'the assessor' || !uses.recorder ? ', with no dwelling units' : ''}: no housing to demolish.${restricted}${demoText}`), uses);
 }
 
 /** § 65912.111(f) / § 65912.121(h)(3), (6): no demolition of a registered historic structure; not a mobilehome or RV park. */
@@ -259,7 +268,7 @@ export async function ab2011ForParcel(data, ctx) {
     f.freeway = f.test.rowInRange ? await soft('Caltrans road class', frontageFreeway(sources, f)) : null;
   }));
 
-  const [nr, lihtc] = await Promise.all([nationalRegisterForParcel(sources, parcel), lihtcForParcel(sources, parcel)]);
+  const [nr, lihtc, demo] = await Promise.all([nationalRegisterForParcel(sources, parcel), lihtcForParcel(sources, parcel), demolitionsForParcel(sources, parcel, { cityName: city?.name, countyId: county.id })]);
   const interior = turf.pointOnFeature(parcel).geometry.coordinates;
   const ua = await soft('Census urban areas', urbanArea(sources, interior));
   const wholly = !city && ua ? await soft('Census urban areas (whole parcel)', parcelWithinUrbanArea(sources, parcel)) : null;
@@ -328,7 +337,7 @@ export async function ab2011ForParcel(data, ctx) {
   })();
   const size = C('size', '§ 65912.121(d)', `Site not greater than ${AB2011.maxAcres} acres (${AB2011.maxAcresRegionalMall} for a regional mall)`, acres <= AB2011.maxAcres ? 'meets' : acres <= AB2011.maxAcresRegionalMall ? 'confirm' : 'fails',
     `This parcel is ${acres.toFixed(2)} acres${acres > AB2011.maxAcres && acres <= AB2011.maxAcresRegionalMall ? ' — eligible only if the site is a regional mall (§ 65912.101(v))' : ''}. A project site combining several parcels is measured as a whole.`);
-  const housing = housingCriterion(uses, zoning, lihtc);
+  const housing = housingCriterion(uses, zoning, lihtc, demo);
 
   const statusOf = (list) => (list.some((c) => c.status === 'fails') ? 'fails' : list.every((c) => c.status === 'meets') ? 'meets' : 'confirm');
   const affordable = { title: '100% affordable (Article 2, § 65912.110–65912.114)', criteria: shared };

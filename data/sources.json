@@ -2960,5 +2960,29 @@
       "page": "https://www.huduser.gov/portal/datasets/lihtc.html",
       "note": "Every LIHTC project placed in service, geocoded to its address. California projects carry 55-year affordability covenants."
     }
-  }
+  },
+  "permits": [
+    {
+      "id": "sf-dbi",
+      "counties": [
+        "san-francisco"
+      ],
+      "type": "socrata",
+      "match": "blocklot",
+      "publisher": "San Francisco Department of Building Inspection — Building Permits (DataSF)",
+      "url": "https://data.sfgov.org/resource/i98e-djp9.json",
+      "page": "https://data.sfgov.org/d/i98e-djp9",
+      "demolitionWhere": "permit_type_definition = 'demolitions'",
+      "fields": {
+        "block": "block",
+        "lot": "lot",
+        "date": "filed_date",
+        "number": "permit_number",
+        "status": "status",
+        "existingUse": "existing_use",
+        "existingUnits": "existing_units",
+        "description": "description"
+      }
+    }
+  ]
 }
