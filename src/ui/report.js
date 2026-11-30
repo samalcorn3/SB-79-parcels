@@ -396,6 +396,24 @@ function outOfComplianceCards(r, b) {
   </ul></div>`;
 }
 
+/** § 65589.5(d)(5)(A), (f)(8): is this parcel a housing element site for lower- or moderate-income housing? */
+function heSiteItem(r) {
+  const cite = '<span class="cite">§ 65589.5(d)(5)(A), (f)(8)</span>';
+  const inv = r.heSites;
+  const src = inv?.source ? ` Source: ${link(inv.source.page, 'housing element sites inventory (DGS / HCD, SB 6)')}, queried live.` : '';
+  if (!inv) return '';
+  if (inv.error) return `<li><b>Housing element sites.</b> ${esc(inv.error)} ${cite}</li>`;
+  const qualifying = inv.sites.filter((s) => s.lower > 0 || s.moderate > 0);
+  if (qualifying.length) {
+    const s = qualifying.sort((a, b) => (b.maxDensity || 0) - (a.maxDensity || 0))[0];
+    const cap = [s.lower ? `${s.lower} lower-income` : null, s.moderate ? `${s.moderate} moderate-income` : null, s.above ? `${s.above} above-moderate` : null].filter(Boolean).join(', ');
+    return `<li><b>This parcel is a housing element site${s.table === 'B' ? ' to be rezoned' : ''}</b> in ${esc(titled(s.jurisdiction))}’s inventory, counted for ${esc(cap)} units${s.maxDensity ? ` at up to ${esc(s.maxDensity)} du/ac` : ''}${s.minDensity ? ` (minimum ${esc(s.minDensity)})` : ''}. A lower- or moderate-income project at that density is treated much like a builder’s remedy project even where the zoning and general plan have not been changed: no rezoning or plan amendment, only the standards of a zone that allows that density, and no standards that make it infeasible. ${cite}${src}</li>`;
+  }
+  if (inv.sites.some((s) => s.above > 0)) return `<li><b>Housing element site, above-moderate only.</b> The inventory lists this parcel only for above-moderate-income units, so the protection for lower- and moderate-income sites does not apply. ${cite}${src}</li>`;
+  if (inv.sites.length) return `<li><b>Housing element site with no units counted.</b> The inventory lists this parcel but counts no lower- or moderate-income units on it, so the protection for those sites does not apply. ${cite}${src}</li>`;
+  return `<li><b>Not a housing element site.</b> The parcel is not in the jurisdiction’s housing element sites inventory, so the protection for inventory sites does not apply. ${cite}${src}</li>`;
+}
+
 function compliantCards(r, b, name) {
   const he = r.housingElement;
   return `<div class="card verdict not-applicable"><h3>No builder’s remedy: ${esc(name)}’s housing element is in compliance</h3>
@@ -404,7 +422,7 @@ function compliantCards(r, b, name) {
   </div>
 
   <div class="card"><h2>What the Housing Accountability Act still gives beyond zoning</h2><ul class="plain">
-    <li><b>Housing element sites.</b> If this parcel is in the housing element’s inventory of sites for lower- or moderate-income housing, a project at the density the element specifies is treated much like a builder’s remedy project even if the zoning and general plan have not been changed: no rezoning or plan amendment required, only the standards of a zone that allows that density, and no standards that make it infeasible. Whether this parcel is such a site is not checked. <span class="cite">§ 65589.5(d)(5)(A), (f)(8)</span></li>
+    ${heSiteItem(r)}
     <li><b>Affordable projects.</b> A project for very low, low or moderate income households (the same definitions as above) can be denied, or conditioned into infeasibility, only on the findings in § 65589.5(d). Once the element is compliant, one of those findings is that the project conflicts with <i>both</i> the zoning and the general plan. <span class="cite">§ 65589.5(d)(5)</span></li>
     <li><b>Projects that meet the zoning.</b> A project that complies with the objective general plan, zoning, subdivision and design standards cannot be denied or cut in density without findings of a specific, adverse impact on public health or safety that cannot be mitigated. <span class="cite">§ 65589.5(j)</span></li>
     <li><b>Frozen rules.</b> A preliminary application (§ 65941.1) fixes the ordinances, policies and standards in force on the day it is filed. <span class="cite">§ 65589.5(o)</span></li>

@@ -331,6 +331,28 @@ async function statewideVmt(fb, parcel) {
   }
 }
 
+/** The parcel's entries in the housing element sites inventory (SB 6; Tables A and B). Never throws. */
+export async function heSitesForParcel(sources, parcel) {
+  const c = sources.housingElement?.sitesInventory;
+  if (!c) return null;
+  const geom = toEsriGeometry(innerGeometry(parcel));
+  const n = (v) => num(v);
+  try {
+    const [a, b] = await Promise.all([
+      queryIntersecting(c.tableA, geom, { outFields: ['jurisdiction_name', 'AssessorParcelNumber', 'Minimum_Density_Allowed_units_p', 'Max_Density_Allowed_units_per_a', 'Lower_Income_Capacity', 'Moderate_Income_Capacity', 'Above_Moderate_Income_Capacity', 'Total_Capacity', 'Existing_Use_Vacancy', 'Site_Status', 'Zoning_Designation_Current'], request: { timeoutMs: 15000, retries: 1 } }),
+      queryIntersecting(c.tableB, geom, { outFields: ['jurisdiction_name', 'AssessorParcelNumber', 'Minimum_Density_Allowed', 'Maximum_Density_Allowed', 'Very_Low_Income', 'Low_Income', 'Moderate_Income', 'Above_Moderate_Income', 'Total_Capacity', 'Description_of_Existing_Uses', 'Proposed_Zoning'], request: { timeoutMs: 15000, retries: 1 } }),
+    ]);
+    const sites = [
+      ...a.map((r) => ({ table: 'A', jurisdiction: r.jurisdiction_name, apn: r.AssessorParcelNumber, minDensity: n(r.Minimum_Density_Allowed_units_p), maxDensity: n(r.Max_Density_Allowed_units_per_a), lower: n(r.Lower_Income_Capacity) || 0, moderate: n(r.Moderate_Income_Capacity) || 0, above: n(r.Above_Moderate_Income_Capacity) || 0, total: n(r.Total_Capacity), existingUse: r.Existing_Use_Vacancy || null, status: r.Site_Status || null, zoning: r.Zoning_Designation_Current || null })),
+      ...b.map((r) => ({ table: 'B', jurisdiction: r.jurisdiction_name, apn: r.AssessorParcelNumber, minDensity: n(r.Minimum_Density_Allowed), maxDensity: n(r.Maximum_Density_Allowed), lower: (n(r.Very_Low_Income) || 0) + (n(r.Low_Income) || 0), moderate: n(r.Moderate_Income) || 0, above: n(r.Above_Moderate_Income) || 0, total: n(r.Total_Capacity), existingUse: r.Description_of_Existing_Uses || null, zoning: r.Proposed_Zoning || null })),
+    ];
+    const seen = new Set();
+    return { source: c, sites: sites.filter((s) => { const k = JSON.stringify(s); return !seen.has(k) && seen.add(k); }) };
+  } catch (e) {
+    return { source: c, error: `The housing element sites inventory did not respond (${e.message}).` };
+  }
+}
+
 const units = (duAc, lotSqFt) => (duAc && lotSqFt ? Math.floor((duAc * lotSqFt) / SQFT_PER_ACRE) : null);
 
 /**
@@ -347,6 +369,7 @@ export function builderRemedyFor(r, defaults) {
   const status = !he || he.error || he.missing || he.compliant == null ? 'unknown' : he.compliant ? 'compliant' : 'out';
 
   // (h)(11)(C)(i): the greatest of three densities.
+  const heSite = (r.heSites?.sites || []).filter((x) => x.maxDensity).sort((x, y) => y.maxDensity - x.maxDensity)[0] || null;
   const zd = zoningDensities(r.zoning);
   const sb79Binding = ['statute', 'statute-unless-excluded'].includes(r.regime?.regime);
   const sb79Density = sb79Binding ? r.standards?.max?.densityDuAc?.value ?? null : null;
@@ -381,8 +404,8 @@ export function builderRemedyFor(r, defaults) {
     {
       id: 'housing-element',
       label: 'The density the housing element specifies for the site',
-      basis: zd.housingElement ? `Housing element site: maximum ${zd.housingElement.value} du/ac (from the city’s layer)` : 'Only applies if the site is in the housing element’s sites inventory; not checked',
-      value: zd.housingElement?.value ?? null,
+      basis: heSite?.maxDensity ? `${heLabel(heSite)}: maximum ${heSite.maxDensity} du/ac (housing element sites inventory, ${heSite.jurisdiction})` : zd.housingElement ? `Housing element site: maximum ${zd.housingElement.value} du/ac (from the city’s layer)` : r.heSites?.error ? r.heSites.error : r.heSites ? 'Not in the housing element sites inventory' : 'Housing element sites inventory not checked',
+      value: heSite?.maxDensity ?? zd.housingElement?.value ?? null,
       cite: '§ 65589.5(h)(11)(C)(i)(III)',
     },
   ];
@@ -414,6 +437,7 @@ export function builderRemedyFor(r, defaults) {
     status,
     jurisdiction: name,
     defaultDensity: dd ? dd.density : null,
+    heSites: r.heSites || null,
     density: {
       candidates,
       base,
@@ -553,6 +577,10 @@ export function opportunityTest(o) {
   const highGroup = o.areas.filter((a) => a.level === 'block group' && a.code >= 3);
   if (highGroup.length) return { id: 'opportunity', status: 'confirm', cite, areas: o.areas, text: `In a rural area the ${ed}CTCAC/HCD Opportunity Map designates block groups, not tracts: part of the site is in ${highGroup.map(desc).join(', ')}. The statute speaks of a high or highest resource “census tract”, so whether a high-resource rural block group qualifies is not settled.` };
   return { id: 'opportunity', status: 'no', cite, areas: o.areas, text: `Not in a high or highest resource area: the site is in ${o.areas.map(desc).join(', ')} on the ${ed}CTCAC/HCD Opportunity Map.` };
+}
+
+function heLabel(s) {
+  return s.table === 'B' ? 'Housing element site to be rezoned' : 'Housing element site';
 }
 
 function titleCase(s) {

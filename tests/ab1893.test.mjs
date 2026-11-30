@@ -264,3 +264,23 @@ test('statewide fallback: MPO-sourced rows decide; Caltrans-model rows are flagg
   assert.equal(b.density.bump.tests.find((x) => x.id === 'vmt').status, 'confirm');
   assert.notEqual(b.density.bump.status, 'yes');
 });
+
+test('housing element sites inventory: density (III) and the lower/moderate-income site protection', () => {
+  const inv = (sites) => ({ source: data.sources.housingElement.sitesInventory, sites });
+  const site = { table: 'A', jurisdiction: 'TURLOCK', apn: '1', minDensity: 20, maxDensity: 30, lower: 12, moderate: 0, above: 3, total: 15 };
+  const r = base({ housingElement: he('Out', false), heSites: inv([site]) });
+  const b = builderRemedyFor(r, defaults);
+  const c = b.density.candidates.find((x) => x.id === 'housing-element');
+  assert.equal(c.value, 30);
+  assert.match(c.basis, /housing element sites inventory, TURLOCK/);
+  const comp = base({ housingElement: he('In', true, 'BERKELEY'), heSites: inv([site]) });
+  comp.builderRemedy = builderRemedyFor(comp, defaults);
+  assert.match(ab1893Card(comp), /This parcel is a housing element site/);
+  assert.match(ab1893Card(comp), /12 lower-income/);
+  const none = base({ housingElement: he('In', true, 'BERKELEY'), heSites: inv([]) });
+  none.builderRemedy = builderRemedyFor(none, defaults);
+  assert.match(ab1893Card(none), /Not a housing element site/);
+  const zero = base({ housingElement: he('In', true, 'BERKELEY'), heSites: inv([{ ...site, lower: 0, above: 0 }]) });
+  zero.builderRemedy = builderRemedyFor(zero, defaults);
+  assert.match(ab1893Card(zero), /no units counted/);
+});
