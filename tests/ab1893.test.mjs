@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { loadData } from '../scripts/load-data.mjs';
-import { hcdJurisdictionName, interpretCompliance, densityFromLimit, builderRemedyFor } from '../src/lib/ab1893.js';
+import { hcdJurisdictionName, interpretCompliance, densityFromLimit, builderRemedyFor, opportunityTest } from '../src/lib/ab1893.js';
 import { ab1893Card, ab1893TabBadge, housingElementLine } from '../src/ui/report.js';
 
 const data = await loadData();
@@ -135,4 +135,39 @@ test('HCD unreachable: status unknown, never a guess', () => {
   assert.equal(r.builderRemedy.status, 'unknown');
   assert.match(ab1893Card(r), /could not be read/);
   assert.match(housingElementLine(r.housingElement), /Unknown/);
+});
+
+const opportunity = await data.loadOpportunity();
+
+test('Opportunity Map table: 2026 edition, tracts and rural block groups, matches CTCAC’s tool', () => {
+  assert.equal(opportunity.source.edition, 2026);
+  assert.match(opportunity.source.file, /^https:\/\/www\.treasurer\.ca\.gov\//);
+  assert.ok(Object.keys(opportunity.tracts).length > 7000);
+  assert.ok(Object.keys(opportunity.blockGroups).length > 3000);
+  assert.equal(opportunity.tracts['06077003111'], 3); // San Joaquin, shown as High Resource in the 2026 mapping tool
+  assert.equal(opportunity.tracts['06001400100'], 4); // Alameda: Highest Resource in CTCAC's summary file
+  for (const k of Object.keys(opportunity.tracts)) assert.match(k, /^06\d{9}$/);
+  for (const k of Object.keys(opportunity.blockGroups)) assert.match(k, /^06\d{10}$/);
+});
+
+test('high-resource test: a high tract decides yes; a rural high block group is flagged; low/moderate is no', () => {
+  const src = { edition: 2026 };
+  const yes = opportunityTest({ source: src, areas: [{ level: 'tract', geoid: '06001422902', code: 3, category: 'High Resource' }] });
+  assert.equal(yes.status, 'yes');
+  const rural = opportunityTest({ source: src, areas: [{ level: 'block group', geoid: '060090003013', code: 4, category: 'Highest Resource' }] });
+  assert.equal(rural.status, 'confirm');
+  const no = opportunityTest({ source: src, areas: [{ level: 'tract', geoid: '06099003904', code: 2, category: 'Moderate Resource' }] });
+  assert.equal(no.status, 'no');
+  assert.equal(opportunityTest(null).status, 'unknown');
+  assert.equal(opportunityTest({ error: 'x' }).status, 'unknown');
+});
+
+test('a high-resource tract adds 35 du/ac even outside any TOD zone', () => {
+  const r = base({ housingElement: he('Out', false), opportunity: { source: { edition: 2026 }, areas: [{ level: 'tract', geoid: '06099000100', code: 4, category: 'Highest Resource' }] } });
+  const b = builderRemedyFor(r, defaults);
+  assert.equal(b.density.bump.status, 'yes');
+  assert.equal(b.density.cap, 45 + 35);
+  assert.equal(b.lot.units, 80);
+  r.builderRemedy = b;
+  assert.match(ab1893Card(r), /Highest Resource/);
 });

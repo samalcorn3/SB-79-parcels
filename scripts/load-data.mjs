@@ -7,7 +7,8 @@ const read = async (name) => JSON.parse(await readFile(new URL(name, root), 'utf
 export async function loadData() {
   const [sources, standards, registry, zoning, hcdDefaults] = await Promise.all([read('sources.json'), read('standards.json'), read('jurisdictions.json'), read('zoning.json'), read('hcd-default-density.json')]);
   zoning.loadSource = (id) => read(`zoning/${id}.json`);
-  return { sources, standards, registry, zoning, hcdDefaults };
+  const loadOpportunity = () => read('opportunity-map.json');
+  return { sources, standards, registry, zoning, hcdDefaults, loadOpportunity };
 }
 
 /** Every jurisdiction's zoning file (data/zoning/*.json), for checks and tests. */

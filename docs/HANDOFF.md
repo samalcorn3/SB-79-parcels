@@ -42,16 +42,16 @@ Last updated 2026-11-29 (fifth session). Read this first, then README.md and doc
 | AB 2011 | `src/lib/ab2011.js`; `src/lib/row.js` (right-of-way width from parcels); Caltrans functional class; Census urban areas |
 | Zoning | `data/zoning/<id>.json` (one file per jurisdiction: layer, fields, rules); `data/zoning.json` (shared classes and description rules, plus the index built by `npm run zoning:index`; 143 jurisdictions); `src/lib/wfs.js` (GeoServer/WFS sources); `scripts/zoning-coverage.mjs` (docs/ZONING-COVERAGE.md); `scripts/zoning-classify.mjs`; `scripts/zoning-discovery/`; `src/lib/zoning.js`; `scripts/check-zoning.mjs` (daily newer-layer watch; `reviewedAlternatives` records reviewed non-replacements) |
 | Assessor land use (75% urban perimeter, industrial neighbours, 1–4 units) | `src/lib/landuse.js`; `sources.json` → `counties[].parcels.landUse`. Los Angeles and Sacramento counties only, since San Diego and Alameda publish numeric codes with no legend. |
-| Housing element / AB 1893 | `src/lib/ab1893.js` (HCD compliance, live from data.ca.gov; builder's-remedy density); `data/hcd-default-density.json` (from HCD's 2022 memo via `scripts/hcd-default-density.py`); `data/statute/GOV-65589.5.txt`, `GOV-65585.txt`; `tests/ab1893.test.mjs` |
+| Housing element / AB 1893 | `src/lib/ab1893.js` (HCD compliance, live from data.ca.gov; builder's-remedy density); `data/hcd-default-density.json` (from HCD's 2022 memo via `scripts/hcd-default-density.py`); `data/opportunity-map.json` (CTCAC/HCD Opportunity Map via `scripts/opportunity-map.py`); `data/statute/GOV-65589.5.txt`, `GOV-65585.txt`; `tests/ab1893.test.mjs` |
 | UI | `src/ui/{app,report,maplayers}.js`, `assets/app.css` |
-| Tests | `npm test` (76 pass); `scripts/zoning-spot.mjs` (live spot check of a zoning file); `scripts/browser-smoke.mjs` (Playwright; set `SMOKE_BASE=<url>` to test the published preview); `scripts/check-sources.mjs` |
+| Tests | `npm test` (79 pass); `scripts/zoning-spot.mjs` (live spot check of a zoning file); `scripts/browser-smoke.mjs` (Playwright; set `SMOKE_BASE=<url>` to test the published preview); `scripts/check-sources.mjs` |
 
 In this cloud environment, Node scripts need `NODE_USE_ENV_PROXY=1`. Network hosts are allow-listed in the environment settings, so add a host before querying a new city server.
 
 ## Open work
 
 - **AB 1893 tab (sixth session): leads.**
-  - CTCAC/HCD Opportunity Map, for the +35 du/ac bump: every ArcGIS layer found is a re-upload by another agency (Sonoma, LA County, Fresno, Perris), which the source rules exclude. CTCAC's page (`treasurer.ca.gov/ctcac/opportunity.asp`) wasn't read: the request used a browser user-agent and was refused under the no-spoofing rule. Ask the user to open the page and say what it offers (a downloadable file, or a map service).
+  - **Done: CTCAC/HCD Opportunity Map (2026 edition).** CTCAC's summary workbook (`treasurer.ca.gov/.../2025-11/summary_file.zip`) → `data/opportunity-map.json` via `scripts/opportunity-map.py`; tract/block group live from TIGERweb. The mapping tool's own GeoJSON (belonging.berkeley.edu, 39 MB, no CORS) is not usable live. The 2027 edition is a draft; when CTCAC adopts it, update `SUMMARY`/`EDITION` in the script and rerun. (`www.treasurer.ca.gov` and `belonging.berkeley.edu` are now on the network allowlist.)
   - Housing element sites inventories (for (h)(11)(C)(i)(III) and § 65589.5(f)(8)): HCD's "Housing Element Open Data Project and SB 35 Determination" dataset on data.ca.gov may hold them; not yet examined.
   - Major transit stops outside SB 79 counties: no live statewide layer yet.
 

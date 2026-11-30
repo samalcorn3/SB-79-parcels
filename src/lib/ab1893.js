@@ -1,7 +1,9 @@
 // Housing element compliance (HCD, live) and the builder's remedy, Gov. Code § 65589.5 as
 // amended by AB 1893 (Stats. 2024, ch. 268) and later bills; current text in
 // data/statute/GOV-65589.5.txt.
-import { getJSON } from './arcgis.js';
+import * as turf from '@turf/turf';
+import { getJSON, queryIntersecting, toEsriGeometry } from './arcgis.js';
+import { innerGeometry } from './zoning.js';
 
 const SQFT_PER_ACRE = 43560;
 
@@ -104,6 +106,35 @@ function zoningDensities(zoning) {
   return { general: top(general), housingElement: top(housingElement) };
 }
 
+/**
+ * CTCAC/HCD Opportunity Map designations for every 2020 tract and block group the parcel lies in
+ * (any portion, so a boundary merely touching the parcel's edge does not count). Never throws.
+ * @param loadOpportunity  () => Promise<data/opportunity-map.json>
+ */
+export async function opportunityForParcel(sources, parcel, loadOpportunity) {
+  const c = sources.census || {};
+  if (!c.tracts2020 || !c.blockGroups2020 || !loadOpportunity) return null;
+  try {
+    const geom = innerGeometry(parcel);
+    const q = (layer) => queryIntersecting(layer.url, toEsriGeometry(geom), { outFields: ['GEOID'], request: { timeoutMs: 15000, retries: 1 } })
+      .catch(() => queryIntersecting(layer.url, toEsriGeometry(turf.pointOnFeature(parcel).geometry), { outFields: ['GEOID'] }));
+    const [map, tracts, groups] = await Promise.all([loadOpportunity(), q(c.tracts2020), q(c.blockGroups2020)]);
+    const areas = [];
+    for (const t of tracts) {
+      const id = String(t.attributes?.GEOID ?? t.GEOID ?? '');
+      if (id in map.tracts) areas.push({ level: 'tract', geoid: id, code: map.tracts[id] });
+    }
+    for (const g of groups) {
+      const id = String(g.attributes?.GEOID ?? g.GEOID ?? '');
+      if (id in map.blockGroups) areas.push({ level: 'block group', geoid: id, code: map.blockGroups[id] });
+    }
+    for (const a of areas) a.category = map.categories[String(a.code)];
+    return { areas, source: map.source, missing: !areas.length };
+  } catch (e) {
+    return { error: `Census tract lookup or Opportunity Map failed (${e.message}).` };
+  }
+}
+
 const units = (duAc, lotSqFt) => (duAc && lotSqFt ? Math.floor((duAc * lotSqFt) / SQFT_PER_ACRE) : null);
 
 /**
@@ -168,18 +199,21 @@ export function builderRemedyFor(r, defaults) {
   // (h)(11)(C)(ii): +35 du/ac if any portion is within ½ mile of a major transit stop, in a very
   // low vehicle travel area, or in a high/highest resource tract.
   const inTodZone = (r.zones || []).length > 0;
+  const opp = opportunityTest(r.opportunity);
+  const reasons = [];
+  if (inTodZone) reasons.push('The parcel is in an SB 79 TOD zone, so part of it is within ½ mile of a TOD stop, which is a major transit stop (§ 65912.156(p); Pub. Resources Code § 21064.3).');
+  if (opp.status === 'yes') reasons.push(opp.text);
+  const unchecked = [
+    ...(inTodZone ? [] : [r.sb79Applies ? 'Within ½ mile of a major transit stop (Pub. Resources Code § 21064.3): the parcel is outside every SB 79 TOD zone, but a frequent bus intersection can also be a major transit stop; not checked.' : 'Within ½ mile of a major transit stop (Pub. Resources Code § 21064.3): this county has no SB 79 map of stops; not checked.']),
+    'In a very low vehicle travel area (§ 65589.5.1(b)): not checked.',
+  ];
   const bump = {
     value: 35,
     cite: '§ 65589.5(h)(11)(C)(ii)',
-    status: inTodZone ? 'yes' : 'unknown',
-    reasons: inTodZone
-      ? ['The parcel is in an SB 79 TOD zone, so part of it is within ½ mile of a TOD stop, which is a major transit stop (§ 65912.156(p); Pub. Resources Code § 21064.3).']
-      : [],
-    unchecked: [
-      ...(inTodZone ? [] : [r.sb79Applies ? 'Within ½ mile of a major transit stop (Pub. Resources Code § 21064.3): the parcel is outside every SB 79 TOD zone, but a frequent bus intersection can also be a major transit stop; not checked.' : 'Within ½ mile of a major transit stop (Pub. Resources Code § 21064.3): this county has no SB 79 map of stops; not checked.']),
-      'In a very low vehicle travel area (§ 65589.5.1(b)): not checked.',
-      'In a high or highest resource census tract on the latest CTCAC/HCD Opportunity Map: not checked (no live layer from CTCAC or HCD found).',
-    ],
+    status: reasons.length ? 'yes' : 'unknown',
+    reasons,
+    opportunity: opp,
+    unchecked: opp.status === 'yes' ? unchecked : [...unchecked, opp.text],
   };
   const cap = base ? base.value + (bump.status === 'yes' ? bump.value : 0) : null;
   const capIfBump = base && bump.status !== 'yes' ? base.value + bump.value : null;
@@ -212,6 +246,21 @@ export function builderRemedyFor(r, defaults) {
       smallProjectMinUnits: acres != null && acres < 1 ? Math.max(1, Math.ceil(acres * 10)) : null,
     },
   };
+}
+
+/** § 65589.5(h)(11)(C)(ii)(III): is any part of the site in a high or highest resource tract? */
+export function opportunityTest(o) {
+  const cite = '§ 65589.5(h)(11)(C)(ii)(III)';
+  if (!o) return { status: 'unknown', cite, text: 'In a high or highest resource census tract (CTCAC/HCD Opportunity Map): not checked.' };
+  if (o.error) return { status: 'unknown', cite, text: `In a high or highest resource census tract: ${o.error}` };
+  if (o.missing) return { status: 'unknown', cite, text: 'In a high or highest resource census tract: the parcel’s tract is not on the CTCAC/HCD Opportunity Map.' };
+  const ed = o.source?.edition ? `${o.source.edition} ` : '';
+  const desc = (a) => `${a.level} ${a.geoid} (${a.category})`;
+  const highTract = o.areas.filter((a) => a.level === 'tract' && a.code >= 3);
+  if (highTract.length) return { status: 'yes', cite, areas: o.areas, text: `Part of the site is in census ${highTract.map(desc).join(', ')} on the ${ed}CTCAC/HCD Opportunity Map.` };
+  const highGroup = o.areas.filter((a) => a.level === 'block group' && a.code >= 3);
+  if (highGroup.length) return { status: 'confirm', cite, areas: o.areas, text: `In a rural area the ${ed}CTCAC/HCD Opportunity Map designates block groups, not tracts: part of the site is in ${highGroup.map(desc).join(', ')}. The statute speaks of a high or highest resource “census tract”, so whether a high-resource rural block group qualifies is not settled.` };
+  return { status: 'no', cite, areas: o.areas, text: `Not in a high or highest resource area: the site is in ${o.areas.map(desc).join(', ')} on the ${ed}CTCAC/HCD Opportunity Map.` };
 }
 
 function titleCase(s) {

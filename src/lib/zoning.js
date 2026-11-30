@@ -126,7 +126,8 @@ export async function layerUpdated(source) {
 export const CURRENT_SINCE = '2023-01-01';
 
 /** Shrink the parcel slightly so slivers along a shared boundary don't count as a second zone. */
-function innerGeometry(parcel) {
+/** The parcel shrunk 1.5 m, so a neighbour that only touches its edge is not counted. */
+export function innerGeometry(parcel) {
   try {
     const inner = turf.buffer(parcel, -1.5, { units: 'meters' });
     if (inner && turf.area(inner) > 0.25 * turf.area(parcel)) return inner.geometry;

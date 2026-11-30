@@ -144,8 +144,9 @@ const br = await page.evaluate(() => ({
   verdict: document.querySelector('[data-law="ab1893"] .verdict h3')?.textContent || '',
   shown: !document.querySelector('section.law[data-law="ab1893"]').hidden,
   cap: document.querySelector('[data-law="ab1893"] .card p b')?.textContent || '',
+  opp: [...document.querySelectorAll('[data-law="ab1893"] li')].map((l) => l.textContent).find((t) => /Opportunity Map/.test(t)) || '',
 }));
-results.push({ name: 'AB 1893 tab: HCD status line and builder’s remedy for an out-of-compliance city', ok: /Out of compliance/.test(br.line) && /HCD/.test(br.line) && /Builder’s remedy available/.test(br.verdict) && br.shown && /du\/ac/.test(br.cap), ...br });
+results.push({ name: 'AB 1893 tab: HCD status line and builder’s remedy for an out-of-compliance city', ok: /Out of compliance/.test(br.line) && /HCD/.test(br.line) && /Builder’s remedy available/.test(br.verdict) && br.shown && /du\/ac/.test(br.cap) && /Moderate Resource/.test(br.opp), ...br });
 await page.screenshot({ path: join(outDir, 'ab1893-turlock.png') });
 await page.setViewportSize({ width: 1400, height: 900 });
 await check('parcel layer (downtown LA, z17)', '#17/34.04870/-118.25860', () => /(in a TOD zone|Parcels:|parcels: )/.test(document.getElementById('map-status')?.textContent || ''), 'parcels-la.png');
