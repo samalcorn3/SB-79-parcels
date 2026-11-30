@@ -253,17 +253,21 @@ A third tab, **AB 1893**, applies the builder's remedy (Gov. Code § 65589.5 as 
 |---|---|---|---|
 | Bay Area | MTC, Plan Bay Area 2050+ | TAZ, 2023 | regional (mean computed live from all 1,454 zones) |
 | Sacramento region | SACOG | grid, 2020 | regional (SACOG's ratio field) |
-| San Diego | SANDAG, 2021 Regional Plan model | TAZ, base year 2016 | regional (SANDAG's % of mean) |
+| San Diego | SANDAG, 2021 Regional Plan model | TAZ, 2025 model year (the latest not in the future) | regional (SANDAG's % of mean) |
 | Fresno County | Fresno COG's 2025 VMT screening tool, hosted by its consultant LSA (credited "LSA, FCOG") | TAZ, 2025 | regional (county mean on each row) |
 | Madera County | Madera CTC's web map (layer stored in the map; no feature service) | TAZ | regional (mean computed from the map, 10.0) |
 | Merced County | LSA's 2022 VMT screening tool for Merced County (client not named; **third-party host**, no MCAG layer found) | TAZ, 2022 | regional (county mean 12.70) |
 | Butte County | BCAG's SB 743 tool, hosted by CSU Chico's NSPDC | TAZ, 2020 | regional (applies once Butte parcels are covered) |
-| San Bernardino County | SBCTA's VMT screening tool (SBTAM) | TAZ, 2019 | city only: SBCTA is not the MPO, so the SCAG-wide comparison isn't available |
+| San Bernardino County | SBCTA's VMT screening tool (SBTAM), plus SCAG's data from the statewide compilation below | TAZ, 2019 (city); 2021 (SCAG region) | both: city from SBCTA, regional from SCAG |
 | City of Los Angeles | Department of City Planning, AB 2334 map | SCAG TAZ | the City's own determination |
+| Rest of the SCAG region (LA, Orange, Riverside, Ventura, Imperial counties) | SCAG's data, from the statewide compilation below | SCAG TAZ, 2021 | regional (SCAG-wide average, 20.8 miles) |
+| Kern, Tulare, Stanislaus, San Joaquin, Kings, AMBAG, Santa Barbara, San Luis Obispo, Shasta, Tahoe, and counties with no MPO | **Fallback:** the Caltrans statewide travel model (2020), from the statewide compilation below | statewide-model zones | shown with **?**, never decided (see below) |
 
 Where a layer gives only one comparison and the site is above 85% on it, the test stays undecided, because the other comparison could still qualify it. A zone with no residents in the travel model has no figure.
 
-**Not checked yet:** very low vehicle travel areas in the rest of the SCAG region (SCAG publishes no VMT layer that could be found), and in the areas of Kern COG, TCAG, StanCOG, SJCOG, Kings CAG, AMBAG, SBCAG, SLOCOG, Shasta RTA and TRPA, none of which publishes a VMT layer that could be found; and whether the parcel is in the housing element's sites inventory. Each is listed on the tab as not checked, and the cap is shown both with and without the bump. `tests/ab1893.test.mjs` checks each figure against the statute text.
+**The statewide compilation.** Where no MPO publishes its own layer, the site uses the compilation built for the Governor's Office of Land Use and Climate Innovation's (LCI) Site Check tool: *Below Regional Average VMT Per Capita, California, Version 2.1* (Conservation Biology Institute, May 2023, CC BY-NC 3.0), made from Caltrans's statewide model and data from BCAG, Fresno COG, MCTC, MTC, SACOG, SANDAG and SCAG. The original is on Data Basin behind a login, and LCI's tool sits behind reCAPTCHA, so the site reads the identical copy Rincon Consultants published on ArcGIS Online, and says so on the report. It lists only zones below their regional average. Its MPO-sourced rows agree with the MPOs' own layers (for example Berkeley, 4.71 vs MTC's 4.64 miles), so they decide the test; they are used for the SCAG region, where SCAG publishes nothing itself. **Its Caltrans-model rows do not agree:** where a regional model also exists they run two to three times lower (in Merced, 46% against 104% of the county average for the same place), so they would mark most of Redding or Ukiah as very low VMT. They are shown with "?" and the reason, and never add the 35 du/ac. Caltrans's own public download is a 2015 spreadsheet without zone boundaries (its boundary viewer no longer exists), so it can't be used either. For each region, the newest public source is used: an MPO's own layer wherever it is as new as or newer than the compilation.
+
+**Not checked yet:** very low vehicle travel areas decided from regional-model data in the areas of Kern COG, TCAG, StanCOG, SJCOG, Kings CAG, AMBAG, SBCAG, SLOCOG, Shasta RTA, TRPA and the counties with no MPO (only the Caltrans-model fallback exists there, shown as "?"); the city-average comparison wherever the source gives only the regional one; and whether the parcel is in the housing element's sites inventory. Each is listed on the tab as not checked, and the cap is shown both with and without the bump. `tests/ab1893.test.mjs` checks each figure against the statute text.
 
 ## Previews, merging, and undoing
 

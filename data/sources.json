@@ -103,7 +103,7 @@
       {
         "id": "sandag",
         "name": "San Diego Association of Governments (SANDAG)",
-        "title": "San Diego Region SB 743 VMT Maps (2021 Regional Plan model, base year 2016)",
+        "title": "San Diego Region SB 743 VMT Maps (2021 Regional Plan model, 2025 model year)",
         "counties": [
           "san-diego"
         ],
@@ -111,9 +111,9 @@
         "ratioField": "pctmean",
         "valueField": "vmt_per_capita",
         "idField": "geo_id",
-        "year": 2016,
-        "where": "version = 'ABM2+ / 2021 RP' AND vmt_year = 2016 AND geo = 'Traffic Analysis Zone' AND vmt_type = 'Residents'",
-        "note": "Resident VMT per capita by travel analysis zone as a share of the regional mean, from SANDAG's 2021 Regional Plan model at its base year (2016), the model's estimate of existing development.",
+        "year": 2025,
+        "where": "version = 'ABM2+ / 2021 RP' AND vmt_year = 2025 AND geo = 'Traffic Analysis Zone' AND vmt_type = 'Residents'",
+        "note": "Resident VMT per capita by travel analysis zone as a share of the regional mean, from SANDAG's 2021 Regional Plan model. The 2025 model year is used: it is the most recent year the model covers that is not in the future (the base year is 2016).",
         "popField": "persons",
         "short": "SANDAG",
         "zoneLabel": "travel analysis zone"
@@ -216,7 +216,20 @@
         "regionName": "the SCAG region",
         "note": "Home-based VMT per resident by TAZ with each city's average. SBCTA is a county transportation commission, not the MPO, so only the statute's city comparison is made; the regional (SCAG) comparison is not available. Unincorporated zones get neither."
       }
-    ]
+    ],
+    "vmtStatewide": {
+      "id": "lci-sitecheck",
+      "name": "LCI Site Check statewide VMT compilation (Version 2.1)",
+      "short": "LCI Site Check",
+      "title": "Below Regional Average Vehicle Miles Traveled (VMT) Per Capita, California, Version 2.1 (2023)",
+      "url": "https://services5.arcgis.com/nPtzMLkb4jZLRdvG/arcgis/rest/services/SJCOG_HC_Data_VMT/FeatureServer/215",
+      "item": "https://databasin.org/datasets/4e189c878e094cbfb0a000ae8ad04948/",
+      "publisher": "Conservation Biology Institute for the Governor's Office of Land Use and Climate Innovation (LCI) Site Check tool, using data from Caltrans, BCAG, Fresno COG, MCTC, MTC, SACOG, SANDAG and SCAG (Data Basin, May 2023; CC BY-NC 3.0)",
+      "hostNote": "Read from the copy Rincon Consultants published on ArcGIS Online; the original on Data Basin requires a login and LCI’s own tool sits behind reCAPTCHA.",
+      "year": 2023,
+      "license": "CC BY-NC 3.0 (Conservation Biology Institute)",
+      "note": "Used only where no MPO publishes its own layer, or to supply the regional comparison a city-only layer lacks. Lists only zones below their regional average (Per_VMT = % of the regional average). Rows from MPO data (SCAG, and MPOs whose own layers are newer) agree with the MPOs' own layers and decide the test. Rows from the Caltrans statewide travel model (2020) run two to three times below the regional models where both exist (Merced: 46% vs 104% of the county average), so they are shown with '?' and never decide it."
+    }
   },
   "boundaries": {
     "cities": {

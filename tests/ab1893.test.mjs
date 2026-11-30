@@ -236,3 +236,31 @@ test('VMT layers with a regional average on each row, a city average, or both co
   assert.match(cfg('mcag').publisherNote, /Third-party host/);
   assert.match(cfg('fresno-cog').publisherNote, /LSA/);
 });
+
+test('statewide fallback: MPO-sourced rows decide; Caltrans-model rows are flagged, never decided', () => {
+  const fb = { ...data.sources.housingElement.vmtStatewide, kind: 'statewide' };
+  const scag = { id: 32955100, region: 'the SCAG region', mpo: 'SCAG', ratio: 0.66, regionalAvg: 20.8, qualifies: true, source: 'SCAG', caltransModel: false, year: '2021' };
+  const yes = vmtTest({ config: fb, urban: true, areas: [scag] });
+  assert.equal(yes.status, 'yes');
+  assert.match(yes.text, /66% of the regional average VMT per capita for the SCAG region/);
+  assert.match(yes.text, /SCAG’s 2021 data/);
+  assert.match(yes.text, /Rincon Consultants/);
+  const model = { id: 132, region: 'Shasta Regional Transportation Agency', ratio: 0.22, regionalAvg: 18.8, qualifies: true, caltransModel: true, year: '2020' };
+  const flagged = vmtTest({ config: fb, urban: true, areas: [model] });
+  assert.equal(flagged.status, 'confirm');
+  assert.match(flagged.text, /Caltrans statewide travel model \(2020\)/);
+  assert.match(flagged.text, /Not decided/);
+  // Nothing listed: at or above the regional average, or no residents; still undecided (city comparison unchecked).
+  assert.equal(vmtTest({ config: fb, urban: true, areas: [] }).status, 'unknown');
+  // SBCTA city comparison + SCAG regional comparison from the compilation: both "no" decides "no".
+  const sb = data.sources.housingElement.vmtAreas.find((x) => x.id === 'sbcta');
+  const both = vmtTest({ config: sb, urban: true, areas: [{ id: 1, city: 'Redlands', ratio: null, cityRatio: 0.92, qualifies: false }], statewide: { areas: [{ ...scag, ratio: 0.87, qualifies: false }] }, statewideConfig: fb });
+  assert.equal(both.status, 'no');
+  assert.match(both.text, /92% of Redlands’s average/);
+  assert.match(both.text, /87% of the average for the SCAG region/);
+  // A Caltrans-model "yes" does not count toward the +35 du/ac.
+  const r = base({ housingElement: he('Out', false), vmt: { config: fb, urban: true, areas: [model] } });
+  const b = builderRemedyFor(r, defaults);
+  assert.equal(b.density.bump.tests.find((x) => x.id === 'vmt').status, 'confirm');
+  assert.notEqual(b.density.bump.status, 'yes');
+});

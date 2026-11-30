@@ -253,14 +253,26 @@ const round3 = (x) => (x == null ? null : Math.round(x * 1000) / 1000);
  */
 export async function vmtForParcel(sources, parcel, { countyId, cityName } = {}) {
   const list = sources.housingElement?.vmtAreas || [];
+  const fb = sources.housingElement?.vmtStatewide;
   const c = list.find((x) => x.city && x.city === cityName) || list.find((x) => (x.counties || []).includes(countyId));
-  if (!c) return null;
+  // The statewide compilation fills in where no MPO layer exists, or supplies the regional
+  // comparison a city-only layer (SBCTA) lacks.
+  const hasRegional = c && (c.kind === 'flag' || c.ratioField || c.regionalField || c.regional);
+  const useFallback = fb && !hasRegional;
+  if (!c && !useFallback) return null;
+  const ua = sources.census?.urbanAreas;
+  const [urban, primary, statewide] = await Promise.all([
+    ua ? queryIntersecting(ua.url, toEsriGeometry(innerGeometry(parcel)), { outFields: ua.fields }).catch(() => null) : null,
+    c ? primaryVmt(c, parcel) : null,
+    useFallback ? statewideVmt(fb, parcel) : null,
+  ]);
+  const base = primary || { config: { ...fb, kind: 'statewide' }, ...statewide };
+  return { ...base, urban: urban == null ? null : urban.length > 0, statewide: primary ? statewide : null, statewideConfig: fb };
+}
+
+async function primaryVmt(c, parcel) {
   try {
-    const ua = sources.census?.urbanAreas;
-    const [urban, { rows, regional }] = await Promise.all([
-      ua ? queryIntersecting(ua.url, toEsriGeometry(innerGeometry(parcel)), { outFields: ua.fields }).catch(() => null) : null,
-      vmtRows(c, parcel),
-    ]);
+    const { rows, regional } = await vmtRows(c, parcel);
     const areas = rows.map((a) => {
       const id = a[c.idField];
       if (c.kind === 'flag') return { id, qualifies: String(a[c.flagField]) === c.flagYes };
@@ -283,9 +295,39 @@ export async function vmtForParcel(sources, parcel, { countyId, cityName } = {})
         qualifies: (okRatio != null && okRatio < 0.85) || (cityRatio != null && cityRatio < 0.85),
       };
     });
-    return { config: c, areas, urban: urban == null ? null : urban.length > 0, regional };
+    return { config: c, areas, regional };
   } catch (e) {
     return { config: c, error: `${c.name} VMT layer did not respond (${e.message}).` };
+  }
+}
+
+/** LCI Site Check's statewide compilation: only zones below their regional average are listed. */
+async function statewideVmt(fb, parcel) {
+  try {
+    const rows = await queryIntersecting(fb.url, toEsriGeometry(innerGeometry(parcel)), {
+      outFields: ['TAZ', 'TAZ_Zone', 'MPO_Code', 'MPO_Name', 'Per_VMT', 'Reg_Averag', 'VMT_percap', 'Source_Dat', 'Source_D_1', 'Rep_Type'],
+      request: { timeoutMs: 15000, retries: 1 },
+    });
+    const areas = rows.map((a) => {
+      const ratio = num(a.Per_VMT) == null ? null : num(a.Per_VMT) / 100;
+      const model = /statewide model/i.test(String(a.Source_D_1 || ''));
+      return {
+        id: a.TAZ ?? (String(a.TAZ_Zone ?? '').trim() || '(unnumbered)'),
+        // SCAG rows carry the county subregion's name but the SCAG-wide average.
+        region: a.MPO_Code === 'SCAG' ? 'the SCAG region' : String(a.MPO_Name || '').trim() || `${a.Rep_Type === 'County Average' ? 'the county' : 'the region'} (no MPO)`,
+        mpo: a.MPO_Code || null,
+        value: num(a.VMT_percap),
+        regionalAvg: num(a.Reg_Averag),
+        ratio: round3(ratio),
+        qualifies: ratio != null && ratio < 0.85,
+        source: model ? 'Caltrans statewide travel model' : String(a.Source_D_1 || '').replace(/ Data Request.*$/, ''),
+        caltransModel: model,
+        year: a.Source_Dat || null,
+      };
+    });
+    return { areas };
+  } catch (e) {
+    return { error: `The statewide VMT compilation did not respond (${e.message}).` };
   }
 }
 
@@ -420,12 +462,49 @@ export function transitTest(r) {
 }
 
 /** § 65589.5(h)(11)(C)(ii)(II): any part of the site in a very low vehicle travel area. */
+const pct = (x) => `${Math.round(x * 100)}%`;
+
+/** Wording for a zone from the statewide compilation, naming where its figure came from. */
+function statewideNote(a, fb) {
+  const where = a.caltransModel
+    ? `Fallback: the Caltrans statewide travel model (${a.year}), which no MPO layer replaces here; its zones are coarser than a regional model’s.`
+    : `From ${a.source}’s ${a.year} data, as compiled for LCI’s Site Check.`;
+  return `${where} ${fb?.hostNote || ''}`.trim();
+}
+
+/** The statewide compilation's answer on its own: yes, a regional "no", or nothing listed. */
+function statewideVerdict(s, fb) {
+  if (!s || s.error) return { status: 'unknown', text: s?.error || '' };
+  const avg = (a) => (a.regionalAvg ? `, ${Math.round(a.regionalAvg * 10) / 10} miles a day,` : '');
+  const hit = s.areas.find((a) => a.qualifies && !a.caltransModel);
+  if (hit) return { status: 'yes', area: hit, text: `In a very low vehicle travel area: residents of zone ${hit.id} drive ${pct(hit.ratio)} of the regional average VMT per capita for ${hit.region}${avg(hit)}, below the 85% threshold. ${statewideNote(hit, fb)}` };
+  // The Caltrans statewide model's zone figures run two to three times below the regional
+  // models' where both exist (e.g. Merced: 46% vs 104% of the county average), so they are
+  // shown, flagged, but never decide the test.
+  const model = s.areas.find((a) => a.qualifies && a.caltransModel);
+  if (model) {
+    return { status: 'confirm', area: model, text: `Possibly a very low vehicle travel area: the Caltrans statewide travel model (${model.year}) puts zone ${model.id} at ${pct(model.ratio)} of the regional average for ${model.region}${avg(model).replace(/,$/, '')}. Not decided: where a regional model also exists, this model’s zone figures run two to three times lower (in Merced, 46% against 104% of the county average for the same place), so it is shown for reference only. ${fb?.hostNote || ''}`.trim() };
+  }
+  const listed = s.areas.filter((a) => a.ratio != null && !a.caltransModel);
+  if (listed.length) {
+    const a = listed[0];
+    return { status: 'regional-no', area: a, text: `Not below 85% of the regional average: residents of zone ${a.id} drive ${pct(a.ratio)} of the average for ${a.region}. ${statewideNote(a, fb)}` };
+  }
+  return { status: 'unlisted', text: `The site’s zone is not among those below the regional average in LCI’s Site Check compilation (it is at or above the average, or has no residents in the model). ${fb?.hostNote || ''}`.trim() };
+}
+
 export function vmtTest(v) {
   const cite = '§ 65589.5(h)(11)(C)(ii)(II); § 65589.5.1(b)(6)';
   if (!v) return { id: 'vmt', status: 'unknown', cite, text: 'In a very low vehicle travel area (§ 65589.5.1(b)(6)): not checked. No VMT layer from this region’s MPO (or the city) has been added.' };
   const c = v.config;
-  if (v.error) return { id: 'vmt', status: 'unknown', cite, source: c, text: `In a very low vehicle travel area: ${v.error}` };
   if (v.urban === false) return { id: 'vmt', status: 'no', cite, source: c, text: 'Not in a very low vehicle travel area: the site is outside every Census Bureau urban area, and the definition covers only urbanized areas.' };
+  if (c.kind === 'statewide') {
+    const s = statewideVerdict(v, c);
+    if (s.status === 'yes' || s.status === 'confirm') return { id: 'vmt', status: s.status, cite, source: c, text: s.text };
+    const tail = ' The statute also allows comparison with the city’s own average, which this compilation does not give.';
+    return { id: 'vmt', status: 'unknown', cite, source: c, text: `${s.text}${s.status === 'unknown' ? '' : tail}` };
+  }
+  if (v.error) return { id: 'vmt', status: 'unknown', cite, source: c, text: `In a very low vehicle travel area: ${v.error}` };
   const hit = v.areas.filter((a) => a.qualifies);
   const zone = c.zoneLabel || 'travel analysis zone';
   const by = c.publisherNote ? ` ${c.publisherNote}` : '';
@@ -434,22 +513,29 @@ export function vmtTest(v) {
       ? { id: 'vmt', status: 'yes', cite, source: c, text: `In a very low vehicle travel area: ${c.name} maps ${zone} ${hit.map((a) => a.id).join(', ')} as one.` }
       : { id: 'vmt', status: 'no', cite, source: c, text: `Not in a very low vehicle travel area on ${c.name}’s map.` };
   }
-  const pct = (x) => `${Math.round(x * 100)}%`;
   const src = `${c.short || c.name}, ${c.year}`;
+  const sw = v.statewide ? statewideVerdict(v.statewide, v.statewideConfig) : null;
   if (hit.length) {
     const a = hit[0];
     const regional = a.ratio != null && a.ratio < 0.85;
     return { id: 'vmt', status: 'yes', cite, source: c, text: `In a very low vehicle travel area: residents of ${zone} ${a.id} drive ${pct(regional ? a.ratio : a.cityRatio)} of ${regional ? 'the regional' : a.city ? `${a.city}’s` : 'the city’s'} average VMT per capita (${src}), below the 85% threshold.${by}` };
   }
+  if (sw?.status === 'yes') return { id: 'vmt', status: 'yes', cite, source: c, text: sw.text };
+  if (sw?.status === 'confirm') return { id: 'vmt', status: 'confirm', cite, source: c, text: sw.text };
   const listed = v.areas.filter((a) => a.ratio != null || a.cityRatio != null);
-  if (!listed.length) return { id: 'vmt', status: 'unknown', cite, source: c, text: `In a very low vehicle travel area: ${c.short || c.name}’s layer has no residential VMT figure for this site’s ${zone} (often a zone with no residents in the travel model).${by}` };
+  if (!listed.length) return { id: 'vmt', status: 'unknown', cite, source: c, text: `In a very low vehicle travel area: ${c.short || c.name}’s layer has no residential VMT figure for this site’s ${zone} (often a zone with no residents in the travel model).${by}${sw ? ` ${sw.text}` : ''}` };
   const hasRegional = !!(c.ratioField || c.regionalField || c.regional);
   const desc = (a) => [a.ratio != null ? `${pct(a.ratio)} of the regional average` : null, a.cityRatio != null ? `${pct(a.cityRatio)} of ${a.city ? `${a.city}’s` : 'the city’s'} average` : null].filter(Boolean).join(', ');
   const figures = `residents of ${zone} ${listed.map((a) => `${a.id} drive ${desc(a)}`).join('; ')} (${src})`;
-  const bothChecked = hasRegional && listed.every((a) => a.ratio != null) && v.areas.length === listed.length && listed.every((a) => a.cityRatio != null);
+  const cityAllNo = listed.length === v.areas.length && listed.every((a) => a.cityRatio != null);
+  const bothChecked = hasRegional && listed.every((a) => a.ratio != null) && cityAllNo;
   if (bothChecked) return { id: 'vmt', status: 'no', cite, source: c, text: `Not in a very low vehicle travel area: ${figures}, neither below 85%.${by}` };
+  // City comparison from the MPO-area layer, regional comparison from the statewide compilation.
+  if (!hasRegional && cityAllNo && sw?.status === 'regional-no') {
+    return { id: 'vmt', status: 'no', cite, source: c, text: `Not in a very low vehicle travel area: ${figures}; ${sw.text.replace(/^Not below 85% of the regional average: /, '')}` };
+  }
   const missing = !hasRegional
-    ? `The regional comparison (${c.regionName || 'the MPO region'}) is not available from this layer.`
+    ? sw ? sw.text : `The regional comparison (${c.regionName || 'the MPO region'}) is not available from this layer.`
     : 'The statute also allows comparison with the city’s own average, which this layer does not give.';
   return { id: 'vmt', status: 'unknown', cite, source: c, text: `Not below 85%: ${figures}. ${missing}${by}` };
 }
