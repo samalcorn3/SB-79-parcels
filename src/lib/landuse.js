@@ -73,7 +73,7 @@ export function landUseOf(cfg, raw) {
   }
   // The unit count, where published, settles 1–4 units vs. 5 or more.
   if (units != null && units > 0 && (cls === 'residential' || cls === 'residential-small')) cls = units <= 4 ? 'residential-small' : 'residential';
-  return { class: cls, label: CLASS_LABEL[cls], description: text || null, units };
+  return { class: cls, label: CLASS_LABEL[cls], description: text || (v.code != null && String(v.code).trim() ? `${CLASS_LABEL[cls]}, land use code ${String(v.code).trim()}` : null), units };
 }
 
 /**

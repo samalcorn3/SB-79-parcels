@@ -2385,6 +2385,521 @@
       },
       "rules": "default",
       "note": "SANDAG's annual inventory of existing land use (parcels from SanGIS as of January 1, updated from aerial photography and the County Assessor's master property records). Used in place of the Assessor's codes on the SanGIS parcel layer, which SanGIS itself describes as not reliable for other purposes. Adjacent parcels with the same use are merged, so each county parcel takes the use of the shape its interior point falls in. Update the year in the URL when SANDAG publishes the next inventory."
+    },
+    {
+      "id": "scag-orange",
+      "counties": [
+        "orange"
+      ],
+      "allJurisdictions": true,
+      "join": "point",
+      "publisher": "SCAG — Existing Land Use 2024 (parcel-level regional land use dataset)",
+      "url": "https://rdp.scag.ca.gov/mapping/rest/services/LDX/Existinglanduse_poly_OR/MapServer/0",
+      "legendUrl": "https://rdp.scag.ca.gov/mapping/rest/services/Housing/2020_Annual_Land_Use_NAD83/MapServer/0",
+      "outFields": [
+        "LU24",
+        "YEAR"
+      ],
+      "recorder": "SCAG’s 2024 existing land use inventory",
+      "roll": "SCAG’s 2024 existing land use inventory",
+      "fields": {
+        "code": "LU24"
+      },
+      "rules": [
+        {
+          "on": "code",
+          "match": "^111\\d$",
+          "class": "residential-small"
+        },
+        {
+          "on": "code",
+          "match": "^112\\d$",
+          "class": "residential"
+        },
+        {
+          "on": "code",
+          "match": "^113\\d$",
+          "class": "mobilehome-park"
+        },
+        {
+          "on": "code",
+          "match": "^(1100|1140)$",
+          "class": "residential-density"
+        },
+        {
+          "on": "code",
+          "match": "^1150$",
+          "class": "residential-small"
+        },
+        {
+          "on": "code",
+          "match": "^12[0-3]\\d$",
+          "class": "commercial"
+        },
+        {
+          "on": "code",
+          "match": "^12[4-7]\\d$",
+          "class": "public"
+        },
+        {
+          "on": "code",
+          "match": "^13\\d\\d$",
+          "class": "industrial"
+        },
+        {
+          "on": "code",
+          "match": "^141\\d$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^14[2-6]\\d$",
+          "class": "utility"
+        },
+        {
+          "on": "code",
+          "match": "^16\\d\\d$",
+          "class": "commercial"
+        },
+        {
+          "on": "code",
+          "match": "^1700$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^18\\d\\d$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^2\\d\\d\\d$",
+          "class": "agricultural"
+        },
+        {
+          "on": "code",
+          "match": "^(1900|3\\d\\d\\d)$",
+          "class": "vacant"
+        },
+        {
+          "on": "code",
+          "match": "^(4\\d\\d\\d|8888)$",
+          "class": "other"
+        }
+      ],
+      "note": "SCAG's own parcel-level existing land use for 2024 (assessor data and imagery), used where the county's parcel layer carries no use. Codes are read at family level from SCAG's legend: 111x single-family, 112x multi-family, 113x mobile home parks, 12xx commercial/office and public facilities, 13xx industrial, 14xx transportation and utilities, 16xx mixed residential-commercial, 18xx open space and recreation (left undetermined: it mixes parks with preserves), 2xxx agriculture, 1900/3xxx vacant."
+    },
+    {
+      "id": "scag-riverside",
+      "counties": [
+        "riverside"
+      ],
+      "allJurisdictions": true,
+      "join": "point",
+      "publisher": "SCAG — Existing Land Use 2024 (parcel-level regional land use dataset)",
+      "url": "https://rdp.scag.ca.gov/mapping/rest/services/LDX/Existinglanduse_poly_RV/MapServer/0",
+      "legendUrl": "https://rdp.scag.ca.gov/mapping/rest/services/Housing/2020_Annual_Land_Use_NAD83/MapServer/0",
+      "outFields": [
+        "LU24",
+        "YEAR"
+      ],
+      "recorder": "SCAG’s 2024 existing land use inventory",
+      "roll": "SCAG’s 2024 existing land use inventory",
+      "fields": {
+        "code": "LU24"
+      },
+      "rules": [
+        {
+          "on": "code",
+          "match": "^111\\d$",
+          "class": "residential-small"
+        },
+        {
+          "on": "code",
+          "match": "^112\\d$",
+          "class": "residential"
+        },
+        {
+          "on": "code",
+          "match": "^113\\d$",
+          "class": "mobilehome-park"
+        },
+        {
+          "on": "code",
+          "match": "^(1100|1140)$",
+          "class": "residential-density"
+        },
+        {
+          "on": "code",
+          "match": "^1150$",
+          "class": "residential-small"
+        },
+        {
+          "on": "code",
+          "match": "^12[0-3]\\d$",
+          "class": "commercial"
+        },
+        {
+          "on": "code",
+          "match": "^12[4-7]\\d$",
+          "class": "public"
+        },
+        {
+          "on": "code",
+          "match": "^13\\d\\d$",
+          "class": "industrial"
+        },
+        {
+          "on": "code",
+          "match": "^141\\d$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^14[2-6]\\d$",
+          "class": "utility"
+        },
+        {
+          "on": "code",
+          "match": "^16\\d\\d$",
+          "class": "commercial"
+        },
+        {
+          "on": "code",
+          "match": "^1700$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^18\\d\\d$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^2\\d\\d\\d$",
+          "class": "agricultural"
+        },
+        {
+          "on": "code",
+          "match": "^(1900|3\\d\\d\\d)$",
+          "class": "vacant"
+        },
+        {
+          "on": "code",
+          "match": "^(4\\d\\d\\d|8888)$",
+          "class": "other"
+        }
+      ],
+      "note": "SCAG's own parcel-level existing land use for 2024 (assessor data and imagery), used where the county's parcel layer carries no use. Codes are read at family level from SCAG's legend: 111x single-family, 112x multi-family, 113x mobile home parks, 12xx commercial/office and public facilities, 13xx industrial, 14xx transportation and utilities, 16xx mixed residential-commercial, 18xx open space and recreation (left undetermined: it mixes parks with preserves), 2xxx agriculture, 1900/3xxx vacant."
+    },
+    {
+      "id": "scag-san-bernardino",
+      "counties": [
+        "san-bernardino"
+      ],
+      "allJurisdictions": true,
+      "join": "point",
+      "publisher": "SCAG — Existing Land Use 2024 (parcel-level regional land use dataset)",
+      "url": "https://rdp.scag.ca.gov/mapping/rest/services/LDX/Existinglanduse_poly_SB/MapServer/0",
+      "legendUrl": "https://rdp.scag.ca.gov/mapping/rest/services/Housing/2020_Annual_Land_Use_NAD83/MapServer/0",
+      "outFields": [
+        "LU24",
+        "YEAR"
+      ],
+      "recorder": "SCAG’s 2024 existing land use inventory",
+      "roll": "SCAG’s 2024 existing land use inventory",
+      "fields": {
+        "code": "LU24"
+      },
+      "rules": [
+        {
+          "on": "code",
+          "match": "^111\\d$",
+          "class": "residential-small"
+        },
+        {
+          "on": "code",
+          "match": "^112\\d$",
+          "class": "residential"
+        },
+        {
+          "on": "code",
+          "match": "^113\\d$",
+          "class": "mobilehome-park"
+        },
+        {
+          "on": "code",
+          "match": "^(1100|1140)$",
+          "class": "residential-density"
+        },
+        {
+          "on": "code",
+          "match": "^1150$",
+          "class": "residential-small"
+        },
+        {
+          "on": "code",
+          "match": "^12[0-3]\\d$",
+          "class": "commercial"
+        },
+        {
+          "on": "code",
+          "match": "^12[4-7]\\d$",
+          "class": "public"
+        },
+        {
+          "on": "code",
+          "match": "^13\\d\\d$",
+          "class": "industrial"
+        },
+        {
+          "on": "code",
+          "match": "^141\\d$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^14[2-6]\\d$",
+          "class": "utility"
+        },
+        {
+          "on": "code",
+          "match": "^16\\d\\d$",
+          "class": "commercial"
+        },
+        {
+          "on": "code",
+          "match": "^1700$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^18\\d\\d$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^2\\d\\d\\d$",
+          "class": "agricultural"
+        },
+        {
+          "on": "code",
+          "match": "^(1900|3\\d\\d\\d)$",
+          "class": "vacant"
+        },
+        {
+          "on": "code",
+          "match": "^(4\\d\\d\\d|8888)$",
+          "class": "other"
+        }
+      ],
+      "note": "SCAG's own parcel-level existing land use for 2024 (assessor data and imagery), used where the county's parcel layer carries no use. Codes are read at family level from SCAG's legend: 111x single-family, 112x multi-family, 113x mobile home parks, 12xx commercial/office and public facilities, 13xx industrial, 14xx transportation and utilities, 16xx mixed residential-commercial, 18xx open space and recreation (left undetermined: it mixes parks with preserves), 2xxx agriculture, 1900/3xxx vacant."
+    },
+    {
+      "id": "scag-ventura",
+      "counties": [
+        "ventura"
+      ],
+      "allJurisdictions": true,
+      "join": "point",
+      "publisher": "SCAG — Existing Land Use 2024 (parcel-level regional land use dataset)",
+      "url": "https://rdp.scag.ca.gov/mapping/rest/services/LDX/Existinglanduse_poly_VN/MapServer/0",
+      "legendUrl": "https://rdp.scag.ca.gov/mapping/rest/services/Housing/2020_Annual_Land_Use_NAD83/MapServer/0",
+      "outFields": [
+        "LU24",
+        "YEAR"
+      ],
+      "recorder": "SCAG’s 2024 existing land use inventory",
+      "roll": "SCAG’s 2024 existing land use inventory",
+      "fields": {
+        "code": "LU24"
+      },
+      "rules": [
+        {
+          "on": "code",
+          "match": "^111\\d$",
+          "class": "residential-small"
+        },
+        {
+          "on": "code",
+          "match": "^112\\d$",
+          "class": "residential"
+        },
+        {
+          "on": "code",
+          "match": "^113\\d$",
+          "class": "mobilehome-park"
+        },
+        {
+          "on": "code",
+          "match": "^(1100|1140)$",
+          "class": "residential-density"
+        },
+        {
+          "on": "code",
+          "match": "^1150$",
+          "class": "residential-small"
+        },
+        {
+          "on": "code",
+          "match": "^12[0-3]\\d$",
+          "class": "commercial"
+        },
+        {
+          "on": "code",
+          "match": "^12[4-7]\\d$",
+          "class": "public"
+        },
+        {
+          "on": "code",
+          "match": "^13\\d\\d$",
+          "class": "industrial"
+        },
+        {
+          "on": "code",
+          "match": "^141\\d$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^14[2-6]\\d$",
+          "class": "utility"
+        },
+        {
+          "on": "code",
+          "match": "^16\\d\\d$",
+          "class": "commercial"
+        },
+        {
+          "on": "code",
+          "match": "^1700$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^18\\d\\d$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^2\\d\\d\\d$",
+          "class": "agricultural"
+        },
+        {
+          "on": "code",
+          "match": "^(1900|3\\d\\d\\d)$",
+          "class": "vacant"
+        },
+        {
+          "on": "code",
+          "match": "^(4\\d\\d\\d|8888)$",
+          "class": "other"
+        }
+      ],
+      "note": "SCAG's own parcel-level existing land use for 2024 (assessor data and imagery), used where the county's parcel layer carries no use. Codes are read at family level from SCAG's legend: 111x single-family, 112x multi-family, 113x mobile home parks, 12xx commercial/office and public facilities, 13xx industrial, 14xx transportation and utilities, 16xx mixed residential-commercial, 18xx open space and recreation (left undetermined: it mixes parks with preserves), 2xxx agriculture, 1900/3xxx vacant."
+    },
+    {
+      "id": "scag-imperial",
+      "counties": [
+        "imperial"
+      ],
+      "allJurisdictions": true,
+      "join": "point",
+      "publisher": "SCAG — Existing Land Use 2024 (parcel-level regional land use dataset)",
+      "url": "https://rdp.scag.ca.gov/mapping/rest/services/LDX/Existinglanduse_poly_IM/MapServer/0",
+      "legendUrl": "https://rdp.scag.ca.gov/mapping/rest/services/Housing/2020_Annual_Land_Use_NAD83/MapServer/0",
+      "outFields": [
+        "LU24",
+        "YEAR"
+      ],
+      "recorder": "SCAG’s 2024 existing land use inventory",
+      "roll": "SCAG’s 2024 existing land use inventory",
+      "fields": {
+        "code": "LU24"
+      },
+      "rules": [
+        {
+          "on": "code",
+          "match": "^111\\d$",
+          "class": "residential-small"
+        },
+        {
+          "on": "code",
+          "match": "^112\\d$",
+          "class": "residential"
+        },
+        {
+          "on": "code",
+          "match": "^113\\d$",
+          "class": "mobilehome-park"
+        },
+        {
+          "on": "code",
+          "match": "^(1100|1140)$",
+          "class": "residential-density"
+        },
+        {
+          "on": "code",
+          "match": "^1150$",
+          "class": "residential-small"
+        },
+        {
+          "on": "code",
+          "match": "^12[0-3]\\d$",
+          "class": "commercial"
+        },
+        {
+          "on": "code",
+          "match": "^12[4-7]\\d$",
+          "class": "public"
+        },
+        {
+          "on": "code",
+          "match": "^13\\d\\d$",
+          "class": "industrial"
+        },
+        {
+          "on": "code",
+          "match": "^141\\d$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^14[2-6]\\d$",
+          "class": "utility"
+        },
+        {
+          "on": "code",
+          "match": "^16\\d\\d$",
+          "class": "commercial"
+        },
+        {
+          "on": "code",
+          "match": "^1700$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^18\\d\\d$",
+          "class": "other"
+        },
+        {
+          "on": "code",
+          "match": "^2\\d\\d\\d$",
+          "class": "agricultural"
+        },
+        {
+          "on": "code",
+          "match": "^(1900|3\\d\\d\\d)$",
+          "class": "vacant"
+        },
+        {
+          "on": "code",
+          "match": "^(4\\d\\d\\d|8888)$",
+          "class": "other"
+        }
+      ],
+      "note": "SCAG's own parcel-level existing land use for 2024 (assessor data and imagery), used where the county's parcel layer carries no use. Codes are read at family level from SCAG's legend: 111x single-family, 112x multi-family, 113x mobile home parks, 12xx commercial/office and public facilities, 13xx industrial, 14xx transportation and utilities, 16xx mixed residential-commercial, 18xx open space and recreation (left undetermined: it mixes parks with preserves), 2xxx agriculture, 1900/3xxx vacant."
     }
   ],
   "siteRecords": {
