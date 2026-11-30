@@ -2010,19 +2010,19 @@
     {
       "id": "fresno-city",
       "city": "Fresno",
-      "publisher": "City of Fresno — Existing Land Use (parcels)",
-      "url": "https://services2.arcgis.com/WkBUojyNPhsWOk1W/arcgis/rest/services/Existing_Land_Use/FeatureServer/19",
+      "publisher": "City of Fresno — Parcels (GIS Hub), existing land use on each parcel",
+      "url": "https://services2.arcgis.com/WkBUojyNPhsWOk1W/arcgis/rest/services/Parcels_GIS_Hub/FeatureServer/11",
       "outFields": [
         "APN",
-        "ELU",
-        "ELUText"
+        "ExistingLandUse",
+        "ExistingLandUseText",
+        "InsideCity"
       ],
       "recorder": "the City of Fresno’s existing land use map",
       "roll": "the City of Fresno’s existing land use map",
-      "asOf": "2024-02-07",
       "fields": {
-        "description": "ELUText",
-        "code": "ELU"
+        "description": "ExistingLandUseText",
+        "code": "ExistingLandUse"
       },
       "rules": [
         {
@@ -2081,7 +2081,7 @@
           "class": "agricultural"
         }
       ],
-      "note": "Parcel-level existing land use published by the City of Fresno (layer refreshed 2024-02-07). Residential categories are densities, not unit counts, so the site's own 1–4-unit test stays open. Open space, golf courses, freeways, roads and trails are left unclassified (not urban uses unless a park is surrounded by urban uses)."
+      "note": "Existing land use on the City of Fresno's parcel layer (also covers parcels in the city's sphere of influence, mostly without a use). Residential categories are densities, not unit counts, so the site's own 1–4-unit test stays open. Open space, golf courses, freeways, roads and trails are left unclassified (not urban uses unless a park is surrounded by urban uses)."
     }
   ]
 }

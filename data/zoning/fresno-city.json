@@ -4,11 +4,11 @@
   "jurisdictions": [
     "Fresno"
   ],
-  "publisher": "City of Fresno — Zoning (GIS Hub, by parcel)",
-  "url": "https://services2.arcgis.com/WkBUojyNPhsWOk1W/arcgis/rest/services/Zoning_GIS_Hub/FeatureServer/26",
+  "publisher": "City of Fresno — Parcels (GIS Hub), zoning on each parcel",
+  "url": "https://services2.arcgis.com/WkBUojyNPhsWOk1W/arcgis/rest/services/Parcels_GIS_Hub/FeatureServer/11",
   "fields": {
     "code": "Zoning",
-    "description": "ZoningDescription"
+    "description": "ZoningText"
   },
   "codeName": "Fresno Municipal Code, Chapter 15 (Citywide Development Code)",
   "generic": true,
@@ -34,9 +34,12 @@
       "cite": "Fresno Development Code (O office district)"
     },
     {
-      "match": "^NV$",
+      "match": "^(NV|NONE)$",
       "class": "unknown",
       "why": "The city's layer gives no zone for this parcel."
     }
-  ]
+  ],
+  "where": "InsideCity = 'city'",
+  "split": "+",
+  "note": "The city's parcel layer (updated weekly or so) carries each parcel's zoning; split-zoned parcels list both zones joined by “+”. ZoningText adds overlays (e.g. “IL/UGM/cz”). It replaced the city's Zoning GIS Hub view, which omits about 2,000 city parcels."
 }

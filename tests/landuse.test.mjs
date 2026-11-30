@@ -86,7 +86,7 @@ test('city existing-land-use layer: Fresno codes classify, and the site’s own 
   const { loadData: load } = await import('../scripts/load-data.mjs');
   const { sources } = await load();
   const lu = sources.landUseLayers.find((l) => l.id === 'fresno-city');
-  const cls = (code) => landUseOf(lu, { ELU: code, ELUText: code })?.class;
+  const cls = (code) => landUseOf(lu, { ExistingLandUse: code, ExistingLandUseText: code })?.class;
   assert.equal(cls('cgh'), 'commercial');
   assert.equal(cls('rm'), 'residential-density');
   assert.equal(cls('rmht'), 'mobilehome-park');
@@ -96,8 +96,8 @@ test('city existing-land-use layer: Fresno codes classify, and the site’s own 
   assert.equal(cls('pse'), 'public');
   assert.equal(cls('fwy'), 'unknown'); // freeways and roads are not urban uses
   const sq = (x0, y0, x1, y1, props) => ({ type: 'Feature', properties: props, geometry: { type: 'Polygon', coordinates: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]] } });
-  const site = sq(0, 0, 0.001, 0.001, { APN: '1', ELU: 'cgh' });
-  const east = sq(0.001, 0, 0.002, 0.001, { APN: '2', ELU: 'rm' });
+  const site = sq(0, 0, 0.001, 0.001, { APN: '1', ExistingLandUse: 'cgh' });
+  const east = sq(0.001, 0, 0.002, 0.001, { APN: '2', ExistingLandUse: 'rm' });
   const { site: own, neighbours } = landUseParcels(site, [east, site], [0.0005, 0.0005]);
   assert.equal(own.properties.raw.APN, '1');
   assert.deepEqual(neighbours.map((n) => n.properties.raw.APN), ['2']);
