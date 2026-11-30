@@ -41,7 +41,7 @@ Last updated 2026-11-24 (third session). Read this first, then README.md and doc
 | Zoning | `data/zoning/<id>.json` (one file per jurisdiction: layer, fields, rules); `data/zoning.json` (shared classes and description rules, plus the index built by `npm run zoning:index`; 125 jurisdictions); `scripts/zoning-coverage.mjs` (docs/ZONING-COVERAGE.md); `scripts/zoning-classify.mjs`; `scripts/zoning-discovery/`; `src/lib/zoning.js`; `scripts/check-zoning.mjs` (daily newer-layer watch; `reviewedAlternatives` records reviewed non-replacements) |
 | Assessor land use (75% urban perimeter, industrial neighbours, 1–4 units) | `src/lib/landuse.js`; `sources.json` → `counties[].parcels.landUse`. Los Angeles and Sacramento counties only, since San Diego and Alameda publish numeric codes with no legend. |
 | UI | `src/ui/{app,report,maplayers}.js`, `assets/app.css` |
-| Tests | `npm test` (59 pass); `scripts/browser-smoke.mjs` (Playwright; set `SMOKE_BASE=<url>` to test the published preview); `scripts/check-sources.mjs` |
+| Tests | `npm test` (59 pass); `scripts/browser-smoke.mjs` (Playwright; set `SMOKE_BASE=<url>` to test the published preview; headless runs report the USFWS wetlands firewall block instead of failing, `SMOKE_HEADED=1 xvfb-run -a` checks it); `scripts/check-sources.mjs` |
 
 In this cloud environment, Node scripts need `NODE_USE_ENV_PROXY=1`. Network hosts are allow-listed in the environment settings, so add a host before querying a new city server.
 

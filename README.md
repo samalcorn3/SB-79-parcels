@@ -150,6 +150,7 @@ npm run serve                  # then open http://localhost:8080
 ```
 
 `scripts/browser-smoke.mjs` runs the real site in headless Chromium against the live sources.
+The USFWS wetlands server's firewall blocks headless browsers (HTTP 500 “Web Page Blocked”, no CORS header), while visitors' browsers get through. A headless run detects this and reports the wetlands source as blocked rather than failing. To check it too, run a real browser: `SMOKE_HEADED=1 xvfb-run -a node scripts/browser-smoke.mjs`.
 
 ## Deploying
 
