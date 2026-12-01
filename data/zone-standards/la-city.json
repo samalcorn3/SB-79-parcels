@@ -1,0 +1,1208 @@
+{
+  "id": "la-city",
+  "jurisdiction": "Los Angeles",
+  "status": "partial",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "id": "summary",
+      "title": "Generalized Summary of Zoning Regulations (CP-7150), updated January 2026",
+      "publisher": "Los Angeles City Planning",
+      "url": "https://planning.lacity.gov/odocument/eadcb225-a16b-4ce6-bc94-c915408c2b04/Zoning_Code_Summary.pdf",
+      "page": "https://planning.lacity.gov/zoning/regulations-summary",
+      "kind": "bytes",
+      "sha256": "2b1eae9e25dfed14193cae65e93c79195a70bbf8652a6b5f680f296010b46446",
+      "retrieved": "2026-12-01"
+    }
+  ],
+  "notes": [
+    "City Planning's summary says it is a guide and that the Municipal Code (Chapter 1) governs.",
+    "Covered so far: multifamily (RD, R3, RAS3, R4, RAS4, R5), commercial (CR, C1, C1.5, C2, C4, C5, CM) and industrial height districts. Not yet: single-family and agricultural zones (Table 1a, R1 variation zones), parking and open space, Chapter 1A (downtown and new-code) zones.",
+    "Q and T conditions, overlays (CPIO, CDO, RIO, HPOZ), specific plans and the D limitation can change these figures."
+  ],
+  "zones": [
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RD1\\.5-",
+      "label": "RD1.5 Restricted Density Multiple Dwelling",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 1500
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "5 ft, or 10% of lot width where the lot is under 50 ft wide (3 ft minimum), plus 1 ft for each story over the 2nd, up to 16 ft"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 15
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RD2-",
+      "label": "RD2 Restricted Density Multiple Dwelling",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 2000
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "5 ft, or 10% of lot width where the lot is under 50 ft wide (3 ft minimum), plus 1 ft for each story over the 2nd, up to 16 ft"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 15
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RD3-",
+      "label": "RD3 Restricted Density Multiple Dwelling",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 3000
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 6000
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "10% of lot width, 10 ft max, 5 ft min"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RD4-",
+      "label": "RD4 Restricted Density Multiple Dwelling",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 4000
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 8000
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "10% of lot width, 10 ft max, 5 ft min"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RD5-",
+      "label": "RD5 Restricted Density Multiple Dwelling",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 5000
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 10000
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 10
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 25
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RD6-",
+      "label": "RD6 Restricted Density Multiple Dwelling",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 6000
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 12000
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 10
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 25
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R3-",
+      "label": "R3 Multiple Dwelling",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 800
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 15,
+          "text": "15 ft; 10 ft for key lots"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "5 ft, or 10% of lot width where the lot is under 50 ft wide (3 ft minimum), plus 1 ft for each story over the 2nd, up to 16 ft"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 15
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RAS3-",
+      "label": "RAS3 Residential/Accessory",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 800
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "5 ft, or the average of adjoining buildings"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "Zero for ground-floor commercial; 5 ft for residential"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "15 ft adjacent to an RD or more restrictive zone; otherwise 5 ft"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R4-",
+      "label": "R4 Multiple Dwelling",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 400
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 15,
+          "text": "15 ft; 10 ft for key lots"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "5 ft, or 10% of lot width where the lot is under 50 ft wide (3 ft minimum), plus 1 ft for each story over the 2nd, up to 16 ft"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "15 ft, plus 1 ft for each story over the 3rd, up to 20 ft"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RAS4-",
+      "label": "RAS4 Residential/Accessory",
+      "standards": {
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "5 ft, or the average of adjoining buildings"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "Zero for ground-floor commercial; 5 ft for residential"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "15 ft adjacent to an RD or more restrictive zone; otherwise 5 ft"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R5-",
+      "label": "R5 Multiple Dwelling",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 200
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 15,
+          "text": "15 ft; 10 ft for key lots"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "5 ft, or 10% of lot width where the lot is under 50 ft wide (3 ft minimum), plus 1 ft for each story over the 2nd, up to 16 ft"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "text": "15 ft, plus 1 ft for each story over the 3rd, up to 20 ft"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*CR-",
+      "label": "CR Limited Commercial",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 400,
+          "text": "Same as R4 for residential uses"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 10,
+          "text": "10 ft minimum"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*C1-",
+      "label": "C1 Limited Commercial",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 800,
+          "text": "Same as R3 zone for residential uses"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*C1\\.5-",
+      "label": "C1.5 Limited Commercial",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 400,
+          "text": "Same as R4 zone for residential uses"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*C2-",
+      "label": "C2 Commercial",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 400,
+          "text": "R4 uses permitted; residential as in the R4 zone"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 0,
+          "text": "None"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*C4-",
+      "label": "C4 Commercial",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 400,
+          "text": "R4 uses permitted; residential as in the R4 zone"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 0,
+          "text": "None"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*C5-",
+      "label": "C5 Commercial",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 400,
+          "text": "R4 uses permitted; residential as in the R4 zone"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 0,
+          "text": "None"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*CM-",
+      "label": "CM Commercial Manufacturing",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 800,
+          "text": "Same as R3 zone for residential uses"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RD\\d(?:\\.5)?|R3)-1(?![LVX0-9])",
+      "label": "RD and R3, Height District 1",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 45
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RD\\d(?:\\.5)?|R3)-1VL(?![LVX0-9])",
+      "label": "RD and R3, Height District 1VL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 45
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RD\\d(?:\\.5)?|R3)-1XL(?![LVX0-9])",
+      "label": "RD and R3, Height District 1XL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 30
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 2
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RD\\d(?:\\.5)?|R3)-2(?![LVX0-9])",
+      "label": "RD and R3, Height District 2",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RD\\d(?:\\.5)?|R3)-3(?![LVX0-9])",
+      "label": "RD and R3, Height District 3",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 10
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RD\\d(?:\\.5)?|R3)-4(?![LVX0-9])",
+      "label": "RD and R3, Height District 4",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 13
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-1(?![LVX0-9])",
+      "label": "RAS3, Height District 1",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 45
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-1VL(?![LVX0-9])",
+      "label": "RAS3, Height District 1VL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 50
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-1XL(?![LVX0-9])",
+      "label": "RAS3, Height District 1XL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 30
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-2(?![LVX0-9])",
+      "label": "RAS3, Height District 2",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-3(?![LVX0-9])",
+      "label": "RAS3, Height District 3",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 10
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-4(?![LVX0-9])",
+      "label": "RAS3, Height District 4",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 13
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-1(?![LVX0-9])",
+      "label": "R4 and R5, Height District 1",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-1L(?![LVX0-9])",
+      "label": "R4 and R5, Height District 1L",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-1VL(?![LVX0-9])",
+      "label": "R4 and R5, Height District 1VL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 45
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-1XL(?![LVX0-9])",
+      "label": "R4 and R5, Height District 1XL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 30
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 2
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-2(?![LVX0-9])",
+      "label": "R4 and R5, Height District 2",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-3(?![LVX0-9])",
+      "label": "R4 and R5, Height District 3",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 10
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-4(?![LVX0-9])",
+      "label": "R4 and R5, Height District 4",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 13
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-1(?![LVX0-9])",
+      "label": "RAS4, Height District 1",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-1L(?![LVX0-9])",
+      "label": "RAS4, Height District 1L",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-1VL(?![LVX0-9])",
+      "label": "RAS4, Height District 1VL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 50
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-1XL(?![LVX0-9])",
+      "label": "RAS4, Height District 1XL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 30
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 2
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-2(?![LVX0-9])",
+      "label": "RAS4, Height District 2",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-3(?![LVX0-9])",
+      "label": "RAS4, Height District 3",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 10
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-4(?![LVX0-9])",
+      "label": "RAS4, Height District 4",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 13
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-1(?![LVX0-9])",
+      "label": "C and M zones (except CR), Height District 1",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 1.5
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-1L(?![LVX0-9])",
+      "label": "C and M zones (except CR), Height District 1L",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 1.5
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-1VL(?![LVX0-9])",
+      "label": "C and M zones (except CR), Height District 1VL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 45
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 1.5
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-1XL(?![LVX0-9])",
+      "label": "C and M zones (except CR), Height District 1XL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 30
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 2
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 1.5
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-2(?![LVX0-9])",
+      "label": "C and M zones (except CR), Height District 2",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-3(?![LVX0-9])",
+      "label": "C and M zones (except CR), Height District 3",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 10
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-4(?![LVX0-9])",
+      "label": "C and M zones (except CR), Height District 4",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "text": "No limit in feet in this height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 13
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-1(?![LVX0-9])",
+      "label": "CR, Height District 1",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 1.5
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-1L(?![LVX0-9])",
+      "label": "CR, Height District 1L",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 1.5
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-1VL(?![LVX0-9])",
+      "label": "CR, Height District 1VL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 45
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 1.5
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-1XL(?![LVX0-9])",
+      "label": "CR, Height District 1XL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 30
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 2
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 1.5
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-2(?![LVX0-9])",
+      "label": "CR, Height District 2",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-3(?![LVX0-9])",
+      "label": "CR, Height District 3",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 10
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-4(?![LVX0-9])",
+      "label": "CR, Height District 4",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 75
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 13
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*[A-Z0-9.]+-(?:1|1L|1VL|1XL|2|3|4)D(?![A-Z])",
+      "label": "D limitation",
+      "standards": {
+        "far": {
+          "source": "summary",
+          "cite": "Anatomy of Zoning; LAMC § 12.32 G.4",
+          "text": "This height district carries a D (development) limitation: a site-specific ordinance sets a lower limit (see ZIMAS)"
+        },
+        "heightFt": {
+          "source": "summary",
+          "cite": "Anatomy of Zoning; LAMC § 12.32 G.4",
+          "text": "This height district carries a D (development) limitation: a site-specific ordinance sets a lower limit (see ZIMAS)"
+        }
+      }
+    }
+  ]
+}

@@ -334,7 +334,7 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
     errors,
   };
   const zoneDensities = await inventoryZoneDensities(sources, heName, (zoning?.zones || []).map((z) => z.code));
-  report.localStandards = localStandards(zoning, { lotSqFt, heSites, mapLimits: zoning?.mapLimits, zoneDensities });
+  report.localStandards = localStandards(zoning, { lotSqFt, heSites, mapLimits: zoning?.mapLimits, zoneDensities, zoneStandards: zoning?.zoneStandards });
   report.builderRemedy = builderRemedyFor(report, data.hcdDefaults);
   return report;
 }

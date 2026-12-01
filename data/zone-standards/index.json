@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "note": "Per-zone development standards read from each jurisdiction's own current published sources (planning department zoning summaries, development-standards tables, or the city's own code pages). One file per zoning source id (data/zoning/<id>.json). Filled nightly by a scheduled Claude Code session following docs/ZONE-STANDARDS.md; every source is re-fetched daily by scripts/check-zone-standards.mjs and re-read when it changes.",
+  "jurisdictions": {
+    "la-city": {
+      "status": "partial",
+      "checked": "2026-12-01",
+      "zones": 59
+    }
+  }
+}

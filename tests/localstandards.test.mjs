@@ -56,3 +56,27 @@ test('comparison: highest figure per row among routes that apply', () => {
   assert.match(html, /class="num muted">155</);
   assert.match(compareCard(r, undefined), /Checking…/);
 });
+
+test('zone standards from a city’s published source: entries merge in order; the layer still wins', async () => {
+  const { codeStandardsFor } = await import('../src/lib/localstandards.js');
+  const { readFile } = await import('node:fs/promises');
+  const la = JSON.parse(await readFile(new URL('../data/zone-standards/la-city.json', import.meta.url), 'utf8'));
+  const c2 = codeStandardsFor(la, '(Q)C2-1VL-O').standards;
+  assert.equal(c2.lotAreaPerUnit.value, 400);
+  assert.equal(c2.heightFt.value, 45);
+  assert.equal(c2.far.value, 1.5);
+  const d = codeStandardsFor(la, 'R4-2D').standards; // the D limitation replaces the district's FAR with text
+  assert.equal(d.far.value, undefined);
+  assert.match(d.far.text, /D \(development\) limitation/);
+  assert.equal(codeStandardsFor(la, 'R1-1'), null); // single-family zones not read yet
+  const ls = localStandards({ zones: [{ code: 'R3-1', limits: [] }] }, { lotSqFt: 7500, zoneStandards: la });
+  assert.equal(ls.max.lotAreaPerUnit.value, 800);
+  assert.equal(ls.lot.units, 9); // 7,500 / 800 = 9.4
+  assert.equal(ls.max.heightFt.value, 45);
+  assert.equal(ls.lot.floorAreaSqFt, 22500); // FAR 3
+  assert.equal(ls.max.lotAreaPerUnit.from, 'code');
+  assert.match(ls.max.lotAreaPerUnit.source.name, /checked 2026-12-01/);
+  // A figure in the city's own zoning layer outranks the published standards.
+  const both = localStandards({ zones: [{ code: 'R3-1', limits: [{ label: 'Maximum height', value: '40 ft', from: 'layer' }] }] }, { lotSqFt: 7500, zoneStandards: la });
+  assert.equal(both.max.heightFt.value, 40);
+});

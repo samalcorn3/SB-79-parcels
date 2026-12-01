@@ -70,30 +70,63 @@ export function measureOf(label, value) {
   return null;
 }
 
-const FROM_TEXT = { layer: 'the city’s zoning layer', name: 'the zone’s name', map: 'a city map layer', 'housing element': 'the housing element sites inventory', inventory: 'the city’s housing element sites inventory, for other sites in this zone' };
+const FROM_TEXT = { layer: 'the city’s zoning layer', name: 'the zone’s name', map: 'a city map layer', code: 'the city’s published zoning standards', 'housing element': 'the housing element sites inventory', inventory: 'the city’s housing element sites inventory, for other sites in this zone' };
+// Where two sources give a figure, the higher rank wins: the city's live layers first, then its
+// published standards (data/zone-standards), then figures inferred from names or the inventory.
+const RANK = { layer: 6, map: 5, code: 4, name: 3, inventory: 2, 'housing element': 1 };
+
+/**
+ * The entries of a jurisdiction's zone-standards file that apply to a zone code, merged in file
+ * order (a base-zone entry, then e.g. a height-district entry that refines it).
+ * Each entry: { match: regex tested against the zone code, label, standards: { key: { value?, text?, source, cite } } }.
+ */
+export function codeStandardsFor(file, zoneCode) {
+  if (!file?.zones?.length || !zoneCode) return null;
+  const code = String(zoneCode).trim();
+  const out = {};
+  const labels = [];
+  for (const e of file.zones) {
+    let re;
+    try { re = new RegExp(e.match, 'i'); } catch { continue; }
+    if (!re.test(code)) continue;
+    labels.push(e.label || e.match);
+    for (const [k, v] of Object.entries(e.standards || {})) out[k] = { ...v, entry: e.label || e.match };
+  }
+  return labels.length ? { labels, standards: out } : null;
+}
 
 /**
  * Numbers for each zone on the parcel, and what they allow on this lot.
  * @param zoning   result of zoningForParcel
  * @param opts     { lotSqFt, heSites (heSitesForParcel), mapLimits ([{key, value, text, source}]) }
  */
-export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneDensities = [] } = {}) {
+export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneDensities = [], zoneStandards = null } = {}) {
   const zones = (zoning?.zones || []).map((z) => {
     const m = {};
-    const put = (key, value, from, text, source) => {
-      if (value == null || !Number.isFinite(value) || value < 0 || (value === 0 && !/Setback/.test(key))) return;
-      if (m[key] && m[key].from === 'layer') return; // the layer's own field wins
-      m[key] = { value, from, fromText: FROM_TEXT[from], text, source };
+    const put = (key, value, from, text, source, extra = {}) => {
+      const textOnly = value == null && from === 'code' && text; // a rule with no single figure ("20% of lot depth, 25 ft max")
+      if (!textOnly && (value == null || !Number.isFinite(value) || value < 0 || (value === 0 && !/Setback/.test(key)))) return;
+      if (m[key] && RANK[m[key].from] >= RANK[from] && !(m[key].value == null && value != null)) return;
+      m[key] = { value: textOnly ? null : value, from, fromText: FROM_TEXT[from], text, source, ...extra };
     };
     for (const l of z.limits || []) {
       const x = measureOf(l.label, l.value);
       if (x) put(x.key, x.value, l.from === 'layer' ? 'layer' : 'name', `${l.label}: ${l.value}`);
     }
     for (const x of mapLimits) put(x.key, x.value, 'map', x.text, x.source);
+    const cs = codeStandardsFor(zoneStandards, z.code);
+    if (cs) {
+      for (const [k, v] of Object.entries(cs.standards)) {
+        if (!MEASURES[k]) continue;
+        const src = (zoneStandards.sources || []).find((x) => x.id === v.source);
+        put(k, v.value ?? null, 'code', [v.text, v.cite ? `${v.cite}` : null].filter(Boolean).join(' — ') || `${v.entry}`,
+          src ? { name: `${src.title}${zoneStandards.checked ? `, checked ${zoneStandards.checked}` : ''}`, url: src.url } : null);
+      }
+    }
+    // Density follows from lot area per unit where only that is published.
+    if (m.lotAreaPerUnit?.value) put('densityDuAc', SQFT_PER_ACRE / m.lotAreaPerUnit.value, m.lotAreaPerUnit.from, `${fmtN(SQFT_PER_ACRE)} ÷ ${fmtN(m.lotAreaPerUnit.value)} sq ft per unit`, m.lotAreaPerUnit.source);
     const inv = zoneDensities.find((d) => d.zone === String(z.code || '').trim().toUpperCase());
     if (inv) put('densityDuAc', inv.value, 'inventory', inv.text, inv.source);
-    // Density follows from lot area per unit where only that is published.
-    if (!m.densityDuAc && m.lotAreaPerUnit) put('densityDuAc', SQFT_PER_ACRE / m.lotAreaPerUnit.value, m.lotAreaPerUnit.from, `${fmtN(SQFT_PER_ACRE)} ÷ ${fmtN(m.lotAreaPerUnit.value)} sq ft per unit`);
     return { code: z.code, description: z.description, link: z.link, measures: m };
   });
   // The housing element's stated maximum density for this site, where the zoning gives none.
@@ -106,7 +139,7 @@ export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneD
   for (const key of Object.keys(MEASURES)) {
     const vals = zones.map((z) => ({ z, v: z.measures[key] })).filter((x) => x.v);
     if (!vals.length) continue;
-    const best = vals.reduce((a, b) => (b.v.value > a.v.value ? b : a));
+    const best = vals.reduce((a, b) => ((b.v.value ?? -1) > (a.v.value ?? -1) ? b : a));
     max[key] = { ...best.v, zone: best.z.code };
   }
   const lot = lotFigures(max, lotSqFt);
@@ -118,19 +151,19 @@ export function lotFigures(max, lotSqFt) {
   if (!lotSqFt) return { units: null, floorAreaSqFt: null };
   let units = null;
   let unitsBasis = null;
-  if (max.densityDuAc) {
+  if (max.densityDuAc?.value != null) {
     // A small tolerance, so 1,800 sq ft per unit on a 5,400 sq ft lot gives 3 units, not 2.999….
     units = Math.floor((max.densityDuAc.value * lotSqFt) / SQFT_PER_ACRE + 1e-9);
     unitsBasis = 'density';
   }
-  if (max.unitsPerLot && (units == null || max.unitsPerLot.value < units)) {
+  if (max.unitsPerLot?.value != null && (units == null || max.unitsPerLot.value < units)) {
     units = max.unitsPerLot.value;
     unitsBasis = 'units per lot';
   }
   return {
     units,
     unitsBasis,
-    floorAreaSqFt: max.far ? Math.round(max.far.value * lotSqFt) : null,
+    floorAreaSqFt: max.far?.value != null ? Math.round(max.far.value * lotSqFt) : null,
   };
 }
 

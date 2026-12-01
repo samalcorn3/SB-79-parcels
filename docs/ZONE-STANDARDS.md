@@ -1,0 +1,122 @@
+# Zone standards: the nightly session's procedure
+
+The Local zoning tab shows what a parcel's base zoning allows: homes, density, height, stories,
+floor area ratio, lot coverage, setbacks and minimum lot size. Cities rarely publish these as GIS
+data, so a scheduled Claude Code session reads them, one jurisdiction at a time, from each
+jurisdiction's **own current published sources** and records them in
+`data/zone-standards/<id>.json`, where `<id>` is the jurisdiction's zoning source
+(`data/zoning/<id>.json`). The site reads those files next to the live data; the daily monitor
+re-fetches every recorded source and opens an issue when one changes.
+
+This file is the session's instructions. Follow it exactly.
+
+## Rules (the repository owner's, non-negotiable)
+
+1. **Primary, authoritative, current sources only.** The jurisdiction's own planning department
+   pages, its own zoning-standards tables or summary charts, or its own code pages. Never a
+   third party's compilation (zoning atlases, consultants' summaries, real-estate sites, blogs),
+   and never your own memory of a code. If a figure is not in a source you fetched in this
+   session, it is not recorded.
+2. **Do not get around bot protection.** No spoofed or browser-like user agents, no headless
+   browsers to pass a challenge, no alternate mirrors of a blocked page. Use the default client
+   (curl or Node's fetch) or the project's own user agent. If a source answers with a challenge,
+   403, or a "Just a moment…" page, record the jurisdiction as `blocked` with the reason. The code
+   publishers (American Legal, Municode, eCode360 / General Code, Quality Code, Code Publishing)
+   all do this; look for the city's own pages first.
+3. **Never estimate.** A rule with no single figure ("20% of lot depth, 25 ft max") is recorded
+   as `text`, with `value` only for its plain upper or stated figure if the source gives one.
+   Leave a measure out rather than guess.
+4. **Cite every figure** to the table, section or page it came from.
+5. Commit to the branch `claude/ab2011` and push. Do not open pull requests. Do not change
+   anything outside `data/zone-standards/` except to fix a bug in the scripts below, and say so in
+   the commit message.
+
+## Each night
+
+1. `git fetch origin && git checkout claude/ab2011 && git pull --ff-only`. If that fails, stop and
+   report why.
+2. `npm ci` if `node_modules` is missing.
+3. **Changed sources first.** Run
+   `NODE_USE_ENV_PROXY=1 node scripts/check-zone-standards.mjs --sources zs-report.md`.
+   For every source it reports as changed, re-read the source and update the file (figures,
+   `sha256`, `retrieved`, `checked`). If the figures did not change, update only the fingerprint
+   and dates. For every source it reports as unreachable, try once more; if it is still
+   unreachable, leave the file alone and mention it in your summary.
+4. **Then new jurisdictions.** Run `NODE_USE_ENV_PROXY=1 node scripts/zone-standards-queue.mjs 15`
+   (largest population first). Work down the list until you have finished about 10–20
+   jurisdictions or are running low on session budget. For each:
+   1. Read `data/zoning/<id>.json` for the zone codes the site sees (its `rules` match patterns,
+      and, if needed, a sample of the live layer's distinct codes via its `url`).
+   2. Find the jurisdiction's own source: start from its planning department's zoning pages, then
+      `codeUrl` in the zoning file. Prefer, in order: a development-standards table or zoning
+      summary chart published by the planning department; the jurisdiction's own HTML code pages;
+      a PDF of the zoning ordinance on the jurisdiction's own site. Use the most recent edition.
+   3. Fetch it (curl or Node fetch, default or project user agent) and record its fingerprint with
+      `NODE_USE_ENV_PROXY=1 node scripts/check-zone-standards.mjs --fingerprint <url>`.
+   4. Extract, for each zone that allows homes (residential, mixed-use, and commercial zones that
+      allow residential), whatever the source gives of: `densityDuAc` or `lotAreaPerUnit`,
+      `unitsPerLot`, `heightFt`, `stories`, `far`, `lotCoveragePct`, `minLotSqFt`,
+      `frontSetbackFt`, `sideSetbackFt`, `rearSetbackFt`. Zones that do not allow homes may be
+      skipped.
+   5. Write `data/zone-standards/<id>.json` (format below) and add the jurisdiction to
+      `data/zone-standards/index.json` with its `status`, `checked` date and number of entries.
+   6. Check the `match` patterns against real codes: `node -e` with `codeStandardsFor` from
+      `src/lib/localstandards.js` on five or more codes from the live layer, including ones with
+      overlay suffixes and prefixes.
+   7. If the source is blocked or does not exist, write a `blocked` file instead, with the URL you
+      tried and what it answered.
+5. Run `npm test`. Fix any validation error in your files.
+6. Commit (`Zone standards: <jurisdictions>`; list blocked ones too) and push to `claude/ab2011`.
+7. End with a short summary: what was added, what changed, what is blocked and why.
+
+## File format
+
+```json
+{
+  "id": "la-city",
+  "jurisdiction": "Los Angeles",
+  "status": "complete | partial | blocked",
+  "checked": "YYYY-MM-DD",
+  "blocked": "only when status is blocked: the URL tried and what it answered",
+  "sources": [
+    {
+      "id": "summary",
+      "title": "Generalized Summary of Zoning Regulations (CP-7150), updated January 2026",
+      "publisher": "Los Angeles City Planning",
+      "url": "https://… the document itself",
+      "page": "https://… the page that links to it (optional)",
+      "kind": "bytes | text",
+      "sha256": "from --fingerprint",
+      "retrieved": "YYYY-MM-DD"
+    }
+  ],
+  "notes": ["what is and is not covered; anything that changes the figures (overlays, conditions)"],
+  "zones": [
+    {
+      "match": "regular expression tested against the zone code (case-insensitive)",
+      "label": "R3 Multiple Dwelling",
+      "standards": {
+        "lotAreaPerUnit": { "value": 800, "source": "summary", "cite": "Table 1b" },
+        "sideSetbackFt": { "text": "5 ft, or 10% of lot width …", "source": "summary", "cite": "Table 1b" }
+      }
+    }
+  ]
+}
+```
+
+- Every entry whose `match` fits a zone code applies, in file order; a later entry's figure for
+  the same measure replaces an earlier one. Use this for zone strings that combine parts (Los
+  Angeles: a base-zone entry for density and yards, then a height-district entry for height and
+  FAR, then a "D limitation" entry that replaces them with text).
+- Anchor patterns at the start and allow the prefixes the layer uses (e.g. `[Q]`, `(T)`).
+- `status`: `complete` when every zone that allows homes is covered; `partial` otherwise (say what
+  is missing in `notes`); `blocked` when no readable source exists.
+- Measures: those in `MEASURES` in `src/lib/localstandards.js`. Units: feet, square feet, units per
+  acre, percent.
+
+## How the site uses the files
+
+`src/lib/localstandards.js` merges, for each zone on the parcel, figures from the zoning layer's
+own fields (highest priority), a city map layer (`mapLimits`), these files, the zone's name, and
+the housing element sites inventory. The Local zoning tab shows each figure with its source and
+the date it was checked; the comparison table and the HAA and SHRA tabs use the numbers.

@@ -199,6 +199,10 @@ export function localStandardsCard(r) {
     } else if (m.key === 'floorAreaSqFt') {
       v = lot.floorAreaSqFt;
       from = v != null ? `floor area ratio × ${num(lotSqFt)} sq ft lot` : '';
+    } else if (max[m.key]?.value == null && max[m.key]?.text) {
+      // A rule with no single figure: show the rule itself.
+      const src = max[m.key].source ? link(max[m.key].source.url, max[m.key].source.name) : esc(max[m.key].fromText);
+      return `<tr><th>${esc(m.label)}<div class="from">${src}</div></th><td class="rule">${esc(max[m.key].text)}</td></tr>`;
     } else if (max[m.key]) {
       v = max[m.key].value;
       const src = max[m.key].source ? link(max[m.key].source.url, max[m.key].source.name) : esc(max[m.key].fromText);

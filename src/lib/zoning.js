@@ -224,10 +224,15 @@ export async function zoningForParcel(data, { countyId, cityName, parcel }) {
       link: urlFrom(linkValue),
     });
   }
-  const [updated, mapLimits] = await Promise.all([layerUpdatedInfo(source), mapLimitsForParcel(source, parcel)]);
+  const hasStandards = Boolean(zoning.standardsIndex?.jurisdictions?.[entry.id] && zoning.loadStandards);
+  const [updated, mapLimits, zoneStandards] = await Promise.all([
+    layerUpdatedInfo(source),
+    mapLimitsForParcel(source, parcel),
+    hasStandards ? zoning.loadStandards(entry.id).catch(() => null) : null,
+  ]);
   const info = { ...sourceInfo(source), updated: updated?.date || null, updatedBasis: updated?.basis || null, stale: Boolean(updated?.date && updated.date < CURRENT_SINCE) };
   if (!zones.length) return { status: 'not-evaluated', reason: `${source.publisher} shows no zone on this parcel.`, source: info };
-  return { source: info, zones, mapLimits, status: combineZoneStatuses(zones.map((z) => z.status)) };
+  return { source: info, zones, mapLimits, zoneStandards, status: combineZoneStatuses(zones.map((z) => z.status)) };
 }
 
 /** How the layer was obtained: who publishes and hosts it, and how the site reads it. */

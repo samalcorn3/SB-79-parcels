@@ -24,9 +24,12 @@ async function loadData() {
     if (!r.ok) throw new Error(`Could not load data/${n}`);
     return r.json();
   });
-  const [sources, standards, registry, zoning, hcdDefaults] = await Promise.all([get('sources.json'), get('standards.json'), get('jurisdictions.json'), get('zoning.json'), get('hcd-default-density.json')]);
+  const [sources, standards, registry, zoning, hcdDefaults, zoneStandardsIndex] = await Promise.all([get('sources.json'), get('standards.json'), get('jurisdictions.json'), get('zoning.json'), get('hcd-default-density.json'), get('zone-standards/index.json').catch(() => null)]);
   // Each jurisdiction's zoning layer and rules are fetched only when a parcel there is looked up.
   zoning.loadSource = (id) => get(`zoning/${encodeURIComponent(id)}.json`);
+  // So are its zone standards (data/zone-standards/<id>.json), where they have been read.
+  zoning.standardsIndex = zoneStandardsIndex;
+  zoning.loadStandards = (id) => get(`zone-standards/${encodeURIComponent(id)}.json`);
   // The Opportunity Map table (~30 KB compressed) is fetched once, on the first lookup.
   let opportunity = null;
   const loadOpportunity = () => (opportunity ??= get('opportunity-map.json').catch((e) => { opportunity = null; throw e; }));

@@ -184,6 +184,7 @@ ul.plain li { margin: 4px 0; }
 .ab-badge.neutral { background: var(--info-bg); color: var(--ink-2); }
 .envelope-head { font-size: 15px; margin: 6px 0 10px; }
 .envelope tr.missing th { color: var(--ink-3); font-weight: 500; }
+.envelope td.rule { text-align: right; font-size: 12.5px; max-width: 55%; }
 .envelope .na { color: var(--ink-3); font-size: 12px; font-weight: 400; }
 /* Side-by-side comparison of local zoning and the state laws */
 .compare .tablewrap { overflow-x: auto; margin: 0 -4px; }
