@@ -500,7 +500,7 @@ export function renderReport(r, { standardsDoc } = {}) {
       <li>Generated ${esc(new Date(r.generatedAt).toLocaleString())}</li>
     </ul>
     ${r.errors.length ? `<div class="err">${r.errors.map(esc).join('<br>')}</div>` : ''}
-    <p class="fine">Informational only — not a zoning determination or legal advice.</p>
+    <p class="disclaimer"><b>Not legal advice.</b> These results come from public data read automatically and may be wrong, incomplete, or out of date. Before buying land or investing in a project, have a land-use attorney review the site and confirm everything with the city or county planning department.</p>
   </div>`;
 }
 

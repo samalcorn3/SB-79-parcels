@@ -62,6 +62,10 @@ a { color: var(--accent); }
 .card h3 { font-size: 17px; margin: 0 0 4px; }
 .muted { color: var(--ink-2); }
 .fine { color: var(--ink-3); font-size: 12px; }
+.disclaimer { margin: 12px 0; padding: 10px 12px; border-left: 4px solid var(--warn); border-radius: 6px; background: var(--warn-bg); color: var(--ink); font-size: 13px; }
+.disclaimer p { margin: 0; }
+.disclaimer p + p { margin-top: 6px; }
+p.disclaimer { margin: 12px 0 0; }
 .addr { font-size: 18px; font-weight: 650; margin: 0; }
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 8px 0 0; }
 .kv dt { color: var(--ink-3); }

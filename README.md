@@ -1,5 +1,7 @@
 # SB 79 Parcel Lookup
 
+> **Not legal advice.** The site reads public data automatically, and it can be wrong, incomplete, or out of date. Nothing on it is legal, financial, or real-estate advice, or a determination by any government agency. Before buying land or spending money on a project, have a California land-use attorney review the site and confirm zoning, eligibility, and site conditions in writing with the city or county planning department.
+
 A map and address lookup for every parcel in California's SB 79 urban transit counties, and for AB 2011 and local zoning in 39 more counties (see Coverage). For any address or lot in an SB 79 county it reports:
 
 - **TOD zone**: Tier 1 or Tier 2, and whether the parcel is adjacent (within 200 ft), within ¼ mile, or within ½ mile of a TOD stop.
