@@ -3,6 +3,12 @@
 // Leaflet and Turf are served from node_modules (so the test does not depend on
 // the CDN); every GIS request goes to the authoritative servers.
 //   node scripts/browser-smoke.mjs [outDir]
+//   SMOKE_HEADED=1 xvfb-run -a node scripts/browser-smoke.mjs [outDir]
+// Headed mode runs a real (non-headless) Chromium, as visitors do. Some agency
+// firewalls refuse headless browsers: the USFWS wetlands server answers them with
+// an HTTP 500 "Web Page Blocked" page that has no CORS header, so the page sees only
+// a CORS error. A headless run detects that, names the firewall, and reports the
+// source as blocked for headless browsers instead of failing; a headed run checks it.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -34,8 +40,47 @@ const turfEsm = `${turfUmd}\nconst __t = globalThis.turf;\nexport const { ${turf
 const leafletDir = join(root, 'node_modules/leaflet/dist');
 
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } : undefined;
-const browser = await chromium.launch({ proxy });
+const headed = Boolean(process.env.SMOKE_HEADED);
+const browser = await chromium.launch({ proxy, headless: !headed });
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+console.error(`Chromium ${headed ? 'headed' : 'headless'}: ${await page.evaluate(() => navigator.userAgent)}`);
+
+// Cross-origin error responses the page could not read (no CORS header), seen
+// through DevTools, which reports them even when fetch() only says "Failed to fetch".
+const cdp = await page.context().newCDPSession(page);
+await cdp.send('Network.enable');
+const netReq = new Map(); // requestId -> { url, method, postData, headers }
+const unreadable = new Map(); // host -> { requestId, status, contentType }
+const merge = (id, v) => netReq.set(id, { ...netReq.get(id), ...v });
+cdp.on('Network.requestWillBeSent', (p) => merge(p.requestId, { url: p.request.url, method: p.request.method, postData: p.request.postData }));
+cdp.on('Network.requestWillBeSentExtraInfo', (p) => merge(p.requestId, { headers: p.headers }));
+cdp.on('Network.responseReceivedExtraInfo', (p) => {
+  const h = Object.fromEntries(Object.entries(p.headers).map(([k, v]) => [k.toLowerCase(), v]));
+  if (p.statusCode >= 400 && !h['access-control-allow-origin']) merge(p.requestId, { blocked: { status: p.statusCode, contentType: h['content-type'] || '' } });
+});
+cdp.on('Network.loadingFailed', (p) => {
+  const r = netReq.get(p.requestId);
+  if (!p.corsErrorStatus || !r?.url || !r.blocked) return;
+  const host = new URL(r.url).host;
+  if (!unreadable.has(host)) unreadable.set(host, { requestId: p.requestId, ...r.blocked, cors: p.corsErrorStatus.corsError });
+});
+
+/** Resend the browser's own request (same method, body and headers) to read the error page it could not. */
+async function firewallBlocks() {
+  const out = new Map();
+  for (const [host, b] of unreadable) {
+    const r = netReq.get(b.requestId);
+    const headers = Object.fromEntries(Object.entries(r.headers || {}).filter(([k]) => !/^(host|connection|content-length|accept-encoding)$/i.test(k)));
+    let page500 = '';
+    try {
+      const res = await page.request.fetch(r.url, { method: r.method, headers, data: r.postData, timeout: 30000 });
+      page500 = res.status() === b.status ? await res.text() : '';
+    } catch { /* unconfirmed */ }
+    const firewall = /Web Page Blocked|URL you requested has been blocked/i.test(page500);
+    out.set(host, { status: b.status, contentType: b.contentType, firewall, attackId: page500.match(/Attack ID:\s*(\d+)/)?.[1] || null });
+  }
+  return out;
+}
 const consoleErrors = [];
 page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));
 page.on('pageerror', (e) => consoleErrors.push(String(e)));
@@ -122,7 +167,8 @@ const abText = await page.$$eval('.ab-path summary', (els) => els.map((e) => e.t
 results.push({ name: 'AB 2011: mixed-income path possibly eligible on Wilshire', ok: abText.some((t) => /Possibly eligible\s+Mixed-income/.test(t)), abText });
 const exText = await page.$$eval('.card h2', (els) => els.filter((e) => /Site exclusions/.test(e.textContent)).map((e) => e.parentElement.textContent)).catch(() => []);
 const exEval = await page.$$eval('.card.exclusions .ab-not-evaluated b', (els) => els.map((e) => e.textContent)).catch(() => []);
-results.push({ name: 'Site exclusions: every source answered', ok: exEval.length === 0, notEvaluated: exEval });
+const exAnswered = { name: 'Site exclusions: every source answered', ok: exEval.length === 0, notEvaluated: exEval };
+results.push(exAnswered);
 results.push({ name: 'Site exclusions card: all 11 checks (A)–(K) rendered', ok: exText.length === 1 && ['(A)', '(B)', '(C)', '(D)', '(E)', '(F)', '(G)', '(H)', '(I)', '(J)', '(K)'].every((x) => exText[0].includes(`65913.4(a)(6)${x}`)) });
 const abCites = await page.$$eval('.ab-a6 .cite', (els) => els.map((e) => e.textContent)).catch(() => []);
 results.push({ name: 'AB 2011 lists each § 65913.4(a)(6) exclusion on both paths', ok: abCites.filter((c) => /65913\.4\(a\)\(6\)\([A-K]\)/.test(c)).length >= 22 });
@@ -146,7 +192,25 @@ await check('fire overlay (Glendale, z15)', '?gl=1#15/34.14855/-118.22631', () =
 await page.waitForTimeout(5000);
 await page.screenshot({ path: join(outDir, 'fire-glendale.png') });
 
-console.log(JSON.stringify({ fireStatusSD, tiles: { ok: tileStats.ok, bad: tileStats.bad.slice(0, 5) }, results, verdict, chips, parcelStatus, parcelStatusSF, consoleErrors: consoleErrors.slice(0, 10) }, null, 2));
+// A source refused by a firewall that blocks headless browsers is reported, not failed:
+// visitors' browsers are not headless. Only a headed run can check such a source.
+const blocks = await firewallBlocks();
+const externalBlocks = [...blocks].filter(([, b]) => b.firewall).map(([host, b]) => ({ host, ...b }));
+const sources = JSON.parse(await readFile(join(root, 'data/sources.json'), 'utf8')).siteExclusions;
+const EX_KEYS = { 'Coastal zone': ['coastalZone', 'lcpSegments'], Farmland: ['farmland'], Wetlands: ['wetlands'], 'Hazardous waste site': ['hazardous'], 'Earthquake fault zone': ['faultZones'], 'Flood hazard area and floodway': ['flood'], 'Conservation plan lands': ['conservationPlans'], 'Protected-species habitat': ['criticalHabitat'], 'Conservation easement': ['agEasements'] };
+const hostsOf = (title) => (EX_KEYS[title] || []).flatMap((k) => (JSON.stringify(sources[k] || {}).match(/https?:\/\/[^/"]+/g) || []).map((u) => new URL(u).host));
+if (!exAnswered.ok && !headed) {
+  const blockedHere = (t) => hostsOf(t).some((h) => externalBlocks.some((b) => b.host === h));
+  if (exEval.every(blockedHere)) {
+    exAnswered.ok = true;
+    exAnswered.external = exEval.map((t) => `${t}: ${hostsOf(t).filter((h) => externalBlocks.some((b) => b.host === h)).join(', ')} firewall blocks headless browsers; re-run with SMOKE_HEADED=1 xvfb-run -a to check it`);
+  }
+}
+for (const b of externalBlocks) {
+  console.error(`EXTERNAL: ${b.host} answered headless Chromium with HTTP ${b.status} "Web Page Blocked" (firewall${b.attackId ? `, Attack ID ${b.attackId}` : ''}) and no CORS header. Visitors' browsers are not headless; check with SMOKE_HEADED=1 xvfb-run -a node scripts/browser-smoke.mjs`);
+}
+
+console.log(JSON.stringify({ mode: headed ? 'headed' : 'headless', externalBlocks, unreadable: Object.fromEntries([...blocks].filter(([, b]) => !b.firewall)), fireStatusSD, tiles: { ok: tileStats.ok, bad: tileStats.bad.slice(0, 5) }, results, verdict, chips, parcelStatus, parcelStatusSF, consoleErrors: consoleErrors.slice(0, 10) }, null, 2));
 await browser.close();
 server.close();
 process.exit(results.every((r) => r.ok) && tileStats.ok > 0 && !tileStats.bad.length ? 0 : 1);
