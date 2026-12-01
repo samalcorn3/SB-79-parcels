@@ -44,5 +44,18 @@
       "class": "planned",
       "cite": "SF Planning Code redevelopment and special area plans (Parkmerced, Hunters Point, Mission Bay, Treasure Island)"
     }
+  ],
+  "mapLimits": [
+    {
+      "key": "heightFt",
+      "type": "socrata",
+      "url": "https://data.sf.gov/resource/h9wh-cg3m.json",
+      "page": "https://data.sf.gov/d/h9wh-cg3m",
+      "field": "gen_hght",
+      "displayField": "height",
+      "label": "Height and bulk district",
+      "publisher": "San Francisco Planning — Zoning Map: Height and Bulk Districts (DataSF)",
+      "parse": "sf-height"
+    }
   ]
 }

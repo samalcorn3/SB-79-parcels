@@ -3,6 +3,7 @@
 import { reportForAddress, reportForPoint, suggest, ab2011ForReport, exclusionsForReport } from '../lib/lookup.js';
 import { instrumentInForce } from '../lib/policy.js';
 import { renderReport, renderLoading, renderError, renderNotOk, ab2011Card, ab2011TabBadge, exclusionsCard } from './report.js';
+import { compareCard } from './compare.js';
 import {
   ZoneStore, classifyParcels, zoneLayer, stopsLayer, parcelLayer,
   loadParcelsInView, loadExclusionsInView, parcelsToCSV,
@@ -269,6 +270,8 @@ async function run(promise, label) {
       if (token !== lookupToken) return;
       const slot = document.getElementById('ab2011-slot');
       if (slot) slot.outerHTML = ab2011Card({ ab2011: ab });
+      const cmp = document.getElementById('compare-slot');
+      if (cmp) cmp.outerHTML = compareCard(r, ab ?? null);
       const badge = document.getElementById('ab2011-tabbadge');
       if (badge) badge.innerHTML = ab2011TabBadge(ab);
       lastFrontages = ab?.frontages || [];
@@ -283,12 +286,12 @@ let frontageGroup = null;
 let lookupToken = 0;
 let lastFrontages = [];
 
-// ---------- SB 79 / AB 2011 / AB 1893 tabs ----------
+// ---------- Local zoning / SB 79 / AB 2011 / AB 1893 tabs ----------
 let currentLaw = 'sb79';
 function savedLaw() {
   try {
     const t = localStorage.getItem('lawTab');
-    return ['ab2011', 'ab1893'].includes(t) ? t : 'sb79';
+    return ['local', 'ab2011', 'ab1893'].includes(t) ? t : 'sb79';
   } catch {
     return 'sb79';
   }

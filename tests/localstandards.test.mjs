@@ -1,0 +1,57 @@
+// Local base zoning as numbers, and the comparison table's highlighting.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { measureOf, localStandards, lotFigures } from '../src/lib/localstandards.js';
+import { compareColumns, bestCells, compareCard } from '../src/ui/compare.js';
+
+test('published limits are read as numbers, prose is not', () => {
+  assert.deepEqual(measureOf('Maximum height', '33 feet, see Zoning Code for additional policies'), { key: 'heightFt', value: 33 });
+  assert.deepEqual(measureOf('Maximum floor area ratio', 'Commercial projects: 1.00 FAR, Mixed use projects: 1.50 FAR, Floor Area Ratio devoted to Commercial use shall be a minimum of 0.35'), { key: 'far', value: 1.5 });
+  assert.deepEqual(measureOf('Maximum dwellings per lot', 'One dwelling unit per 1,800 square feet of net lot area'), { key: 'lotAreaPerUnit', value: 1800 });
+  assert.deepEqual(measureOf('Maximum dwellings per net lot area', '24 units per acre'), { key: 'densityDuAc', value: 24 });
+  assert.deepEqual(measureOf('Density', '20.1-30 du/ac'), { key: 'densityDuAc', value: 30 });
+  assert.deepEqual(measureOf('Maximum lot coverage', '0.6'), { key: 'lotCoveragePct', value: 60 });
+  assert.deepEqual(measureOf('Front setback', '0 feet'), { key: 'frontSetbackFt', value: 0 });
+  assert.equal(measureOf('Maximum height', 'See zoning code for height limits in each district'), null);
+  assert.equal(measureOf('Height designator', 'G'), null);
+  assert.equal(measureOf('Minimum density (housing element site)', '20'), null);
+});
+
+const zoning = (limits) => ({ zones: [{ code: 'MU', limits }] });
+
+test('lot figures: units from density or lot area per unit; floor area from FAR', () => {
+  const ls = localStandards(zoning([{ label: 'Lot area per unit', value: '1,000 sq ft', from: 'layer' }, { label: 'Maximum floor area ratio', value: '2', from: 'layer' }]), { lotSqFt: 10000 });
+  assert.equal(ls.max.densityDuAc.value, 43.56);
+  assert.equal(ls.lot.units, 10);
+  assert.equal(localStandards(zoning([{ label: 'Lot area per unit', value: '1,800 sq ft', from: 'layer' }]), { lotSqFt: 5400 }).lot.units, 3);
+  assert.equal(ls.lot.floorAreaSqFt, 20000);
+  assert.deepEqual(lotFigures({ densityDuAc: { value: 100 }, unitsPerLot: { value: 3 } }, 10000).units, 3);
+  // A height map layer and the housing element fill gaps; the zoning layer's own figure wins.
+  const withMap = localStandards(zoning([{ label: 'Maximum height', value: '35 ft', from: 'layer' }]), { lotSqFt: 5000, mapLimits: [{ key: 'heightFt', value: 65, text: 'Height and bulk district: 65-X' }], heSites: { sites: [{ table: 'A', maxDensity: 30 }] } });
+  assert.equal(withMap.max.heightFt.value, 35);
+  assert.equal(withMap.max.densityDuAc.value, 30);
+  assert.equal(withMap.max.densityDuAc.from, 'housing element');
+  assert.equal(localStandards({ zones: [{ code: 'C2', limits: [] }] }, { lotSqFt: 5000 }).any, false);
+});
+
+test('comparison: highest figure per row among routes that apply', () => {
+  const r = {
+    parcel: { lotSqFt: 43560 },
+    mpo: { name: 'MTC' },
+    regime: { regime: 'statute' },
+    localStandards: { any: true, max: { heightFt: { value: 45 }, densityDuAc: { value: 40 } }, lot: { units: 40, floorAreaSqFt: null } },
+    standards: { max: { heightFt: { value: 65 }, far: { value: 3.5 }, densityDuAc: { value: 100 } }, lot: { maxUnits: 100, floorAreaSqFt: 152460 } },
+    builderRemedy: { status: 'compliant', defaultDensity: 30, density: { cap: 155 }, lot: { units: 155 } },
+  };
+  const ab = { standards: { density: { metropolitan: 80, other: 60 }, heightFt: { value: 65 } }, paths: { mixed: { status: 'confirm' } } };
+  const cols = compareColumns(r, ab);
+  const best = bestCells(cols);
+  assert.deepEqual([...best.heightFt].sort(), ['ab2011', 'sb79']); // a tie: both highlighted
+  assert.deepEqual([...best.densityDuAc], ['sb79']); // AB 1893's 155 does not count: the element is compliant
+  assert.equal(cols.find((c) => c.id === 'ab2011').values.densityDuAc, 80); // metropolitan figure
+  assert.equal(cols.find((c) => c.id === 'ab2011').values.units, 80);
+  const html = compareCard(r, ab);
+  assert.match(html, /class="num best">100</);
+  assert.match(html, /class="num muted">155</);
+  assert.match(compareCard(r, undefined), /Checking…/);
+});

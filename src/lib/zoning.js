@@ -14,6 +14,7 @@ import * as turf from '@turf/turf';
 import { queryIntersecting, toEsriGeometry, getJSON } from './arcgis.js';
 import { getField } from './spec.js';
 import { wfsIntersecting, wfsMax } from './wfs.js';
+import { mapLimitsForParcel } from './localstandards.js';
 
 const fold = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
 
@@ -223,10 +224,10 @@ export async function zoningForParcel(data, { countyId, cityName, parcel }) {
       link: urlFrom(linkValue),
     });
   }
-  const updated = await layerUpdatedInfo(source);
+  const [updated, mapLimits] = await Promise.all([layerUpdatedInfo(source), mapLimitsForParcel(source, parcel)]);
   const info = { ...sourceInfo(source), updated: updated?.date || null, updatedBasis: updated?.basis || null, stale: Boolean(updated?.date && updated.date < CURRENT_SINCE) };
   if (!zones.length) return { status: 'not-evaluated', reason: `${source.publisher} shows no zone on this parcel.`, source: info };
-  return { source: info, zones, status: combineZoneStatuses(zones.map((z) => z.status)) };
+  return { source: info, zones, mapLimits, status: combineZoneStatuses(zones.map((z) => z.status)) };
 }
 
 /** How the layer was obtained: who publishes and hosts it, and how the site reads it. */

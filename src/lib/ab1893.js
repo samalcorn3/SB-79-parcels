@@ -371,6 +371,9 @@ export function builderRemedyFor(r, defaults) {
   // (h)(11)(C)(i): the greatest of three densities.
   const heSite = (r.heSites?.sites || []).filter((x) => x.maxDensity).sort((x, y) => y.maxDensity - x.maxDensity)[0] || null;
   const zd = zoningDensities(r.zoning);
+  // The local-standards calculation also reads densities stated as lot area per unit.
+  const ls = r.localStandards?.max?.densityDuAc;
+  if (!zd.general && ls && ls.from !== 'housing element') zd.general = { value: ls.value, zone: ls.zone, label: ls.text.split(':')[0] };
   const sb79Binding = ['statute', 'statute-unless-excluded'].includes(r.regime?.regime);
   const sb79Density = sb79Binding ? r.standards?.max?.densityDuAc?.value ?? null : null;
   const candidates = [

@@ -116,8 +116,19 @@ const tabsBefore = await page.evaluate(() => [...document.querySelectorAll('sect
 await page.click('.lawtabs [data-law="ab2011"]').catch(() => null);
 const tabsAfter = await page.evaluate(() => [...document.querySelectorAll('section.law')].map((s) => `${s.dataset.law}:${s.hidden ? 'hidden' : 'shown'}`).join(' '));
 const tabBadge = await page.textContent('#ab2011-tabbadge').catch(() => '');
-results.push({ name: 'SB 79 and AB 2011 on separate tabs', ok: tabsBefore === 'sb79:shown ab2011:hidden ab1893:hidden' && tabsAfter === 'sb79:hidden ab2011:shown ab1893:hidden' && /eligible/i.test(tabBadge || ''), tabsBefore, tabsAfter, tabBadge });
+results.push({ name: 'SB 79 and AB 2011 on separate tabs', ok: tabsBefore === 'local:hidden sb79:shown ab2011:hidden ab1893:hidden' && tabsAfter === 'local:hidden sb79:hidden ab2011:shown ab1893:hidden' && /eligible/i.test(tabBadge || ''), tabsBefore, tabsAfter, tabBadge });
 await page.screenshot({ path: join(outDir, 'ab2011-wilshire.png') });
+// The comparison table: four routes, five measures, filled in once AB 2011 has answered; and the Local zoning tab.
+const cmp = await page.evaluate(() => ({
+  cols: [...document.querySelectorAll('#compare-slot thead .ch')].map((e) => e.textContent),
+  rows: document.querySelectorAll('#compare-slot tbody tr').length,
+  loading: /Checking…/.test(document.querySelector('#compare-slot')?.textContent || ''),
+  best: document.querySelectorAll('#compare-slot td.best').length,
+}));
+await page.click('.lawtabs [data-law="local"]').catch(() => null);
+const localShown = await page.evaluate(() => !document.querySelector('section.law[data-law="local"]').hidden && !!document.querySelector('section.law[data-law="local"] .card.zoning'));
+results.push({ name: 'comparison table and Local zoning tab', ok: cmp.cols.join('|') === 'Local zoning|SB 79|AB 2011|AB 1893' && cmp.rows === 5 && !cmp.loading && cmp.best > 0 && localShown, ...cmp, localShown });
+await page.click('.lawtabs [data-law="ab2011"]').catch(() => null);
 const abText = await page.$$eval('.ab-path summary', (els) => els.map((e) => e.textContent.trim())).catch(() => []);
 results.push({ name: 'AB 2011: mixed-income path possibly eligible on Wilshire', ok: abText.some((t) => /Possibly eligible\s+Mixed-income/.test(t)), abText });
 const exText = await page.$$eval('.card h2', (els) => els.filter((e) => /Site exclusions/.test(e.textContent)).map((e) => e.parentElement.textContent)).catch(() => []);
@@ -135,7 +146,7 @@ const outside = await page.evaluate(() => ({
   saved: (() => { try { return localStorage.getItem('lawTab'); } catch { return null; } })(),
   todCard: [...document.querySelectorAll('.card h2')].some((h) => h.textContent === 'TOD zone'),
 }));
-results.push({ name: 'outside SB 79: verdict, AB 2011 tab open, saved tab kept', ok: /does not apply/.test(outside.verdict || '') && outside.tabs === 'sb79:hidden ab2011:shown ab1893:hidden' && outside.saved === 'sb79' && !outside.todCard, ...outside });
+results.push({ name: 'outside SB 79: verdict, AB 2011 tab open, saved tab kept', ok: /does not apply/.test(outside.verdict || '') && outside.tabs === 'local:hidden sb79:hidden ab2011:shown ab1893:hidden' && outside.saved === 'sb79' && !outside.todCard, ...outside });
 // AB 1893: HCD's live compliance list drives the builder's remedy tab (Turlock: out of compliance).
 await check('builder’s remedy (Turlock, out of compliance)', '?pt=-120.8466,37.4947', () => document.querySelector('[data-law="ab1893"] .verdict h3'), null);
 await page.click('.lawtabs [data-law="ab1893"]').catch(() => null);

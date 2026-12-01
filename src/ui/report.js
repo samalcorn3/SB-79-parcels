@@ -1,6 +1,7 @@
 // Renders a parcel report object (from src/lib/lookup.js) to HTML.
 import { HCD_STATUS_LABEL, KIND_LABEL } from '../lib/policy.js';
 import { zoneCode } from '../lib/zones.js';
+import { compareCard, localStandardsCard } from './compare.js';
 
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -462,13 +463,20 @@ export function renderReport(r, { standardsDoc } = {}) {
     </dl>
   </div>
 
-  ${zoningCard(r.zoning)}
+  ${compareCard(r, undefined)}
 
   <div class="lawtabs" role="tablist">
+    <button role="tab" data-law="local" aria-selected="false">Local zoning<span class="sub">Base zoning, no state law</span></button>
     <button role="tab" data-law="sb79" aria-selected="true">SB 79<span class="sub">${r.mpo ? 'Transit-oriented development' : 'Does not apply in this county'}</span></button>
     <button role="tab" data-law="ab2011" aria-selected="false">AB 2011<span class="sub">Housing on commercial corridors</span><span class="tabbadge" id="ab2011-tabbadge"></span></button>
     <button role="tab" data-law="ab1893" aria-selected="false">AB 1893<span class="sub">Builder’s remedy</span><span class="tabbadge">${ab1893TabBadge(r)}</span></button>
   </div>
+
+  <section class="law" data-law="local" role="tabpanel" hidden>
+  <p class="lawhead">Local zoning — what the city’s own base zoning allows, before any state law</p>
+  ${localStandardsCard(r)}
+  ${zoningCard(r.zoning)}
+  </section>
 
   <section class="law" data-law="sb79" role="tabpanel">
   <p class="lawhead">SB 79 (Gov. Code §§ 65912.155–65912.162) — what SB 79 allows on this parcel</p>
