@@ -34,26 +34,47 @@ test('lot figures: units from density or lot area per unit; floor area from FAR'
   assert.equal(localStandards({ zones: [{ code: 'C2', limits: [] }] }, { lotSqFt: 5000 }).any, false);
 });
 
-test('comparison: highest figure per row among routes that apply', () => {
+test('comparison: routes, highlights, affordability, builder’s remedy only when not compliant', () => {
   const r = {
     parcel: { lotSqFt: 43560 },
-    mpo: { name: 'MTC' },
+    county: { id: 'los-angeles' },
+    mpo: { name: 'SCAG' },
     regime: { regime: 'statute' },
+    zones: [{ tier: 2, band: 'adjacent' }, { tier: 2, band: 'quarter' }],
+    transitStops: { stops: [] },
     localStandards: { any: true, max: { heightFt: { value: 45 }, densityDuAc: { value: 40 } }, lot: { units: 40, floorAreaSqFt: null } },
     standards: { max: { heightFt: { value: 65 }, far: { value: 3.5 }, densityDuAc: { value: 100 } }, lot: { maxUnits: 100, floorAreaSqFt: 152460 } },
     builderRemedy: { status: 'compliant', defaultDensity: 30, density: { cap: 155 }, lot: { units: 155 } },
   };
-  const ab = { standards: { density: { metropolitan: 80, other: 60 }, heightFt: { value: 65 } }, paths: { mixed: { status: 'confirm' } } };
+  const ab = { standards: { density: { metropolitan: 80, other: 60 }, heightFt: { value: 65 } }, paths: { mixed: { status: 'confirm' }, affordable: { status: 'confirm', criteria: [] } }, site: {} };
   const cols = compareColumns(r, ab);
+  assert.deepEqual(cols.map((c) => c.id), ['local', 'dbl', 'dbl100', 'sb79', 'sb79dbl', 'ab2011', 'ab2011aff', 'shra']); // no builder's remedy: compliant
+  const by = Object.fromEntries(cols.map((c) => [c.id, c]));
+  assert.equal(by.dbl.values.units, 80); // 40 base + 100%
+  assert.equal(by.dbl.afford.options[0].VLI, 6); // 15% of 40
+  assert.equal(by.dbl.afford.options[0].MOD, 6);
+  assert.equal(by.dbl100.values.units, 72); // 40 + 80%
+  assert.equal(by.sb79dbl.values.units, 200);
+  assert.deepEqual(by.sb79.afford.options.map((o) => [o.ELI, o.VLI, o.LI]), [[7, 0, 0], [0, 10, 0], [0, 0, 13]]);
+  assert.deepEqual(by.ab2011.afford.options.map((o) => [o.ELI, o.VLI, o.LI]), [[4, 7, 0], [0, 0, 12]]); // 80 homes: 5%+8% or 15%
+  assert.equal(by.sb79.status.text, 'Within 200 ft of a Tier 2 stop');
   const best = bestCells(cols);
-  assert.deepEqual([...best.heightFt].sort(), ['ab2011', 'sb79']); // a tie: both highlighted
-  assert.equal(cols.length, 5);
-  assert.deepEqual([...best.densityDuAc], ['sb79']); // AB 1893's 155 does not count: the element is compliant
-  assert.equal(cols.find((c) => c.id === 'ab2011').values.densityDuAc, 80); // metropolitan figure
-  assert.equal(cols.find((c) => c.id === 'ab2011').values.units, 80);
+  assert.deepEqual([...best.units], ['sb79dbl']);
+  assert.deepEqual([...best.heightFt].sort(), ['ab2011', 'sb79', 'sb79dbl']);
+  // Near a major transit stop, a 100% affordable density bonus project has no density limit and 33 ft more height.
+  const near = Object.fromEntries(compareColumns({ ...r, transitStops: { stops: [{ distanceFt: 500 }] } }, ab).map((c) => [c.id, c]));
+  assert.equal(near.dbl100.values.units.text, 'no limit');
+  assert.equal(near.dbl100.values.heightFt, 78);
+  // Out of compliance: the builder's remedy appears, last.
+  const out = compareColumns({ ...r, builderRemedy: { ...r.builderRemedy, status: 'out' } }, ab);
+  assert.equal(out.at(-1).id, 'br');
+  // A local inclusionary requirement that asks for more replaces SB 79's.
+  const withIz = { ...r, zoning: { zoneStandards: { sources: [{ id: 's', title: 'IZ', url: 'u' }], inclusionary: { status: 'requirement', source: 's', rules: [{ minUnits: 10, tenure: 'any', options: [{ LI: 20 }] }] } } } };
+  const sb = compareColumns(withIz, ab).find((c) => c.id === 'sb79');
+  assert.deepEqual(sb.afford.options.map((o) => o.LI), [20]);
   const html = compareCard(r, ab);
-  assert.match(html, /class="num best">100</);
-  assert.match(html, /class="num muted">155</);
+  assert.match(html, /class="num best">200</);
+  assert.match(html, /Very low income/);
   assert.match(compareCard(r, undefined), /Checking…/);
 });
 
@@ -79,4 +100,20 @@ test('zone standards from a city’s published source: entries merge in order; t
   // A figure in the city's own zoning layer outranks the published standards.
   const both = localStandards({ zones: [{ code: 'R3-1', limits: [{ label: 'Maximum height', value: '40 ft', from: 'layer' }] }] }, { lotSqFt: 7500, zoneStandards: la });
   assert.equal(both.max.heightFt.value, 40);
+});
+
+test('affordable homes: requirements combine cumulatively (a deeper home counts toward a shallower requirement)', async () => {
+  const { maxPerLevel, localInclusionary } = await import('../src/lib/routes.js');
+  const dbl = { ELI: 0, VLI: 178, LI: 0, MOD: 178 };
+  const iz = { ELI: 0, VLI: 0, LI: 99, MOD: 99 };
+  const both = maxPerLevel(dbl, iz);
+  assert.deepEqual([both.ELI, both.VLI, both.LI, both.MOD], [0, 178, 0, 178]); // the VLI homes cover the LI requirement
+  const ab = maxPerLevel({ ELI: 34, VLI: 55, LI: 0, MOD: 0 }, { ELI: 0, VLI: 0, LI: 57, MOD: 56 });
+  assert.deepEqual([ab.ELI, ab.VLI, ab.LI, ab.MOD], [34, 55, 0, 24]); // higher share (113), deeper level kept
+  // West Hollywood: 20% of the market-rate homes, lower and moderate alternately.
+  const r = { zoning: { zoneStandards: { sources: [{ id: 'he', title: 'HE', url: 'u' }], inclusionary: { status: 'requirement', source: 'he', cite: 'T46', rules: [{ tenure: 'any', minUnits: 11, basis: 'market-rate', split: 'alternate', options: [{ LI: 10, MOD: 10 }] }] } } } };
+  const x = localInclusionary(r, 12);
+  assert.deepEqual([x.options[0].LI, x.options[0].MOD], [1, 1]); // 12 × 20/120 = 2
+  assert.equal(localInclusionary(r, 9).status, 'below-threshold');
+  assert.equal(localInclusionary(r, null).status, 'no-count');
 });

@@ -1,0 +1,594 @@
+{
+  "id": "west-hollywood",
+  "jurisdiction": "West Hollywood",
+  "status": "partial",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "id": "he",
+      "title": "West Hollywood 6th Cycle Housing Element (adopted February 21, 2023), Technical Background Report, Tables 33, 35 and 46",
+      "publisher": "City of West Hollywood, as published by HCD",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/WestHollywood-6th-Adopted-022723.pdf",
+      "kind": "bytes",
+      "sha256": "ca27ab097604602a7331bd8121d209706aafbc1487d7ae38cf59260199d033d8",
+      "retrieved": "2026-12-01"
+    }
+  ],
+  "notes": [
+    "The city's own website (weho.org) answers automated requests with HTTP 403, and its municipal code is hosted by a publisher that serves a bot challenge, so the standards are read from the city's adopted housing element as HCD publishes it. Its tables cite the Zoning Ordinance as of 2021; zoning amended since February 2023 is not reflected.",
+    "Not yet covered: the specific plan zones (Sunset, Melrose/Beverly, Pacific Design Center, and others), maximum average unit size, and parking.",
+    "Commercial zones allow mixed use with residential; their residential density is not stated in these tables."
+  ],
+  "inclusionary": {
+    "status": "requirement",
+    "source": "he",
+    "cite": "Table 46, Inclusionary Housing Requirements; Program 14",
+    "rules": [
+      {
+        "tenure": "any",
+        "minUnits": 11,
+        "basis": "market-rate",
+        "split": "alternate",
+        "options": [
+          {
+            "LI": 10,
+            "MOD": 10
+          }
+        ],
+        "text": "20% of the market-rate unit count, for lower and moderate income households alternately (lower first). Projects of 2–10 homes may pay an in-lieu fee instead of one affordable home, so no on-site requirement is shown for them."
+      }
+    ]
+  },
+  "zones": [
+    {
+      "match": "^R1[AB]$",
+      "label": "R1A/R1B Single-Family",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 25
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 2
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 0.5
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 5000
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^R1C$",
+      "label": "R1C Single-Family",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 15
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 1
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 0.5
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 5000
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^R2$",
+      "label": "R2 Low Density",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 25
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 2
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 5000
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^R3A$",
+      "label": "R3A Multi-Family Medium Density",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 33, Land Use Designations (one home per 1,210 sq ft of lot area)",
+          "value": 1210
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 25
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 2
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "Average of the two nearest neighbors' front setbacks, at least 15 ft and at most 30 ft (first story); 6 ft more for upper stories"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "Up to 2 stories: 5 ft, or 10% of average lot width (3 ft minimum) on lots under 50 ft wide; 1 ft more for each story above the 2nd"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^R3B$",
+      "label": "R3B Multi-Family Medium Density",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 33, Land Use Designations (one home per 1,210 sq ft of lot area)",
+          "value": 1210
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 35
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 3
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "Average of the two nearest neighbors' front setbacks, at least 15 ft and at most 30 ft (first story); 6 ft more for upper stories"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "Up to 2 stories: 5 ft, or 10% of average lot width (3 ft minimum) on lots under 50 ft wide; 1 ft more for each story above the 2nd"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^R3C$",
+      "label": "R3C Multi-Family Medium Density",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 33, Land Use Designations (one home per 1,210 sq ft of lot area)",
+          "value": 1210
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 45
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 4
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "Average of the two nearest neighbors' front setbacks, at least 15 ft and at most 30 ft (first story); 6 ft more for upper stories"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "Up to 2 stories: 5 ft, or 10% of average lot width (3 ft minimum) on lots under 50 ft wide; 1 ft more for each story above the 2nd"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^R3C-C$",
+      "label": "R3C-C Multi-Family Medium Density (commercial)",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 33, Land Use Designations (one home per 1,210 sq ft of lot area)",
+          "value": 1210
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 45
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 4
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 0,
+          "text": "No minimum front or side setback (Table 35, note 1)"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 0,
+          "text": "No minimum side setback (Table 35, note 1)"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, note 1",
+          "value": 10
+        }
+      }
+    },
+    {
+      "match": "^R4A$",
+      "label": "R4A Multi-Family High Density",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 33, Land Use Designations (one home per 872 sq ft of lot area)",
+          "value": 872
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 35
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 3
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "Average of the two nearest neighbors' front setbacks, at least 7.5 ft, no maximum (first story); 6 ft more for upper stories"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "Up to 2 stories: 5 ft, or 10% of average lot width (3 ft minimum) on lots under 50 ft wide; 1 ft more for each story above the 2nd"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^R4B$",
+      "label": "R4B Multi-Family High Density",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 33, Land Use Designations (one home per 872 sq ft of lot area)",
+          "value": 872
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 45
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 4
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "Average of the two nearest neighbors' front setbacks, at least 7.5 ft, no maximum (first story); 6 ft more for upper stories"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "Up to 2 stories: 5 ft, or 10% of average lot width (3 ft minimum) on lots under 50 ft wide; 1 ft more for each story above the 2nd"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^R4B-C$",
+      "label": "R4B-C Multi-Family High Density (commercial)",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 33, Land Use Designations (one home per 872 sq ft of lot area)",
+          "value": 872
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 48
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 4
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "No minimum front setback for the first story if commercial on the ground floor (Table 35, note 2); otherwise as R4"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "Up to 2 stories: 5 ft, or 10% of average lot width (3 ft minimum) on lots under 50 ft wide; 1 ft more for each story above the 2nd"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^CN[12]$",
+      "label": "CN Commercial, Neighborhood",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 25
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 2
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 1.0
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 0,
+          "text": "Not required"
+        }
+      }
+    },
+    {
+      "match": "^CC1$",
+      "label": "CC1 Commercial, Community 1",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 35
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 3
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 1.5
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 0,
+          "text": "Not required"
+        }
+      }
+    },
+    {
+      "match": "^CC2$",
+      "label": "CC2 Commercial, Community 2",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 45
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 4
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 2.0
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 0,
+          "text": "Not required"
+        }
+      }
+    },
+    {
+      "match": "^CA$",
+      "label": "CA Commercial, Arterial",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 60
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 5
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 2.5
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
+        }
+      }
+    },
+    {
+      "match": "^CR$",
+      "label": "CR Commercial, Regional Center",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 90
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 8
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "value": 3.0
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 35, Residential Development Standards",
+          "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
+        }
+      }
+    }
+  ]
+}

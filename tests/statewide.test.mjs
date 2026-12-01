@@ -87,7 +87,7 @@ function report(county) {
 test('the SB 79 tab says SB 79 does not apply and shows no TOD zone, standards or instruments', () => {
   const html = renderReport(report(noMpo[0]), { standardsDoc: standards });
   assert.match(html, /SB 79 does not apply in this county/);
-  assert.match(html, /Does not apply in this county/); // tab subtitle
+  assert.match(html, /Not in this county/); // tab subtitle
   assert.match(html, /hcd\.ca\.gov/);
   assert.doesNotMatch(html, /<h2>TOD zone<\/h2>/);
   assert.doesNotMatch(html, /Height · Density · FAR/);

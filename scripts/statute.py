@@ -43,7 +43,8 @@ SECTIONS = [f"65912.{n}" for n in range(155, 163)]
 #   § 65941.1  SB 330 preliminary application (locks the standards a project is judged by)
 #   § 65852.28  standards a local agency may apply to an SHRA small-lot subdivision (SB 684)
 #   § 65852.21  SB 9 setbacks and parking, which § 65852.28 applies to SHRA projects
-RELATED = [("GOV", "65913.4"), ("GOV", "51178"), ("GOV", "51179"), ("PRC", "4102"), ("GOV", "65583.2"), ("GOV", "65589.5"), ("GOV", "65585"), ("GOV", "65589.5.1"), ("PRC", "21064.3"), ("GOV", "66499.40"), ("GOV", "66499.41"), ("GOV", "65941.1"), ("GOV", "65852.28"), ("GOV", "65852.21")]
+#   § 65915  State Density Bonus Law (comparison table: density bonus columns)
+RELATED = [("GOV", "65913.4"), ("GOV", "51178"), ("GOV", "51179"), ("PRC", "4102"), ("GOV", "65583.2"), ("GOV", "65589.5"), ("GOV", "65585"), ("GOV", "65589.5.1"), ("PRC", "21064.3"), ("GOV", "66499.40"), ("GOV", "66499.41"), ("GOV", "65941.1"), ("GOV", "65852.28"), ("GOV", "65852.21"), ("GOV", "65915")]
 WANTED = {("GOV", s) for s in SECTIONS} | set(RELATED)
 
 

@@ -51,6 +51,12 @@ This file is the session's instructions. Follow it exactly.
       `codeUrl` in the zoning file. Prefer, in order: a development-standards table or zoning
       summary chart published by the planning department; the jurisdiction's own HTML code pages;
       a PDF of the zoning ordinance on the jurisdiction's own site. Use the most recent edition.
+      **If every one of the jurisdiction's own sites blocks automated reading**, use its adopted
+      housing element as published by HCD (www.hcd.ca.gov hosts each jurisdiction's adopted
+      element): its constraints chapter normally tabulates each residential zone's density,
+      height, setbacks, coverage and parking. Title the source with the element's adoption date
+      and say in `notes` that zoning adopted since then is not reflected. Use this only when the
+      jurisdiction's own pages cannot be read.
    3. Fetch it (curl or Node fetch, default or project user agent) and record its fingerprint with
       `NODE_USE_ENV_PROXY=1 node scripts/check-zone-standards.mjs --fingerprint <url>`.
    4. Extract, for each zone that allows homes (residential, mixed-use, and commercial zones that
@@ -58,12 +64,19 @@ This file is the session's instructions. Follow it exactly.
       `unitsPerLot`, `heightFt`, `stories`, `far`, `lotCoveragePct`, `minLotSqFt`,
       `frontSetbackFt`, `sideSetbackFt`, `rearSetbackFt`. Zones that do not allow homes may be
       skipped.
-   5. Write `data/zone-standards/<id>.json` (format below) and add the jurisdiction to
+   5. **Local inclusionary housing.** Find the jurisdiction's own inclusionary ordinance or program
+      page (planning or housing department). Record whether it has a mandatory on-site
+      requirement, and if so, for each tenure (rental, ownership or any) the project size it
+      starts at and each way of complying, as percentages of homes by income level (`ELI`,
+      `VLI`, `LI`, `MOD`). Record `"status": "none"` with a citation where the jurisdiction has
+      no mandatory requirement (an in-lieu fee alone, or only an incentive program, counts as
+      none). Leave `inclusionary` out if you could not find a readable source.
+   6. Write `data/zone-standards/<id>.json` (format below) and add the jurisdiction to
       `data/zone-standards/index.json` with its `status`, `checked` date and number of entries.
-   6. Check the `match` patterns against real codes: `node -e` with `codeStandardsFor` from
+   7. Check the `match` patterns against real codes: `node -e` with `codeStandardsFor` from
       `src/lib/localstandards.js` on five or more codes from the live layer, including ones with
       overlay suffixes and prefixes.
-   7. If the source is blocked or does not exist, write a `blocked` file instead, with the URL you
+   8. If the source is blocked or does not exist, write a `blocked` file instead, with the URL you
       tried and what it answered.
 5. Run `npm test`. Fix any validation error in your files.
 6. Commit (`Zone standards: <jurisdictions>`; list blocked ones too) and push to `claude/ab2011`.
@@ -91,6 +104,16 @@ This file is the session's instructions. Follow it exactly.
     }
   ],
   "notes": ["what is and is not covered; anything that changes the figures (overlays, conditions)"],
+  "inclusionary": {
+    "status": "none | requirement",
+    "source": "id of the source",
+    "cite": "section or page",
+    "rules": [
+      { "tenure": "rental | ownership | any", "minUnits": 10,
+        "options": [ { "LI": 15 }, { "VLI": 10 } ],
+        "text": "optional: the requirement in the source's words" }
+    ]
+  },
   "zones": [
     {
       "match": "regular expression tested against the zone code (case-insensitive)",
@@ -113,6 +136,12 @@ This file is the session's instructions. Follow it exactly.
   is missing in `notes`); `blocked` when no readable source exists.
 - Measures: those in `MEASURES` in `src/lib/localstandards.js`. Units: feet, square feet, units per
   acre, percent.
+
+Inclusionary percentages apply to the homes in the project; each `options` entry is one way to
+comply (the site letters them a, b, c in the comparison table). The table applies the local
+requirement where each law says it applies: on its own under local zoning and the SHRA; in
+place of SB 79's or AB 2011's own when it asks for more or deeper affordability
+(§ 65912.157(i)(2); § 65912.122(c)); and alongside a density bonus (the larger at each level).
 
 ## How the site uses the files
 

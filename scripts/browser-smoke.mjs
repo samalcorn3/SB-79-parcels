@@ -172,7 +172,7 @@ const cmp = await page.evaluate(() => ({
 }));
 await page.click('.lawtabs [data-law="local"]').catch(() => null);
 const localShown = await page.evaluate(() => !document.querySelector('section.law[data-law="local"]').hidden && !!document.querySelector('section.law[data-law="local"] .card.envelope'));
-results.push({ name: 'comparison table and Local zoning tab', ok: cmp.cols.join('|') === 'Local zoning|SB 79|AB 2011|Builder’s remedy|SHRA' && cmp.rows === 5 && !cmp.loading && cmp.best > 0 && localShown, ...cmp, localShown });
+results.push({ name: 'comparison table and Local zoning tab', ok: cmp.cols.join('|') === 'Local zoning|Density bonus|Density bonus|SB 79|SB 79 + density bonus|AB 2011|AB 2011|SHRA' && cmp.rows === 9 && !cmp.loading && cmp.best > 0 && localShown, ...cmp, localShown });
 await page.click('.lawtabs [data-law="ab2011"]').catch(() => null);
 const abText = await page.$$eval('.ab-path summary', (els) => els.map((e) => e.textContent.trim())).catch(() => []);
 results.push({ name: 'AB 2011: mixed-income path possibly eligible on Wilshire', ok: abText.some((t) => /Possibly eligible\s+Mixed-income/.test(t)), abText });

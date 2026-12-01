@@ -69,6 +69,25 @@ function validate(file, index) {
       if (!v.cite) errs.push(`zone ${z.label} ${k}: needs cite (table, section or page)`);
     }
   }
+  const iz = file.inclusionary;
+  if (iz) {
+    if (!['none', 'requirement'].includes(iz.status)) errs.push('inclusionary.status must be none or requirement');
+    if (!srcIds.has(iz.source)) errs.push(`inclusionary: unknown source ${iz.source}`);
+    if (!iz.cite) errs.push('inclusionary: needs cite');
+    if (iz.status === 'requirement') {
+      if (!iz.rules?.length) errs.push('inclusionary: a requirement needs rules');
+      for (const r of iz.rules || []) {
+        if (!['rental', 'ownership', 'any'].includes(r.tenure || 'any')) errs.push('inclusionary rule: tenure must be rental, ownership or any');
+        if (r.basis && !['total', 'market-rate'].includes(r.basis)) errs.push('inclusionary rule: basis must be total or market-rate');
+        if (r.split && !['proportional', 'alternate'].includes(r.split)) errs.push('inclusionary rule: split must be proportional or alternate');
+        if (!r.options?.length) errs.push('inclusionary rule: needs options');
+        for (const o of r.options || []) for (const [k, v] of Object.entries(o)) {
+          if (!['ELI', 'VLI', 'LI', 'MOD'].includes(k)) errs.push(`inclusionary option: unknown level ${k}`);
+          else if (!(typeof v === 'number' && v >= 0 && v <= 100)) errs.push(`inclusionary option ${k}: percent 0–100`);
+        }
+      }
+    }
+  }
   return errs;
 }
 

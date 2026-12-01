@@ -2,7 +2,7 @@
   "source": "Legislative Counsel of California \u2014 leginfo database export",
   "archive": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip",
   "archiveLastModified": "Mon, 30 Nov 2026 05:26:04 GMT",
-  "retrieved": "2026-12-01T20:38:10+00:00",
+  "retrieved": "2026-12-01T22:07:49+00:00",
   "web": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=GOV&division=1.&title=7.&part=&chapter=4.1.5.&article=",
   "sections": {
     "PRC-4102": {
@@ -219,6 +219,14 @@
       "history": "Amended by Stats. 2025, Ch. 774, Sec. 2.   (SB 597)   Effective January 1, 2026.   Repealed as of January 1, 2036, by its own provisions.",
       "effective": "2026-01-01",
       "sha256": "47f7c75e02db07ae742c940a3846ad17e2e3b869dc35d8ec5cde97d7f54b3fd5",
+      "archive": "pubinfo_2025.zip"
+    },
+    "GOV-65915": {
+      "code": "GOV",
+      "section": "65915",
+      "history": "Amended by Stats. 2025, Ch. 486, Sec. 1.5.   (AB 87)   Effective January 1, 2026.",
+      "effective": "2026-01-01",
+      "sha256": "8667a74f343f1c749fd0580dcce70ddc5f121eb672f8977b9b7222d84e1b2175",
       "archive": "pubinfo_2025.zip"
     },
     "GOV-65941.1": {

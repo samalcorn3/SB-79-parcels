@@ -410,6 +410,15 @@ $('search').addEventListener('submit', (e) => {
 reportEl.addEventListener('click', (e) => {
   const b = e.target.closest('.didyoumean button');
   if (b) lookupAddress(b.dataset.text, b.dataset.magic);
+  const expand = e.target.closest('[data-expand-compare]');
+  if (expand) {
+    const card = expand.closest('.compare');
+    const on = !card.classList.contains('expanded');
+    card.classList.toggle('expanded', on);
+    expand.setAttribute('aria-expanded', String(on));
+    expand.textContent = on ? 'Close' : 'Full width';
+    return;
+  }
   const tab = e.target.closest('.lawtabs [data-law]');
   if (tab) selectLaw(tab.dataset.law);
 });

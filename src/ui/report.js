@@ -3,6 +3,7 @@ import { HCD_STATUS_LABEL, KIND_LABEL } from '../lib/policy.js';
 import { zoneCode } from '../lib/zones.js';
 import { compareCard, localStandardsCard } from './compare.js';
 import { shraFor } from '../lib/shra.js';
+import { zoneText } from '../lib/routes.js';
 
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -509,7 +510,7 @@ export function renderReport(r, { standardsDoc } = {}) {
 
   <div class="lawtabs" role="tablist">
     <button role="tab" data-law="local" aria-selected="false">Local zoning<span class="sub">No state law</span></button>
-    <button role="tab" data-law="sb79" aria-selected="true">SB 79<span class="sub">${r.mpo ? 'Near transit' : 'Not in this county'}</span></button>
+    <button role="tab" data-law="sb79" aria-selected="true">SB 79<span class="sub">${!r.mpo ? 'Not in this county' : r.regime?.regime === 'error' ? 'Zone map unavailable' : esc(zoneText(r))}</span></button>
     <button role="tab" data-law="ab2011" aria-selected="false">AB 2011<span class="sub">Commercial corridors</span><span class="tabbadge" id="ab2011-tabbadge"></span></button>
     <button role="tab" data-law="ab1893" aria-selected="false">HAA<span class="sub">Housing Accountability Act</span><span class="tabbadge">${ab1893TabBadge(r)}</span></button>
     <button role="tab" data-law="shra" aria-selected="false">SHRA<span class="sub">Small-lot subdivision</span><span class="tabbadge" id="shra-tabbadge"></span></button>
