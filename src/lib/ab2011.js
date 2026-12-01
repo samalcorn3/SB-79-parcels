@@ -525,6 +525,14 @@ export async function ab2011ForParcel(data, ctx) {
     paths: { affordable, mixed },
     frontages: frontages.map((f) => ({ lengthFt: f.lengthFt, facing: f.facing, widthFt: f.widthFt, corridor: f.test, freeway: f.freeway?.status ?? null, line: f.samples.map((s) => s.at) })),
     standards,
+    // Shared with other laws' tests (the SHRA small-lot subdivision tab).
+    site: {
+      use: uses?.site || null,
+      recorder: uses?.recorder || null,
+      urbanShare: uses?.share || null,
+      lihtc: lihtc?.projects || null,
+      demolitions: demo || null,
+    },
     errors,
   };
 }

@@ -1,8 +1,8 @@
 {
   "source": "Legislative Counsel of California \u2014 leginfo database export",
   "archive": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip",
-  "archiveLastModified": "Mon, 23 Nov 2026 05:26:07 GMT",
-  "retrieved": "2026-11-30T03:08:47+00:00",
+  "archiveLastModified": "Mon, 30 Nov 2026 05:26:04 GMT",
+  "retrieved": "2026-12-01T20:38:10+00:00",
   "web": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=GOV&division=1.&title=7.&part=&chapter=4.1.5.&article=",
   "sections": {
     "PRC-4102": {
@@ -19,6 +19,38 @@
       "history": "Amended by Stats. 2022, Ch. 574, Sec. 10.   (AB 211)   Effective September 27, 2022.",
       "effective": "2022-09-27",
       "sha256": "0fd913b752db659f01c631a768f2f70dd22fea85b7949755b4884c8ed1cfaac3",
+      "archive": "pubinfo_2025.zip"
+    },
+    "GOV-66499.40": {
+      "code": "GOV",
+      "section": "66499.40",
+      "history": "Added by Stats. 2021, Ch. 154, Sec. 2.   (AB 803)   Effective January 1, 2022.",
+      "effective": "2022-01-01",
+      "sha256": "a87e8e3fdebff3bba7aa1526622d29f10f1fa633e260760dc1d024eb65f7fada",
+      "archive": "pubinfo_2025.zip"
+    },
+    "GOV-66499.41": {
+      "code": "GOV",
+      "section": "66499.41",
+      "history": "Amended by Stats. 2026, Ch. 1006, Sec. 4.   (SB 1090)   Effective September 30, 2026.   Inoperative January 1, 2027, pursuant to Sec. 7 of Stats. 2026, Ch. 1006.   Repealed as of January 1, 2030, by its own provisions.   See same-numbered section amended by Sec. 4.3 of Stats. 2026, Ch. 1006.",
+      "effective": "2026-09-30",
+      "sha256": "41fdb65f5848bd938ce0dfaea175df651fa2556481b05d6051f90703501b29e7",
+      "archive": "pubinfo_2025.zip"
+    },
+    "GOV-65852.21": {
+      "code": "GOV",
+      "section": "65852.21",
+      "history": "Amended by Stats. 2026, Ch. 56, Sec. 7.   (SB 1426)   Effective June 30, 2026.",
+      "effective": "2026-06-30",
+      "sha256": "6a7a351b441a1578d2fd96591a1cac36828397bb66160c415f628aa6a835dc8d",
+      "archive": "pubinfo_2025.zip"
+    },
+    "GOV-65852.28": {
+      "code": "GOV",
+      "section": "65852.28",
+      "history": "Amended by Stats. 2026, Ch. 1006, Sec. 2.   (SB 1090)   Effective September 30, 2026.   Inoperative January 1, 2027, pursuant to Sec. 7 of Stats. 2026, Ch. 1006.   Repealed as of January 1, 2030, by its own provisions.   See same-numbered section amended by Sec. 2.3 of Stats. 2026, Ch. 1006.",
+      "effective": "2026-09-30",
+      "sha256": "8247b288893b6394ec57c121d2c689f421cadcefd85bdc6fefe20dacaf4371d9",
       "archive": "pubinfo_2025.zip"
     },
     "65912.100": {
@@ -187,6 +219,14 @@
       "history": "Amended by Stats. 2025, Ch. 774, Sec. 2.   (SB 597)   Effective January 1, 2026.   Repealed as of January 1, 2036, by its own provisions.",
       "effective": "2026-01-01",
       "sha256": "47f7c75e02db07ae742c940a3846ad17e2e3b869dc35d8ec5cde97d7f54b3fd5",
+      "archive": "pubinfo_2025.zip"
+    },
+    "GOV-65941.1": {
+      "code": "GOV",
+      "section": "65941.1",
+      "history": "Amended by Stats. 2025, Ch. 22, Sec. 18.   (AB 130)   Effective June 30, 2025.",
+      "effective": "2025-06-30",
+      "sha256": "3c40cc47f1a207b1de98fe440f934b3ae87da3b81d8ed41a8e3924e90356cf42",
       "archive": "pubinfo_2025.zip"
     },
     "GOV-65583.2": {

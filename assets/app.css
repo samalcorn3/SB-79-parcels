@@ -176,10 +176,15 @@ ul.plain li { margin: 4px 0; }
 .ab-list .src a { color: var(--ink-2); }
 
 /* SB 79 / AB 2011 tabs */
-.lawtabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 4px 0 10px; position: sticky; top: 0; z-index: 2; background: var(--panel); padding: 4px 0; }
+.lawtabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 4px 0 10px; position: sticky; top: 0; z-index: 2; background: var(--panel); padding: 4px 0; }
 .lawtabs button { text-align: left; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); border-radius: 8px; padding: 8px 10px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
 .lawtabs button .sub { font-weight: 400; font-size: 11px; color: var(--ink-3); line-height: 1.3; }
-.lawtabs button { font-size: 14px; padding: 8px; }
+.lawtabs button { font-size: 13.5px; padding: 7px 6px; }
+.lawtabs .tabbadge .ab-badge { white-space: normal; line-height: 1.2; }
+.ab-badge.neutral { background: var(--info-bg); color: var(--ink-2); }
+.envelope-head { font-size: 15px; margin: 6px 0 10px; }
+.envelope tr.missing th { color: var(--ink-3); font-weight: 500; }
+.envelope .na { color: var(--ink-3); font-size: 12px; font-weight: 400; }
 /* Side-by-side comparison of local zoning and the state laws */
 .compare .tablewrap { overflow-x: auto; margin: 0 -4px; }
 .cmp { width: 100%; border-collapse: collapse; font-size: 13px; }

@@ -11,7 +11,7 @@ import { parcelsAtPoint } from './parcels.js';
 import { fireForParcel, fireCriterionStatus } from './fire.js';
 import { ab2011ForParcel } from './ab2011.js';
 import { zoningForParcel } from './zoning.js';
-import { localStandards } from './localstandards.js';
+import { localStandards, inventoryZoneDensities } from './localstandards.js';
 import { siteExclusionsForParcel, exclusionsFor } from './exclusions.js';
 import { complianceFor, hcdJurisdictionName, builderRemedyFor, opportunityForParcel, majorTransitStopsNear, vmtForParcel, heSitesForParcel } from './ab1893.js';
 
@@ -333,7 +333,8 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
     registryReviewed: registry.lastReviewed,
     errors,
   };
-  report.localStandards = localStandards(zoning, { lotSqFt, heSites, mapLimits: zoning?.mapLimits });
+  const zoneDensities = await inventoryZoneDensities(sources, heName, (zoning?.zones || []).map((z) => z.code));
+  report.localStandards = localStandards(zoning, { lotSqFt, heSites, mapLimits: zoning?.mapLimits, zoneDensities });
   report.builderRemedy = builderRemedyFor(report, data.hcdDefaults);
   return report;
 }

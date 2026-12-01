@@ -7,7 +7,7 @@
 // A figure the city publishes only in its zoning code's text is not invented: it is left blank and
 // the code section is linked.
 import * as turf from '@turf/turf';
-import { queryIntersecting, toEsriGeometry } from './arcgis.js';
+import { queryIntersecting, toEsriGeometry, getJSON } from './arcgis.js';
 import { socrataAtPoint } from './socrata.js';
 
 const SQFT_PER_ACRE = 43560;
@@ -70,14 +70,14 @@ export function measureOf(label, value) {
   return null;
 }
 
-const FROM_TEXT = { layer: 'the city’s zoning layer', name: 'the zone’s name', map: 'a city map layer', 'housing element': 'the housing element sites inventory' };
+const FROM_TEXT = { layer: 'the city’s zoning layer', name: 'the zone’s name', map: 'a city map layer', 'housing element': 'the housing element sites inventory', inventory: 'the city’s housing element sites inventory, for other sites in this zone' };
 
 /**
  * Numbers for each zone on the parcel, and what they allow on this lot.
  * @param zoning   result of zoningForParcel
  * @param opts     { lotSqFt, heSites (heSitesForParcel), mapLimits ([{key, value, text, source}]) }
  */
-export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [] } = {}) {
+export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneDensities = [] } = {}) {
   const zones = (zoning?.zones || []).map((z) => {
     const m = {};
     const put = (key, value, from, text, source) => {
@@ -90,6 +90,8 @@ export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [] } = {}
       if (x) put(x.key, x.value, l.from === 'layer' ? 'layer' : 'name', `${l.label}: ${l.value}`);
     }
     for (const x of mapLimits) put(x.key, x.value, 'map', x.text, x.source);
+    const inv = zoneDensities.find((d) => d.zone === String(z.code || '').trim().toUpperCase());
+    if (inv) put('densityDuAc', inv.value, 'inventory', inv.text, inv.source);
     // Density follows from lot area per unit where only that is published.
     if (!m.densityDuAc && m.lotAreaPerUnit) put('densityDuAc', SQFT_PER_ACRE / m.lotAreaPerUnit.value, m.lotAreaPerUnit.from, `${fmtN(SQFT_PER_ACRE)} ÷ ${fmtN(m.lotAreaPerUnit.value)} sq ft per unit`);
     return { code: z.code, description: z.description, link: z.link, measures: m };
@@ -168,4 +170,48 @@ export async function mapLimitsForParcel(source, parcel) {
     } catch { /* the zoning layer's own figures still stand */ }
   }));
   return out;
+}
+
+/**
+ * A zone's maximum density as the jurisdiction itself reported it to HCD: its housing element sites
+ * inventory lists each site's current zone and the maximum density that zone allows. Sites elsewhere
+ * in the same zone give the zone's figure for this parcel. The most common figure is used (sites
+ * under an overlay can differ). Never throws.
+ */
+export async function inventoryZoneDensities(sources, jurisdictionName, zoneCodes) {
+  const c = sources.housingElement?.sitesInventory;
+  const codes = [...new Set((zoneCodes || []).map((x) => String(x || '').trim().toUpperCase()).filter(Boolean))];
+  if (!c?.tableA || !jurisdictionName || !codes.length) return [];
+  const q = (v) => `'${String(v).replace(/'/g, "''")}'`;
+  try {
+    const res = await getJSON(`${c.tableA}/query`, {
+      where: `UPPER(jurisdiction_name) = ${q(String(jurisdictionName).toUpperCase())} AND UPPER(Zoning_Designation_Current) IN (${codes.map(q).join(',')}) AND Max_Density_Allowed_units_per_a > 0`,
+      outFields: 'Zoning_Designation_Current,Max_Density_Allowed_units_per_a',
+      returnGeometry: false,
+      resultRecordCount: 2000,
+      f: 'json',
+    }, { timeoutMs: 10000, retries: 1 });
+    const by = {};
+    for (const f of res.features || []) {
+      const z = String(f.attributes.Zoning_Designation_Current || '').trim().toUpperCase();
+      const v = Number(f.attributes.Max_Density_Allowed_units_per_a);
+      if (!(v > 0) || v > 2000) continue;
+      (by[z] ||= []).push(v);
+    }
+    return Object.entries(by).map(([zone, vals]) => {
+      const counts = vals.reduce((m, v) => m.set(v, (m.get(v) || 0) + 1), new Map());
+      const [value] = [...counts.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
+      const lo = Math.min(...vals);
+      const hi = Math.max(...vals);
+      return {
+        zone,
+        value,
+        n: vals.length,
+        text: `Maximum density ${fmtN(value)} du/ac reported for ${vals.length === 1 ? 'one other site' : `${vals.length} sites`} zoned ${zone} in the housing element sites inventory${lo !== hi ? ` (figures range ${fmtN(lo)}–${fmtN(hi)}; the most common is used)` : ''}`,
+        source: { name: 'Housing element sites inventory (DGS / HCD, SB 6)', url: c.page },
+      };
+    });
+  } catch {
+    return [];
+  }
 }

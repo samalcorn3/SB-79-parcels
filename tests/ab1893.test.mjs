@@ -96,7 +96,7 @@ test('out of compliance: the cap is the greatest of 1.5 × default and 3 × zoni
   assert.match(html, /Builder’s remedy available/);
   assert.match(html, /45 du\/ac/);
   assert.match(html, /45 units/);
-  assert.match(ab1893TabBadge(r), /Available/);
+  assert.match(ab1893TabBadge(r), /Builder’s remedy/);
 });
 
 test('in an SB 79 TOD zone the +35 du/ac applies; SB 79 density is shown separately, not folded into the cap', () => {
@@ -122,10 +122,12 @@ test('in compliance: no builder’s remedy; the tab explains what the HAA still 
   r.builderRemedy = builderRemedyFor(r, defaults);
   assert.equal(r.builderRemedy.status, 'compliant');
   const html = ab1893Card(r);
-  assert.match(html, /No builder’s remedy/);
+  assert.match(html, /Not available now/);
+  assert.match(html, /What .* must approve on this parcel/);
+  assert.match(html, /65589\.5\(d\)\(1\)–\(5\)/);
   assert.match(html, /conditional/);
   assert.match(html, /65589\.5\(j\)/);
-  assert.match(ab1893TabBadge(r), /Not available/);
+  assert.match(ab1893TabBadge(r), /Element compliant/);
   assert.match(housingElementLine(r.housingElement), /Conditional|In compliance/);
 });
 

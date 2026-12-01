@@ -2,6 +2,7 @@
 // AB 2011 and AB 1893 shown above the tabs. The highest figure in each row is highlighted,
 // counting only the routes that apply (or may apply) to this parcel.
 import { MEASURES } from '../lib/localstandards.js';
+import { shraFor } from '../lib/shra.js';
 
 const SQFT_PER_ACRE = 43560;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -83,7 +84,7 @@ function ab2011Column(r, ab) {
 /** AB 1893 column: the builder's remedy density cap (§ 65589.5(h)(11)(C)). */
 function ab1893Column(r) {
   const br = r.builderRemedy;
-  const base = { id: 'ab1893', title: 'AB 1893', values: {} };
+  const base = { id: 'ab1893', title: 'Builder’s remedy', values: {} };
   if (!br) return { ...base, status: { kind: 'unknown', text: 'Not evaluated' } };
   const status = br.status === 'out' ? { kind: 'applies', text: 'Housing element out of compliance' }
     : br.status === 'compliant' ? { kind: 'none', text: 'Housing element compliant: does not apply' }
@@ -103,8 +104,30 @@ function ab1893Column(r) {
   };
 }
 
+/** SHRA column: up to 10 homes on small lots, and the floor area ratio the city must allow (§ 65852.28(b)(2)(G)). */
+function shraColumn(r, ab) {
+  const base = { id: 'shra', title: 'SHRA', values: {} };
+  if (ab === undefined) return { ...base, status: { kind: 'loading', text: 'Checking…' } };
+  const x = shraFor(r, ab);
+  const lotSqFt = r.parcel?.lotSqFt;
+  const units = x.units.minUnits != null && x.units.minUnits > 10 ? null : x.units.maxUnits;
+  const far = units == null ? null : units >= 8 ? 1.25 : units >= 3 ? 1.0 : null;
+  return {
+    ...base,
+    status: x.status === 'fails' ? { kind: 'none', text: 'Not eligible' } : x.status === 'meets' ? { kind: 'applies', text: 'Small-lot subdivision' } : { kind: 'maybe', text: 'Possibly eligible' },
+    note: far ? 'its FAR is the lowest the city may impose, not a cap.' : null,
+    values: {
+      heightFt: null,
+      far,
+      densityDuAc: units != null && lotSqFt ? Math.round((units / (lotSqFt / SQFT_PER_ACRE)) * 10) / 10 : null,
+      units,
+      floorAreaSqFt: far && lotSqFt ? Math.round(far * lotSqFt) : null,
+    },
+  };
+}
+
 export function compareColumns(r, ab) {
-  return [localColumn(r), sb79Column(r), ab2011Column(r, ab), ab1893Column(r)];
+  return [localColumn(r), sb79Column(r), ab2011Column(r, ab), ab1893Column(r), shraColumn(r, ab)];
 }
 
 /** Which column(s) hold the highest figure in each row, among routes that apply or may apply. */
@@ -140,32 +163,59 @@ export function compareCard(r, ab) {
   </div>`;
 }
 
-/** The Local zoning tab's calculation card. */
+// The envelope, in the order a builder reads it.
+const ENVELOPE = [
+  { key: 'units', label: 'Homes on this lot', unit: '' },
+  { key: 'densityDuAc', label: 'Density', unit: 'units/acre', digits: 1 },
+  { key: 'lotAreaPerUnit', label: 'Lot area per home', unit: 'sq ft' },
+  { key: 'heightFt', label: 'Height', unit: 'ft' },
+  { key: 'stories', label: 'Stories', unit: '' },
+  { key: 'far', label: 'Floor area ratio', unit: '', digits: 2 },
+  { key: 'floorAreaSqFt', label: 'Floor area on this lot', unit: 'sq ft' },
+  { key: 'lotCoveragePct', label: 'Lot coverage', unit: '%' },
+  { key: 'frontSetbackFt', label: 'Front setback', unit: 'ft' },
+  { key: 'sideSetbackFt', label: 'Side setback', unit: 'ft' },
+  { key: 'rearSetbackFt', label: 'Rear setback', unit: 'ft' },
+  { key: 'minLotSqFt', label: 'Minimum lot size', unit: 'sq ft' },
+];
+
+/** The Local zoning tab: what the city's own zoning lets you build here, with no state housing law. */
 export function localStandardsCard(r) {
   const ls = r.localStandards;
   const z = r.zoning;
-  if (!z?.zones?.length) return '';
+  if (!z?.zones?.length) return `<div class="card"><h2>What local zoning allows here</h2><p>${esc(z?.reason || 'No zoning layer was found for this parcel, so the base zoning cannot be read.')}</p></div>`;
   const code = z.source?.codeUrl ? link(z.source.codeUrl, z.source.codeName || 'the zoning code') : esc(z.source?.codeName || 'the zoning code');
   const lotSqFt = r.parcel?.lotSqFt;
-  const zones = (ls?.zones || []).map((zone) => {
-    const rows = Object.entries(MEASURES).filter(([k]) => zone.measures[k]).map(([k, def]) => {
-      const m = zone.measures[k];
-      const src = m.source ? link(m.source.url, m.source.name) : esc(m.fromText);
-      return `<tr><th>${esc(def.label)}<div class="from">${esc(m.text)} — from ${src}</div></th><td class="num">${num(m.value, k === 'far' ? 2 : 1)}${def.unit ? ` ${esc(def.unit)}` : ''}</td></tr>`;
-    }).join('');
-    const where = zone.link ? link(zone.link, 'the code section for this zone') : code;
-    return `<div class="zone-entry"><p class="zone-name"><b>${esc(zone.code)}</b>${zone.description && zone.description !== zone.code ? ` — ${esc(zone.description)}` : ''}</p>
-      ${rows ? `<table class="std">${rows}</table>` : ''}
-      ${Object.keys(MEASURES).some((k) => !zone.measures[k]) ? `<p class="fine">${rows ? 'Other limits' : 'Height, floor area ratio and density'} for this zone are not published as data by the city; they are set in ${where}.</p>` : ''}
-    </div>`;
-  }).join('');
   const lot = ls?.lot || {};
-  const lotLine = lotSqFt && (lot.units != null || lot.floorAreaSqFt != null)
-    ? `<div class="lotcalc">On this ${num(lotSqFt)} sq ft lot, the base zoning allows ${[lot.units != null ? `<b>${num(lot.units)} unit${lot.units === 1 ? '' : 's'}</b>${lot.unitsBasis === 'units per lot' ? ' (the per-lot limit)' : ''}` : null, lot.floorAreaSqFt != null ? `<b>${num(lot.floorAreaSqFt)} sq ft</b> of floor area` : null].filter(Boolean).join(' and ')}, before any density bonus${z.zones.length > 1 ? ' (using the most permissive zone on this split parcel)' : ''}.</div>`
-    : '';
-  return `<div class="card"><h2>Base zoning: the numbers</h2>
-    ${zones}
-    ${lotLine}
-    <p class="fine">Figures are read from what the city publishes as data (its zoning layer, the zone’s name, a height map, or the housing element sites inventory); none is estimated. Density stated as lot area per unit is converted to units per acre. Overlays, specific plans, and conditions on the zone can change them; check ${code}.</p>
+  const max = ls?.max || {};
+  const zoneLink = z.zones.find((x) => x.link)?.link;
+  const where = zoneLink ? link(zoneLink, 'the code section for this zone') : code;
+  const rows = ENVELOPE.map((m) => {
+    let v = null;
+    let from = '';
+    if (m.key === 'units') {
+      v = lot.units;
+      from = v != null ? `${lot.unitsBasis === 'units per lot' ? 'the per-lot limit' : `density × ${num(lotSqFt)} sq ft lot`}, rounded down` : '';
+    } else if (m.key === 'floorAreaSqFt') {
+      v = lot.floorAreaSqFt;
+      from = v != null ? `floor area ratio × ${num(lotSqFt)} sq ft lot` : '';
+    } else if (max[m.key]) {
+      v = max[m.key].value;
+      const src = max[m.key].source ? link(max[m.key].source.url, max[m.key].source.name) : esc(max[m.key].fromText);
+      from = `${esc(max[m.key].text)} — ${src}${z.zones.length > 1 ? ` (zone ${esc(max[m.key].zone)})` : ''}`;
+    }
+    return `<tr class="${v == null ? 'missing' : ''}"><th>${esc(m.label)}${v != null ? `<div class="from">${from}</div>` : ''}</th><td class="num">${v == null ? '<span class="na">not published as data</span>' : `${num(v, m.digits ?? 0)}${m.unit ? ` ${esc(m.unit)}` : ''}`}</td></tr>`;
+  }).join('');
+  const missing = ENVELOPE.filter((m) => (m.key === 'units' ? lot.units == null : m.key === 'floorAreaSqFt' ? lot.floorAreaSqFt == null : !max[m.key])).length;
+  const zoneLine = z.zones.map((x) => `<b>${esc(x.code)}</b>${x.description && x.description !== x.code ? ` — ${esc(x.description)}` : ''}`).join(' / ');
+  const headline = lot.units != null
+    ? `<p class="envelope-head">Local zoning alone allows <b>${num(lot.units)} home${lot.units === 1 ? '' : 's'}</b>${max.heightFt ? `, up to <b>${num(max.heightFt.value)} ft</b>` : ''}${lot.floorAreaSqFt != null ? ` and <b>${num(lot.floorAreaSqFt)} sq ft</b> of floor area` : ''} on this ${num(lotSqFt)} sq ft lot, before any density bonus or state housing law.</p>`
+    : `<p class="envelope-head">The city does not publish this zone’s ${missing === ENVELOPE.length ? 'limits' : 'density'} as data, so the number of homes cannot be computed here. The limits are in ${where}.</p>`;
+  return `<div class="card envelope"><h2>What local zoning allows here</h2>
+    <p class="zone-name">${zoneLine}${z.zones.length > 1 ? ' <span class="warn">(split parcel: each figure is the most permissive zone’s)</span>' : ''}</p>
+    ${headline}
+    <table class="std">${rows}</table>
+    ${missing ? `<p class="fine">Figures marked “not published as data” are set in ${where}; the city does not publish them in a form this site can read${missing === ENVELOPE.length ? '' : ', so they are left blank rather than estimated'}.</p>` : ''}
+    <p class="fine">Figures come from what the city publishes as data (its zoning layer, the zone’s name, a height map, or the housing element sites inventory). Overlays, specific plans and conditions on the zone can change them.</p>
   </div>`;
 }

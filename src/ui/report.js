@@ -2,6 +2,7 @@
 import { HCD_STATUS_LABEL, KIND_LABEL } from '../lib/policy.js';
 import { zoneCode } from '../lib/zones.js';
 import { compareCard, localStandardsCard } from './compare.js';
+import { shraFor } from '../lib/shra.js';
 
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -58,45 +59,25 @@ function instrumentAnswer(title, a) {
   return `<div class="qa-row"><div class="qa-q">${esc(title)}</div><span class="badge ${esc(a.subject)}">${esc(a.text)}</span>${hcd}</div>`;
 }
 
-const USE_BADGE = { meets: 'Yes', fails: 'No', confirm: 'Check', 'not-evaluated': 'Not evaluated' };
 
 /**
  * Local zoning for the parcel: the zone, what the city's layer says it allows, when the
  * layer was last updated, and how the site obtained it. Shown above the SB 79 / AB 2011 tabs.
  */
-export function zoningCard(z) {
-  if (!z) return '';
+/** Where the zoning came from: the zone, the layer, its date and provenance. */
+export function zoningSourceCard(z) {
+  if (!z?.source) return '';
   const src = z.source;
-  const updated = src?.updated
+  const updated = src.updated
     ? `<p class="${src.stale ? 'warn' : 'fine'}">${src.stale ? 'Older layer: ' : 'Current layer: '}the zoning was last updated <b>${esc(src.updated)}</b> (from ${esc(src.updatedBasis || 'the layer')}).${src.stale ? ' That is before the 2023–24 housing-element rezonings, so the zoning shown may be out of date; confirm it with the city.' : ''}</p>`
-    : src ? '<p class="fine">Update date: the layer does not publish one. It is read live from the agency’s server, so it shows whatever the agency currently publishes.</p>' : '';
-  const prov = src?.provenance
+    : '<p class="fine">Update date: the layer does not publish one. It is read live from the agency’s server, so it shows whatever the agency currently publishes.</p>';
+  const prov = src.provenance
     ? `<p class="${src.provenance.kind === 'third-party' ? 'warn' : 'fine'}">${src.provenance.kind === 'third-party' ? '<b>Third-party source.</b> ' : ''}How it was obtained: ${esc(src.provenance.text)} Queried live for this lookup: ${link(src.url, src.publisher)}.</p>`
     : '';
-  const caveat = src?.caveat ? `<p class="warn">${esc(src.caveat)}</p>` : '';
-  const note = src?.note ? `<p class="fine">${esc(src.note)}</p>` : '';
-  if (!z.zones?.length) {
-    return `<div class="card zoning"><h2>Local zoning</h2><p>${esc(z.reason || 'Not available.')}</p>${updated}${prov}</div>`;
-  }
-  const code = src?.codeUrl ? link(src.codeUrl, src.codeName || 'zoning code') : esc(src?.codeName || 'the zoning code');
-  const zones = z.zones.map((x) => {
-    const name = `${esc(x.code)}${x.description && x.description !== x.code ? ` — ${esc(x.description)}` : ''}${x.category && x.category !== x.code && x.category !== x.description && !/^\d+$/.test(x.category) ? ` <span class="fine">(${esc(x.category)})</span>` : ''}`;
-    const limits = x.limits?.length
-      ? `<table class="std">${x.limits.map((l) => `<tr><th>${esc(l.label)}<div class="from">${l.from === 'layer' ? 'from the city’s layer' : 'stated in the zone’s name'}</div></th><td>${esc(l.value)}</td></tr>`).join('')}</table>`
-      : `<p class="fine">The city’s layer does not list numeric limits (height, density, floor area) for this zone. They are set in ${x.link ? link(x.link, 'the code section for this zone') : code}.</p>`;
-    return `<div class="zone-entry">
-      <p class="zone-name"><b>${name}</b></p>
-      <dl class="kv">
-        <dt>Office, retail or parking</dt><dd><span class="ab-badge ${esc(x.status)}">${esc(USE_BADGE[x.status] || x.status)}</span> ${esc(x.label)}. ${esc(x.why)}${x.cite ? ` <span class="cite">${esc(x.cite)}</span>` : ''}${x.notes?.length ? `<div class="fine">${x.notes.map(esc).join(' ')}</div>` : ''}</dd>
-      </dl>
-      <div class="zone-limits"><div class="fine"><b>What the zoning allows</b></div>${limits}${x.limits?.length && x.link ? `<p class="fine">Full rules: ${link(x.link, 'code section for this zone')}.</p>` : ''}</div>
-    </div>`;
-  }).join('');
-  return `<div class="card zoning"><h2>Local zoning</h2>
-    ${z.zones.length > 1 ? '<p class="warn">The parcel is split between zones.</p>' : ''}
-    ${zones}
-    ${caveat}${updated}${prov}${note}
-    <p class="fine">Allowed uses and limits are set by ${code}. State law (SB 79, AB 2011, density bonus) can allow more; see the tabs below.</p>
+  const code = src.codeUrl ? link(src.codeUrl, src.codeName || 'zoning code') : esc(src.codeName || 'the zoning code');
+  return `<div class="card zoning"><h2>Where the zoning comes from</h2>
+    ${src.caveat ? `<p class="warn">${esc(src.caveat)}</p>` : ''}${updated}${prov}${src.note ? `<p class="fine">${esc(src.note)}</p>` : ''}
+    <p class="fine">The zone’s rules are set by ${code}.</p>
   </div>`;
 }
 
@@ -303,7 +284,7 @@ export function housingElementLine(he) {
 export function ab1893TabBadge(r) {
   const b = r.builderRemedy;
   if (!b) return '';
-  return b.status === 'out' ? '<span class="ab-badge meets">Available</span>' : b.status === 'compliant' ? '<span class="ab-badge fails">Not available</span>' : '<span class="ab-badge confirm">Unknown</span>';
+  return b.status === 'out' ? '<span class="ab-badge meets">Builder’s remedy</span>' : b.status === 'compliant' ? '<span class="ab-badge neutral">Element compliant</span>' : '<span class="ab-badge confirm">Element status unknown</span>';
 }
 
 function densityTable(b) {
@@ -345,25 +326,65 @@ const AFFORDABILITY = (b) => `<ul class="plain">
     <li><b>100% moderate income</b> — every unit sold or rented to moderate-income households, deed-restricted 55 / 45 years. <span class="cite">§ 65589.5(h)(3)(D)</span></li>
   </ul>`;
 
-/** The AB 1893 tab. */
+/** The Housing Accountability Act tab: what the city must approve on this parcel. */
 export function ab1893Card(r) {
   const b = r.builderRemedy;
   const he = r.housingElement;
   if (!b) return '';
   const name = titled(b.jurisdiction || r.jurisdiction.name);
-  const statuteLine = `<p class="fine">Statute: ${leginfo('65589.5', 'Gov. Code § 65589.5')} (Housing Accountability Act), as amended by AB 1893 (Stats. 2024, ch. 268) and, most recently, SB 838 (Stats. 2025, ch. 789). Text checked against the Legislative Counsel’s database.</p>`;
-  if (b.status === 'unknown') {
-    return `<div class="card verdict not-yet-applicable"><h3>Builder’s remedy: depends on the housing element, which could not be read</h3>
-      <p class="muted">${esc(he?.error || (he?.missing ? `${name} is not on HCD’s compliance report.` : 'HCD’s compliance status for this jurisdiction is not one the site recognises.'))}</p>
-      <p>Check the jurisdiction’s status on ${he?.source ? link(he.source.dataset, 'HCD’s Housing Element Compliance Report') : 'HCD’s Housing Element Compliance Report'}. If its element is out of compliance, the builder’s remedy below applies; if in compliance, it does not.</p></div>
-      ${outOfComplianceCards(r, b)}${statuteLine}`;
+  const ls = r.localStandards;
+  const lot = ls?.lot || {};
+  const max = ls?.max || {};
+  const env = lot.units != null
+    ? [`<b>${fmt(lot.units)} home${lot.units === 1 ? '' : 's'}</b>`, max.heightFt ? `<b>${fmt(max.heightFt.value)} ft</b> high` : null, lot.floorAreaSqFt != null ? `<b>${fmt(lot.floorAreaSqFt)} sq ft</b> of floor area` : null].filter(Boolean).join(', ')
+    : null;
+  const statuteLine = `<p class="fine">Statute: ${leginfo('65589.5', 'Gov. Code § 65589.5')} (Housing Accountability Act), as amended by AB 1893 (Stats. 2024, ch. 268) and, most recently, SB 838 (Stats. 2025, ch. 789); ${leginfo('65941.1', '§ 65941.1')} (preliminary application). Text checked against the Legislative Counsel’s database.</p>`;
+  const heLine = b.status === 'out' ? `HCD’s compliance report lists ${esc(name)}’s housing element as out of compliance.`
+    : b.status === 'compliant' ? `HCD’s compliance report lists ${esc(name)}’s housing element as ${he.raw === 'Conditional' ? 'conditionally compliant' : 'in compliance'}${he.reviewed ? ` (reviewed ${esc(he.reviewed)})` : ''}.`
+      : `${esc(name)}’s housing element status could not be read from HCD’s report${he?.error ? ` (${esc(he.error)})` : ''}.`;
+
+  const approve = `<div class="card verdict statute"><h3>What ${esc(name)} must approve on this parcel</h3>
+    <p>A project that meets the objective zoning, general plan, subdivision and design standards${env ? ` — here, up to ${env} on this lot, before any density bonus (Local zoning tab)` : ' — whose limits for this zone are in the zoning code, not published as data (see the Local zoning tab)'} — must be approved at that density. The city may deny it or cut its density only on written findings, supported by a preponderance of the evidence, of a specific, adverse impact on public health or safety that no feasible condition can mitigate. <span class="cite">§ 65589.5(j)(1)</span></p>
+    <ul class="plain">
+      <li>The city must say in writing which standard it thinks the project breaks, within 30 days of a complete application (60 days above 150 homes); if it does not, the project is deemed consistent. <span class="cite">§ 65589.5(j)(2)</span></li>
+      <li>A density bonus, incentive, concession or waiver (§ 65915) is not a reason to find the project inconsistent. <span class="cite">§ 65589.5(j)(3)</span></li>
+      <li>Where the zoning conflicts with the general plan, a project that meets the general plan’s objective standards needs no rezoning. <span class="cite">§ 65589.5(j)(4)</span></li>
+      <li>The city’s standards must be applied to allow the density the site permits and the project proposes. <span class="cite">§ 65589.5(f)(1)</span></li>
+    </ul>
+    <p class="fine">${heLine}</p>
+  </div>`;
+
+  const dProtection = b.status === 'out'
+    ? `Because the element is out of compliance, the city also cannot deny a qualifying project for being inconsistent with the zoning or general plan: that is the builder’s remedy, below. <span class="cite">§ 65589.5(d)(6)</span>`
+    : `It may be denied only if the city finds that it has already met its regional housing need for that income level, a specific adverse impact on health or safety that cannot be mitigated without making it unaffordable, a conflict with state or federal law, farmland surroundings or no water or sewer, or that it is inconsistent with <i>both</i> the zoning and the general plan. A qualifying project consistent with either one is protected. <span class="cite">§ 65589.5(d)(1)–(5)</span>`;
+  const affordable = `<div class="card"><h2>Affordable and small projects: stronger protection</h2>
+    <p>A project in one of these groups cannot be denied, or conditioned so it becomes infeasible, except on the findings in § 65589.5(d). ${dProtection}</p>
+    ${AFFORDABILITY(b)}
+    <ul class="plain">${heSiteItem(r)}</ul>
+  </div>`;
+
+  let remedy;
+  if (b.status === 'out') {
+    remedy = `<div class="card verdict statute"><h3>Builder’s remedy available: ${esc(name)}’s housing element is out of compliance</h3>
+      <p class="muted">Until HCD finds the element compliant, a qualifying affordable or mixed-income project can be built at the densities below even where the zoning and general plan do not allow it. <span class="cite">§ 65589.5(d)(5)–(6), (h)(11)</span></p>
+      ${he.reviewStatus === 'In Review' ? `<p class="warn">HCD is reviewing a submission received ${esc(he.received)}. If it finds the element compliant before your application is deemed complete, the remedy is no longer available; a preliminary application filed first locks it in. <span class="cite">§ 65589.5(h)(5), (h)(11)(B)</span></p>` : ''}
+    </div>${outOfComplianceCards(r, b)}`;
+  } else {
+    const summary = b.status === 'compliant'
+      ? `Not available now: the builder’s remedy is open only where the jurisdiction lacks a compliant element. ${he.raw === 'Conditional' ? 'HCD’s finding is conditional on actions (usually rezonings) by a deadline; if they are missed, or HCD revokes its finding (§ 65585(i)), the remedy opens for applications deemed complete after that.' : 'If HCD later finds the element out of compliance or revokes its finding (§ 65585(i)), it opens for applications deemed complete after that.'}`
+      : 'Available only if the jurisdiction lacks a compliant housing element; its status could not be read.';
+    remedy = `<div class="card"><h2>Builder’s remedy (AB 1893)</h2>
+      <p>${summary} <span class="cite">§ 65589.5(h)(11)(B)</span></p>
+      <details><summary>What it would allow on this parcel</summary>${outOfComplianceCards(r, b)}</details>
+    </div>`;
   }
-  if (b.status === 'compliant') return compliantCards(r, b, name) + statuteLine;
-  return `<div class="card verdict statute"><h3>Builder’s remedy available: ${esc(name)}’s housing element is out of compliance</h3>
-    <p class="muted">HCD lists ${esc(name)} as “${esc(he.raw)}”${he.reviewed ? ` (reviewed ${esc(he.reviewed)})` : ''}. Until HCD finds its element compliant, a qualifying affordable or mixed-income project can be built at the densities below even where the zoning and general plan do not allow it, and the city cannot deny it for that inconsistency. <span class="cite">§ 65589.5(d)(5)–(6), (h)(11)</span></p>
-    ${he.reviewStatus === 'In Review' ? `<p class="warn">HCD is reviewing a submission received ${esc(he.received)}. If it finds the element compliant before your application is deemed complete, the remedy is no longer available; it is locked in by a preliminary application filed first. <span class="cite">§ 65589.5(h)(5), (h)(11)(B)</span></p>` : ''}
-  </div>
-  ${outOfComplianceCards(r, b)}${statuteLine}`;
+
+  const lock = `<div class="card"><h2>Locking in the rules</h2><ul class="plain">
+    <li>A preliminary application fixes the ordinances, policies and standards in force on the day it is filed. The full application must follow within 180 days. <span class="cite">§ 65589.5(o)(1); § 65941.1(e)</span></li>
+    <li>Later rules can still apply only for automatic annual fee adjustments, to avoid a specific adverse impact on health or safety, to lessen a CEQA impact, if construction has not started within 2½ years of final approval (3½ for an affordable project), or if the project later changes by 20% or more in units or floor area (not counting a density bonus). <span class="cite">§ 65589.5(o)(2)</span></li>
+  </ul></div>`;
+
+  return approve + affordable + remedy + lock + statuteLine;
 }
 
 function outOfComplianceCards(r, b) {
@@ -415,20 +436,41 @@ function heSiteItem(r) {
   return `<li><b>Not a housing element site.</b> The parcel is not in the jurisdiction’s housing element sites inventory, so the protection for inventory sites does not apply. ${cite}${src}</li>`;
 }
 
-function compliantCards(r, b, name) {
-  const he = r.housingElement;
-  return `<div class="card verdict not-applicable"><h3>No builder’s remedy: ${esc(name)}’s housing element is in compliance</h3>
-    <p class="muted">HCD lists ${esc(name)} as “${esc(he.raw)}”${he.reviewed ? ` (reviewed ${esc(he.reviewed)})` : ''}${he.cycle ? `, ${esc(he.cycle)}` : ''}. The builder’s remedy is open only where the jurisdiction lacks a compliant element, so here AB 1893 adds no density beyond the local zoning. <span class="cite">§ 65589.5(h)(11)(B)</span></p>
-    ${he.raw === 'Conditional' ? '<p class="warn">HCD’s finding is conditional: it depends on the city completing actions (usually rezonings) by a deadline. If HCD later finds it out of compliance, or revokes its finding (§ 65585(i)), the builder’s remedy becomes available for applications deemed complete after that.</p>' : '<p class="fine">If HCD later finds the element out of compliance or revokes its finding (§ 65585(i)), the builder’s remedy becomes available for applications deemed complete after that.</p>'}
-  </div>
+/** Short status for the SHRA tab. */
+export function shraTabBadge(r, ab) {
+  if (ab === undefined) return '';
+  const st = shraFor(r, ab).status;
+  return `<span class="ab-badge ${st}">${st === 'meets' ? 'Eligible' : st === 'fails' ? 'Not eligible' : 'Possibly eligible'}</span>`;
+}
 
-  <div class="card"><h2>What the Housing Accountability Act still gives beyond zoning</h2><ul class="plain">
-    ${heSiteItem(r)}
-    <li><b>Affordable projects.</b> A project for very low, low or moderate income households (the same definitions as above) can be denied, or conditioned into infeasibility, only on the findings in § 65589.5(d). Once the element is compliant, one of those findings is that the project conflicts with <i>both</i> the zoning and the general plan. <span class="cite">§ 65589.5(d)(5)</span></li>
-    <li><b>Projects that meet the zoning.</b> A project that complies with the objective general plan, zoning, subdivision and design standards cannot be denied or cut in density without findings of a specific, adverse impact on public health or safety that cannot be mitigated. <span class="cite">§ 65589.5(j)</span></li>
-    <li><b>Frozen rules.</b> A preliminary application (§ 65941.1) fixes the ordinances, policies and standards in force on the day it is filed. <span class="cite">§ 65589.5(o)</span></li>
-  </ul>
-  <p class="fine">Density beyond the zoning comes from other state laws: the density bonus (§ 65915), SB 79 and AB 2011 (see their tabs), and SB 35 (§ 65913.4).</p></div>`;
+/** The SHRA tab: a small-lot subdivision of up to 10 homes (Gov. Code §§ 66499.41, 65852.28). */
+export function shraCard(r, ab) {
+  if (ab === undefined) return '<div class="card loading" id="shra-slot"><span class="spinner"></span>Checking the SHRA: it shares AB 2011’s site checks (urban surroundings, site exclusions, existing housing), which are still running…</div>';
+  const x = shraFor(r, ab);
+  const u = x.units;
+  const lotSqFt = r.parcel?.lotSqFt;
+  const verdict = x.status === 'fails' ? 'Not eligible' : x.status === 'meets' ? 'Eligible' : 'Possibly eligible';
+  const range = u.minUnits != null && u.minUnits <= 10 ? `${fmt(Math.max(u.minUnits, 1))}–${fmt(u.maxUnits)}` : fmt(u.maxUnits);
+  const singleFamily = x.zoneType === 'single-family';
+  const localH = r.localStandards?.max?.heightFt?.value;
+  const build = `<table class="std">
+    <tr><th>Homes<div class="from">At most 10 homes on at most 10 lots; on this ${fmt(lotSqFt)} sq ft lot the ${fmt(u.minParcelSqFt)} sq ft minimum lot size allows ${fmt(u.maxLots)} lot${u.maxLots === 1 ? '' : 's'}. ${esc(u.minText)} — § 66499.41(a)(1), (a)(3), (a)(5)</div></th><td class="num">${range}</td></tr>
+    <tr><th>Lot size<div class="from">Each new lot at least ${fmt(u.minParcelSqFt)} sq ft${singleFamily ? ' (single-family zone)' : ''}, smaller if the city allows; no minimum width, depth or frontage — § 66499.41(a)(3), (b)(1)</div></th><td class="num">≥ ${fmt(u.minParcelSqFt)} sq ft</td></tr>
+    <tr><th>Average home size<div class="from">Net habitable floor area, averaged over the homes — § 66499.41(a)(6)</div></th><td class="num">≤ 1,750 sq ft</td></tr>
+    <tr><th>Floor area ratio the city must allow<div class="from">The city cannot impose an FAR below 1.0 for 3–7 homes or 1.25 for 8–10: on this lot, ${fmt(u.floorAreaAt10)} and ${fmt(u.floorAreaAt125)} sq ft — § 65852.28(b)(2)(G)</div></th><td class="num">≥ 1.0 / 1.25</td></tr>
+    <tr><th>Height<div class="from">${singleFamily ? `On a single-family lot the city may keep a height limit no lower than the zone’s${localH ? ` (${fmt(localH)} ft here)` : ''}` : 'The city’s standards cannot physically preclude HCD’s default density'} — § 65852.28(b)(2)(A)</div></th><td class="num">${singleFamily && localH ? `≥ ${fmt(localH)} ft` : 'see note'}</td></tr>
+    <tr><th>Side and rear setbacks<div class="from">At most 4 ft from the original lot lines; none between the homes beyond the Building Code — § 65852.28(b)(2)(C), (E); § 65852.21(b)(2)(B)</div></th><td class="num">≤ 4 ft</td></tr>
+    <tr><th>Parking<div class="from">${esc(x.parking.text)} Parking cannot be required to be covered or enclosed — § 65852.28(b)(2)(D), (F); § 65852.21(c)(1)</div></th><td class="num">${x.parking.spaces === 0 ? 'none' : '≤ 1 per home'}</td></tr>
+  </table>`;
+  return `<div class="card verdict ${x.status === 'fails' ? 'excluded' : 'statute'}" id="shra-slot"><h3>Small-lot subdivision (SHRA): ${verdict}</h3>
+    <p class="muted">Split the lot into up to 10 lots with up to 10 homes, approved ministerially (no hearing) within 60 days or deemed approved. <span class="cite">§ 66499.41(a), (c); § 65852.28(c)</span></p></div>
+  <div class="card"><h2>What it allows on this lot</h2>${build}
+    <p class="fine">Other objective zoning, subdivision and design standards still apply where they do not conflict, and so does any inclusionary housing ordinance. The city can deny the map only on a written finding of a specific, adverse impact on health or safety that cannot be mitigated. <span class="cite">§ 66499.41(a)(7), (d), (f)</span></p></div>
+  <div class="card"><h2>Eligibility</h2>
+    <ul class="ab-list">${x.criteria.filter((c) => !c.id.startsWith('a6-')).map((c) => criterionLi(c, c.source || c.links?.length ? `<div class="fine src">${srcLinks(c)}</div>` : '')).join('')}${a6Row(x.criteria.filter((c) => c.id.startsWith('a6-')).map((c) => ({ ...c, cite: c.cite })))}</ul>
+    <p class="fine">Not in any public data, so not checked: water and sewer service, whether the lot was itself created under the SHRA, and Ellis Act withdrawals in the past 15 years. <span class="cite">§ 66499.41(a)(2)(D), (a)(8)(D), (a)(12)</span></p>
+    <p class="fine">Statute: ${leginfo('66499.41', 'Gov. Code § 66499.41')} and ${leginfo('65852.28', '§ 65852.28')} (Starter Home Revitalization Act; SB 684, 2023, and SB 1123, 2024, as amended by SB 1090, 2026), in effect until January 1, 2030. Text checked against the Legislative Counsel’s database.</p>
+  </div>`;
 }
 
 export function renderReport(r, { standardsDoc } = {}) {
@@ -466,16 +508,17 @@ export function renderReport(r, { standardsDoc } = {}) {
   ${compareCard(r, undefined)}
 
   <div class="lawtabs" role="tablist">
-    <button role="tab" data-law="local" aria-selected="false">Local zoning<span class="sub">Base zoning, no state law</span></button>
-    <button role="tab" data-law="sb79" aria-selected="true">SB 79<span class="sub">${r.mpo ? 'Transit-oriented development' : 'Does not apply in this county'}</span></button>
-    <button role="tab" data-law="ab2011" aria-selected="false">AB 2011<span class="sub">Housing on commercial corridors</span><span class="tabbadge" id="ab2011-tabbadge"></span></button>
-    <button role="tab" data-law="ab1893" aria-selected="false">AB 1893<span class="sub">Builder’s remedy</span><span class="tabbadge">${ab1893TabBadge(r)}</span></button>
+    <button role="tab" data-law="local" aria-selected="false">Local zoning<span class="sub">No state law</span></button>
+    <button role="tab" data-law="sb79" aria-selected="true">SB 79<span class="sub">${r.mpo ? 'Near transit' : 'Not in this county'}</span></button>
+    <button role="tab" data-law="ab2011" aria-selected="false">AB 2011<span class="sub">Commercial corridors</span><span class="tabbadge" id="ab2011-tabbadge"></span></button>
+    <button role="tab" data-law="ab1893" aria-selected="false">HAA<span class="sub">Housing Accountability Act</span><span class="tabbadge">${ab1893TabBadge(r)}</span></button>
+    <button role="tab" data-law="shra" aria-selected="false">SHRA<span class="sub">Small-lot subdivision</span><span class="tabbadge" id="shra-tabbadge"></span></button>
   </div>
 
   <section class="law" data-law="local" role="tabpanel" hidden>
   <p class="lawhead">Local zoning — what the city’s own base zoning allows, before any state law</p>
   ${localStandardsCard(r)}
-  ${zoningCard(r.zoning)}
+  ${zoningSourceCard(r.zoning)}
   </section>
 
   <section class="law" data-law="sb79" role="tabpanel">
@@ -489,8 +532,13 @@ export function renderReport(r, { standardsDoc } = {}) {
   </section>
 
   <section class="law" data-law="ab1893" role="tabpanel" hidden>
-  <p class="lawhead">AB 1893 (Gov. Code § 65589.5, the builder’s remedy) — turns on whether HCD has found the housing element compliant</p>
+  <p class="lawhead">Housing Accountability Act (Gov. Code § 65589.5) — what the city must approve on this parcel, including the builder’s remedy (AB 1893)</p>
   ${ab1893Card(r)}
+  </section>
+
+  <section class="law" data-law="shra" role="tabpanel" hidden>
+  <p class="lawhead">Starter Home Revitalization Act (Gov. Code §§ 66499.41, 65852.28) — up to 10 homes on their own small lots</p>
+  ${shraCard(r, undefined)}
   </section>
 
   <div class="card"><h2>Sources queried</h2>

@@ -47,6 +47,7 @@ test('comparison: highest figure per row among routes that apply', () => {
   const cols = compareColumns(r, ab);
   const best = bestCells(cols);
   assert.deepEqual([...best.heightFt].sort(), ['ab2011', 'sb79']); // a tie: both highlighted
+  assert.equal(cols.length, 5);
   assert.deepEqual([...best.densityDuAc], ['sb79']); // AB 1893's 155 does not count: the element is compliant
   assert.equal(cols.find((c) => c.id === 'ab2011').values.densityDuAc, 80); // metropolitan figure
   assert.equal(cols.find((c) => c.id === 'ab2011').values.units, 80);
