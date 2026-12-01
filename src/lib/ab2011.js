@@ -24,6 +24,7 @@ import { useTests, landUseParcels, landUseAt, landUseOf, CLASS_LABEL, URBAN } fr
 import { getField } from './spec.js';
 import { nationalRegisterForParcel, lihtcForParcel } from './siterecords.js';
 import { demolitionsForParcel } from './permits.js';
+import { localRegistersForParcel, planAreasForParcel } from './localrecords.js';
 
 export const AB2011 = {
   corridor: { minFt: 70, maxFt: 150, minFrontageFt: 50, wideFt: 100, cite: '§ 65912.101(c); § 65912.121(c)(1)' },
@@ -290,22 +291,63 @@ function housingCriterionOnly(uses, zoning, lihtc, demo) {
 }
 
 /** § 65912.111(f) / § 65912.121(h)(3), (6): no demolition of a registered historic structure; not a mobilehome or RV park. */
-export function historicCriterion(uses, nr) {
+export function historicCriterion(uses, nr, local) {
   const cite = '§ 65912.111(f); § 65912.121(h)(3), (6)';
   const text = 'Does not demolish a historic structure on a national, state, or local register; not a mobilehome or RV park';
   const nrSrc = nr?.source ? { name: nr.source.publisher, url: nr.source.page } : undefined;
+  const localLinks = (local?.layers || []).map((l) => ({ url: l.page || l.url, label: l.name }));
+  const withLinks = (c) => (localLinks.length ? { ...c, links: localLinks } : c);
   if (uses?.site?.class === 'mobilehome-park') return withSrc(C('historic-mobilehome', cite, text, 'fails', `${cap(uses.recorder)} records this parcel as a mobilehome park (${uses.site.description}).`), uses);
   const use = uses?.site ? `Not a mobilehome park (${uses.recorder === 'the assessor' || !uses.recorder ? 'assessor use' : 'recorded use'}: ${uses.site.description || uses.site.label}). ` : '';
-  if (nr?.properties?.length) {
-    const p = nr.properties[0];
-    return { ...C('historic-mobilehome', cite, text, 'confirm', `${use}On the National Register: ${p.name}${p.listed ? ` (listed ${p.listed})` : ''}. A project that demolishes it is barred; one that keeps it is not.`), source: nrSrc };
+  const hits = local?.hits || [];
+  const listed = [];
+  const districts = [];
+  const eligible = [];
+  if (nr?.properties?.length) listed.push(...nr.properties.map((p) => `${p.name}, on the National Register${p.listed ? ` (listed ${p.listed})` : ''}`));
+  if (nr?.districts?.length) districts.push(...nr.districts.map((d) => `the ${d.name}, a National Register historic district${d.listed ? ` (listed ${d.listed})` : ''}`));
+  for (const h of hits) {
+    const where = h.place ? ` (${h.place})` : '';
+    if (h.register && h.district) districts.push(`${h.name}${where}, ${h.status || (h.register === 'state' ? '' : 'a local historic district')}`);
+    else if (h.register === 'state') listed.push(`${h.name}${where}, ${h.status}`);
+    else if (h.register === 'local') listed.push(`${h.name}${where}, ${h.status || `on ${local.city}'s local register`}${h.year ? ` (designated ${h.year})` : ''}`);
+    else if (h.eligible) eligible.push(`${h.name}${where}, ${h.status}`);
   }
-  if (nr?.districts?.length) {
-    const d = nr.districts[0];
-    return { ...C('historic-mobilehome', cite, text, 'confirm', `${use}Inside the ${d.name}${d.listed ? ` (listed ${d.listed})` : ''}, a National Register historic district; a building that contributes to the district counts as listed, and contributor lists are not published as data.`), source: nrSrc };
+  const uniq = (a) => [...new Set(a)];
+  const parts = [];
+  if (listed.length) parts.push(`On the site: ${uniq(listed).slice(0, 4).join('; ')}. A project that demolishes a registered structure is barred; one that keeps it is not.`);
+  // Where the city's own parcel record already says the building contributes, the district needs no caveat.
+  const knownContributor = hits.some((h) => h.register && !h.district && /contribut/i.test(h.status || ''));
+  if (districts.length) parts.push(`The site is in ${uniq(districts).slice(0, 3).join('; ')}.${knownContributor ? '' : ' A building that contributes to a registered district counts as registered; whether this one contributes is in the district\'s survey, which is not published as data.'}`);
+  if (eligible.length) parts.push(`Also recorded: ${uniq(eligible).slice(0, 3).join('; ')} — not a register listing, so not a bar.`);
+  const errs = [nr?.error, ...(local?.errors || [])].filter(Boolean);
+  if (listed.length || districts.length) return withLinks({ ...C('historic-mobilehome', cite, text, 'confirm', `${use}${parts.join(' ')}${errs.length ? ` ${errs.join(' ')}` : ''}`), source: nrSrc });
+  const checked = [nr && !nr.error ? 'National Register (National Park Service)' : null, ...(local?.layers || []).filter((l) => !local.errors.some((e) => e.startsWith(l.name))).map((l) => l.name)].filter(Boolean);
+  const none = checked.length ? `No registered historic resource on the site in: ${checked.join('; ')}.` : '';
+  const gap = local ? (local.note ? ` ${local.note}` : '') : ' The California Register and local registers are not published as statewide data, and this city’s are not yet read.';
+  return withLinks({ ...C('historic-mobilehome', cite, text, uses?.site ? 'none-mapped' : 'confirm', `${use}${none}${parts.length ? ` ${parts.join(' ')}` : ''}${errs.length ? ` ${errs.join(' ')}` : ''}${gap}`), source: nrSrc });
+}
+
+/** § 65912.111(g); § 65912.121(i): if in a neighborhood plan area, that plan permits multifamily housing on the site. */
+export function planCriterion(plans) {
+  const cite = '§ 65912.111(g); § 65912.121(i); § 65912.101(t)';
+  const text = 'If in a neighborhood plan area, the plan permits multifamily housing on the site';
+  if (!plans) return C('neighborhood-plan', cite, text, 'confirm', 'This city’s specific, area and precise plan boundaries are not yet read. Only a plan adopted before 2024 and within 25 years counts (§ 65912.101(t)).');
+  const links = plans.layers.map((l) => ({ url: l.page || l.url, label: l.name }));
+  const note = plans.note ? ` ${plans.note}` : '';
+  if (plans.errors.length && !plans.plans.length) return { ...C('neighborhood-plan', cite, text, 'confirm', `${plans.errors.join(' ')}${note}`), links };
+  if (!plans.plans.length) {
+    const kinds = plans.layers.map((l) => l.kind).filter((k, i, a) => a.indexOf(k) === i).join(' or ');
+    return plans.complete
+      ? { ...C('neighborhood-plan', cite, text, 'meets', `The site is in no ${kinds} area mapped by ${plans.city}, so no neighborhood plan applies.${note}`), links }
+      : { ...C('neighborhood-plan', cite, text, 'none-mapped', `The site is in no ${kinds} area in ${plans.city}'s layer${plans.layers.length > 1 ? 's' : ''}. Area, precise and master plans the city has not mapped there would also count (§ 65912.101(t)).${note}`), links };
   }
-  const nrText = nr && !nr.error ? 'No National Register property or district on the site (National Park Service).' : nr?.error || '';
-  return { ...C('historic-mobilehome', cite, text, uses?.site ? 'none-mapped' : 'confirm', `${use}${nrText} The California Register and local registers are not published as statewide data.`), source: nrSrc };
+  const now = new Date().getFullYear();
+  const counts = (p) => (p.adopted == null ? null : p.adopted < 2024 && p.adopted >= now - 25);
+  const list = plans.plans.map((p) => `the ${p.name}${/plan$/i.test(p.name) ? '' : ` ${p.kind}`}${p.adopted ? ` (adopted ${p.adopted})` : ''}`);
+  if (plans.plans.every((p) => counts(p) === false)) {
+    return { ...C('neighborhood-plan', cite, text, 'meets', `The site is in ${list.join(' and ')}, adopted ${plans.plans.some((p) => p.adopted >= 2024) ? 'in 2024 or later' : 'more than 25 years ago'}, so it is not a neighborhood plan (§ 65912.101(t)).${note}`), links };
+  }
+  return { ...C('neighborhood-plan', cite, text, 'confirm', `The site is in ${list.join(' and ')}. AB 2011 applies here only if that plan permits multifamily housing on the site, and it counts only if adopted before 2024 and within 25 years (§ 65912.101(t)); a plan that does not regulate use (a scenic corridor or traffic plan, say) leaves the zoning to decide.${note}`), links };
 }
 
 /**
@@ -360,9 +402,10 @@ export async function ab2011ForParcel(data, ctx) {
   }));
 
   const where = { cityName: city?.name, countyId: county.id, countyName: county.name, county };
-  const [nr, lihtc, demo, former] = await Promise.all([
+  const [nr, lihtc, demo, former, localReg, plans] = await Promise.all([
     nationalRegisterForParcel(sources, parcel), lihtcForParcel(sources, parcel), demolitionsForParcel(sources, parcel, where),
     uses?.vacantNeighbors?.length ? formerUrbanUses(sources, uses.vacantNeighbors, where) : null,
+    localRegistersForParcel(sources, parcel, city?.name, county.id), planAreasForParcel(sources, parcel, city?.name, county.id),
   ]);
   if (uses && former) uses.former = former;
   const interior = turf.pointOnFeature(parcel).geometry.coordinates;
@@ -408,8 +451,8 @@ export async function ab2011ForParcel(data, ctx) {
         links: x.links,
       }))
       : [C('a6', '§ 65912.111(e); § 65912.121(g) → § 65913.4(a)(6)', 'Site exclusions: coastal zone, farmland, wetlands, fire, hazardous waste, fault zone, flood, conservation lands, habitat, easements', 'not-evaluated', 'Site-exclusion check unavailable.')]),
-    historicCriterion(uses, nr),
-    C('neighborhood-plan', '§ 65912.111(g); § 65912.121(i)', 'If in a neighborhood plan area, the plan permits multifamily housing on the site', 'confirm', 'Specific, area and community plan boundaries are not yet checked for this jurisdiction (a plan adopted before 2024 counts, § 65912.101(t)).'),
+    historicCriterion(uses, nr, localReg),
+    planCriterion(plans),
     uses?.site && uses.site.class !== 'vacant'
       ? withSrc(C('tribal', '§ 65912.111(h)(1); § 65912.121(j)(1)', 'If vacant, no tribal cultural resources identified through AB 52 consultation that cannot be mitigated', 'meets', `Applies only to vacant sites; ${uses.recorder} records ${uses.site.description || uses.site.label} on this one.`), uses)
       : C('tribal', '§ 65912.111(h)(1); § 65912.121(j)(1)', 'If vacant, no tribal cultural resources identified through AB 52 consultation that cannot be mitigated', 'confirm', 'Tribal cultural resources are identified in confidential consultation with tribes (AB 52), not published.'),
