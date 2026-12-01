@@ -41,7 +41,21 @@ export function localInclusionary(r, homes, { tenure = 'rental' } = {}) {
   if (iz.status === 'none') return { status: 'none', text: `No local inclusionary requirement${iz.cite ? ` (${iz.cite})` : ''}.`, source };
   const rules = (iz.rules || []).filter((x) => !x.tenure || x.tenure === 'any' || x.tenure === tenure);
   const rule = rules.filter((x) => homes == null || homes >= (x.minUnits || 0)).sort((a, b) => (b.minUnits || 0) - (a.minUnits || 0))[0];
-  if (homes == null) return { status: 'no-count', text: 'The local inclusionary requirement depends on the number of homes, which is not known here.', source };
+  if (homes == null) {
+    // The number of homes is not fixed (no density maximum, or not known): give the requirement as
+    // percentages, from the smallest project it applies to.
+    const first = [...rules].sort((a, b) => (a.minUnits || 0) - (b.minUnits || 0))[0];
+    if (!first) return { status: 'no-count', text: 'The local inclusionary requirement depends on the number of homes, which is not known here.', source };
+    return {
+      status: 'percent',
+      options: (first.options || []).map((o, i) => option(Object.fromEntries(LEVELS.map((l) => [l, o[l] || 0])), String.fromCharCode(97 + i))),
+      totalPct: (first.options || []).map((o) => totalBasis(o, first)),
+      basis: first.basis || 'total',
+      minUnits: first.minUnits || 0,
+      text: first.text || `Local inclusionary requirement${first.minUnits ? `, for projects of ${first.minUnits} or more homes` : ''}.`,
+      source,
+    };
+  }
   if (!rule) return { status: 'below-threshold', text: `The local inclusionary requirement applies only above ${Math.min(...rules.map((x) => x.minUnits || 0))} homes.`, source };
   // Percentages of all homes, or (basis "market-rate") of the market-rate homes: A = P% × (T − A).
   // "alternate" splits the total between levels in turn, starting with the deepest listed.
@@ -65,7 +79,16 @@ export function localInclusionary(r, homes, { tenure = 'rental' } = {}) {
   };
 }
 
+const roundPct = (o) => option(Object.fromEntries(LEVELS.map((l) => [l, Math.round((o[l] || 0) * 10) / 10])), o.label);
 const sum = (o) => LEVELS.reduce((a, l) => a + (o[l] || 0), 0);
+
+/** A local option's percentages as shares of all homes (a share P of market-rate homes is P/(100+P) of all). */
+function totalBasis(o, rule) {
+  const P = sum(o);
+  if (rule.basis !== 'market-rate' || !P) return option(Object.fromEntries(LEVELS.map((l) => [l, o[l] || 0])));
+  const k = 100 / (100 + P);
+  return option(Object.fromEntries(LEVELS.map((l) => [l, (o[l] || 0) * k])));
+}
 const deepest = (o) => LEVELS.find((l) => o[l] > 0);
 
 /**
@@ -96,22 +119,46 @@ export function routesFor(r, ab) {
   const out = [];
 
   // Local zoning.
-  const izLocal = localInclusionary(r, localUnits);
+  const noMax = !!ls?.lot?.noMax;
+  const zoneCodes = (r.zoning?.zones || []).map((z) => z.code).filter(Boolean).join(' / ');
+  const izLocal = localInclusionary(r, noMax ? null : localUnits);
+  const izAfford = (iz) => (iz.status === 'applies' ? { options: iz.options } : iz.status === 'percent' ? { options: iz.options, pct: true } : iz.status === 'none' || iz.status === 'below-threshold' ? { none: true } : null);
   out.push({
     id: 'local', title: 'Local zoning',
+    subtitle: zoneCodes ? `Zone ${zoneCodes}${ls?.codeLink?.section ? ` · ${ls.codeLink.section}` : ''}` : null,
+    link: ls?.codeLink?.url || null,
     status: ls?.any ? { kind: 'applies', text: 'Base zoning' } : { kind: 'unknown', text: 'Limits not yet read' },
-    values: { heightFt: localHeight, far: m.far?.value ?? null, densityDuAc: localDensity, units: localUnits, floorAreaSqFt: ls?.lot?.floorAreaSqFt ?? null },
-    afford: izLocal.status === 'applies' ? { options: izLocal.options } : null,
-    affordNote: izLocal.text,
+    values: {
+      heightFt: localHeight,
+      far: m.far?.value ?? null,
+      densityDuAc: noMax ? { text: 'no maximum' } : localDensity,
+      units: noMax ? { text: 'set by floor area and height' } : localUnits,
+      floorAreaSqFt: ls?.lot?.floorAreaSqFt ?? null,
+    },
+    afford: izAfford(izLocal),
+    affordNote: `${izLocal.text}${izLocal.status === 'percent' ? ` Shown as percentages${izLocal.basis === 'market-rate' ? ' of the market-rate homes' : ' of all homes'}, since the zone sets no number of homes.` : ''}${noMax ? ' The zone has no density maximum: the number of homes is whatever fits the floor area, height and other standards.' : ''}`,
   });
 
   // Density Bonus Law, mostly market-rate: the largest bonus, 50% for 15% very low income
   // (§ 65915(f)(2)) plus 50% more for 15% moderate income (§ 65915(v)), i.e. twice the base.
+  // Where the zone has no density maximum, the base is the capacity a base-density study shows
+  // under the zone's other standards (§ 65915(o)(6)), so the bonus is given as a share of it.
   const base = localDensity && acres ? ceil(localDensity * acres) : null; // fractional units round up, (f)(5)
+  const studyNote = 'The zone sets no density in units per acre, so base density is the realistic capacity under its floor area, height and other standards, shown by a base-density study the city must accept (§ 65915(o)(6)).';
   const dbl = (() => {
     const col = { id: 'dbl', title: 'Density bonus', subtitle: 'Mostly market-rate' };
+    if (noMax) {
+      const own = option({ ELI: 0, VLI: 15, LI: 0, MOD: 15 }, 'a');
+      return {
+        ...col,
+        status: { kind: 'applies', text: '+100% on a base-density study' },
+        values: { heightFt: localHeight, far: m.far?.value ?? null, densityDuAc: { text: '2 × study' }, units: { text: '2 × study' }, floorAreaSqFt: null },
+        afford: { options: [izLocal.status === 'percent' ? roundPct(maxPerLevel(own, izLocal.totalPct[0])) : own], pct: true },
+        affordNote: `${studyNote} 15% very low and 15% moderate income of the base homes give +100%; 15% very low income alone gives +50% (§ 65915(f)(2), (v)). Waivers can relax height and floor area to fit the bonus (§ 65915(e)).${izLocal.status === 'percent' ? ' Includes the local inclusionary requirement (the larger at each level, as shares of all homes).' : ''}`,
+      };
+    }
     if (base == null) return { ...col, status: { kind: 'unknown', text: 'Needs the zoning’s density' }, values: {} };
-    if (base < 5) return { ...col, status: { kind: 'none', text: 'Base under 5 homes' }, values: {} };
+    if (base < 5) return { ...col, status: { kind: 'none', text: 'Base under 5 homes' }, why: `The base density allows ${base} home${base === 1 ? '' : 's'}; a density bonus needs at least 5 (§ 65915(i)).`, values: {} };
     const bonus = ceil(base * 1.0);
     const iz = localInclusionary(r, base);
     const own = option({ ELI: 0, VLI: pctOf(15, base), LI: 0, MOD: pctOf(15, base) }, 'a');
@@ -131,20 +178,20 @@ export function routesFor(r, ab) {
     const col = { id: 'dbl100', title: 'Density bonus', subtitle: '100% affordable' };
     const unlimited = nearTransit || vlvta;
     const why = nearTransit ? 'within ½ mile of a major transit stop' : vlvta ? 'in a very low vehicle travel area in a designated county' : null;
-    if (!unlimited && base == null) return { ...col, status: { kind: 'unknown', text: 'Needs the zoning’s density' }, values: {} };
-    const total = unlimited ? null : base + ceil(base * 0.8);
+    if (!unlimited && base == null && !noMax) return { ...col, status: { kind: 'unknown', text: 'Needs the zoning’s density' }, values: {} };
+    const total = unlimited || noMax ? null : base + ceil(base * 0.8);
     return {
       ...col,
-      status: { kind: 'applies', text: unlimited ? `No density limit: ${why}` : '+80%' },
+      status: { kind: 'applies', text: unlimited ? `No density limit: ${why}` : noMax ? '+80% on a base-density study' : '+80%' },
       values: {
         heightFt: unlimited && localHeight != null ? localHeight + 33 : localHeight,
         far: null,
-        densityDuAc: unlimited ? { text: 'no limit' } : localDensity * 1.8,
-        units: unlimited ? { text: 'no limit' } : total,
+        densityDuAc: unlimited ? { text: 'no limit' } : noMax ? { text: '1.8 × study' } : localDensity * 1.8,
+        units: unlimited ? { text: 'no limit' } : noMax ? { text: '1.8 × study' } : total,
         floorAreaSqFt: null,
       },
       afford: { all: 'LI', text: 'all, up to 20% moderate' },
-      affordNote: `Every home for lower income households (up to 20% may be moderate income) (§ 65915(b)(1)(G)).${unlimited ? ' Height: up to three more stories or 33 ft above the local limit (§ 65915(d)(2)(D)).' : ''}`,
+      affordNote: `Every home for lower income households (up to 20% may be moderate income) (§ 65915(b)(1)(G)).${unlimited ? ' Height: up to three more stories or 33 ft above the local limit (§ 65915(d)(2)(D)).' : noMax ? ` ${studyNote}` : ''}`,
     };
   })());
 
@@ -180,6 +227,8 @@ export function routesFor(r, ab) {
   })());
 
   // AB 2011: mixed-income (§ 65912.122, .123) and 100% affordable (§ 65912.112, .113).
+  const failing = (p) => (p?.criteria || []).find((c) => c.status === 'fails');
+  const whyFails = (p) => { const c = failing(p); return c ? `${c.text}${c.cite ? ` (${c.cite})` : ''}${c.detail ? `: ${c.detail}` : ''}` : null; };
   const abStatus = (p) => (ab === undefined ? { kind: 'loading', text: 'Checking…' } : !p ? { kind: 'unknown', text: 'Not evaluated' } : p.status === 'fails' ? { kind: 'none', text: 'Not eligible' } : p.status === 'meets' ? { kind: 'applies', text: 'Eligible' } : { kind: 'maybe', text: 'Possibly eligible' });
   const metro = r.builderRemedy?.defaultDensity === 30;
   const st = ab?.standards;
@@ -189,7 +238,7 @@ export function routesFor(r, ab) {
   const abState = abUnits != null ? [option({ ELI: pctOf(5, abUnits), VLI: pctOf(8, abUnits), LI: 0, MOD: 0 }, 'a'), option({ ELI: 0, VLI: 0, LI: pctOf(15, abUnits), MOD: 0 }, 'b')] : [];
   const abAff = { options: combineEach(abState, abIz), usesLocal: abIz.status === 'applies' };
   out.push({
-    id: 'ab2011', title: 'AB 2011', subtitle: 'Mixed-income', status: abStatus(ab?.paths?.mixed),
+    id: 'ab2011', title: 'AB 2011', subtitle: 'Mixed-income', status: abStatus(ab?.paths?.mixed), why: whyFails(ab?.paths?.mixed),
     values: st ? { heightFt: Math.max(st.heightFt?.value ?? 0, localHeight || 0) || null, far: null, densityDuAc: Math.max(abDensity, localDensity || 0), units: abUnits, floorAreaSqFt: null } : {},
     afford: st ? { options: abAff.options } : null,
     affordNote: st ? `Rental: 5% extremely low plus 8% very low income, or 15% lower income (§ 65912.122(a)); ownership: 30% moderate or 15% lower income (§ 65912.122(b)). ${abAff.usesLocal ? 'Combined with the local inclusionary requirement: the higher share and the deeper level of the two (§ 65912.122(c)).' : 'A higher or deeper local requirement would also apply (§ 65912.122(c)).'}` : 'Shown once the commercial-corridor frontage is measured.',
@@ -197,7 +246,7 @@ export function routesFor(r, ab) {
   });
   const dd = r.builderRemedy?.defaultDensity ?? null;
   out.push({
-    id: 'ab2011aff', title: 'AB 2011', subtitle: '100% affordable', status: abStatus(ab?.paths?.affordable),
+    id: 'ab2011aff', title: 'AB 2011', subtitle: '100% affordable', status: abStatus(ab?.paths?.affordable), why: whyFails(ab?.paths?.affordable),
     values: { heightFt: localHeight, far: null, densityDuAc: dd ? { text: `≥ ${dd} (no cap)` } : null, units: dd && lotSqFt ? { text: `≥ ${units(dd, lotSqFt)}` } : null, floorAreaSqFt: null },
     afford: { all: 'LI', text: 'all' },
     affordNote: 'Every home for lower income households (§ 65912.112(a)). Density at least HCD’s default density, with the standards of the closest zone allowing it (§ 65912.113(b), (e)); a density bonus can add more.',
@@ -214,6 +263,7 @@ export function routesFor(r, ab) {
     return {
       ...col,
       status: x.status === 'fails' ? { kind: 'none', text: 'Not eligible' } : x.status === 'meets' ? { kind: 'applies', text: 'Eligible' } : { kind: 'maybe', text: 'Possibly eligible' },
+      why: whyFails(x),
       values: { heightFt: null, far, densityDuAc: u != null && acres ? u / acres : null, units: u, floorAreaSqFt: far && lotSqFt ? Math.round(far * lotSqFt) : null },
       afford: iz.status === 'applies' ? { options: iz.options } : { none: true },
       affordNote: `No affordable homes required by the SHRA itself; a local inclusionary ordinance applies (§ 66499.41(a)(7)).${iz.status === 'unknown' ? ' Not yet read for this jurisdiction.' : ''} FAR is the lowest the city may impose, not a cap.`,

@@ -59,12 +59,17 @@ function validate(file, index) {
   }
   if (!srcIds.size) errs.push('no sources');
   if (!file.zones?.length) errs.push('no zones');
+  const isUrl = (u) => /^https:\/\/[^\s]+$/.test(u || '');
+  if (file.code && (!file.code.name || !isUrl(file.code.url))) errs.push('code: needs name and an https url (the zoning code itself, for links)');
   for (const z of file.zones || []) {
     try { new RegExp(z.match, 'i'); } catch { errs.push(`zone ${z.label}: bad match regex ${z.match}`); }
+    if (z.url && !isUrl(z.url)) errs.push(`zone ${z.label}: url must be https`);
+    if (z.url && !z.section) errs.push(`zone ${z.label}: a url needs the section it links to (section)`);
     for (const [k, v] of Object.entries(z.standards || {})) {
       if (!MEASURES[k]) errs.push(`zone ${z.label}: unknown measure ${k}`);
       if (v.value == null && !v.text) errs.push(`zone ${z.label} ${k}: needs value or text`);
       if (v.value != null && !(typeof v.value === 'number' && v.value >= 0)) errs.push(`zone ${z.label} ${k}: value must be a non-negative number`);
+      if (v.noMax && (v.value != null || !['densityDuAc', 'heightFt', 'far', 'unitsPerLot'].includes(k))) errs.push(`zone ${z.label} ${k}: noMax is for density, height, FAR or units per lot, with text and no value`);
       if (!srcIds.has(v.source)) errs.push(`zone ${z.label} ${k}: unknown source ${v.source}`);
       if (!v.cite) errs.push(`zone ${z.label} ${k}: needs cite (table, section or page)`);
     }

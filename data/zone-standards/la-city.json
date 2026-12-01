@@ -15,6 +15,10 @@
       "retrieved": "2026-12-01"
     }
   ],
+  "code": {
+    "name": "Los Angeles Municipal Code, Chapter 1 (Planning and Zoning)",
+    "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lamc/0-0-0-107541"
+  },
   "notes": [
     "City Planning's summary says it is a guide and that the Municipal Code (Chapter 1) governs.",
     "Covered so far: multifamily (RD, R3, RAS3, R4, RAS4, R5), commercial (CR, C1, C1.5, C2, C4, C5, CM) and industrial height districts. Not yet: single-family and agricultural zones (Table 1a, R1 variation zones), parking and open space, Chapter 1A (downtown and new-code) zones.",
@@ -50,7 +54,8 @@
           "cite": "Table 1b",
           "value": 15
         }
-      }
+      },
+      "section": "LAMC § 12.09.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*RD2-",
@@ -81,7 +86,8 @@
           "cite": "Table 1b",
           "value": 15
         }
-      }
+      },
+      "section": "LAMC § 12.09.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*RD3-",
@@ -102,7 +108,8 @@
           "cite": "Table 1b",
           "text": "10% of lot width, 10 ft max, 5 ft min"
         }
-      }
+      },
+      "section": "LAMC § 12.09.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*RD4-",
@@ -123,7 +130,8 @@
           "cite": "Table 1b",
           "text": "10% of lot width, 10 ft max, 5 ft min"
         }
-      }
+      },
+      "section": "LAMC § 12.09.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*RD5-",
@@ -154,7 +162,8 @@
           "cite": "Table 1b",
           "value": 25
         }
-      }
+      },
+      "section": "LAMC § 12.09.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*RD6-",
@@ -185,7 +194,8 @@
           "cite": "Table 1b",
           "value": 25
         }
-      }
+      },
+      "section": "LAMC § 12.09.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*R3-",
@@ -217,7 +227,9 @@
           "cite": "Table 1b",
           "value": 15
         }
-      }
+      },
+      "section": "LAMC § 12.10",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lapz/0-0-0-2527"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*RAS3-",
@@ -270,7 +282,9 @@
           "cite": "Table 1b",
           "text": "15 ft, plus 1 ft for each story over the 3rd, up to 20 ft"
         }
-      }
+      },
+      "section": "LAMC, “R4” zone",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lamc/0-0-0-110173"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*RAS4-",
@@ -348,7 +362,9 @@
           "value": 800,
           "text": "Same as R3 zone for residential uses"
         }
-      }
+      },
+      "section": "LAMC § 12.13",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lapz/0-0-0-3083"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*C1\\.5-",
@@ -360,7 +376,8 @@
           "value": 400,
           "text": "Same as R4 zone for residential uses"
         }
-      }
+      },
+      "section": "LAMC § 12.13.5"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*C2-",
@@ -378,7 +395,9 @@
           "value": 0,
           "text": "None"
         }
-      }
+      },
+      "section": "LAMC § 12.14",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lamc/0-0-0-110831"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*C4-",
@@ -396,7 +415,9 @@
           "value": 0,
           "text": "None"
         }
-      }
+      },
+      "section": "LAMC § 12.16",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lapz/0-0-0-3559"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*C5-",
@@ -442,7 +463,8 @@
           "cite": "Table 2, Height District 1",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RD\\d(?:\\.5)?|R3)-1VL(?![LVX0-9])",
@@ -463,7 +485,8 @@
           "cite": "Table 2, Height District 1VL",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RD\\d(?:\\.5)?|R3)-1XL(?![LVX0-9])",
@@ -484,7 +507,8 @@
           "cite": "Table 2, Height District 1XL",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RD\\d(?:\\.5)?|R3)-2(?![LVX0-9])",
@@ -505,7 +529,8 @@
           "cite": "Table 2, Height District 2",
           "value": 6
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RD\\d(?:\\.5)?|R3)-3(?![LVX0-9])",
@@ -526,7 +551,8 @@
           "cite": "Table 2, Height District 3",
           "value": 10
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RD\\d(?:\\.5)?|R3)-4(?![LVX0-9])",
@@ -547,7 +573,8 @@
           "cite": "Table 2, Height District 4",
           "value": 13
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-1(?![LVX0-9])",
@@ -563,7 +590,8 @@
           "cite": "Table 2, Height District 1",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-1VL(?![LVX0-9])",
@@ -579,7 +607,8 @@
           "cite": "Table 2, Height District 1VL",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-1XL(?![LVX0-9])",
@@ -595,7 +624,8 @@
           "cite": "Table 2, Height District 1XL",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-2(?![LVX0-9])",
@@ -616,7 +646,8 @@
           "cite": "Table 2, Height District 2",
           "value": 6
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-3(?![LVX0-9])",
@@ -637,7 +668,8 @@
           "cite": "Table 2, Height District 3",
           "value": 10
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS3)-4(?![LVX0-9])",
@@ -658,7 +690,8 @@
           "cite": "Table 2, Height District 4",
           "value": 13
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-1(?![LVX0-9])",
@@ -674,7 +707,8 @@
           "cite": "Table 2, Height District 1",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-1L(?![LVX0-9])",
@@ -695,7 +729,8 @@
           "cite": "Table 2, Height District 1L",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-1VL(?![LVX0-9])",
@@ -716,7 +751,8 @@
           "cite": "Table 2, Height District 1VL",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-1XL(?![LVX0-9])",
@@ -737,7 +773,8 @@
           "cite": "Table 2, Height District 1XL",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-2(?![LVX0-9])",
@@ -753,7 +790,8 @@
           "cite": "Table 2, Height District 2",
           "value": 6
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-3(?![LVX0-9])",
@@ -769,7 +807,8 @@
           "cite": "Table 2, Height District 3",
           "value": 10
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R4|R5)-4(?![LVX0-9])",
@@ -785,7 +824,8 @@
           "cite": "Table 2, Height District 4",
           "value": 13
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-1(?![LVX0-9])",
@@ -801,7 +841,8 @@
           "cite": "Table 2, Height District 1",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-1L(?![LVX0-9])",
@@ -822,7 +863,8 @@
           "cite": "Table 2, Height District 1L",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-1VL(?![LVX0-9])",
@@ -843,7 +885,8 @@
           "cite": "Table 2, Height District 1VL",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-1XL(?![LVX0-9])",
@@ -864,7 +907,8 @@
           "cite": "Table 2, Height District 1XL",
           "value": 3
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-2(?![LVX0-9])",
@@ -880,7 +924,8 @@
           "cite": "Table 2, Height District 2",
           "value": 6
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-3(?![LVX0-9])",
@@ -896,7 +941,8 @@
           "cite": "Table 2, Height District 3",
           "value": 10
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RAS4)-4(?![LVX0-9])",
@@ -912,7 +958,8 @@
           "cite": "Table 2, Height District 4",
           "value": 13
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-1(?![LVX0-9])",
@@ -928,7 +975,8 @@
           "cite": "Table 2, Height District 1",
           "value": 1.5
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-1L(?![LVX0-9])",
@@ -949,7 +997,8 @@
           "cite": "Table 2, Height District 1L",
           "value": 1.5
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-1VL(?![LVX0-9])",
@@ -970,7 +1019,8 @@
           "cite": "Table 2, Height District 1VL",
           "value": 1.5
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-1XL(?![LVX0-9])",
@@ -991,7 +1041,8 @@
           "cite": "Table 2, Height District 1XL",
           "value": 1.5
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-2(?![LVX0-9])",
@@ -1007,7 +1058,8 @@
           "cite": "Table 2, Height District 2",
           "value": 6
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-3(?![LVX0-9])",
@@ -1023,7 +1075,8 @@
           "cite": "Table 2, Height District 3",
           "value": 10
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:C1|C1\\.5|C2|C4|C5|CM|MR1|MR2|M1|M2|M3)-4(?![LVX0-9])",
@@ -1039,7 +1092,8 @@
           "cite": "Table 2, Height District 4",
           "value": 13
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-1(?![LVX0-9])",
@@ -1060,7 +1114,8 @@
           "cite": "Table 2, Height District 1",
           "value": 1.5
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-1L(?![LVX0-9])",
@@ -1081,7 +1136,8 @@
           "cite": "Table 2, Height District 1L",
           "value": 1.5
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-1VL(?![LVX0-9])",
@@ -1102,7 +1158,8 @@
           "cite": "Table 2, Height District 1VL",
           "value": 1.5
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-1XL(?![LVX0-9])",
@@ -1123,7 +1180,8 @@
           "cite": "Table 2, Height District 1XL",
           "value": 1.5
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-2(?![LVX0-9])",
@@ -1144,7 +1202,8 @@
           "cite": "Table 2, Height District 2",
           "value": 6
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-3(?![LVX0-9])",
@@ -1165,7 +1224,8 @@
           "cite": "Table 2, Height District 3",
           "value": 10
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*(?:CR)-4(?![LVX0-9])",
@@ -1186,7 +1246,8 @@
           "cite": "Table 2, Height District 4",
           "value": 13
         }
-      }
+      },
+      "section": "LAMC § 12.21.1"
     },
     {
       "match": "^(?:[\\[(][^\\])]*[\\])])*[A-Z0-9.]+-(?:1|1L|1VL|1XL|2|3|4)D(?![A-Z])",

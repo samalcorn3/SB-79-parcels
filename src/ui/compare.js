@@ -49,29 +49,33 @@ function affordCell(col, level) {
   if (a.none) return '0';
   if (a.all) return level === a.all ? `<span class="txt">${esc(a.text || 'all')}</span>` : level === 'MOD' && col.id === 'dbl100' ? '<span class="txt">up to 20%</span>' : '0';
   const opts = (a.options || []).filter((o) => o[level] > 0);
-  if (!opts.length) return '0';
+  if (!opts.length) return a.pct ? '0%' : '0';
   const many = (a.options || []).length > 1;
-  return opts.map((o) => `${num(o[level])}${many ? `<sup>${esc(o.label)}</sup>` : ''}`).join(' ');
+  return opts.map((o) => `${a.pct ? `${num(o[level], 1)}%` : num(o[level])}${many ? `<sup>${esc(o.label)}</sup>` : ''}`).join(' ');
 }
 
 /** The comparison table shown above the tabs. `ab` is the AB 2011 result, or undefined while it loads. */
 export function compareCard(r, ab) {
-  const cols = compareColumns(r, ab);
+  const all = compareColumns(r, ab);
+  // A route that does not apply here is left out, so the table compares only the routes open to this parcel.
+  const cols = all.filter((c) => c.status.kind !== 'none');
+  const hidden = all.filter((c) => c.status.kind === 'none');
   const best = bestCells(cols);
-  const head = cols.map((c) => `<th scope="col" class="c-${c.status.kind}"><span class="ch">${esc(c.title)}</span>${c.subtitle ? `<span class="csub">${esc(c.subtitle)}</span>` : ''}<span class="cs">${esc(c.status.text)}</span></th>`).join('');
+  const head = cols.map((c) => `<th scope="col" class="c-${c.status.kind}"><span class="ch">${esc(c.title)}</span>${c.subtitle ? `<span class="csub">${c.link ? link(c.link, c.subtitle) : esc(c.subtitle)}</span>` : ''}<span class="cs">${esc(c.status.text)}</span></th>`).join('');
   const measureRows = ROWS.map((row) => `<tr><th scope="row">${esc(row.label)}${row.unit ? ` <span class="u">${esc(row.unit)}</span>` : ''}</th>${cols.map((c) => {
     const v = c.values?.[row.key];
     return `<td class="num${c.status.kind === 'none' ? ' muted' : ''}${best[row.key].has(c.id) ? ' best' : ''}">${cell(v, row.digits)}</td>`;
   }).join('')}</tr>`).join('');
   const affordRows = LEVELS.map((l, i) => `<tr class="afford${i === 0 ? ' first' : ''}"><th scope="row">${esc(LEVEL_LABEL[l])} <span class="u">affordable homes required</span></th>${cols.map((c) => `<td class="num${c.status.kind === 'none' ? ' muted' : ''}">${affordCell(c, l)}</td>`).join('')}</tr>`).join('');
-  const notes = cols.filter((c) => c.affordNote || c.note).map((c) => `<li><b>${esc(c.title)}${c.subtitle ? ` (${esc(c.subtitle.toLowerCase())})` : ''}:</b> ${esc([c.note, c.affordNote].filter(Boolean).join(' '))}</li>`).join('');
+  const notes = cols.filter((c) => c.affordNote || c.note).map((c) => `<li><b>${esc(c.title)}${c.subtitle && c.id !== 'local' ? ` (${esc(c.subtitle.toLowerCase())})` : ''}:</b> ${esc([c.note, c.affordNote].filter(Boolean).join(' '))}</li>`).join('');
   return `<div class="card compare" id="compare-slot">
     <div class="compare-head"><h2>Compare: what each route allows</h2><button type="button" class="linkbtn" data-expand-compare aria-expanded="false">Full width</button></div>
     <div class="tablewrap"><table class="cmp">
       <thead><tr><th scope="col"></th>${head}</tr></thead>
       <tbody>${measureRows}${affordRows}</tbody>
     </table></div>
-    <p class="fine">Highlighted: the highest figure in each of the first five rows among the routes that apply or may apply here (greyed-out columns do not apply). “—” means the route sets no figure or the city publishes none that this site has read. Lettered counts (<sup>a</sup>, <sup>b</sup>, <sup>c</sup>) are alternatives: a project picks one lettered set. Homes and affordable homes are counted before any density bonus unless the column is a density bonus column. The builder’s remedy column appears only where the housing element is not found compliant.</p>
+    ${hidden.length ? `<div class="fine notshown"><b>Not shown — does not apply here:</b><ul class="plain">${hidden.map((c) => `<li><b>${esc(c.title)}${c.subtitle ? ` (${esc(c.subtitle.toLowerCase())})` : ''}:</b> ${esc(c.why || c.status.text)}</li>`).join('')}</ul></div>` : ''}
+    <p class="fine">Highlighted: the highest figure in each of the first five rows among the routes shown. “—” means the route sets no figure or the city publishes none that this site has read. Lettered counts (<sup>a</sup>, <sup>b</sup>, <sup>c</sup>) are alternatives: a project picks one lettered set. Percentages appear where the zone sets no number of homes. Homes and affordable homes are counted before any density bonus unless the column is a density bonus column. The builder’s remedy column appears only where the housing element is not found compliant.</p>
     <details class="fine"><summary>How each column is worked out</summary><ul class="plain">${notes}</ul></details>
   </div>`;
 }
@@ -106,6 +110,13 @@ export function localStandardsCard(r) {
   const rows = ENVELOPE.map((m) => {
     let v = null;
     let from = '';
+    if (m.key === 'units' && lot.noMax) {
+      return `<tr><th>${esc(m.label)}<div class="from">no density maximum in this zone</div></th><td class="rule">Whatever fits the floor area, height and other standards${lot.floorAreaSqFt != null ? ` (${num(lot.floorAreaSqFt)} sq ft of floor area)` : ''}</td></tr>`;
+    }
+    if (m.key === 'densityDuAc' && max.densityDuAc?.noMax) {
+      const src = max.densityDuAc.source ? link(max.densityDuAc.source.url, max.densityDuAc.source.name) : esc(max.densityDuAc.fromText);
+      return `<tr><th>${esc(m.label)}<div class="from">${src}</div></th><td class="rule">No maximum — ${esc(max.densityDuAc.text)}</td></tr>`;
+    }
     if (m.key === 'units') {
       v = lot.units;
       from = v != null ? `${lot.unitsBasis === 'units per lot' ? 'the per-lot limit' : `density × ${num(lotSqFt)} sq ft lot`}, rounded down` : '';
@@ -123,9 +134,16 @@ export function localStandardsCard(r) {
     }
     return `<tr class="${v == null ? 'missing' : ''}"><th>${esc(m.label)}${v != null ? `<div class="from">${from}</div>` : ''}</th><td class="num">${v == null ? '<span class="na">not published as data</span>' : `${num(v, m.digits ?? 0)}${m.unit ? ` ${esc(m.unit)}` : ''}`}</td></tr>`;
   }).join('');
-  const missing = ENVELOPE.filter((m) => (m.key === 'units' ? lot.units == null : m.key === 'floorAreaSqFt' ? lot.floorAreaSqFt == null : !max[m.key])).length;
-  const zoneLine = z.zones.map((x) => `<b>${esc(x.code)}</b>${x.description && x.description !== x.code ? ` — ${esc(x.description)}` : ''}`).join(' / ');
-  const headline = lot.units != null
+  const missing = ENVELOPE.filter((m) => (m.key === 'units' ? lot.units == null && !lot.noMax : m.key === 'floorAreaSqFt' ? lot.floorAreaSqFt == null : !max[m.key])).length;
+  const zoneRef = (x) => (ls?.zones || []).find((y) => y.code === x.code)?.codeLink;
+  const zoneLine = z.zones.map((x) => {
+    const cl = zoneRef(x);
+    const name = `<b>${esc(x.code)}</b>${x.description && x.description !== x.code ? ` — ${esc(x.description)}` : ''}`;
+    return cl?.url ? `<a href="${esc(cl.url)}" target="_blank" rel="noopener" title="The zoning code for this zone">${name}</a>${cl.section ? ` <span class="sect">(${esc(cl.section)})</span>` : ''}` : name;
+  }).join(' / ');
+  const headline = lot.noMax
+    ? `<p class="envelope-head">This zone has <b>no density maximum</b>: local zoning alone allows as many homes as fit in <b>${lot.floorAreaSqFt != null ? `${num(lot.floorAreaSqFt)} sq ft` : 'the allowed floor area'}</b>${max.heightFt?.value != null ? ` up to <b>${num(max.heightFt.value)} ft</b>` : ''} on this ${num(lotSqFt)} sq ft lot, before any density bonus or state housing law.</p>`
+    : lot.units != null
     ? `<p class="envelope-head">Local zoning alone allows <b>${num(lot.units)} home${lot.units === 1 ? '' : 's'}</b>${max.heightFt ? `, up to <b>${num(max.heightFt.value)} ft</b>` : ''}${lot.floorAreaSqFt != null ? ` and <b>${num(lot.floorAreaSqFt)} sq ft</b> of floor area` : ''} on this ${num(lotSqFt)} sq ft lot, before any density bonus or state housing law.</p>`
     : `<p class="envelope-head">The city does not publish this zone’s ${missing === ENVELOPE.length ? 'limits' : 'density'} as data, so the number of homes cannot be computed here. The limits are in ${where}.</p>`;
   return `<div class="card envelope"><h2>What local zoning allows here</h2>

@@ -42,7 +42,11 @@ This file is the session's instructions. Follow it exactly.
    `sha256`, `retrieved`, `checked`). If the figures did not change, update only the fingerprint
    and dates. For every source it reports as unreachable, try once more; if it is still
    unreachable, leave the file alone and mention it in your summary.
-4. **Then new jurisdictions.** Run `NODE_USE_ENV_PROXY=1 node scripts/zone-standards-queue.mjs 15`
+4. **Then finish partial files.** For each jurisdiction in `index.json` with status `partial`,
+   read its `notes` for what is missing (zones not yet read, inclusionary, section links) and fill
+   in what its sources allow, before starting new jurisdictions. Spend no more than about a
+   third of the session on this.
+5. **Then new jurisdictions.** Run `NODE_USE_ENV_PROXY=1 node scripts/zone-standards-queue.mjs 15`
    (largest population first). Work down the list until you have finished about 10–20
    jurisdictions or are running low on session budget. For each:
    1. Read `data/zoning/<id>.json` for the zone codes the site sees (its `rules` match patterns,
@@ -64,23 +68,36 @@ This file is the session's instructions. Follow it exactly.
       `unitsPerLot`, `heightFt`, `stories`, `far`, `lotCoveragePct`, `minLotSqFt`,
       `frontSetbackFt`, `sideSetbackFt`, `rearSetbackFt`. Zones that do not allow homes may be
       skipped.
-   5. **Local inclusionary housing.** Find the jurisdiction's own inclusionary ordinance or program
+   5. **No maximum.** Where the source says a zone has no maximum density (common in commercial
+      and mixed-use zones, where floor area ratio and height set the number of homes), record
+      `densityDuAc` as `{ "noMax": true, "text": "<the source's words>", "source", "cite" }`, with no
+      `value`. Do the same for height or FAR only where the source says so. Never infer "no
+      maximum" from silence.
+   6. **Code section links.** For each zone entry, record `section` (the code section that sets the
+      zone's standards, short: "LAMC § 12.10", "WHMC ch. 19.10") from your source, and `url`, the
+      address of that section on the jurisdiction's code host, so a visitor can click straight to
+      it. Code hosts block automated reading, so do not fetch them: find the address with a web
+      search (e.g. `site:codelibrary.amlegal.com <city> "<section>"`) and record it only when the
+      search result's title or text names that section or zone. Otherwise leave `url` out; the
+      site then links the code's front page, recorded once per file as
+      `"code": { "name": "…", "url": "…" }`.
+   7. **Local inclusionary housing.** Find the jurisdiction's own inclusionary ordinance or program
       page (planning or housing department). Record whether it has a mandatory on-site
       requirement, and if so, for each tenure (rental, ownership or any) the project size it
       starts at and each way of complying, as percentages of homes by income level (`ELI`,
       `VLI`, `LI`, `MOD`). Record `"status": "none"` with a citation where the jurisdiction has
       no mandatory requirement (an in-lieu fee alone, or only an incentive program, counts as
       none). Leave `inclusionary` out if you could not find a readable source.
-   6. Write `data/zone-standards/<id>.json` (format below) and add the jurisdiction to
+   8. Write `data/zone-standards/<id>.json` (format below) and add the jurisdiction to
       `data/zone-standards/index.json` with its `status`, `checked` date and number of entries.
-   7. Check the `match` patterns against real codes: `node -e` with `codeStandardsFor` from
+   9. Check the `match` patterns against real codes: `node -e` with `codeStandardsFor` from
       `src/lib/localstandards.js` on five or more codes from the live layer, including ones with
       overlay suffixes and prefixes.
-   8. If the source is blocked or does not exist, write a `blocked` file instead, with the URL you
+   10. If the source is blocked or does not exist, write a `blocked` file instead, with the URL you
       tried and what it answered.
-5. Run `npm test`. Fix any validation error in your files.
-6. Commit (`Zone standards: <jurisdictions>`; list blocked ones too) and push to `claude/ab2011`.
-7. End with a short summary: what was added, what changed, what is blocked and why.
+6. Run `npm test`. Fix any validation error in your files.
+7. Commit (`Zone standards: <jurisdictions>`; list blocked ones too) and push to `claude/ab2011`.
+8. End with a short summary: what was added, what changed, what is blocked and why.
 
 ## File format
 
@@ -103,6 +120,7 @@ This file is the session's instructions. Follow it exactly.
       "retrieved": "YYYY-MM-DD"
     }
   ],
+  "code": { "name": "Los Angeles Municipal Code, Chapter 1", "url": "https://… the code's front page (linked, never read)" },
   "notes": ["what is and is not covered; anything that changes the figures (overlays, conditions)"],
   "inclusionary": {
     "status": "none | requirement",
@@ -118,9 +136,12 @@ This file is the session's instructions. Follow it exactly.
     {
       "match": "regular expression tested against the zone code (case-insensitive)",
       "label": "R3 Multiple Dwelling",
+      "section": "LAMC § 12.10",
+      "url": "https://… this section on the code host (optional; see step 6)",
       "standards": {
         "lotAreaPerUnit": { "value": 800, "source": "summary", "cite": "Table 1b" },
-        "sideSetbackFt": { "text": "5 ft, or 10% of lot width …", "source": "summary", "cite": "Table 1b" }
+        "sideSetbackFt": { "text": "5 ft, or 10% of lot width …", "source": "summary", "cite": "Table 1b" },
+        "densityDuAc": { "noMax": true, "text": "only where the source says there is no maximum", "source": "summary", "cite": "…" }
       }
     }
   ]

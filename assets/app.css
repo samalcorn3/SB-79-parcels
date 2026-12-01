@@ -230,3 +230,7 @@ ul.plain li { margin: 4px 0; }
 .compare.expanded { position: fixed; inset: 16px; z-index: 2000; overflow: auto; box-shadow: 0 10px 40px rgba(0,0,0,.35); max-width: none; background: var(--panel); padding: 16px 20px; margin: 0; }
 .compare.expanded .cmp { font-size: 14px; }
 .compare.expanded .cmp thead th { max-width: 160px; }
+.cmp .csub a { color: var(--accent, inherit); text-decoration: underline; }
+.compare .notshown { margin: 8px 0 0; }
+.compare .notshown ul { margin: 4px 0 0; }
+.envelope .zone-name .sect { color: var(--ink-2); font-size: 12px; }

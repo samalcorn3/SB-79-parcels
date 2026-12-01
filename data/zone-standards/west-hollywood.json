@@ -14,10 +14,14 @@
       "retrieved": "2026-12-01"
     }
   ],
+  "code": {
+    "name": "West Hollywood Municipal Code, Title 19 (Zoning Ordinance)",
+    "url": "https://ecode360.com/WE5031"
+  },
   "notes": [
     "The city's own website (weho.org) answers automated requests with HTTP 403, and its municipal code is hosted by a publisher that serves a bot challenge, so the standards are read from the city's adopted housing element as HCD publishes it. Its tables cite the Zoning Ordinance as of 2021; zoning amended since February 2023 is not reflected.",
     "Not yet covered: the specific plan zones (Sunset, Melrose/Beverly, Pacific Design Center, and others), maximum average unit size, and parking.",
-    "Commercial zones allow mixed use with residential; their residential density is not stated in these tables."
+    "Commercial zones (CN, CC, CA, CR) have no maximum residential density; homes are limited by floor area ratio, height and the other standards. In the Mixed-Use Incentive Overlay (WHMC § 19.14.080) a project with homes gets 0.5 more FAR and 10 ft more height; that overlay is not applied here."
   ],
   "inclusionary": {
     "status": "requirement",
@@ -69,7 +73,8 @@
           "cite": "Table 35, Residential Development Standards",
           "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
         }
-      }
+      },
+      "section": "WHMC § 19.06.040"
     },
     {
       "match": "^R1C$",
@@ -100,7 +105,8 @@
           "cite": "Table 35, Residential Development Standards",
           "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
         }
-      }
+      },
+      "section": "WHMC § 19.06.040"
     },
     {
       "match": "^R2$",
@@ -126,7 +132,8 @@
           "cite": "Table 35, Residential Development Standards",
           "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
         }
-      }
+      },
+      "section": "WHMC § 19.06.040"
     },
     {
       "match": "^R3A$",
@@ -167,7 +174,8 @@
           "cite": "Table 35, Residential Development Standards",
           "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
         }
-      }
+      },
+      "section": "WHMC § 19.06.040"
     },
     {
       "match": "^R3B$",
@@ -208,7 +216,8 @@
           "cite": "Table 35, Residential Development Standards",
           "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
         }
-      }
+      },
+      "section": "WHMC § 19.06.040"
     },
     {
       "match": "^R3C$",
@@ -249,7 +258,8 @@
           "cite": "Table 35, Residential Development Standards",
           "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
         }
-      }
+      },
+      "section": "WHMC § 19.06.040"
     },
     {
       "match": "^R3C-C$",
@@ -292,7 +302,8 @@
           "cite": "Table 35, note 1",
           "value": 10
         }
-      }
+      },
+      "section": "WHMC § 19.06.040"
     },
     {
       "match": "^R4A$",
@@ -333,7 +344,8 @@
           "cite": "Table 35, Residential Development Standards",
           "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
         }
-      }
+      },
+      "section": "WHMC § 19.06.040"
     },
     {
       "match": "^R4B$",
@@ -374,7 +386,8 @@
           "cite": "Table 35, Residential Development Standards",
           "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
         }
-      }
+      },
+      "section": "WHMC § 19.06.040"
     },
     {
       "match": "^R4B-C$",
@@ -415,12 +428,19 @@
           "cite": "Table 35, Residential Development Standards",
           "text": "15 ft on lots under 75 ft deep; otherwise 20% of average lot depth, at least 10 ft"
         }
-      }
+      },
+      "section": "WHMC § 19.06.040"
     },
     {
       "match": "^CN[12]$",
       "label": "CN Commercial, Neighborhood",
       "standards": {
+        "densityDuAc": {
+          "noMax": true,
+          "text": "Under current zoning, the commercial districts do not have a maximum allowable residential density",
+          "source": "he",
+          "cite": "Technical Background Report, Nonvacant Site Suitability: Realistic Capacity (p. 144)"
+        },
         "heightFt": {
           "source": "he",
           "cite": "Table 35, Residential Development Standards",
@@ -452,12 +472,19 @@
           "value": 0,
           "text": "Not required"
         }
-      }
+      },
+      "section": "WHMC ch. 19.10"
     },
     {
       "match": "^CC1$",
       "label": "CC1 Commercial, Community 1",
       "standards": {
+        "densityDuAc": {
+          "noMax": true,
+          "text": "Under current zoning, the commercial districts do not have a maximum allowable residential density",
+          "source": "he",
+          "cite": "Technical Background Report, Nonvacant Site Suitability: Realistic Capacity (p. 144)"
+        },
         "heightFt": {
           "source": "he",
           "cite": "Table 35, Residential Development Standards",
@@ -489,12 +516,19 @@
           "value": 0,
           "text": "Not required"
         }
-      }
+      },
+      "section": "WHMC ch. 19.10"
     },
     {
       "match": "^CC2$",
       "label": "CC2 Commercial, Community 2",
       "standards": {
+        "densityDuAc": {
+          "noMax": true,
+          "text": "Under current zoning, the commercial districts do not have a maximum allowable residential density",
+          "source": "he",
+          "cite": "Technical Background Report, Nonvacant Site Suitability: Realistic Capacity (p. 144)"
+        },
         "heightFt": {
           "source": "he",
           "cite": "Table 35, Residential Development Standards",
@@ -526,12 +560,19 @@
           "value": 0,
           "text": "Not required"
         }
-      }
+      },
+      "section": "WHMC ch. 19.10"
     },
     {
       "match": "^CA$",
       "label": "CA Commercial, Arterial",
       "standards": {
+        "densityDuAc": {
+          "noMax": true,
+          "text": "Under current zoning, the commercial districts do not have a maximum allowable residential density",
+          "source": "he",
+          "cite": "Technical Background Report, Nonvacant Site Suitability: Realistic Capacity (p. 144)"
+        },
         "heightFt": {
           "source": "he",
           "cite": "Table 35, Residential Development Standards",
@@ -557,12 +598,19 @@
           "cite": "Table 35, Residential Development Standards",
           "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
         }
-      }
+      },
+      "section": "WHMC ch. 19.10"
     },
     {
       "match": "^CR$",
       "label": "CR Commercial, Regional Center",
       "standards": {
+        "densityDuAc": {
+          "noMax": true,
+          "text": "Under current zoning, the commercial districts do not have a maximum allowable residential density",
+          "source": "he",
+          "cite": "Technical Background Report, Nonvacant Site Suitability: Realistic Capacity (p. 144)"
+        },
         "heightFt": {
           "source": "he",
           "cite": "Table 35, Residential Development Standards",
@@ -588,7 +636,8 @@
           "cite": "Table 35, Residential Development Standards",
           "text": "10 ft if adjacent to a residential zone, or more to keep 15 ft between commercial and residential buildings; none required otherwise"
         }
-      }
+      },
+      "section": "WHMC ch. 19.10"
     }
   ]
 }

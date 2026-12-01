@@ -115,5 +115,47 @@ test('affordable homes: requirements combine cumulatively (a deeper home counts 
   const x = localInclusionary(r, 12);
   assert.deepEqual([x.options[0].LI, x.options[0].MOD], [1, 1]); // 12 × 20/120 = 2
   assert.equal(localInclusionary(r, 9).status, 'below-threshold');
-  assert.equal(localInclusionary(r, null).status, 'no-count');
+  // No fixed number of homes: the requirement as percentages.
+  const pct = localInclusionary(r, null);
+  assert.equal(pct.status, 'percent');
+  assert.deepEqual([pct.options[0].LI, pct.options[0].MOD], [10, 10]);
+  assert.equal(Math.round(pct.totalPct[0].LI * 100) / 100, 8.33); // 10% of market-rate = 10/120 of all homes
+});
+
+test('a commercial zone with no density maximum (West Hollywood CC2): figures, IZ as percentages, code link, ineligible routes hidden', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const weho = JSON.parse(await readFile(new URL('../data/zone-standards/west-hollywood.json', import.meta.url), 'utf8'));
+  const zoning = { zones: [{ code: 'CC2', limits: [] }], zoneStandards: weho };
+  const ls = localStandards(zoning, { lotSqFt: 5054, zoneStandards: weho });
+  assert.equal(ls.max.densityDuAc.noMax, true);
+  assert.equal(ls.lot.noMax, true);
+  assert.equal(ls.lot.units, null);
+  assert.equal(ls.lot.floorAreaSqFt, 10108);
+  assert.match(ls.codeLink.section, /19\.10/);
+  assert.match(ls.codeLink.url, /^https:/);
+  // An inventory figure does not override "no maximum".
+  const inv = localStandards(zoning, { lotSqFt: 5054, zoneStandards: weho, zoneDensities: [{ zone: 'CC2', value: 120, text: 'x' }] });
+  assert.equal(inv.max.densityDuAc.noMax, true);
+  const r = {
+    parcel: { lotSqFt: 5054 }, county: { id: 'los-angeles' }, mpo: { name: 'SCAG' }, regime: { regime: 'statute' },
+    zones: [{ tier: 2, band: 'adjacent' }], transitStops: { stops: [] }, zoning, localStandards: ls,
+    standards: { max: { heightFt: { value: 85 }, far: { value: 4 }, densityDuAc: { value: 140 } }, lot: { maxUnits: 16, floorAreaSqFt: 20216 } },
+    builderRemedy: { status: 'compliant', defaultDensity: 30 },
+  };
+  const ab = { standards: { density: { metropolitan: 80, other: 60 }, heightFt: { value: 45 } }, paths: { mixed: { status: 'confirm' }, affordable: { status: 'confirm', criteria: [] } }, site: { use: { class: 'residential', units: 12 } } };
+  const cols = compareColumns(r, ab);
+  const by = Object.fromEntries(cols.map((c) => [c.id, c]));
+  assert.equal(by.local.values.densityDuAc.text, 'no maximum');
+  assert.match(by.local.subtitle, /CC2/);
+  assert.ok(by.local.link);
+  assert.equal(by.local.afford.pct, true);
+  assert.deepEqual([by.local.afford.options[0].LI, by.local.afford.options[0].MOD], [10, 10]);
+  assert.equal(by.dbl.status.kind, 'applies'); // base density from a base-density study, § 65915(o)(6)
+  assert.deepEqual([by.dbl.afford.options[0].VLI, by.dbl.afford.options[0].LI, by.dbl.afford.options[0].MOD], [15, 0, 15]); // covers the local 20% of market-rate
+  // SB 79's 16 homes: West Hollywood's 20% of market-rate (3 homes) asks for more than SB 79's 2, so it applies instead.
+  assert.equal(by.sb79.afford.options.reduce((a, o) => a + o.LI + o.MOD, 0), 3);
+  const html = compareCard(r, ab);
+  assert.match(html, /Not shown — does not apply here/); // SHRA: an apartment building on the lot
+  assert.doesNotMatch(html, /<span class="ch">SHRA<\/span>/);
+  assert.match(html, /10%/);
 });

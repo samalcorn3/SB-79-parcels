@@ -85,14 +85,16 @@ export function codeStandardsFor(file, zoneCode) {
   const code = String(zoneCode).trim();
   const out = {};
   const labels = [];
+  const refs = [];
   for (const e of file.zones) {
     let re;
     try { re = new RegExp(e.match, 'i'); } catch { continue; }
     if (!re.test(code)) continue;
     labels.push(e.label || e.match);
+    if (e.section) refs.push({ label: e.label || e.match, section: e.section, url: e.url || file.code?.url || null });
     for (const [k, v] of Object.entries(e.standards || {})) out[k] = { ...v, entry: e.label || e.match };
   }
-  return labels.length ? { labels, standards: out } : null;
+  return labels.length ? { labels, refs, standards: out } : null;
 }
 
 /**
@@ -104,7 +106,8 @@ export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneD
   const zones = (zoning?.zones || []).map((z) => {
     const m = {};
     const put = (key, value, from, text, source, extra = {}) => {
-      const textOnly = value == null && from === 'code' && text; // a rule with no single figure ("20% of lot depth, 25 ft max")
+      // A rule with no single figure ("20% of lot depth, 25 ft max"), or no maximum at all.
+      const textOnly = value == null && from === 'code' && text;
       if (!textOnly && (value == null || !Number.isFinite(value) || value < 0 || (value === 0 && !/Setback/.test(key)))) return;
       if (m[key] && RANK[m[key].from] >= RANK[from] && !(m[key].value == null && value != null)) return;
       m[key] = { value: textOnly ? null : value, from, fromText: FROM_TEXT[from], text, source, ...extra };
@@ -120,14 +123,21 @@ export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneD
         if (!MEASURES[k]) continue;
         const src = (zoneStandards.sources || []).find((x) => x.id === v.source);
         put(k, v.value ?? null, 'code', [v.text, v.cite ? `${v.cite}` : null].filter(Boolean).join(' — ') || `${v.entry}`,
-          src ? { name: `${src.title}${zoneStandards.checked ? `, checked ${zoneStandards.checked}` : ''}`, url: src.url } : null);
+          src ? { name: `${src.title}${zoneStandards.checked ? `, checked ${zoneStandards.checked}` : ''}`, url: src.url } : null,
+          v.noMax ? { noMax: true } : {});
       }
     }
     // Density follows from lot area per unit where only that is published.
     if (m.lotAreaPerUnit?.value) put('densityDuAc', SQFT_PER_ACRE / m.lotAreaPerUnit.value, m.lotAreaPerUnit.from, `${fmtN(SQFT_PER_ACRE)} ÷ ${fmtN(m.lotAreaPerUnit.value)} sq ft per unit`, m.lotAreaPerUnit.source);
     const inv = zoneDensities.find((d) => d.zone === String(z.code || '').trim().toUpperCase());
-    if (inv) put('densityDuAc', inv.value, 'inventory', inv.text, inv.source);
-    return { code: z.code, description: z.description, link: z.link, measures: m };
+    if (inv && !m.densityDuAc?.noMax) put('densityDuAc', inv.value, 'inventory', inv.text, inv.source);
+    // Where to read this zone's rules: the zoning layer's own link, else the code section the
+    // published standards name, else the code itself.
+    const ref = cs?.refs?.[0] || null; // the base zone's section, not a height district's
+    const codeLink = z.link
+      ? { url: z.link, section: ref?.section || null }
+      : ref ? { url: ref.url, section: ref.section } : zoneStandards?.code?.url ? { url: zoneStandards.code.url, section: null } : null;
+    return { code: z.code, description: z.description, link: z.link, codeLink, measures: m };
   });
   // The housing element's stated maximum density for this site, where the zoning gives none.
   const he = (heSites?.sites || []).filter((s) => s.maxDensity).sort((a, b) => b.maxDensity - a.maxDensity)[0];
@@ -139,11 +149,13 @@ export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneD
   for (const key of Object.keys(MEASURES)) {
     const vals = zones.map((z) => ({ z, v: z.measures[key] })).filter((x) => x.v);
     if (!vals.length) continue;
-    const best = vals.reduce((a, b) => ((b.v.value ?? -1) > (a.v.value ?? -1) ? b : a));
+    // "No maximum" is the most permissive.
+    const rank = (x) => (x.v.noMax ? Infinity : x.v.value ?? -1);
+    const best = vals.reduce((a, b) => (rank(b) > rank(a) ? b : a));
     max[key] = { ...best.v, zone: best.z.code };
   }
   const lot = lotFigures(max, lotSqFt);
-  return { zones, max, lot, any: Object.keys(max).length > 0 };
+  return { zones, max, lot, any: Object.keys(max).length > 0, codeLink: zones.find((z) => z.codeLink)?.codeLink || null };
 }
 
 /** Units and floor area a set of limits allows on a lot of this size. */
@@ -151,6 +163,8 @@ export function lotFigures(max, lotSqFt) {
   if (!lotSqFt) return { units: null, floorAreaSqFt: null };
   let units = null;
   let unitsBasis = null;
+  // No density maximum: the number of homes is whatever fits the floor area, height and other limits.
+  const noMax = !!max.densityDuAc?.noMax && max.unitsPerLot?.value == null;
   if (max.densityDuAc?.value != null) {
     // A small tolerance, so 1,800 sq ft per unit on a 5,400 sq ft lot gives 3 units, not 2.999….
     units = Math.floor((max.densityDuAc.value * lotSqFt) / SQFT_PER_ACRE + 1e-9);
@@ -163,6 +177,7 @@ export function lotFigures(max, lotSqFt) {
   return {
     units,
     unitsBasis,
+    noMax,
     floorAreaSqFt: max.far?.value != null ? Math.round(max.far.value * lotSqFt) : null,
   };
 }
