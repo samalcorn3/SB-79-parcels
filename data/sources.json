@@ -484,6 +484,9 @@
               "contains": "Commuter Rail",
               "flag": "commuter-rail-hcd-method"
             }
+          ],
+          "fallbackUrls": [
+            "https://rdp.scag.ca.gov/mapping/rest/services/SB79/SB79/MapServer/1"
           ]
         }
       ],
@@ -501,8 +504,12 @@
         },
         "line": {
           "field": "TRN_LINE"
-        }
-      }
+        },
+        "fallbackUrls": [
+          "https://rdp.scag.ca.gov/mapping/rest/services/SB79/SB79/MapServer/0"
+        ]
+      },
+      "fallbackName": "SCAG's Regional Data Platform copy of the same service (rdp.scag.ca.gov)"
     },
     {
       "id": "mtc",

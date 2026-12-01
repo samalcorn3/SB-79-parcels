@@ -239,7 +239,7 @@ function sb79Body(r, { regime, warnings, otherRules, standardsDoc }) {
   </div>
 
   <div class="card"><h2>TOD zone</h2>
-    <div class="chips">${zoneChips(r.zones)}</div>
+    <div class="chips">${r.regime?.regime === 'error' ? '<span class="chip none">Unknown: the TOD-zone map did not answer</span>' : zoneChips(r.zones)}</div>
     <p class="fine">Source: ${link(r.mpo.mapPage, r.mpo.name)} SB 79 map, queried live. Distance is measured from the nearest parcel edge to a pedestrian access point.</p>
   </div>
 

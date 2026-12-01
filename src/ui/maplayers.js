@@ -2,7 +2,7 @@
 // and published local exclusion layers. Everything is fetched from the
 // publishers' servers for the current view; nothing is pre-processed.
 import * as turf from '@turf/turf';
-import { queryAllGeoJSON, queryGeoJSONInBBox, queryIntersecting, envelope } from '../lib/arcgis.js';
+import { queryAllGeoJSON, queryGeoJSONInBBox, queryIntersecting, envelope, withFallbackUrls } from '../lib/arcgis.js';
 import { normalizeZone, dedupeZones, zoneCode } from '../lib/zones.js';
 import { readSpec } from '../lib/spec.js';
 import { parcelsInBBox } from '../lib/parcels.js';
@@ -34,7 +34,7 @@ export class ZoneStore {
       this.zones.set(mpo.id, (async () => {
         const out = [];
         for (const layer of mpo.zoneLayers) {
-          const feats = await queryAllGeoJSON(layer.url, { outFields: layer.outFields || ['*'], precision: 6 });
+          const feats = await withFallbackUrls(layer, (u) => queryAllGeoJSON(u, { outFields: layer.outFields || ['*'], precision: 6 }));
           for (const f of feats) {
             const z = normalizeZone(layer, f.properties, mpo.id);
             if (z && f.geometry) out.push({ ...f, properties: { _z: z, _code: zoneCode(z) } });
@@ -69,7 +69,7 @@ export class ZoneStore {
 
   loadStops(mpo) {
     if (!this.stops.has(mpo.id)) {
-      this.stops.set(mpo.id, queryAllGeoJSON(mpo.stops.url, { precision: 6 }).catch((e) => {
+      this.stops.set(mpo.id, withFallbackUrls(mpo.stops, (u) => queryAllGeoJSON(u, { precision: 6 })).catch((e) => {
         this.stops.delete(mpo.id);
         throw e;
       }));

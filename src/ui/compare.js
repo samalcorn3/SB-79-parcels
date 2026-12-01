@@ -40,6 +40,7 @@ function sb79Column(r) {
   const s = r.standards;
   const base = { id: 'sb79', title: 'SB 79', values: {} };
   if (!r.mpo) return { ...base, status: { kind: 'none', text: 'Does not apply in this county' } };
+  if (r.regime?.regime === 'error') return { ...base, status: { kind: 'unknown', text: 'TOD-zone map did not answer' } };
   if (!s) return { ...base, status: { kind: 'none', text: 'Not in a TOD zone' } };
   const binding = ['statute', 'statute-unless-excluded'].includes(r.regime?.regime);
   return {

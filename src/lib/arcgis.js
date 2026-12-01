@@ -178,3 +178,23 @@ export async function queryAllGeoJSON(layerUrl, { outFields = ['*'], where = '1=
 export async function layerInfo(layerUrl) {
   return getJSON(layerUrl, { f: 'json' });
 }
+
+/**
+ * Run `fn(url)` against a layer's own URL, then each of its `fallbackUrls` in turn until one
+ * answers (an agency's mirror of the same service, e.g. SCAG's Regional Data Platform).
+ * Calls `onFallback(url)` when a fallback answered. Throws the primary's error if none do.
+ */
+export async function withFallbackUrls(layer, fn, onFallback) {
+  const urls = [layer.url, ...(layer.fallbackUrls || [])];
+  let first;
+  for (const [i, u] of urls.entries()) {
+    try {
+      const out = await fn(u);
+      if (i > 0 && onFallback) onFallback(u);
+      return out;
+    } catch (e) {
+      first ??= e;
+    }
+  }
+  throw first;
+}

@@ -2,7 +2,7 @@
 // instruments -> governing standards. Every spatial question is answered by a
 // live query against the publisher's server.
 import * as turf from '@turf/turf';
-import { getJSON, queryIntersecting, toEsriGeometry } from './arcgis.js';
+import { getJSON, queryIntersecting, toEsriGeometry, withFallbackUrls } from './arcgis.js';
 import { readSpec, getField } from './spec.js';
 import { normalizeZone, dedupeZones, applyPopulationRule } from './zones.js';
 import { computeStandards, projectRequirements } from './standards.js';
@@ -85,17 +85,18 @@ export async function cityAtPoint(sources, [lon, lat]) {
 }
 
 /** Zones intersecting the parcel, asked of the MPO's own server. */
-export async function zonesForParcel(mpo, parcelGeometry) {
+export async function zonesForParcel(mpo, parcelGeometry, info = {}) {
   const geo = toEsriGeometry(parcelGeometry);
   const hits = [];
+  const note = () => { info.fallback = mpo.fallbackName || 'a mirror of the same service'; };
   await Promise.all(
     mpo.zoneLayers.map(async (layer) => {
-      const rows = await queryIntersecting(layer.url, geo, { outFields: layer.outFields || ['*'] });
+      const rows = await withFallbackUrls(layer, (u) => queryIntersecting(u, geo, { outFields: layer.outFields || ['*'] }), note);
       for (const r of rows) hits.push(normalizeZone(layer, r, mpo.id));
     }),
   );
   if (mpo.adjacencyFromStops) {
-    const stops = await queryIntersecting(mpo.stops.url, geo, { outFields: ['*'], distanceFeet: mpo.adjacencyFromStops.distanceFeet });
+    const stops = await withFallbackUrls(mpo.stops, (u) => queryIntersecting(u, geo, { outFields: ['*'], distanceFeet: mpo.adjacencyFromStops.distanceFeet }), note);
     for (const s of stops) {
       const tier = Number(readSpec(mpo.stops.tier, s));
       if ([1, 2].includes(tier)) hits.push({ mpo: mpo.id, tier, band: 'adjacent', label: `Tier ${tier} – within 200 ft of stop (computed)`, flags: ['computed-adjacency'] });
@@ -105,7 +106,7 @@ export async function zonesForParcel(mpo, parcelGeometry) {
 }
 
 export async function nearbyStops(mpo, parcelGeometry, radiusFeet = FEET_PER_MILE / 2) {
-  const feats = await queryIntersecting(mpo.stops.url, toEsriGeometry(parcelGeometry), { returnGeometry: true, distanceFeet: radiusFeet });
+  const feats = await withFallbackUrls(mpo.stops, (u) => queryIntersecting(u, toEsriGeometry(parcelGeometry), { returnGeometry: true, distanceFeet: radiusFeet }));
   const ring = turf.polygonToLine(turf.feature(parcelGeometry));
   const lines = ring.type === 'FeatureCollection' ? ring.features : [ring];
   return feats
@@ -258,9 +259,10 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
   }
 
   const interior = turf.pointOnFeature(parcel).geometry;
+  const zoneInfo = {};
   const [city, zonesRaw, stops, fire] = await Promise.all([
     cityAtPoint(sources, interior.coordinates),
-    !mpo ? [] : zonesForParcel(mpo, parcel.geometry).catch((e) => {
+    !mpo ? [] : zonesForParcel(mpo, parcel.geometry, zoneInfo).catch((e) => {
       errors.push(`TOD zones (${mpo.name}): ${e.message}`);
       return null;
     }),
@@ -282,6 +284,7 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
     : zonesRaw == null
     ? { regime: 'error', headline: 'Could not reach the MPO’s TOD-zone service', detail: errors.join(' '), instruments: [], notes: [] }
     : determineRegime({ zones, county: county.config, jurisdiction, cityName: city?.name || null, coverage });
+  if (zoneInfo.fallback) regime.notes = [...(regime.notes || []), `The main map server of the ${mpo.name} did not answer, so the TOD zones were read from ${zoneInfo.fallback}.`];
   const std = computeStandards(standards, zones);
   const lotSqFt = Math.round(turf.area(parcel) * SQFT_PER_SQM);
   const heName = hcdJurisdictionName({ cityName: city?.name, countyName: county.config.name });
