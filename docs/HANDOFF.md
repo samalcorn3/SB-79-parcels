@@ -44,7 +44,7 @@ Last updated 2026-11-29 (fifth session). Read this first, then README.md and doc
 | Assessor land use (75% urban perimeter, industrial neighbours, 1–4 units) | `src/lib/landuse.js`; `sources.json` → `counties[].parcels.landUse`. Los Angeles and Sacramento counties only, since San Diego and Alameda publish numeric codes with no legend. |
 | Housing element / AB 1893 | `src/lib/ab1893.js` (HCD compliance, live from data.ca.gov; builder's-remedy density); `data/hcd-default-density.json` (from HCD's 2022 memo via `scripts/hcd-default-density.py`); `data/opportunity-map.json` (CTCAC/HCD Opportunity Map via `scripts/opportunity-map.py`); `data/statute/GOV-65589.5.txt`, `GOV-65585.txt`; `tests/ab1893.test.mjs` |
 | UI | `src/ui/{app,report,maplayers}.js`, `assets/app.css` |
-| Tests | `npm test` (97 pass); `scripts/zoning-spot.mjs` (live spot check of a zoning file); `scripts/browser-smoke.mjs` (Playwright; set `SMOKE_BASE=<url>` to test the published preview); `scripts/check-sources.mjs` |
+| Tests | `npm test` (97 pass); `scripts/zoning-spot.mjs` (live spot check of a zoning file); `scripts/check-cityrecords.mjs` (every city records layer); `scripts/browser-smoke.mjs` (Playwright; set `SMOKE_BASE=<url>` to test the published preview; headless runs report the USFWS wetlands firewall block instead of failing, `SMOKE_HEADED=1 xvfb-run -a` checks it); `scripts/check-sources.mjs` |
 
 In this cloud environment, Node scripts need `NODE_USE_ENV_PROXY=1`. Network hosts are allow-listed in the environment settings, so add a host before querying a new city server.
 
