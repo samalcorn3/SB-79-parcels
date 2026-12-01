@@ -3759,6 +3759,674 @@
           }
         }
       ]
+    },
+    {
+      "city": "Pleasanton",
+      "publisher": "City of Pleasanton",
+      "plans": [
+        {
+          "id": "pleasanton-sp",
+          "kind": "specific plan",
+          "name": "Pleasanton specific plans (City of Pleasanton)",
+          "url": "https://services1.arcgis.com/vQBE9cyhukJHVTrT/arcgis/rest/services/SpecificPlanAreas_vwPublic/FeatureServer/0",
+          "fields": {
+            "name": "boundary"
+          },
+          "strip": " Area Boundary$"
+        }
+      ]
+    },
+    {
+      "city": "San Bruno",
+      "publisher": "City of San Bruno",
+      "plans": [
+        {
+          "id": "san-bruno-sp",
+          "kind": "specific plan",
+          "name": "San Bruno specific plans (City of San Bruno)",
+          "url": "https://services2.arcgis.com/iLsFVn6d1pmqKEfA/arcgis/rest/services/Specific_Plan_Boundaries/FeatureServer/0",
+          "fields": {
+            "name": "SpecificPlanName",
+            "adopted": "DateAdopted",
+            "url": "DocumentURL"
+          }
+        }
+      ]
+    },
+    {
+      "city": "La Quinta",
+      "publisher": "City of La Quinta",
+      "plans": [
+        {
+          "id": "la-quinta-sp",
+          "kind": "specific plan",
+          "name": "La Quinta specific plans (City of La Quinta)",
+          "url": "https://services2.arcgis.com/5jNzAeKAtrcgr5Es/arcgis/rest/services/Specific_Plans_Public/FeatureServer/9",
+          "fields": {
+            "name": "SP_NAME"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Lakewood",
+      "publisher": "City of Lakewood",
+      "plans": [
+        {
+          "id": "lakewood-sp",
+          "kind": "specific plan",
+          "name": "Lakewood specific plans (City of Lakewood)",
+          "url": "https://services5.arcgis.com/bkaqPVf76HqGHC0b/arcgis/rest/services/Lakewood_OpenGov/FeatureServer/3",
+          "fields": {
+            "name": "COMMENTS",
+            "adopted": "DATE_ADOPTED"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Whittier",
+      "publisher": "City of Whittier",
+      "plans": [
+        {
+          "id": "whittier-sp",
+          "kind": "specific plan",
+          "name": "Whittier specific plans (City of Whittier)",
+          "url": "https://services6.arcgis.com/ep2P4aOWGVVBct0i/arcgis/rest/services/ZoningLandUse_Web/FeatureServer/0",
+          "fields": {
+            "name": "SpecificPlan"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Westlake Village",
+      "publisher": "City of Westlake Village",
+      "plans": [
+        {
+          "id": "westlake-village-sp",
+          "kind": "specific plan",
+          "name": "Westlake Village specific plans (City of Westlake Village)",
+          "url": "https://services5.arcgis.com/3PoWYg8BG9g9WsOS/arcgis/rest/services/specific_plans/FeatureServer/0",
+          "fields": {
+            "name": "SP_Full",
+            "url": "URL"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Camarillo",
+      "publisher": "City of Camarillo",
+      "plans": [
+        {
+          "id": "camarillo-sp",
+          "kind": "specific plan",
+          "name": "Camarillo specific plans (City of Camarillo)",
+          "url": "https://services3.arcgis.com/EKquOdzev2aNwKyB/arcgis/rest/services/OpenGovData/FeatureServer/6",
+          "fields": {
+            "name": "Area"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Covina",
+      "publisher": "City of Covina",
+      "plans": [
+        {
+          "id": "covina-sp",
+          "kind": "specific plan",
+          "name": "Covina specific plans (City of Covina)",
+          "url": "https://services2.arcgis.com/nzGFbmT76gMzTNvU/arcgis/rest/services/Covina_Zoning_and_General_Land_Use_WFL1/FeatureServer/0",
+          "fields": {
+            "name": "Name",
+            "url": "URL"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Carson",
+      "publisher": "City of Carson",
+      "plans": [
+        {
+          "id": "carson-sp",
+          "kind": "specific plan",
+          "name": "Carson specific plans (City of Carson)",
+          "url": "https://services1.arcgis.com/D9ezssdp37tr9wbT/arcgis/rest/services/Basemap2024_WFL1/FeatureServer/10",
+          "fields": {
+            "name": "NAME"
+          },
+          "where": "Status = 'Existing'"
+        }
+      ]
+    },
+    {
+      "city": "Rancho Cordova",
+      "publisher": "City of Rancho Cordova",
+      "plans": [
+        {
+          "id": "rancho-cordova-sp",
+          "kind": "specific plan",
+          "name": "Rancho Cordova specific plans (City of Rancho Cordova)",
+          "url": "https://services1.arcgis.com/kSSEfQQl69HmZZw6/arcgis/rest/services/Specific_Plan_Areas/FeatureServer/0",
+          "fields": {
+            "name": "sub_name"
+          },
+          "where": "STATUS = 'ADOPTED'"
+        }
+      ]
+    },
+    {
+      "city": "Redding",
+      "publisher": "City of Redding",
+      "plans": [
+        {
+          "id": "redding-sp",
+          "kind": "specific plan",
+          "name": "Redding specific plans (City of Redding)",
+          "url": "https://services2.arcgis.com/3cLBYFivUvlzVu0H/arcgis/rest/services/SpecificPlan/FeatureServer/0",
+          "fields": {
+            "name": "NAME"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Agoura Hills",
+      "publisher": "City of Agoura Hills",
+      "plans": [
+        {
+          "id": "agoura-hills-sp",
+          "kind": "specific plan",
+          "name": "Agoura Hills specific plans (City of Agoura Hills)",
+          "url": "https://services3.arcgis.com/q0ABydkxDjl7DvmN/arcgis/rest/services/Specific_Plans/FeatureServer/0",
+          "fields": {
+            "name": "LABEL",
+            "url": "Source"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Eastvale",
+      "publisher": "City of Eastvale",
+      "plans": [
+        {
+          "id": "eastvale-sp",
+          "kind": "specific plan",
+          "name": "Eastvale specific plans (City of Eastvale)",
+          "url": "https://services8.arcgis.com/0IhsDShsWMvHpVHf/arcgis/rest/services/Specific_Plans/FeatureServer/32",
+          "fields": {
+            "name": "SpecificPlanName",
+            "url": "DocumentLink"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Desert Hot Springs",
+      "publisher": "City of Desert Hot Springs",
+      "plans": [
+        {
+          "id": "desert-hot-springs-sp",
+          "kind": "specific plan",
+          "name": "Desert Hot Springs specific plans (City of Desert Hot Springs)",
+          "url": "https://services9.arcgis.com/RW9zgSBVIaMvWfEq/arcgis/rest/services/DHS_SpecificPlan_Publish/FeatureServer/1",
+          "fields": {
+            "name": "SP_Name"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Palm Desert",
+      "publisher": "City of Palm Desert",
+      "plans": [
+        {
+          "id": "palm-desert-sp",
+          "kind": "specific plan",
+          "name": "Palm Desert specific plans (City of Palm Desert)",
+          "url": "https://services2.arcgis.com/i4mrGZu1Isvl0rWt/arcgis/rest/services/Palm_Desert_Specific_Plans/FeatureServer/0",
+          "fields": {
+            "name": "SpecificPl",
+            "adopted": "Specific_1",
+            "url": "Link"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Tustin",
+      "publisher": "City of Tustin",
+      "plans": [
+        {
+          "id": "tustin-sp",
+          "kind": "specific plan",
+          "name": "Tustin specific plans (City of Tustin)",
+          "url": "https://services8.arcgis.com/omhBSxytABi3T0US/arcgis/rest/services/Tustin_Base_Data/FeatureServer/9",
+          "fields": {
+            "name": "SpecificPlanName"
+          }
+        }
+      ]
+    },
+    {
+      "city": "San Clemente",
+      "publisher": "City of San Clemente",
+      "plans": [
+        {
+          "id": "san-clemente-sp",
+          "kind": "specific plan",
+          "name": "San Clemente specific plans (City of San Clemente)",
+          "url": "https://services3.arcgis.com/x68DaqVkReQwi0Vd/arcgis/rest/services/Specific_Plans_Areas/FeatureServer/0",
+          "fields": {
+            "name": "ZONEDESC"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Encinitas",
+      "publisher": "City of Encinitas",
+      "plans": [
+        {
+          "id": "encinitas-sp",
+          "kind": "specific plan",
+          "name": "Encinitas specific plans (City of Encinitas)",
+          "url": "https://coemapservices.encinitasca.gov/hypegis/rest/services/PublicServices/Specific_Plan_Boundary/FeatureServer/0",
+          "fields": {
+            "name": "SpecificPlanName"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Dublin",
+      "publisher": "City of Dublin",
+      "plans": [
+        {
+          "id": "dublin-sp",
+          "kind": "specific plan",
+          "name": "Dublin specific plans (City of Dublin)",
+          "url": "https://gis111.dublin.ca.gov/arcgis/rest/services/Planning/SpecificPlanZoningOverlay/MapServer/1",
+          "fields": {
+            "name": "area_name"
+          },
+          "where": "adopted = 1"
+        }
+      ]
+    },
+    {
+      "city": "Monterey Park",
+      "publisher": "City of Monterey Park",
+      "plans": [
+        {
+          "id": "monterey-park-sp",
+          "kind": "specific plan",
+          "name": "Monterey Park specific plans (City of Monterey Park)",
+          "url": "https://services9.arcgis.com/ivAMP6vRMPA12GAA/arcgis/rest/services/Zoning/FeatureServer/0",
+          "fields": {
+            "name": "Name",
+            "adopted": "DateAdopted"
+          }
+        }
+      ]
+    },
+    {
+      "city": "San Mateo",
+      "publisher": "City of San Mateo",
+      "plans": [
+        {
+          "id": "san-mateo-sp",
+          "kind": "specific plan",
+          "name": "San Mateo specific plans (City of San Mateo)",
+          "url": "https://services2.arcgis.com/g26Y0m7OCdjU0ObA/arcgis/rest/services/Specific_Plan_Public/FeatureServer/1",
+          "fields": {
+            "name": "Name"
+          }
+        }
+      ]
+    },
+    {
+      "city": "South San Francisco",
+      "publisher": "City of South San Francisco",
+      "plans": [
+        {
+          "id": "south-san-francisco-sp",
+          "kind": "specific plan",
+          "name": "South San Francisco specific plans (City of South San Francisco)",
+          "url": "https://services5.arcgis.com/inY93B27l4TSbT7h/arcgis/rest/services/SpecificPlans/FeatureServer/0",
+          "fields": {
+            "name": "PlanName"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Alhambra",
+      "publisher": "City of Alhambra",
+      "plans": [
+        {
+          "id": "alhambra-sp",
+          "kind": "specific plan",
+          "name": "Alhambra specific plans (City of Alhambra)",
+          "url": "https://services6.arcgis.com/GZCJsJngT6kRZkzb/arcgis/rest/services/Alhambra_Base/FeatureServer/15",
+          "fields": {
+            "name": "Districts",
+            "url": "URL"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Menifee",
+      "publisher": "City of Menifee",
+      "plans": [
+        {
+          "id": "menifee-sp",
+          "kind": "specific plan",
+          "name": "Menifee specific plans (City of Menifee)",
+          "url": "https://services.arcgis.com/RjTKod25O4b8SbZx/arcgis/rest/services/Menifee_Specific_Plans/FeatureServer/0",
+          "fields": {
+            "name": "ZoneDesc"
+          },
+          "where": "GISStatus = 'Active'"
+        }
+      ]
+    },
+    {
+      "city": "West Covina",
+      "publisher": "City of West Covina",
+      "plans": [
+        {
+          "id": "west-covina-sp",
+          "kind": "specific plan",
+          "name": "West Covina specific plans (City of West Covina)",
+          "url": "https://services8.arcgis.com/WV8ogNubjFL2BKPt/arcgis/rest/services/SpecificPlans_2021_Borders/FeatureServer/3",
+          "fields": {
+            "name": "SPName",
+            "url": "SPLink"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Inglewood",
+      "publisher": "City of Inglewood",
+      "plans": [
+        {
+          "id": "inglewood-sp",
+          "kind": "specific plan",
+          "name": "Inglewood specific plans (City of Inglewood)",
+          "url": "https://services.arcgis.com/YkFgoL8JnWkLrVRi/arcgis/rest/services/InglewoodZoning/FeatureServer/2",
+          "fields": {
+            "name": "NAME"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Scotts Valley",
+      "publisher": "City of Scotts Valley",
+      "plans": [
+        {
+          "id": "scotts-valley-sp",
+          "kind": "specific plan",
+          "name": "Scotts Valley specific plans (City of Scotts Valley)",
+          "url": "https://services6.arcgis.com/B40wkQx76bHpW2GH/arcgis/rest/services/PUBLIC_Scotts_Valley_Parcel_Viewer_V26_06_15_WFL1/FeatureServer/20",
+          "fields": {
+            "name": "Specific_Plan_Area"
+          },
+          "strip": " SPA$"
+        }
+      ]
+    },
+    {
+      "city": "El Segundo",
+      "publisher": "City of El Segundo",
+      "plans": [
+        {
+          "id": "es-dsp",
+          "kind": "specific plan",
+          "name": "El Segundo Downtown Specific Plan (City of El Segundo)",
+          "url": "https://services9.arcgis.com/NtAn3q92p40X6z9O/arcgis/rest/services/CommDev_Data/FeatureServer/8",
+          "fields": {
+            "name": "Zone_"
+          }
+        },
+        {
+          "id": "es-shsp",
+          "kind": "specific plan",
+          "name": "El Segundo Smoky Hollow Specific Plan (City of El Segundo)",
+          "url": "https://services9.arcgis.com/NtAn3q92p40X6z9O/arcgis/rest/services/CommDev_Data/FeatureServer/9",
+          "fields": {
+            "name": "Zone_"
+          }
+        }
+      ]
+    },
+    {
+      "unincorporatedOf": "mono",
+      "name": "Mono County",
+      "publisher": "County of Mono, Community Development",
+      "plans": [
+        {
+          "id": "mono-sp",
+          "kind": "specific plan",
+          "name": "Mono County adopted specific plans (County of Mono)",
+          "url": "https://gis.mono.ca.gov/webgis/rest/services/OpenData/Planning/MapServer/11",
+          "fields": {
+            "name": "Plan_Name",
+            "url": "Link"
+          }
+        }
+      ]
+    },
+    {
+      "unincorporatedOf": "mariposa",
+      "name": "Mariposa County",
+      "publisher": "County of Mariposa, Planning",
+      "plans": [
+        {
+          "id": "mariposa-ap",
+          "kind": "area or specific plan",
+          "name": "Mariposa County adopted area plans (County of Mariposa)",
+          "url": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Mariposa_County_Adopted_Area_Plans/FeatureServer/0",
+          "fields": {
+            "name": "Name"
+          }
+        }
+      ]
+    },
+    {
+      "city": "South Pasadena",
+      "publisher": "City of South Pasadena",
+      "registers": [
+        {
+          "id": "spas-landmarks",
+          "kind": "local",
+          "name": "South Pasadena historic landmarks (City of South Pasadena)",
+          "url": "https://services5.arcgis.com/JiWg9dL7kxr4GK6d/arcgis/rest/services/Historic_Landmarks_SPAS/FeatureServer/0",
+          "fields": {
+            "name": "name"
+          },
+          "label": "{name}",
+          "statusText": "a South Pasadena historic landmark"
+        },
+        {
+          "id": "spas-districts",
+          "kind": "district",
+          "name": "South Pasadena historic districts (City of South Pasadena)",
+          "url": "https://services5.arcgis.com/JiWg9dL7kxr4GK6d/arcgis/rest/services/South_Pasadena_Historic_Districts/FeatureServer/0",
+          "fields": {
+            "name": "name"
+          },
+          "label": "the {name}"
+        }
+      ]
+    },
+    {
+      "city": "Placentia",
+      "publisher": "City of Placentia",
+      "registers": [
+        {
+          "id": "placentia-hr",
+          "kind": "state",
+          "name": "Placentia historic resources, with OHP status codes (City of Placentia)",
+          "url": "https://services1.arcgis.com/3CyDafKD7aN8Dr8M/arcgis/rest/services/Historic_Resources/FeatureServer/0",
+          "fields": {
+            "name": "NAME",
+            "location": "ADDR",
+            "status": "NRHP_CODE"
+          }
+        }
+      ]
+    },
+    {
+      "city": "Los Altos",
+      "publisher": "City of Los Altos",
+      "registers": [
+        {
+          "id": "losaltos-hri",
+          "name": "Los Altos Historic Resources Inventory (City of Los Altos)",
+          "url": "https://map.losaltosca.gov/arcgis/rest/services/Public/PublicGISLayers/MapServer/59",
+          "fields": {
+            "name": "OTHERIDENTIFIER",
+            "number": "STREETNO",
+            "street": "STREETNAME"
+          },
+          "label": "{name}",
+          "rules": [
+            {
+              "on": "Designation2",
+              "match": "Landmark",
+              "register": "local",
+              "text": "a Los Altos Historic Landmark"
+            },
+            {
+              "on": "Designation2",
+              "match": "^Historic Resource$",
+              "eligible": true,
+              "text": "on the Historic Resources Inventory, not a designated landmark"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Saratoga",
+      "publisher": "City of Saratoga",
+      "registers": [
+        {
+          "id": "saratoga-hr",
+          "name": "Saratoga Heritage Resources Inventory (City of Saratoga)",
+          "url": "https://services3.arcgis.com/rExmJXzTylAKURvh/arcgis/rest/services/Historic_Resources_View_Layer/FeatureServer/0",
+          "fields": {
+            "name": "ResourceName",
+            "location": "Address"
+          },
+          "label": "{name}",
+          "rules": [
+            {
+              "on": "IsHistoricLandmark",
+              "match": "^Yes$",
+              "register": "local",
+              "text": "a Saratoga Historic Landmark"
+            },
+            {
+              "on": "IsCalifRegisteryHistoricPlace",
+              "match": "^Yes$",
+              "register": "state",
+              "text": "listed in the California Register"
+            },
+            {
+              "on": "IsNationalRegistryHistoricPlace",
+              "match": "^Yes$",
+              "register": "state",
+              "text": "listed in the National Register"
+            },
+            {
+              "on": "IsHistoricLandmark",
+              "match": "^No$",
+              "eligible": true,
+              "text": "on the Heritage Resources Inventory, not a designated landmark"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Dana Point",
+      "publisher": "City of Dana Point",
+      "registers": [
+        {
+          "id": "dp-register",
+          "name": "Dana Point Historic Register (City of Dana Point)",
+          "url": "https://services7.arcgis.com/mRLEu9cKL0xMY05m/arcgis/rest/services/Historic_Registry_and_Mills_Act_List_10042023/FeatureServer/0",
+          "fields": {
+            "name": "ADDRESS"
+          },
+          "label": "{name}",
+          "rules": [
+            {
+              "on": "REGISTER",
+              "match": "^Yes",
+              "register": "local",
+              "text": "on the Dana Point Historic Register"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "San Juan Capistrano",
+      "publisher": "City of San Juan Capistrano",
+      "registers": [
+        {
+          "id": "sjc-ichl",
+          "kind": "local",
+          "name": "San Juan Capistrano Inventory of Cultural and Historic Landmarks (City of San Juan Capistrano)",
+          "url": "https://services5.arcgis.com/NUp4yl2gULzlAcEm/arcgis/rest/services/Planning/FeatureServer/5",
+          "fields": {
+            "name": "Prop_Name",
+            "number": "Number"
+          },
+          "label": "{name}",
+          "statusText": "on the city's Inventory of Cultural and Historic Landmarks"
+        }
+      ]
+    },
+    {
+      "city": "San Luis Obispo",
+      "publisher": "City of San Luis Obispo",
+      "registers": [
+        {
+          "id": "slo-hr",
+          "name": "San Luis Obispo historic resources (City of San Luis Obispo)",
+          "url": "https://services.arcgis.com/yygmGNIVQrHqSELP/arcgis/rest/services/HistoricProperty2/FeatureServer/1",
+          "fields": {
+            "name": "NAME",
+            "location": "AltDes"
+          },
+          "label": "{name}",
+          "rules": [
+            {
+              "on": "newDesignation",
+              "match": "^Landmark$",
+              "register": "local",
+              "text": "a San Luis Obispo Master List historic landmark"
+            },
+            {
+              "on": "newDesignation",
+              "match": "Local Register",
+              "register": "local",
+              "text": "a resource on San Luis Obispo's local register"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

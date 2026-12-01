@@ -55,7 +55,8 @@ const fill = (tpl, r, fields) => tpl.replace(/\{(\w+)\}/g, (_, k) => String(get(
  * the California Register by law (Pub. Resources Code § 5024.1(d)(1)). 5S1/5D1/5B1: listed locally.
  */
 export function ohpStatus(code) {
-  const c = String(code || '').trim().toUpperCase();
+  // Layers write the bare code ("1S") or code and meaning ("1S-Individually listed in the NR …").
+  const c = (String(code || '').trim().toUpperCase().match(/^[1-7][A-Z0-9]*/) || [''])[0];
   if (!c) return { register: null, text: 'no status code recorded' };
   const as = /^\dC?D/.test(c) ? 'as a contributor to a historic district ' : '';
   if (/^1C/.test(c)) return { register: 'state', text: `listed in the California Register ${as}(status ${c})` };
@@ -115,7 +116,7 @@ export async function planAreasForParcel(sources, parcel, cityName, countyId) {
       const rows = await queryIntersecting(pl.url, geom, { where: pl.where, outFields: ['*'], request: REQ });
       const seen = new Set();
       for (const r of rows) {
-        const name = titled(get(r, pl.fields.name));
+        const name = titled(get(r, pl.fields.name)).replace(pl.strip ? new RegExp(pl.strip, 'i') : /$^/, '').trim();
         if (!name || seen.has(name)) continue;
         seen.add(name);
         const adopted = year(get(r, pl.fields.adopted)) ?? pl.adopted?.[name] ?? null;
