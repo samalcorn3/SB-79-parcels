@@ -68,3 +68,18 @@ test('zone density from the housing element sites inventory fills a gap, labelle
   assert.equal(ls.max.densityDuAc.from, 'inventory');
   assert.equal(ls.lot.units, 9);
 });
+
+test('existing homes: two or more on one parcel are rental housing; a condo or single home is not decided', async () => {
+  const { rentalHomes } = await import('../src/lib/shra.js');
+  assert.equal(rentalHomes({ class: 'residential', description: 'Five or more apartments', units: 12 }).units, 12);
+  assert.ok(rentalHomes({ class: 'residential', description: 'Five or more apartments' })); // count not recorded, but 5+
+  assert.ok(rentalHomes({ class: 'residential-small', description: 'Two units', units: 2 }));
+  assert.equal(rentalHomes({ class: 'residential-small', description: 'Single', units: 1 }), null);
+  assert.equal(rentalHomes({ class: 'residential', description: 'Condominium', units: 1 }), null);
+  const twelve = ab({ site: { ...ab().site, use: { class: 'residential', label: 'residential', description: 'Five or more apartments', units: 12 } } });
+  const c = shraFor(report(), twelve).criteria.find((x) => x.id === 'housing');
+  assert.equal(c.status, 'fails');
+  assert.match(c.detail, /12 homes/);
+  const single = ab({ site: { ...ab().site, use: { class: 'residential-small', label: 'residential', description: 'Single', units: 1 } } });
+  assert.equal(shraFor(report(), single).criteria.find((x) => x.id === 'housing').status, 'confirm');
+});

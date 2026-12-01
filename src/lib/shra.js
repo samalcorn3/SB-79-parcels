@@ -111,6 +111,18 @@ export function shraFor(r, ab) {
 
 const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 
+/**
+ * Two or more homes on one parcel that is not a condominium or cooperative unit: at most one can
+ * be the owner's home, so the others are rental housing. Returns what the record says, or null.
+ */
+export function rentalHomes(use) {
+  if (!use || /condo|co-?op|cooperative|own(er|ership)|time ?share/i.test(use.description || '')) return null;
+  const n = Number(use.units) || 0;
+  if (n >= 2) return { units: n, what: `${n} homes (${use.description || use.label})` };
+  if (use.class === 'residential') return { units: null, what: `${use.description || 'an apartment building'} (5 or more homes)` };
+  return null;
+}
+
 /** § 66499.41(a)(8): no demolition of rent-restricted, rent-controlled, or recently tenant-occupied housing. */
 function housingTest(r, site, ab) {
   const cite = '§ 66499.41(a)(8)';
@@ -124,8 +136,12 @@ function housingTest(r, site, ab) {
     return C('housing', cite, text, 'fails', `HCD’s Annual Progress Report records ${x.units} renter-occupied unit${x.units === 1 ? '' : 's'} demolished${x.address ? ` at ${x.address}` : ''}, reported in ${x.year}.`);
   }
   const u = site.use;
+  const rental = rentalHomes(u);
+  if (rental) {
+    return C('housing', cite, text, 'fails', `${cap(site.recorder || 'the assessor')} records ${rental.what} on this one parcel. Only one of them can be the owner’s own home, so the rest are rental housing: unless every one has stood empty for five years, the SHRA cannot be used to demolish or alter it. Only a project that leaves the building untouched, on a remainder parcel, avoids this (§ 66499.41(a)(1)(B)).`);
+  }
   if (u && ['residential', 'residential-small', 'residential-density', 'mobilehome-park'].includes(u.class)) {
-    return C('housing', cite, text, 'confirm', `${cap(site.recorder || 'the assessor')} records ${u.description || u.label} on the site. If tenants lived in it within the past five years, or it is rent-controlled, it cannot be demolished for an SHRA project (an owner-occupied home can).`);
+    return C('housing', cite, text, 'confirm', `${cap(site.recorder || 'the assessor')} records ${u.description || u.label} on the site${u.units ? ` (${u.units} unit${u.units === 1 ? '' : 's'})` : ''}. ${u.class === 'mobilehome-park' ? 'Spaces in a mobilehome park are usually rented.' : 'If tenants lived in it within the past five years, or it is rent-controlled, it cannot be demolished for an SHRA project; if it has been the owner’s own home, it can.'}`);
   }
   if (u) return C('housing', cite, text, 'meets', `${cap(site.recorder || 'the assessor')} records ${u.description || u.label} on the site: no housing to demolish. HCD’s reports show no renter-occupied housing demolished here in the past five years.`);
   return C('housing', cite, text, 'confirm', 'The county’s parcel layer does not say what is on the site.');

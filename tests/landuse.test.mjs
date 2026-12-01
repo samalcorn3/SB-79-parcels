@@ -74,7 +74,8 @@ test('75% urban test and industrial neighbour', () => {
 test('existing housing on a mixed-income site', () => {
   const at = (raw) => useTests(la, rect(0, 0, 100, 100, raw), [west]);
   assert.equal(housingCriterion(at({ UseDescription: 'Two Units', Units1: 2, Roll_ImpValue: 9 }), null).status, 'fails'); // (h)(4)
-  assert.equal(housingCriterion(at({ UseDescription: 'Five or more apartments', Units1: 20, Roll_ImpValue: 9 }), null).status, 'confirm');
+  // 20 apartments on one parcel: at most one is the owner's home, so the rest are rental (h)(1)(C).
+  assert.equal(housingCriterion(at({ UseDescription: 'Five or more apartments', Units1: 20, Roll_ImpValue: 9 }), null).status, 'fails');
   assert.equal(housingCriterion(at({ UseDescription: 'Office Buildings', Roll_ImpValue: 9 }), null).status, 'none-mapped');
   assert.equal(housingCriterion(at({ UseDescription: 'Stores', Roll_ImpValue: 0 }), null).status, 'confirm'); // vacant: (h)(5) depends on zoning
   assert.equal(housingCriterion(null, null).status, 'confirm');

@@ -25,6 +25,7 @@ import { getField } from './spec.js';
 import { nationalRegisterForParcel, lihtcForParcel } from './siterecords.js';
 import { demolitionsForParcel } from './permits.js';
 import { localRegistersForParcel, planAreasForParcel } from './localrecords.js';
+import { rentalHomes } from './shra.js';
 
 export const AB2011 = {
   corridor: { minFt: 70, maxFt: 150, minFrontageFt: 50, wideFt: 100, cite: '§ 65912.101(c); § 65912.121(c)(1)' },
@@ -277,6 +278,10 @@ function housingCriterionOnly(uses, zoning, lihtc, demo) {
     return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'} on this parcel, a density category rather than a unit count, so whether it has one to four units (excluded, § 65912.121(h)(4)) is not recorded.${restricted}${tenancy}`), uses);
   }
   if (site.class === 'residential') {
+    const rental = rentalHomes(site);
+    if (rental) {
+      return withSrc(C('existing-housing', cite, text, 'fails', `${cap(uses.recorder)} records ${rental.what} on this one parcel. Only one of them can be the owner’s own home, so the rest are rental housing: unless every one has stood empty for ten years (a manager’s unit aside), a project that demolishes it is excluded (§ 65912.121(h)(1)(C)). A project that keeps the building is not.${restricted}`), uses);
+    }
     return withSrc(C('existing-housing', cite, text, 'confirm', `${cap(uses.recorder)} records ${site.description || 'housing'}${units} on this parcel: existing apartments.${restricted}${tenancy}${d.status === 'confirm' ? demoText : ''}`), uses);
   }
   if (site.class === 'vacant') {
