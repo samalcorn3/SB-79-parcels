@@ -338,8 +338,8 @@ export function planCriterion(plans) {
   if (!plans.plans.length) {
     const kinds = plans.layers.map((l) => l.kind).filter((k, i, a) => a.indexOf(k) === i).join(' or ');
     return plans.complete
-      ? { ...C('neighborhood-plan', cite, text, 'meets', `The site is in no ${kinds} area mapped by ${plans.city}, so no neighborhood plan applies.${note}`), links }
-      : { ...C('neighborhood-plan', cite, text, 'none-mapped', `The site is in no ${kinds} area in ${plans.city}'s layer${plans.layers.length > 1 ? 's' : ''}. Area, precise and master plans the city has not mapped there would also count (§ 65912.101(t)).${note}`), links };
+      ? { ...C('neighborhood-plan', cite, text, 'meets', `The site is outside every ${kinds} mapped by ${plans.city}, so no neighborhood plan applies.${note}`), links }
+      : { ...C('neighborhood-plan', cite, text, 'none-mapped', `The site is outside every ${kinds} in ${plans.city}'s layer${plans.layers.length > 1 ? 's' : ''}. Area, precise and master plans the city has not mapped there would also count (§ 65912.101(t)).${note}`), links };
   }
   const now = new Date().getFullYear();
   const counts = (p) => (p.adopted == null ? null : p.adopted < 2024 && p.adopted >= now - 25);

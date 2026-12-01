@@ -4,10 +4,25 @@
 //   plans     — specific, area and precise plan areas: "neighborhood plans" (§ 65912.101(t);
 //               § 65912.111(g); § 65912.121(i)).
 // Configured per city in sources.json → cityRecords.
+import * as turf from '@turf/turf';
 import { queryIntersecting, toEsriGeometry } from './arcgis.js';
+import { socrataAtPoint } from './socrata.js';
 import { innerGeometry } from './zoning.js';
 
 const REQ = { timeoutMs: 15000, retries: 1 };
+
+/** A layer's records on the parcel: ArcGIS layers by the parcel's (shrunk) shape; Socrata ones by its interior point. */
+async function rowsOnParcel(layer, parcel, geom) {
+  if (layer.type === 'socrata') {
+    const pt = turf.pointOnFeature(parcel).geometry.coordinates;
+    const feats = await socrataAtPoint({ url: layer.url, geometryField: layer.geometryField || 'the_geom', where: layer.where ? `(${layer.where})` : null }, pt);
+    return feats.map((f) => f.properties);
+  }
+  // Point layers (a marker per building) are matched against the whole parcel plus 3 m, since a
+  // marker can sit on the lot line; polygon layers against the parcel shrunk inward.
+  const g = layer.points ? toEsriGeometry(turf.buffer(parcel, 3, { units: 'meters' }).geometry) : geom;
+  return queryIntersecting(layer.url, g, { where: layer.where, outFields: ['*'], request: REQ });
+}
 
 /** The jurisdiction's records config: the city's, or the county's for unincorporated land. */
 export function cityRecordsFor(sources, cityName, countyId) {
@@ -77,7 +92,7 @@ export async function localRegistersForParcel(sources, parcel, cityName, countyI
   const out = { city: cfg.city || cfg.name, layers: cfg.registers, hits: [], errors: [], note: cfg.registersNote || null };
   await Promise.all(cfg.registers.map(async (reg) => {
     try {
-      const rows = await queryIntersecting(reg.url, geom, { where: reg.where, outFields: ['*'], request: REQ });
+      const rows = await rowsOnParcel(reg, parcel, geom);
       for (const r of rows) {
         const f = reg.fields;
         let district = reg.kind === 'district' || !!(reg.districtWhen && new RegExp(reg.districtWhen.match).test(String(get(r, f[reg.districtWhen.on]) ?? '')));
@@ -94,7 +109,7 @@ export async function localRegistersForParcel(sources, parcel, cityName, countyI
         }
         out.hits.push({
           layer: reg.id, register, district, eligible: !!status?.eligible, status: status?.text || reg.statusText || null,
-          name: titled(reg.label ? fill(reg.label, r, f) : get(r, f.name)), place: get(r, f.location),
+          name: titled(reg.label ? fill(reg.label, r, f) : get(r, f.name)), place: String(get(r, f.location) ?? '').trim() || null,
           year: year(get(r, f.date)), registerName: reg.name, page: reg.page || reg.url,
         });
       }
@@ -113,7 +128,7 @@ export async function planAreasForParcel(sources, parcel, cityName, countyId) {
   const out = { city: cfg.city || cfg.name, layers: cfg.plans, plans: [], errors: [], note: cfg.plansNote || null, complete: !!cfg.plansComplete };
   await Promise.all(cfg.plans.map(async (pl) => {
     try {
-      const rows = await queryIntersecting(pl.url, geom, { where: pl.where, outFields: ['*'], request: REQ });
+      const rows = await rowsOnParcel(pl, parcel, geom);
       const seen = new Set();
       for (const r of rows) {
         const name = titled(get(r, pl.fields.name)).replace(pl.strip ? new RegExp(pl.strip, 'i') : /$^/, '').trim();

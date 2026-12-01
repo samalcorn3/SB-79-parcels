@@ -2921,9 +2921,9 @@
       "join": "point",
       "type": "socrata",
       "publisher": "San Francisco Planning — San Francisco Land Use (DataSF)",
-      "url": "https://data.sfgov.org/resource/c5ge-t6pj.json",
+      "url": "https://data.sf.gov/resource/c5ge-t6pj.json",
       "geometryField": "the_geom",
-      "page": "https://data.sfgov.org/d/c5ge-t6pj",
+      "page": "https://data.sf.gov/d/c5ge-t6pj",
       "recorder": "San Francisco Planning’s land use database",
       "roll": "San Francisco Planning’s land use database",
       "classify": "sf-ludb",
@@ -2993,8 +2993,8 @@
         "type": "socrata",
         "match": "blocklot",
         "publisher": "San Francisco Department of Building Inspection — Building Permits (DataSF)",
-        "url": "https://data.sfgov.org/resource/i98e-djp9.json",
-        "page": "https://data.sfgov.org/d/i98e-djp9",
+        "url": "https://data.sf.gov/resource/i98e-djp9.json",
+        "page": "https://data.sf.gov/d/i98e-djp9",
         "demolitionWhere": "permit_type_definition = 'demolitions'",
         "fields": {
           "block": "block",
@@ -3155,7 +3155,8 @@
               "eligible": true,
               "text": "an Identified Structure (on the inventory, not designated)"
             }
-          ]
+          ],
+          "points": true
         },
         {
           "id": "sj-areas",
@@ -3335,7 +3336,8 @@
             "location": "ADDRESS"
           },
           "label": "{name}",
-          "statusText": "a designated Long Beach historic landmark"
+          "statusText": "a designated Long Beach historic landmark",
+          "points": true
         },
         {
           "id": "lb-districts",
@@ -3510,7 +3512,8 @@
               "register": "local",
               "text": "a Structure of Merit"
             }
-          ]
+          ],
+          "points": true
         },
         {
           "id": "sm-contrib",
@@ -3534,7 +3537,8 @@
               "eligible": true,
               "text": "a non-contributor in a historic district"
             }
-          ]
+          ],
+          "points": true
         }
       ]
     },
@@ -3615,7 +3619,8 @@
               "register": "local",
               "text": "a contributor to a designated West Hollywood historic district"
             }
-          ]
+          ],
+          "points": true
         }
       ]
     },
@@ -3675,7 +3680,8 @@
             "date": "DateDesign"
           },
           "label": "{name}",
-          "statusText": "a Santa Barbara County historic landmark"
+          "statusText": "a Santa Barbara County historic landmark",
+          "points": true
         }
       ]
     },
@@ -4253,7 +4259,8 @@
             "name": "name"
           },
           "label": "{name}",
-          "statusText": "a South Pasadena historic landmark"
+          "statusText": "a South Pasadena historic landmark",
+          "points": true
         },
         {
           "id": "spas-districts",
@@ -4353,7 +4360,8 @@
               "eligible": true,
               "text": "on the Heritage Resources Inventory, not a designated landmark"
             }
-          ]
+          ],
+          "points": true
         }
       ]
     },
@@ -4376,7 +4384,8 @@
               "register": "local",
               "text": "on the Dana Point Historic Register"
             }
-          ]
+          ],
+          "points": true
         }
       ]
     },
@@ -4424,9 +4433,158 @@
               "register": "local",
               "text": "a resource on San Luis Obispo's local register"
             }
-          ]
+          ],
+          "points": true
         }
       ]
+    },
+    {
+      "city": "San Francisco",
+      "publisher": "San Francisco Planning Department (DataSF)",
+      "registers": [
+        {
+          "id": "sf-a10",
+          "type": "socrata",
+          "kind": "local",
+          "name": "San Francisco landmarks listed in Article 10 of the Planning Code (SF Planning, DataSF)",
+          "url": "https://data.sf.gov/resource/97yj-54sx.json",
+          "page": "https://data.sf.gov/d/97yj-54sx",
+          "fields": {
+            "name": "name",
+            "number": "landmarkno",
+            "date": "yeardesignated",
+            "location": "address"
+          },
+          "label": "Landmark No. {number}, {name}",
+          "statusText": "an Article 10 landmark"
+        },
+        {
+          "id": "sf-districts",
+          "type": "socrata",
+          "name": "San Francisco historic districts (SF Planning, DataSF)",
+          "url": "https://data.sf.gov/resource/63x5-g3m4.json",
+          "page": "https://data.sf.gov/d/63x5-g3m4",
+          "fields": {
+            "name": "name_1",
+            "date": "dateadop"
+          },
+          "label": "the {name}",
+          "rules": [
+            {
+              "on": "a10",
+              "match": "^Listed$",
+              "register": "local",
+              "district": true,
+              "text": "an Article 10 historic district"
+            },
+            {
+              "on": "a11",
+              "match": "^Listed$",
+              "register": "local",
+              "district": true,
+              "text": "an Article 11 conservation district"
+            },
+            {
+              "on": "cr",
+              "match": "^Listed$",
+              "register": "state",
+              "district": true,
+              "text": "listed in the California Register as a historic district"
+            },
+            {
+              "on": "nr",
+              "match": "^Listed$",
+              "register": "state",
+              "district": true,
+              "text": "listed in the National Register as a historic district"
+            },
+            {
+              "on": "cr",
+              "match": "^Eligible$",
+              "eligible": true,
+              "text": "a historic district found eligible for the California Register, not listed"
+            }
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "id": "sf-area-plans",
+          "type": "socrata",
+          "kind": "area plan",
+          "name": "San Francisco General Plan area plans (SF Planning Planning Areas, DataSF)",
+          "url": "https://data.sf.gov/resource/bkzf-eahq.json",
+          "page": "https://data.sf.gov/d/bkzf-eahq",
+          "where": "planarea in ('Balboa Park', 'Bayview Hunters Point', 'Central SoMa', 'Central Waterfront (EN)', 'Chinatown', 'Civic Center', 'Downtown', 'East SoMa (EN)', 'Executive Park', 'Glen Park', 'Hunters Point Shipyard', 'Market and Octavia', 'Mission (EN)', 'Mission Bay', 'Northeast Waterfront', 'Rincon Hill', 'Showplace Square/Potrero Hill (EN)', 'Transit Center District', 'Van Ness Corridor', 'Western Shoreline', 'Western SoMa (EN)')",
+          "fields": {
+            "name": "planarea",
+            "url": "url"
+          },
+          "strip": " \\(EN\\)$"
+        }
+      ],
+      "plansNote": "Only the General Plan's area plans are read from SF Planning's Planning Areas layer; its streetscape, public-realm and design plans are not neighbourhood plans."
+    },
+    {
+      "city": "San Diego",
+      "publisher": "City of San Diego, City Planning Department",
+      "registers": [
+        {
+          "id": "sd-hrb",
+          "name": "San Diego Register of Designated Historical Resources (City Planning, HRB)",
+          "url": "https://webmaps.sandiego.gov/arcgis/rest/services/Planning/Historic_Preservation_Resources/MapServer/0",
+          "fields": {
+            "name": "feature_nm"
+          },
+          "label": "{name}",
+          "rules": [
+            {
+              "on": "feature_de",
+              "match": "^District Contributor",
+              "register": "local",
+              "text": "a contributor to a historic district on the City's Register of Designated Historical Resources"
+            },
+            {
+              "on": "feature_de",
+              "match": "^Designated Historical Resource",
+              "register": "local",
+              "text": "on the City's Register of Designated Historical Resources"
+            }
+          ],
+          "points": true
+        },
+        {
+          "id": "sd-districts",
+          "kind": "district",
+          "name": "San Diego historic districts (City Planning)",
+          "url": "https://webmaps.sandiego.gov/arcgis/rest/services/Planning/Historic_Preservation_Resources/MapServer/2",
+          "fields": {
+            "name": "NAME"
+          },
+          "label": "the {name} historic district"
+        }
+      ],
+      "plans": [
+        {
+          "id": "sd-sp",
+          "kind": "specific, precise or master plan",
+          "name": "San Diego specific, precise and master plan areas (City Planning)",
+          "url": "https://webmaps.sandiego.gov/arcgis/rest/services/Planning/PLN_GeneralPlan/MapServer/2",
+          "fields": {
+            "name": "AREA_NAME",
+            "kind": "TYPE",
+            "url": "WEBSITE"
+          },
+          "kinds": {
+            "Specific Plan": "specific plan",
+            "Precise Plan": "precise plan",
+            "Master Plan": "master plan",
+            "Focus Plan": "focus plan",
+            "Implementation Plan": "implementation plan"
+          }
+        }
+      ],
+      "plansNote": "San Diego's community plans cover the whole city, so they are not neighbourhood plans (§ 65912.101(t))."
     }
   ]
 }

@@ -14,6 +14,20 @@ let bad = 0;
 await Promise.all(layers.map(async ({ who, l }) => {
   const problems = [];
   try {
+    if (l.type === 'socrata') {
+      const where = l.where ? `&$where=${encodeURIComponent(l.where)}` : '';
+      const res = await fetch(`${l.url}?$select=count(*)${where}`, { headers: { Origin: ORIGIN } });
+      const [row] = await res.json();
+      const sample = (await (await fetch(`${l.url}?$limit=1${where}`)).json())[0] || {};
+      const want = [...Object.values(l.fields || {}), ...(l.rules || []).map((r) => r.on)];
+      for (const f of want) if (!(f in sample) && f !== l.fields?.date && f !== l.fields?.url) problems.push(`no field ${f}`);
+      const n = Number(row?.count ?? row?.count_1 ?? 0);
+      if (!n) problems.push('no records');
+      if (!res.headers.get('access-control-allow-origin')) problems.push('no CORS');
+      console.log(`${problems.length ? 'FAIL' : 'ok  '} ${who.padEnd(20)} ${l.id.padEnd(18)} n=${n} ${problems.join('; ')}`);
+      if (problems.length) bad++;
+      return;
+    }
     const info = await (await fetch(`${l.url}?f=json`)).json();
     const names = new Set((info.fields || []).map((f) => f.name));
     const want = [...Object.values(l.fields || {}), ...(l.rules || []).map((r) => r.on)];
