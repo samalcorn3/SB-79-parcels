@@ -77,21 +77,25 @@ const RANK = { layer: 6, map: 5, code: 4, name: 3, inventory: 2, 'housing elemen
 
 /**
  * The entries of a jurisdiction's zone-standards file that apply to a zone code, merged in file
- * order (a base-zone entry, then e.g. a height-district entry that refines it).
- * Each entry: { match: regex tested against the zone code, label, standards: { key: { value?, text?, source, cite } } }.
+ * order (a base-zone entry, then e.g. a height-district or overlay entry that refines it).
+ * Each entry: { match?: regex tested against the zone code, overlay?: regex tested against the
+ * parcel's overlay codes (both must hold when both are given), label, standards: { key: { value?,
+ * text?, range?, noMax?, source, cite } } }.
  */
-export function codeStandardsFor(file, zoneCode) {
+export function codeStandardsFor(file, zoneCode, overlay = '') {
   if (!file?.zones?.length || !zoneCode) return null;
   const code = String(zoneCode).trim();
+  const ov = String(overlay || '').trim();
   const out = {};
   const labels = [];
   const refs = [];
+  const test = (src, s) => { try { return new RegExp(src, 'i').test(s); } catch { return false; } };
   for (const e of file.zones) {
-    let re;
-    try { re = new RegExp(e.match, 'i'); } catch { continue; }
-    if (!re.test(code)) continue;
+    if (!e.match && !e.overlay) continue;
+    if (e.match && !test(e.match, code)) continue;
+    if (e.overlay && !(ov && test(e.overlay, ov))) continue;
     labels.push(e.label || e.match);
-    if (e.section) refs.push({ label: e.label || e.match, section: e.section, url: e.url || file.code?.url || null });
+    if (e.section && !e.overlay) refs.push({ label: e.label || e.match, section: e.section, url: e.url || file.code?.url || null });
     for (const [k, v] of Object.entries(e.standards || {})) out[k] = { ...v, entry: e.label || e.match };
   }
   return labels.length ? { labels, refs, standards: out } : null;
@@ -117,20 +121,20 @@ export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneD
       if (x) put(x.key, x.value, l.from === 'layer' ? 'layer' : 'name', `${l.label}: ${l.value}`);
     }
     for (const x of mapLimits) put(x.key, x.value, 'map', x.text, x.source);
-    const cs = codeStandardsFor(zoneStandards, z.code);
+    const cs = codeStandardsFor(zoneStandards, z.code, [z.overlay, z.overlay2].filter(Boolean).join(' '));
     if (cs) {
       for (const [k, v] of Object.entries(cs.standards)) {
         if (!MEASURES[k]) continue;
         const src = (zoneStandards.sources || []).find((x) => x.id === v.source);
         put(k, v.value ?? null, 'code', [v.text, v.cite ? `${v.cite}` : null].filter(Boolean).join(' — ') || `${v.entry}`,
           src ? { name: `${src.title}${zoneStandards.checked ? `, checked ${zoneStandards.checked}` : ''}`, url: src.url } : null,
-          v.noMax ? { noMax: true } : {});
+          { ...(v.noMax ? { noMax: true } : {}), ...(Array.isArray(v.range) ? { range: v.range, rangeBy: v.rangeBy || null } : {}), ...(v.round ? { round: v.round } : {}), ...(Array.isArray(v.unitsByLot) ? { unitsByLot: v.unitsByLot } : {}) });
       }
     }
     // Density follows from lot area per unit where only that is published.
     if (m.lotAreaPerUnit?.value) put('densityDuAc', SQFT_PER_ACRE / m.lotAreaPerUnit.value, m.lotAreaPerUnit.from, `${fmtN(SQFT_PER_ACRE)} ÷ ${fmtN(m.lotAreaPerUnit.value)} sq ft per unit`, m.lotAreaPerUnit.source);
     const inv = zoneDensities.find((d) => d.zone === String(z.code || '').trim().toUpperCase());
-    if (inv && !m.densityDuAc?.noMax) put('densityDuAc', inv.value, 'inventory', inv.text, inv.source);
+    if (inv && !m.densityDuAc?.noMax && !m.densityDuAc?.range) put('densityDuAc', inv.value, 'inventory', inv.text, inv.source);
     // Where to read this zone's rules: the zoning layer's own link, else the code section the
     // published standards name, else the code itself.
     const ref = cs?.refs?.[0] || null; // the base zone's section, not a height district's
@@ -141,7 +145,9 @@ export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneD
   });
   // The housing element's stated maximum density for this site, where the zoning gives none.
   const he = (heSites?.sites || []).filter((s) => s.maxDensity).sort((a, b) => b.maxDensity - a.maxDensity)[0];
-  if (he && zones.length && !zones.some((z) => z.measures.densityDuAc)) {
+  // A plan that sets density by map (a range here) gives way to the figure reported for this site.
+  const heFor = (z) => !z.measures.densityDuAc || (z.measures.densityDuAc.range && z.measures.densityDuAc.value == null);
+  if (he && zones.length && (!zones.some((z) => z.measures.densityDuAc) || zones.every(heFor))) {
     zones[0].measures.densityDuAc = { value: he.maxDensity, from: 'housing element', fromText: FROM_TEXT['housing element'], text: `Maximum density ${he.maxDensity} du/ac reported for this site (Table ${he.table})` };
   }
   // A split parcel: each zone's figure is shown; the comparison uses the most permissive.
@@ -150,7 +156,7 @@ export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneD
     const vals = zones.map((z) => ({ z, v: z.measures[key] })).filter((x) => x.v);
     if (!vals.length) continue;
     // "No maximum" is the most permissive.
-    const rank = (x) => (x.v.noMax ? Infinity : x.v.value ?? -1);
+    const rank = (x) => (x.v.noMax ? Infinity : x.v.value ?? x.v.range?.[1] ?? -1);
     const best = vals.reduce((a, b) => (rank(b) > rank(a) ? b : a));
     max[key] = { ...best.v, zone: best.z.code };
   }
@@ -160,25 +166,39 @@ export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneD
 
 /** Units and floor area a set of limits allows on a lot of this size. */
 export function lotFigures(max, lotSqFt) {
-  if (!lotSqFt) return { units: null, floorAreaSqFt: null };
+  if (!lotSqFt) return { units: null, floorAreaSqFt: null, unitsRange: null, floorAreaRange: null };
   let units = null;
   let unitsBasis = null;
   // No density maximum: the number of homes is whatever fits the floor area, height and other limits.
   const noMax = !!max.densityDuAc?.noMax && max.unitsPerLot?.value == null;
   if (max.densityDuAc?.value != null) {
+    const exact = (max.densityDuAc.value * lotSqFt) / SQFT_PER_ACRE;
     // A small tolerance, so 1,800 sq ft per unit on a 5,400 sq ft lot gives 3 units, not 2.999….
-    units = Math.floor((max.densityDuAc.value * lotSqFt) / SQFT_PER_ACRE + 1e-9);
-    unitsBasis = 'density';
+    // Some codes round fractions: to the nearest whole unit, or up only past 0.75.
+    const r = max.densityDuAc.round;
+    units = r === 'nearest' ? Math.floor(exact + 0.5 + 1e-9)
+      : r === 'over-0.75' ? (exact - Math.floor(exact + 1e-9) > 0.75 ? Math.ceil(exact) : Math.floor(exact + 1e-9))
+      : Math.floor(exact + 1e-9);
+    unitsBasis = r ? `density, ${r === 'nearest' ? 'rounded to the nearest unit' : 'fractions over 0.75 rounded up'}` : 'density';
+    // A code's table of the most units allowed on small lots caps the density there.
+    const small = (max.densityDuAc.unitsByLot || []).slice().sort((a, b) => a.under - b.under).find((x) => lotSqFt < x.under);
+    if (small && small.units < units) { units = small.units; unitsBasis = 'lot size table'; }
   }
   if (max.unitsPerLot?.value != null && (units == null || max.unitsPerLot.value < units)) {
     units = max.unitsPerLot.value;
     unitsBasis = 'units per lot';
   }
+  // A plan that maps density or floor area ratio by location: what the lowest and highest figures allow.
+  const span = (m, f) => (m?.value == null && Array.isArray(m?.range) ? m.range.map(f) : null);
+  let unitsRange = units == null ? span(max.densityDuAc, (d) => Math.floor((d * lotSqFt) / SQFT_PER_ACRE + 1e-9)) : null;
+  if (unitsRange && max.unitsPerLot?.value != null) unitsRange = unitsRange.map((u) => Math.min(u, max.unitsPerLot.value));
   return {
     units,
     unitsBasis,
+    unitsRange,
     noMax,
     floorAreaSqFt: max.far?.value != null ? Math.round(max.far.value * lotSqFt) : null,
+    floorAreaRange: span(max.far, (f) => Math.round(f * lotSqFt)),
   };
 }
 

@@ -106,6 +106,7 @@ export function localStandardsCard(r) {
   const lot = ls?.lot || {};
   const max = ls?.max || {};
   const zoneLink = z.zones.find((x) => x.link)?.link;
+  const zs = Boolean(z.zoneStandards); // the city's code and plans have been read for this jurisdiction
   const where = zoneLink ? link(zoneLink, 'the code section for this zone') : code;
   const rows = ENVELOPE.map((m) => {
     let v = null;
@@ -117,9 +118,18 @@ export function localStandardsCard(r) {
       const src = max.densityDuAc.source ? link(max.densityDuAc.source.url, max.densityDuAc.source.name) : esc(max.densityDuAc.fromText);
       return `<tr><th>${esc(m.label)}<div class="from">${src}</div></th><td class="rule">No maximum — ${esc(max.densityDuAc.text)}</td></tr>`;
     }
+    if (m.key === 'units' && lot.units == null && lot.unitsRange) {
+      return `<tr><th>${esc(m.label)}<div class="from">density by location × ${num(lotSqFt)} sq ft lot, rounded down</div></th><td class="rule">${num(lot.unitsRange[0])}–${num(lot.unitsRange[1])}, depending on where the plan’s density map places this lot</td></tr>`;
+    }
+    if (m.key === 'floorAreaSqFt' && lot.floorAreaSqFt == null && lot.floorAreaRange) {
+      return `<tr><th>${esc(m.label)}<div class="from">floor area ratio by location × ${num(lotSqFt)} sq ft lot</div></th><td class="rule">${num(lot.floorAreaRange[0])}–${num(lot.floorAreaRange[1])} sq ft, depending on where the plan’s floor area map places this lot</td></tr>`;
+    }
     if (m.key === 'units') {
       v = lot.units;
-      from = v != null ? `${lot.unitsBasis === 'units per lot' ? 'the per-lot limit' : `density × ${num(lotSqFt)} sq ft lot`}, rounded down` : '';
+      from = v != null ? (lot.unitsBasis === 'units per lot' ? 'the per-lot limit'
+        : lot.unitsBasis === 'lot size table' ? `the code’s table of units for a ${num(lotSqFt)} sq ft lot`
+        : /^density, /.test(lot.unitsBasis || '') ? `density × ${num(lotSqFt)} sq ft lot, ${esc(lot.unitsBasis.slice(9))}`
+        : `density × ${num(lotSqFt)} sq ft lot, rounded down`) : '';
     } else if (m.key === 'floorAreaSqFt') {
       v = lot.floorAreaSqFt;
       from = v != null ? `floor area ratio × ${num(lotSqFt)} sq ft lot` : '';
@@ -132,9 +142,9 @@ export function localStandardsCard(r) {
       const src = max[m.key].source ? link(max[m.key].source.url, max[m.key].source.name) : esc(max[m.key].fromText);
       from = `${esc(max[m.key].text)} — ${src}${z.zones.length > 1 ? ` (zone ${esc(max[m.key].zone)})` : ''}`;
     }
-    return `<tr class="${v == null ? 'missing' : ''}"><th>${esc(m.label)}${v != null ? `<div class="from">${from}</div>` : ''}</th><td class="num">${v == null ? '<span class="na">not published as data</span>' : `${num(v, m.digits ?? 0)}${m.unit ? ` ${esc(m.unit)}` : ''}`}</td></tr>`;
+    return `<tr class="${v == null ? 'missing' : ''}"><th>${esc(m.label)}${v != null ? `<div class="from">${from}</div>` : ''}</th><td class="num">${v == null ? `<span class="na">${zs ? 'not recorded here' : 'not published as data'}</span>` : `${num(v, m.digits ?? 0)}${m.unit ? ` ${esc(m.unit)}` : ''}`}</td></tr>`;
   }).join('');
-  const missing = ENVELOPE.filter((m) => (m.key === 'units' ? lot.units == null && !lot.noMax : m.key === 'floorAreaSqFt' ? lot.floorAreaSqFt == null : !max[m.key])).length;
+  const missing = ENVELOPE.filter((m) => (m.key === 'units' ? lot.units == null && !lot.noMax && !lot.unitsRange : m.key === 'floorAreaSqFt' ? lot.floorAreaSqFt == null && !lot.floorAreaRange : !max[m.key])).length;
   const zoneRef = (x) => (ls?.zones || []).find((y) => y.code === x.code)?.codeLink;
   const zoneLine = z.zones.map((x) => {
     const cl = zoneRef(x);
@@ -144,13 +154,17 @@ export function localStandardsCard(r) {
   const headline = lot.noMax
     ? `<p class="envelope-head">This zone has <b>no density maximum</b>: local zoning alone allows as many homes as fit in <b>${lot.floorAreaSqFt != null ? `${num(lot.floorAreaSqFt)} sq ft` : 'the allowed floor area'}</b>${max.heightFt?.value != null ? ` up to <b>${num(max.heightFt.value)} ft</b>` : ''} on this ${num(lotSqFt)} sq ft lot, before any density bonus or state housing law.</p>`
     : lot.units != null
-    ? `<p class="envelope-head">Local zoning alone allows <b>${num(lot.units)} home${lot.units === 1 ? '' : 's'}</b>${max.heightFt ? `, up to <b>${num(max.heightFt.value)} ft</b>` : ''}${lot.floorAreaSqFt != null ? ` and <b>${num(lot.floorAreaSqFt)} sq ft</b> of floor area` : ''} on this ${num(lotSqFt)} sq ft lot, before any density bonus or state housing law.</p>`
+    ? `<p class="envelope-head">Local zoning alone allows <b>${num(lot.units)} home${lot.units === 1 ? '' : 's'}</b>${max.heightFt?.value != null ? `, up to <b>${num(max.heightFt.value)} ft</b>` : ''}${lot.floorAreaSqFt != null ? ` and <b>${num(lot.floorAreaSqFt)} sq ft</b> of floor area` : ''} on this ${num(lotSqFt)} sq ft lot, before any density bonus or state housing law.</p>`
+    : lot.unitsRange
+    ? `<p class="envelope-head">This zone’s plan sets density by map, so local zoning alone allows <b>${num(lot.unitsRange[0])} to ${num(lot.unitsRange[1])} homes</b> on this ${num(lotSqFt)} sq ft lot, depending on where the map places the lot, before any density bonus or state housing law. Each row links the plan that sets it.</p>`
     : `<p class="envelope-head">The city does not publish this zone’s ${missing === ENVELOPE.length ? 'limits' : 'density'} as data, so the number of homes cannot be computed here. The limits are in ${where}.</p>`;
   return `<div class="card envelope"><h2>What local zoning allows here</h2>
     <p class="zone-name">${zoneLine}${z.zones.length > 1 ? ' <span class="warn">(split parcel: each figure is the most permissive zone’s)</span>' : ''}</p>
     ${headline}
     <table class="std">${rows}</table>
-    ${missing ? `<p class="fine">Figures marked “not published as data” are set in ${where}; the city does not publish them in a form this site can read${missing === ENVELOPE.length ? '' : ', so they are left blank rather than estimated'}.</p>` : ''}
-    <p class="fine">Figures come from what the city publishes as data (its zoning layer, the zone’s name, a height map, or the housing element sites inventory). Overlays, specific plans and conditions on the zone can change them.</p>
+    ${missing ? (zs
+      ? `<p class="fine">Figures marked “not recorded here” are set in ${where} but have not been recorded from it yet, so they are left blank rather than estimated.</p>`
+      : `<p class="fine">Figures marked “not published as data” are set in ${where}; the city does not publish them in a form this site can read${missing === ENVELOPE.length ? '' : ', so they are left blank rather than estimated'}.</p>`) : ''}
+    <p class="fine">Figures come from what the city publishes: its zoning layer, the zone’s name, a height map, the housing element sites inventory${zs ? ', and its zoning code and specific plans as read and cited here' : ''}. ${zs ? 'Conditions on a particular site (a PD plan, a variance) can change them.' : 'Overlays, specific plans and conditions on the zone can change them.'}</p>
   </div>`;
 }

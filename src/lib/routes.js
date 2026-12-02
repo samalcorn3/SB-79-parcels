@@ -33,6 +33,14 @@ const option = (counts, label) => ({ label, ...counts });
  * (data/zone-standards/<id>.json → inclusionary), applied to a number of homes.
  * @returns { status: 'none'|'applies'|'below-threshold'|'unknown', options, text, source }
  */
+
+// A figure a plan sets by map (density, floor area ratio, height): its lowest and highest, as text.
+const fmt = (v) => Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const spanText = (r, f, by = 'location', unit = '') => (Array.isArray(r) ? { text: r[0] === r[1] ? `${f(r[0])}${unit} by ${by}` : `${f(r[0])}–${f(r[1])}${unit} by ${by}` } : null);
+// A limit the code states as a rule rather than a figure (e.g. floor area by neighborhood median).
+const rule = (x) => (x && x.value == null && x.text && !x.range && !x.noMax ? { text: 'a rule: see the Local zoning tab' } : null);
+const byMap = (x, f, unit = '') => (x?.value == null ? spanText(x?.range, f, x?.rangeBy || 'location', unit) : null);
+
 export function localInclusionary(r, homes, { tenure = 'rental' } = {}) {
   const iz = r.zoning?.zoneStandards?.inclusionary;
   if (!iz) return { status: 'unknown', text: 'Local inclusionary requirement: not yet read for this jurisdiction.' };
@@ -129,21 +137,25 @@ export function routesFor(r, ab) {
     link: ls?.codeLink?.url || null,
     status: ls?.any ? { kind: 'applies', text: 'Base zoning' } : { kind: 'unknown', text: 'Limits not yet read' },
     values: {
-      heightFt: localHeight,
-      far: m.far?.value ?? null,
-      densityDuAc: noMax ? { text: 'no maximum' } : localDensity,
-      units: noMax ? { text: 'set by floor area and height' } : localUnits,
-      floorAreaSqFt: ls?.lot?.floorAreaSqFt ?? null,
+      heightFt: localHeight ?? byMap(m.heightFt, fmt, ' ft') ?? rule(m.heightFt),
+      far: m.far?.value ?? (m.far?.noMax ? { text: 'none set' } : byMap(m.far, fmt) ?? rule(m.far)),
+      densityDuAc: noMax ? { text: 'no maximum' } : localDensity ?? byMap(m.densityDuAc, fmt),
+      units: noMax ? { text: 'set by floor area and height' } : localUnits ?? spanText(ls?.lot?.unitsRange, fmt),
+      floorAreaSqFt: ls?.lot?.floorAreaSqFt ?? spanText(ls?.lot?.floorAreaRange, fmt, 'location', ' sq ft'),
     },
     afford: izAfford(izLocal),
-    affordNote: `${izLocal.text}${izLocal.status === 'percent' ? ` Shown as percentages${izLocal.basis === 'market-rate' ? ' of the market-rate homes' : ' of all homes'}, since the zone sets no number of homes.` : ''}${noMax ? ' The zone has no density maximum: the number of homes is whatever fits the floor area, height and other standards.' : ''}`,
+    affordNote: `${izLocal.text}${izLocal.status === 'percent' ? ` Shown as percentages${izLocal.basis === 'market-rate' ? ' of the market-rate homes' : ' of all homes'}, since the zone sets no number of homes.` : ''}${noMax ? ' The zone has no density maximum: the number of homes is whatever fits the floor area, height and other standards.' : ''}${['heightFt', 'far', 'densityDuAc'].some((k) => m[k]?.value == null && m[k]?.range && !m[k]?.rangeBy) ? ' Where a figure is a range, the plan sets it by map and no city layer maps it, so the lowest and highest the plan allows are shown; the plan’s map gives this parcel’s figure.' : ''}`,
   });
 
   // Density Bonus Law, mostly market-rate: the largest bonus, 50% for 15% very low income
   // (§ 65915(f)(2)) plus 50% more for 15% moderate income (§ 65915(v)), i.e. twice the base.
   // Where the zone has no density maximum, the base is the capacity a base-density study shows
   // under the zone's other standards (§ 65915(o)(6)), so the bonus is given as a share of it.
-  const base = localDensity && acres ? ceil(localDensity * acres) : null; // fractional units round up, (f)(5)
+  // Where the code caps the lot by a table or a per-lot limit below its density, that cap is the
+  // maximum allowable density on this lot, so it is the base.
+  const capped = ['lot size table', 'units per lot'].includes(ls?.lot?.unitsBasis) && localUnits != null;
+  const base = capped ? localUnits : localDensity && acres ? ceil(localDensity * acres) : null; // fractional units round up, (f)(5)
+  const perAcre = (n) => (capped && acres ? n / acres : null);
   const studyNote = 'The zone sets no density in units per acre, so base density is the realistic capacity under its floor area, height and other standards, shown by a base-density study the city must accept (§ 65915(o)(6)).';
   const dbl = (() => {
     const col = { id: 'dbl', title: 'Density bonus', subtitle: 'Mostly market-rate' };
@@ -166,7 +178,7 @@ export function routesFor(r, ab) {
     return {
       ...col,
       status: { kind: 'applies', text: '+100%: 15% very low and 15% moderate income' },
-      values: { heightFt: localHeight, far: m.far?.value ?? null, densityDuAc: localDensity * 2, units: base + bonus, floorAreaSqFt: null },
+      values: { heightFt: localHeight, far: m.far?.value ?? null, densityDuAc: perAcre(base + bonus) ?? localDensity * 2, units: base + bonus, floorAreaSqFt: null },
       afford: { options },
       affordNote: `Of the ${base} base homes; a 50% bonus needs only the 15% very low income homes (§ 65915(f)(2), (v)). Waivers can relax height and floor area where needed to fit the bonus (§ 65915(e)).${iz.status === 'applies' ? ' Includes the local inclusionary requirement (the larger at each level).' : ''}`,
     };
@@ -186,7 +198,7 @@ export function routesFor(r, ab) {
       values: {
         heightFt: unlimited && localHeight != null ? localHeight + 33 : localHeight,
         far: null,
-        densityDuAc: unlimited ? { text: 'no limit' } : noMax ? { text: '1.8 × study' } : localDensity * 1.8,
+        densityDuAc: unlimited ? { text: 'no limit' } : noMax ? { text: '1.8 × study' } : perAcre(total) ?? localDensity * 1.8,
         units: unlimited ? { text: 'no limit' } : noMax ? { text: '1.8 × study' } : total,
         floorAreaSqFt: null,
       },

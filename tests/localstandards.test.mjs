@@ -161,3 +161,51 @@ test('a commercial zone with no density maximum (West Hollywood CC2): figures, I
   assert.doesNotMatch(html, /<span class="ch">SHRA<\/span>/);
   assert.match(html, /10%/);
 });
+
+test('Pasadena: code rounding, the small-lot table, overlays and plans that set figures by map', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const pas = JSON.parse(await readFile(new URL('../data/zone-standards/pasadena.json', import.meta.url), 'utf8'));
+  const at = (code, lotSqFt, overlay = '', overlay2 = '') => localStandards({ zones: [{ code, overlay, overlay2, limits: [] }] }, { lotSqFt, zoneStandards: pas });
+  // RM-48: 1 unit per 910 sq ft, rounded to the nearest unit; lots under 10,000 sq ft use § 17.22.070.A.2.
+  assert.equal(at('RM-48', 12000).lot.units, 13); // 13.19
+  assert.equal(at('RM-48', 12300).lot.units, 14); // 13.52 rounds up
+  assert.equal(at('RM-48', 7500).lot.units, 5); // table: 7,000–8,499 sq ft
+  assert.equal(at('RM-48', 7500).lot.unitsBasis, 'lot size table');
+  // RM-16: 1 unit per 2,750 sq ft; only fractions over 0.75 round up.
+  assert.equal(at('RM-16', 13000).lot.units, 4); // 4.73
+  assert.equal(at('RM-16', 13500).lot.units, 5); // 4.91
+  // Height and FAR: base table, height-limit overlays (more restrictive), hillside overlay.
+  assert.equal(at('CO', 10000).max.heightFt.value, 45);
+  assert.equal(at('CO', 10000).max.far.value, 0.8);
+  assert.equal(at('CL', 10000, 'HL-28').max.heightFt.value, 28);
+  assert.equal(at('RM-48', 10000, 'HL-36').max.heightFt.value, 36);
+  assert.equal(at('RM-32', 10000, 'OC-HL-1').max.heightFt.value, 32);
+  assert.equal(at('RS-6', 10000, 'HL-1').max.heightFt.range.join(), '28,32'); // HL-1 is for multi-family districts only
+  assert.equal(at('RS-4', 10000, 'HD LD-12').max.heightFt.value, 28);
+  assert.equal(at('RS-4', 10000, 'HD-1').max.heightFt.value, 25);
+  assert.equal(at('RM-32', 10000).max.far.noMax, true);
+  // A plan that maps its figures: the range, and what it allows on the lot.
+  const cd = at('CD-MU-G', 10000);
+  assert.deepEqual(cd.max.densityDuAc.range, [48, 87]);
+  assert.deepEqual(cd.lot.unitsRange, [11, 19]);
+  assert.deepEqual(cd.lot.floorAreaRange, [10000, 30000]);
+  // HL-56 caps South Fair Oaks' mapped height.
+  assert.deepEqual(at('SFO-MU-C', 10000, 'SFO-MU-C', 'HL-56').max.heightFt.range, [35, 56]);
+  // North Lake: the layer still shows CO with an SP-1 overlay; the 2025 plan's figures apply.
+  const nl = at('CO', 10000, 'SP-1a LD-4');
+  assert.deepEqual(nl.max.far.range, [1, 2.25]);
+  assert.equal(nl.max.heightFt.value, null);
+  assert.deepEqual(nl.max.heightFt.range, [39, 51]);
+  // The comparison table shows ranges, "none set" and rules as text.
+  const cols = (ls) => compareColumns({ parcel: { lotSqFt: 10000 }, county: { id: 'los-angeles' }, mpo: { name: 'SCAG' }, regime: { regime: 'statute' }, zones: [], transitStops: { stops: [] }, zoning: { zones: [{ code: 'X' }], zoneStandards: pas }, localStandards: ls }, null);
+  const local = (ls) => cols(ls).find((c) => c.id === 'local').values;
+  assert.equal(local(cd).densityDuAc.text, '48–87 by location');
+  assert.equal(local(cd).units.text, '11–19 by location');
+  assert.equal(local(at('RM-32', 10000)).far.text, 'none set');
+  assert.match(local(at('RS-6', 7200)).far.text, /rule/);
+  assert.equal(local(at('RS-6', 7200)).heightFt.text, '28–32 ft by lot width');
+  // The density bonus builds on the code's small-lot cap, not the density alone (5 homes, not 9).
+  const small = cols(at('RM-48', 7500));
+  assert.equal(small.find((c) => c.id === 'dbl').values.units, 10);
+  assert.equal(small.find((c) => c.id === 'dbl100').values.units, 9);
+});

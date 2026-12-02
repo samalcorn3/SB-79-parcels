@@ -5,6 +5,21 @@
   "checked": "2026-12-02",
   "sources": [
     {
+      "id": "pmc",
+      "title": "Pasadena Municipal Code, Title 17, Article 2 (Zoning Districts, Allowable Land Uses, and Zone-Specific Standards), Supp. No. 80, Update 1",
+      "publisher": "City of Pasadena (published by Municode)",
+      "url": "https://library.municode.com/ca/pasadena/codes/code_of_ordinances?nodeId=TIT17ZOCO_ART2ZODIALLAUSZOSPST",
+      "kind": "bytes",
+      "sha256": "b511f0a8fa1e45399f3ad88a868859cf2d17a6c2a3727054a4852755a3b901ed",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Article_2___Zoning_Districts__Allowable_Land_Uses__and_Zone_Specific_Standards.docx",
+        "exported": "2026-11-29",
+        "note": "Word export of the Municode page (footer: \"Created: 2026-11-29 14:37:58 [EST] (Supp. No. 80, Update 1)\"); the fingerprint is of that file."
+      }
+    },
+    {
       "id": "page",
       "title": "Current Planning and Zoning: Zoning Designations",
       "publisher": "City of Pasadena Planning & Community Development Department",
@@ -21,6 +36,105 @@
       "kind": "bytes",
       "sha256": "b8dee90884f59098969dc5fab395c863c2e76f3d460498f5d2897e5d7cae5323",
       "retrieved": "2026-12-02"
+    },
+    {
+      "id": "he",
+      "title": "2021–2029 Pasadena Housing Element",
+      "publisher": "City of Pasadena",
+      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/2021-2029-Pasadena-Housing-Element.pdf",
+      "kind": "bytes",
+      "sha256": "5c36e12317b05adf9ff05e95f8b32e1e98cfc8e07afc9408e50315bed2d0b007",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "cdsp",
+      "title": "Central District Specific Plan (2023)",
+      "publisher": "City of Pasadena",
+      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/Central-District-Specific-Plan-2023.pdf",
+      "kind": "bytes",
+      "sha256": "192f755de6471d144cc001dac5e57a9e18ad476b61aba89e5ff9d604d9ac253e",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "ecsp",
+      "title": "East Colorado Specific Plan (2021)",
+      "publisher": "City of Pasadena",
+      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/East-Colorado-Specific-Plan.pdf",
+      "kind": "bytes",
+      "sha256": "91c281fe211218a84b162a0571dd6d4fde10478986fad7780f237dc43229453b",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "ecsp03",
+      "title": "East Colorado Specific Plan (2003)",
+      "publisher": "City of Pasadena",
+      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/East-Colorado-Specific-Plan-2003.pdf",
+      "kind": "bytes",
+      "sha256": "3a39c07e8ba66f8cfd12b867db7ff835f8eaa517ef141f40b2745fe74b3b4f35",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "lpsp",
+      "title": "Lamanda Park Specific Plan (2024)",
+      "publisher": "City of Pasadena",
+      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/Lamanda-Park-Specific-Plan-2024-1.pdf",
+      "kind": "bytes",
+      "sha256": "d79493bc16fc8f99213d6f9496d2392ff4fecfdbfdd5174f9c89083ed4c62c16",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "lasp",
+      "title": "Lincoln Avenue Specific Plan (2021)",
+      "publisher": "City of Pasadena",
+      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/Lincoln-Avenue-Specific-Plan.pdf",
+      "kind": "bytes",
+      "sha256": "ad00b749b122457697935caad646dc5ff72cd0c45d54fa5ad72f8d7e5e5eb8c6",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "sfosp",
+      "title": "South Fair Oaks Specific Plan (2022)",
+      "publisher": "City of Pasadena",
+      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/South-Fair-Oaks-Specific-Plan-2022.pdf",
+      "kind": "bytes",
+      "sha256": "25c61043a2860376e91ebeb326425cb1aa83a927fb1799c6ea5353fa48497647",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "epsp",
+      "title": "East Pasadena Specific Plan, Chapter 6: Private Realm Development Standards and Guidelines",
+      "publisher": "City of Pasadena",
+      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/Chapter-06-Private-Realm-Development-Standards-and-Guidelines.pdf",
+      "kind": "bytes",
+      "sha256": "69467a5709eab028a5df4ad6ba3155eda5bf3af503a06a8c0800c389e842bd2e",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "fgsp",
+      "title": "Fair Oaks/Orange Grove Specific Plan, Chapter 5: Community Design Standards and Guidelines",
+      "publisher": "City of Pasadena",
+      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/Chapter-05-Community-Design-Standards-and-Guidelines.pdf",
+      "kind": "bytes",
+      "sha256": "e6edb8a59aeb0a6bab495cef5eb3460c4a5ffbf149009d657a259e2c776922c3",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "nl",
+      "title": "Ordinance implementing the 2025 North Lake Specific Plan (PMC ch. 17.34) and reclassifying the North Lake area (City Council agenda, July 20, 2026, item 16)",
+      "publisher": "City of Pasadena",
+      "url": "https://ww2.cityofpasadena.net/2026%20Agendas/Jul_20_26/AR%2016%20ORDINANCE.pdf",
+      "kind": "bytes",
+      "sha256": "20b0a15a20774d6917d33bd7a6ffa7541a57bedfdefc8668a5ec9fd9fdb964ac",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "foog",
+      "title": "Agenda report: Approval of the Fair Oaks Orange Grove Specific Plan (City Council, September 29, 2026, item 12)",
+      "publisher": "City of Pasadena",
+      "url": "https://ww2.cityofpasadena.net/2026%20Agendas/Sep_29_26/AR%2012.pdf",
+      "kind": "bytes",
+      "sha256": "be4ce4fd19f13bbfde69d448d2d767973b6d66ee64b6f7864663c2cee619466e",
+      "retrieved": "2026-12-02"
     }
   ],
   "code": {
@@ -28,8 +142,12 @@
     "url": "https://library.municode.com/ca/pasadena/codes/code_of_ordinances?nodeId=TIT17ZOCO"
   },
   "notes": [
-    "The city's online Zoning Code is hosted by Municode, which blocks automated reading, so only the density each residential designation states is recorded, from the Planning Division's Zoning Designations table. Height, setbacks, coverage, FAR and lot size are not yet recorded.",
-    "Specific plan prefixes (CD, EC, ECSP, EPSP, FGSP, LA, LP, SFO, WGSP) and overlays can change these figures; commercial and mixed-use districts (CO, CL, CG, MU-*) are not covered.",
+    "Base and overlay districts are read from the city’s zoning code, Article 2 (Supp. No. 80, Update 1, exported from Municode on November 29, 2026 and supplied by hand, since Municode blocks automated reading). Specific plans are read from the plan documents the Planning Division publishes.",
+    "Where a specific plan sets density, floor area ratio or height by map (Central District, East Colorado, Lamanda Park, South Fair Oaks, North Lake), the city publishes no layer of those maps, so the plan’s lowest and highest figures are given and the map page is cited.",
+    "North Lake: an ordinance introduced July 20, 2026 rezoned the area to NL-MU-C, NL-MU-N and NL-RM districts. The city’s zoning layer (last edited January 2026) still shows the earlier CO and CL zones with SP-1 overlays there; those parcels get the 2025 plan’s figures. RM and RS parcels the ordinance moved into NL districts cannot be told apart in the layer and keep the citywide RM/RS figures.",
+    "The City Council approved a new Fair Oaks Orange Grove Specific Plan on September 29, 2026; its zoning ordinance had not yet been adopted, so the 2003 plan’s standards apply until it is.",
+    "West Gateway (WGSP-1A, -1B, -1C): its standards are in PMC Article 3, which has not been supplied; no figures are recorded.",
+    "Overlays read from the layer’s OVERLAY_CODE fields: HL-28/36/56 and HL-1 height limits, HD/HD-SR hillside and HD-1 Upper Hastings Ranch. LD landmark and ND neighborhood overlays add design rules but no figures.",
     "Inclusionary: Ordinance 7353 applies to residential and mixed-use projects of 10 or more units; a February 2026 Planning Commission SB 79 presentation (https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-02-11-Planning-Commission-5A.-SB-79-Presentation.pdf) confirms the 20% requirement is current."
   ],
   "inclusionary": {
@@ -63,125 +181,1928 @@
   },
   "zones": [
     {
-      "match": "^(?:[A-Za-z0-9]+-)*RS-1(?!\\d)",
+      "match": "^(?:[A-Za-z0-9]+-)*RS-1(?![\\d-])",
       "label": "RS-1 Single-Family Residential",
-      "section": "PMC ch. 17.22",
+      "section": "PMC § 17.22.040",
       "standards": {
-        "densityDuAc": {
-          "source": "page",
-          "cite": "Zoning Designations table",
-          "value": 1,
-          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
-        }
-      }
-    },
-    {
-      "match": "^(?:[A-Za-z0-9]+-)*RS-2(?!\\d)",
-      "label": "RS-2 Single-Family Residential",
-      "section": "PMC ch. 17.22",
-      "standards": {
-        "densityDuAc": {
-          "source": "page",
-          "cite": "Zoning Designations table",
-          "value": 2,
-          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
-        }
-      }
-    },
-    {
-      "match": "^(?:[A-Za-z0-9]+-)*RS-4(?!\\d)",
-      "label": "RS-4 Single-Family Residential",
-      "section": "PMC ch. 17.22",
-      "standards": {
-        "densityDuAc": {
-          "source": "page",
-          "cite": "Zoning Designations table",
-          "value": 4,
-          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
-        }
-      }
-    },
-    {
-      "match": "^(?:[A-Za-z0-9]+-)*RS-6(?!\\d)",
-      "label": "RS-6 Single-Family Residential",
-      "section": "PMC ch. 17.22",
-      "standards": {
-        "densityDuAc": {
-          "source": "page",
-          "cite": "Zoning Designations table",
-          "value": 6,
-          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
-        }
-      }
-    },
-    {
-      "match": "^(?:[A-Za-z0-9]+-)*RM-12(?!\\d)",
-      "label": "RM-12 Multi-Family Residential – Two Units Per Lot",
-      "section": "PMC ch. 17.22",
-      "standards": {
-        "densityDuAc": {
-          "source": "page",
-          "cite": "Zoning Designations table",
-          "value": 12,
-          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
-        },
         "unitsPerLot": {
-          "source": "page",
-          "cite": "Zoning Designations table",
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum density",
+          "value": 1,
+          "text": "1 dwelling unit per lot (two-unit developments under § 17.22.050.G–H and state law aside)"
+        },
+        "minLotSqFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Minimum lot size",
+          "value": 40000,
+          "text": "40,000 sq ft, 100 ft wide, for new parcels"
+        },
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Height limit",
+          "text": "28 ft on a site less than 75 ft wide; 32 ft on a site 75 ft wide or more; within the encroachment plane (§ 17.40.160)",
+          "range": [
+            28,
+            32
+          ],
+          "rangeBy": "lot width"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum floor area",
+          "text": "Neighborhood compatibility: no more than 35% above the median house size within 500 ft; with a Single-Family Compatibility Permit up to 30% of lot size + 500 sq ft (site under 12,000 sq ft), 20% + 1,700 sq ft (12,000–24,000 sq ft) or 25% + 1,000 sq ft (24,000 sq ft or more)"
+        },
+        "lotCoveragePct": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum site coverage",
+          "text": "No maximum on a site of 7,200 sq ft or less; 35% (up to 40% single-story) on 7,200–11,999 sq ft; 35% or 4,800 sq ft, whichever is greater, on 12,000 sq ft or more"
+        },
+        "rearSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Setbacks",
+          "value": 25,
+          "text": "25 ft"
+        },
+        "sideSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Setbacks",
+          "value": 5,
+          "text": "10% of lot width, at least 5 ft and no more than 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RS-2(?![\\d-])",
+      "label": "RS-2 Single-Family Residential",
+      "section": "PMC § 17.22.040",
+      "standards": {
+        "unitsPerLot": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum density",
+          "value": 1,
+          "text": "1 dwelling unit per lot (two-unit developments under § 17.22.050.G–H and state law aside)"
+        },
+        "minLotSqFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Minimum lot size",
+          "value": 20000,
+          "text": "20,000 sq ft, 100 ft wide, for new parcels"
+        },
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Height limit",
+          "text": "28 ft on a site less than 75 ft wide; 32 ft on a site 75 ft wide or more; within the encroachment plane (§ 17.40.160)",
+          "range": [
+            28,
+            32
+          ],
+          "rangeBy": "lot width"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum floor area",
+          "text": "Neighborhood compatibility: no more than 35% above the median house size within 500 ft; with a Single-Family Compatibility Permit up to 30% of lot size + 500 sq ft (site under 12,000 sq ft), 20% + 1,700 sq ft (12,000–24,000 sq ft) or 25% + 1,000 sq ft (24,000 sq ft or more)"
+        },
+        "lotCoveragePct": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum site coverage",
+          "text": "No maximum on a site of 7,200 sq ft or less; 35% (up to 40% single-story) on 7,200–11,999 sq ft; 35% or 4,800 sq ft, whichever is greater, on 12,000 sq ft or more"
+        },
+        "rearSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Setbacks",
+          "value": 25,
+          "text": "25 ft"
+        },
+        "sideSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Setbacks",
+          "value": 5,
+          "text": "10% of lot width, at least 5 ft and no more than 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RS-4(?![\\d-])",
+      "label": "RS-4 Single-Family Residential",
+      "section": "PMC § 17.22.040",
+      "standards": {
+        "unitsPerLot": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum density",
+          "value": 1,
+          "text": "1 dwelling unit per lot (two-unit developments under § 17.22.050.G–H and state law aside)"
+        },
+        "minLotSqFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Minimum lot size",
+          "value": 12000,
+          "text": "12,000 sq ft, 75 ft wide, for new parcels"
+        },
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Height limit",
+          "text": "28 ft on a site less than 75 ft wide; 32 ft on a site 75 ft wide or more; within the encroachment plane (§ 17.40.160)",
+          "range": [
+            28,
+            32
+          ],
+          "rangeBy": "lot width"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum floor area",
+          "text": "Neighborhood compatibility: no more than 35% above the median house size within 500 ft; with a Single-Family Compatibility Permit up to 30% of lot size + 500 sq ft (site under 12,000 sq ft), 20% + 1,700 sq ft (12,000–24,000 sq ft) or 25% + 1,000 sq ft (24,000 sq ft or more)"
+        },
+        "lotCoveragePct": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum site coverage",
+          "text": "No maximum on a site of 7,200 sq ft or less; 35% (up to 40% single-story) on 7,200–11,999 sq ft; 35% or 4,800 sq ft, whichever is greater, on 12,000 sq ft or more"
+        },
+        "rearSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Setbacks",
+          "value": 25,
+          "text": "25 ft"
+        },
+        "sideSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Setbacks",
+          "value": 5,
+          "text": "10% of lot width, at least 5 ft and no more than 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RS-6(?![\\d-])",
+      "label": "RS-6 Single-Family Residential",
+      "section": "PMC § 17.22.040",
+      "standards": {
+        "unitsPerLot": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum density",
+          "value": 1,
+          "text": "1 dwelling unit per lot (two-unit developments under § 17.22.050.G–H and state law aside)"
+        },
+        "minLotSqFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Minimum lot size",
+          "value": 7200,
+          "text": "7,200 sq ft, 55 ft wide, for new parcels"
+        },
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Height limit",
+          "text": "28 ft on a site less than 75 ft wide; 32 ft on a site 75 ft wide or more; within the encroachment plane (§ 17.40.160)",
+          "range": [
+            28,
+            32
+          ],
+          "rangeBy": "lot width"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum floor area",
+          "text": "Neighborhood compatibility: no more than 35% above the median house size within 500 ft; with a Single-Family Compatibility Permit up to 30% of lot size + 500 sq ft (site under 12,000 sq ft), 20% + 1,700 sq ft (12,000–24,000 sq ft) or 25% + 1,000 sq ft (24,000 sq ft or more)"
+        },
+        "lotCoveragePct": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum site coverage",
+          "text": "No maximum on a site of 7,200 sq ft or less; 35% (up to 40% single-story) on 7,200–11,999 sq ft; 35% or 4,800 sq ft, whichever is greater, on 12,000 sq ft or more"
+        },
+        "rearSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Setbacks",
+          "value": 25,
+          "text": "25 ft"
+        },
+        "sideSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Setbacks",
+          "value": 5,
+          "text": "10% of lot width, at least 5 ft and no more than 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RM-12(?![\\d-])",
+      "label": "RM-12 Multi-Family Residential – Two Units Per Lot",
+      "section": "PMC § 17.22.040",
+      "standards": {
+        "unitsPerLot": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum density",
           "value": 2,
-          "text": "Multi-Family Residential – Two Units Per Lot"
+          "text": "2 units per lot"
+        },
+        "minLotSqFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Minimum lot size",
+          "value": 7200,
+          "text": "7,200 sq ft, 55 ft wide, for new parcels"
+        },
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Height limit",
+          "text": "28 ft on a site less than 75 ft wide; 32 ft on a site 75 ft wide or more; within the encroachment plane (§ 17.40.160)",
+          "range": [
+            28,
+            32
+          ],
+          "rangeBy": "lot width"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum floor area",
+          "text": "35% of lot size plus 500 sq ft per unit on a site under 12,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Maximum site coverage",
+          "text": "No maximum on a site of 7,200 sq ft or less; 35% (up to 40% single-story) on 7,200–11,999 sq ft; 35% or 4,800 sq ft, whichever is greater, on 12,000 sq ft or more"
+        },
+        "rearSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Setbacks",
+          "value": 10,
+          "text": "10 ft"
+        },
+        "sideSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.040, Table 2-3, Setbacks",
+          "value": 5,
+          "text": "10% of lot width, at least 5 ft and no more than 10 ft"
         }
       }
     },
     {
-      "match": "^(?:[A-Za-z0-9]+-)*RM-16(?!\\d)",
+      "match": "^(?:[A-Za-z0-9]+-)*RM-16(?![\\d-])",
       "label": "RM-16 Multi-Family Residential – City of Gardens",
-      "section": "PMC ch. 17.22",
+      "section": "PMC § 17.22.060",
       "standards": {
         "densityDuAc": {
-          "source": "page",
-          "cite": "Zoning Designations table",
-          "value": 16,
-          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
-        }
-      }
-    },
-    {
-      "match": "^(?:[A-Za-z0-9]+-)*RM-32(?!\\d)",
-      "label": "RM-32 Multi-Family Residential – City of Gardens",
-      "section": "PMC ch. 17.22",
-      "standards": {
-        "densityDuAc": {
-          "source": "page",
-          "cite": "Zoning Designations table",
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Maximum density; § 17.22.070.A",
+          "value": 15.84,
+          "text": "1 unit per 2,750 sq ft of lot area",
+          "round": "over-0.75"
+        },
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.070.F.1.f",
           "value": 32,
-          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+          "text": "23 ft to the top plate and 32 ft to the highest ridge line"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4",
+          "text": "None set: Table 2-4 has no floor area ratio for the RM districts; massing follows from density, height, setbacks and the garden requirements",
+          "noMax": true
+        },
+        "minLotSqFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Minimum lot size",
+          "value": 7200,
+          "text": "7,200 sq ft, 55 ft wide, for new parcels"
         }
       }
     },
     {
-      "match": "^(?:[A-Za-z0-9]+-)*RM-48(?!\\d)",
+      "match": "^(?:[A-Za-z0-9]+-)*RM-16-1(?![\\d-])",
+      "label": "RM-16-1 Multi-Family Residential – City of Gardens",
+      "section": "PMC § 17.22.060",
+      "standards": {
+        "densityDuAc": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Maximum density; § 17.22.070.A",
+          "value": 14.52,
+          "text": "1 unit per 3,000 sq ft of lot area",
+          "round": "over-0.75"
+        },
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.070.F.1.h",
+          "value": 36,
+          "text": "36 ft to the highest ridge line; no maximum top plate"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4",
+          "text": "None set: Table 2-4 has no floor area ratio for the RM districts; massing follows from density, height, setbacks and the garden requirements",
+          "noMax": true
+        },
+        "lotCoveragePct": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Maximum site coverage",
+          "value": 35,
+          "text": "35%"
+        },
+        "frontSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Setbacks",
+          "value": 40,
+          "text": "40 ft"
+        },
+        "rearSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Setbacks",
+          "value": 20,
+          "text": "20 ft"
+        },
+        "sideSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Setbacks",
+          "value": 10,
+          "text": "10 ft"
+        },
+        "minLotSqFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Minimum lot size",
+          "value": 12000,
+          "text": "12,000 sq ft, 75 ft wide, for new parcels"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RM-32(?![\\d-])",
+      "label": "RM-32 Multi-Family Residential – City of Gardens",
+      "section": "PMC § 17.22.060",
+      "standards": {
+        "densityDuAc": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Maximum density; § 17.22.070.A",
+          "value": 32.0294,
+          "text": "1 unit per 1,360 sq ft of lot area on lots of 10,000 sq ft or more; smaller lots per § 17.22.070.A.2 (2–6 units)",
+          "round": "nearest",
+          "unitsByLot": [
+            {
+              "under": 4000,
+              "units": 2
+            },
+            {
+              "under": 5500,
+              "units": 3
+            },
+            {
+              "under": 7000,
+              "units": 4
+            },
+            {
+              "under": 8500,
+              "units": 5
+            },
+            {
+              "under": 10000,
+              "units": 6
+            }
+          ]
+        },
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.070.F.1.f–g",
+          "value": 36,
+          "text": "On lots 60 ft or wider: 24 ft to the ridge in the front 60% of the site (32 ft through design review if not next to RS or RM-12) and 36 ft in the rear 40%; on narrower lots 23 ft to the top plate and 32 ft to the ridge"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4",
+          "text": "None set: Table 2-4 has no floor area ratio for the RM districts; massing follows from density, height, setbacks and the garden requirements",
+          "noMax": true
+        },
+        "minLotSqFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Minimum lot size",
+          "value": 10000,
+          "text": "10,000 sq ft, 60 ft wide, for new parcels"
+        },
+        "frontSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.070.B.1",
+          "value": 20,
+          "text": "Block-face average, at least 20 ft"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RM-48(?![\\d-])",
       "label": "RM-48 Multi-Family Residential – City of Gardens",
-      "section": "PMC ch. 17.22",
+      "section": "PMC § 17.22.060",
       "standards": {
         "densityDuAc": {
-          "source": "page",
-          "cite": "Zoning Designations table",
-          "value": 48,
-          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Maximum density; § 17.22.070.A",
+          "value": 47.8681,
+          "text": "1 unit per 910 sq ft of lot area on lots of 10,000 sq ft or more; smaller lots per § 17.22.070.A.2 (2–6 units)",
+          "round": "nearest",
+          "unitsByLot": [
+            {
+              "under": 4000,
+              "units": 2
+            },
+            {
+              "under": 5500,
+              "units": 3
+            },
+            {
+              "under": 7000,
+              "units": 4
+            },
+            {
+              "under": 8500,
+              "units": 5
+            },
+            {
+              "under": 10000,
+              "units": 6
+            }
+          ]
+        },
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.070.F.1.i",
+          "value": 38,
+          "text": "38 ft to the highest ridge line; no maximum top plate"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4",
+          "text": "None set: Table 2-4 has no floor area ratio for the RM districts; massing follows from density, height, setbacks and the garden requirements",
+          "noMax": true
+        },
+        "minLotSqFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.060, Table 2-4, Minimum lot size",
+          "value": 10000,
+          "text": "10,000 sq ft, 60 ft wide, for new parcels"
+        },
+        "frontSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.22.070.B.1",
+          "value": 20,
+          "text": "Block-face average, at least 20 ft"
         }
       }
     },
     {
-      "match": "^(?:[A-Za-z0-9]+-)*RM-87(?!\\d)",
-      "label": "RM-87 Multi-Family Residential",
-      "section": "PMC ch. 17.22",
+      "match": "^CO$",
+      "label": "CO Commercial Office",
+      "section": "PMC § 17.24.040",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Height limit and note 3",
+          "value": 45,
+          "text": "45 ft; 36 ft and two stories where abutting an RS or RM-12 district"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Floor area ratio",
+          "value": 0.8,
+          "text": "0.80"
+        },
+        "densityDuAc": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Residential uses: Maximum density; Table 2-4",
+          "value": 47.8681,
+          "text": "As required for the RM-48 district: 1 unit per 910 sq ft of lot area; smaller lots per § 17.22.070.A.2",
+          "round": "nearest",
+          "unitsByLot": [
+            {
+              "under": 4000,
+              "units": 2
+            },
+            {
+              "under": 5500,
+              "units": 3
+            },
+            {
+              "under": 7000,
+              "units": 4
+            },
+            {
+              "under": 8500,
+              "units": 5
+            },
+            {
+              "under": 10000,
+              "units": 6
+            }
+          ]
+        },
+        "frontSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Setbacks",
+          "value": 20,
+          "text": "20 ft"
+        },
+        "minLotSqFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Minimum lot size",
+          "value": 7200,
+          "text": "7,200 sq ft, 55 ft wide, for new parcels"
+        }
+      }
+    },
+    {
+      "match": "^CL$",
+      "label": "CL Limited Commercial",
+      "section": "PMC § 17.24.040",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Height limit and note 3",
+          "value": 36,
+          "text": "36 ft; abutting an RS or RM-12 district 36 ft and two stories (a third story for housing only where not abutting)"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Floor area ratio",
+          "value": 0.7,
+          "text": "0.70"
+        },
+        "densityDuAc": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Residential uses: Maximum density; Table 2-4",
+          "value": 32.0294,
+          "text": "Per the RM-32 district: 1 unit per 1,360 sq ft of lot area; smaller lots per § 17.22.070.A.2",
+          "round": "nearest",
+          "unitsByLot": [
+            {
+              "under": 4000,
+              "units": 2
+            },
+            {
+              "under": 5500,
+              "units": 3
+            },
+            {
+              "under": 7000,
+              "units": 4
+            },
+            {
+              "under": 8500,
+              "units": 5
+            },
+            {
+              "under": 10000,
+              "units": 6
+            }
+          ]
+        },
+        "frontSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Setbacks",
+          "value": 5,
+          "text": "5 ft (less through design review for infill)"
+        }
+      }
+    },
+    {
+      "match": "^CL-2$",
+      "label": "CL-2 Limited Commercial",
+      "section": "PMC § 17.24.040",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Height limit and note 3",
+          "value": 36,
+          "text": "36 ft; abutting an RS or RM-12 district 36 ft and two stories"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Floor area ratio and note 6",
+          "text": "0.70; 1.0 on CL-2 parcels south of East California Boulevard between South Hudson and South Mentor Avenues",
+          "range": [
+            0.7,
+            1.0
+          ]
+        },
+        "densityDuAc": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Residential uses: Maximum density",
+          "value": 16,
+          "text": "16 units per acre in CL-2"
+        },
+        "frontSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Setbacks",
+          "value": 5,
+          "text": "5 ft"
+        }
+      }
+    },
+    {
+      "match": "^CG$",
+      "label": "CG General Commercial",
+      "section": "PMC § 17.24.040",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Height limit and note 3",
+          "value": 45,
+          "text": "45 ft; 36 ft and two stories where abutting an RS or RM-12 district"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Floor area ratio",
+          "value": 0.8,
+          "text": "0.80"
+        },
+        "densityDuAc": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.030, Table 2-5",
+          "text": "Housing is not an allowed use in CG (Table 2-5: multi-family housing “—”)"
+        },
+        "frontSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Setbacks",
+          "value": 5,
+          "text": "5 ft"
+        }
+      }
+    },
+    {
+      "match": "^IG$",
+      "label": "IG General Industrial",
+      "section": "PMC § 17.24.040",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Height limit and note 3",
+          "value": 45,
+          "text": "45 ft; 36 ft and two stories where abutting an RS or RM-12 district"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.040, Table 2-6, Floor area ratio",
+          "value": 0.9,
+          "text": "0.90"
+        },
+        "densityDuAc": {
+          "source": "pmc",
+          "cite": "PMC § 17.24.030, Table 2-5",
+          "text": "Housing is not an allowed use in IG (Table 2-5: multi-family housing “—”)"
+        }
+      }
+    },
+    {
+      "match": "^(?:FGSP-)?(?:PS(-\\d+)?|OS)$",
+      "label": "PS Public and Semi-Public / OS Open Space",
+      "section": "PMC § 17.26.040",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.26.040.B",
+          "text": "Set by a Conditional Use Permit or Master Plan; until one is approved, the standards of the most restrictive abutting zoning district"
+        }
+      }
+    },
+    {
+      "match": "^PD(-\\d+)?$",
+      "label": "PD Planned Development",
+      "section": "PMC § 17.26.020",
       "standards": {
         "densityDuAc": {
-          "source": "page",
-          "cite": "Zoning Designations (density designator)",
+          "source": "pmc",
+          "cite": "PMC § 17.26.020, PD district standards, note 2",
+          "text": "Set by the PD plan for this site; residential density may not exceed the General Plan Land Use Diagram unless the City Council approves, and then only up to 87 units per acre (plus any density bonus)"
+        },
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.26.020, PD district",
+          "text": "Set by the PD plan adopted for this site"
+        }
+      }
+    },
+    {
+      "match": "^CD-(CL|MU-[CGN]|RM-87)$",
+      "label": "Central District Specific Plan",
+      "section": "CDSP ch. 6 (PMC ch. 17.30)",
+      "standards": {
+        "densityDuAc": {
+          "source": "cdsp",
+          "cite": "Map 6.1-1 (p. 104)",
+          "text": "48–87 units per acre by location, set by Map 6.1-1 (p. 104); none in CD-CL (Table 6-1, p. 100)",
+          "range": [
+            48,
+            87
+          ]
+        },
+        "far": {
+          "source": "cdsp",
+          "cite": "Map 6.1-2 (p. 105)",
+          "text": "1.0–3.0 by location, set by Map 6.1-2 (p. 105); residential floor area counts in mixed-use projects",
+          "range": [
+            1.0,
+            3.0
+          ]
+        },
+        "heightFt": {
+          "source": "cdsp",
+          "cite": "Map 6.1-3 (p. 107)",
+          "text": "36–75 ft by location, set by Map 6.1-3 (p. 107); up to 90 ft over 30% of the footprint with height averaging",
+          "range": [
+            36,
+            75
+          ]
+        }
+      }
+    },
+    {
+      "match": "^CD-CL$",
+      "label": "CD-CL (Central District)",
+      "section": "CDSP ch. 6",
+      "standards": {
+        "densityDuAc": {
+          "source": "cdsp",
+          "cite": "Table 6-1 (p. 100)",
+          "text": "Not applicable in CD-CL (Table 6-1)"
+        }
+      }
+    },
+    {
+      "match": "^CD-RM-87$",
+      "label": "CD-RM-87 (Central District)",
+      "section": "CDSP ch. 6",
+      "standards": {
+        "densityDuAc": {
+          "source": "cdsp",
+          "cite": "Map 6.1-1 (p. 104); Table 6-1 (p. 100)",
           "value": 87,
-          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+          "text": "87 units per acre"
+        }
+      }
+    },
+    {
+      "match": "^EC-MU-[CN]$",
+      "label": "East Colorado Specific Plan (EC-MU-C, EC-MU-N)",
+      "section": "ECSP ch. 6 (PMC ch. 17.35)",
+      "standards": {
+        "densityDuAc": {
+          "source": "ecsp",
+          "cite": "Map 6.1-1 (p. 89)",
+          "text": "32–64 units per acre by location, set by Map 6.1-1 (p. 89)",
+          "range": [
+            32,
+            64
+          ]
+        },
+        "far": {
+          "source": "ecsp",
+          "cite": "Map 6.1-2 (p. 90)",
+          "text": "1.0–2.25 by location, set by Map 6.1-2 (p. 90)",
+          "range": [
+            1.0,
+            2.25
+          ]
+        },
+        "heightFt": {
+          "source": "ecsp",
+          "cite": "Map 6.1-3 (p. 91)",
+          "text": "39–63 ft by location, set by Map 6.1-3 (p. 91); up to 30% of the footprint may exceed by up to 12 ft (varied roof lines)",
+          "range": [
+            39,
+            63
+          ]
+        }
+      }
+    },
+    {
+      "match": "^EC-MU-G$",
+      "label": "EC-MU-G (East Colorado)",
+      "section": "ECSP ch. 6",
+      "standards": {
+        "densityDuAc": {
+          "source": "ecsp",
+          "cite": "Table 6-1 (p. 85)",
+          "value": 32,
+          "text": "32 units per acre"
+        },
+        "far": {
+          "source": "ecsp",
+          "cite": "Table 6-1 (p. 85)",
+          "value": 1.0,
+          "text": "1.0"
+        },
+        "heightFt": {
+          "source": "ecsp",
+          "cite": "Table 6-1 (p. 85)",
+          "value": 39,
+          "text": "39 ft"
+        }
+      }
+    },
+    {
+      "match": "^ECSP-CG-[56]$",
+      "label": "East Colorado Specific Plan (2003), CG-5 / CG-6",
+      "section": "ECSP 2003",
+      "standards": {
+        "far": {
+          "source": "ecsp03",
+          "cite": "2003 East Colorado Specific Plan, p. 117 (development capacity)",
+          "text": "None set: the 2003 plan says “we have not incorporated Floor Area Ratios on any of the sub-areas”",
+          "noMax": true
+        }
+      }
+    },
+    {
+      "match": "^ECSP-CG-5$",
+      "label": "ECSP CG-5",
+      "section": "ECSP 2003",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13)",
+          "value": 48,
+          "text": "48 units per acre"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13)",
+          "value": 45,
+          "text": "45 ft"
+        }
+      }
+    },
+    {
+      "match": "^ECSP-CG-6$",
+      "label": "ECSP CG-6",
+      "section": "ECSP 2003",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13)",
+          "value": 60,
+          "text": "60 units per acre"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13)",
+          "text": "45 ft; 60 ft within a quarter mile of a rail station",
+          "range": [
+            45,
+            60
+          ]
+        }
+      }
+    },
+    {
+      "match": "^LP-(MU-[CGN]|CF)$",
+      "label": "Lamanda Park Specific Plan",
+      "section": "LPSP ch. 6 (PMC ch. 17.39)",
+      "standards": {
+        "densityDuAc": {
+          "source": "lpsp",
+          "cite": "Map 6.1-1 (p. 92)",
+          "text": "32–64 units per acre by location, set by Map 6.1-1 (p. 92); none in LP-CF (Table 6-1, p. 89)",
+          "range": [
+            32,
+            64
+          ]
+        },
+        "far": {
+          "source": "lpsp",
+          "cite": "Map 6.1-2 (p. 93)",
+          "text": "1.0–2.0 by location, set by Map 6.1-2 (p. 93)",
+          "range": [
+            1.0,
+            2.0
+          ]
+        },
+        "heightFt": {
+          "source": "lpsp",
+          "cite": "Map 6.1-3 (p. 95)",
+          "text": "39–51 ft by location, set by Map 6.1-3 (p. 95)",
+          "range": [
+            39,
+            51
+          ]
+        }
+      }
+    },
+    {
+      "match": "^LP-CF$",
+      "label": "LP-CF (Lamanda Park)",
+      "section": "LPSP ch. 6",
+      "standards": {
+        "densityDuAc": {
+          "source": "lpsp",
+          "cite": "Table 6-1 (p. 89)",
+          "text": "Not applicable in LP-CF (Table 6-1)"
+        }
+      }
+    },
+    {
+      "match": "^SFO-(MU-[CGNT]|CG|CL|CF|IF)$",
+      "label": "South Fair Oaks Specific Plan",
+      "section": "SFOSP ch. 6 (PMC ch. 17.33)",
+      "standards": {
+        "densityDuAc": {
+          "source": "sfosp",
+          "cite": "Map 6.1-1 (p. 90)",
+          "text": "16–87 units per acre by location, set by Map 6.1-1 (p. 90); none in SFO-CG, -CL, -CF, -IF (Table 6-1, p. 88)",
+          "range": [
+            16,
+            87
+          ]
+        },
+        "far": {
+          "source": "sfosp",
+          "cite": "Map 6.1-2 (p. 91)",
+          "text": "1.0–3.0 by location, set by Map 6.1-2 (p. 91)",
+          "range": [
+            1.0,
+            3.0
+          ]
+        },
+        "heightFt": {
+          "source": "sfosp",
+          "cite": "Map 6.1-3 (p. 92)",
+          "text": "35–63 ft by location, set by Map 6.1-3 (p. 92); up to 75 ft over 30% of the footprint with height averaging",
+          "range": [
+            35,
+            63
+          ]
+        }
+      }
+    },
+    {
+      "match": "^SFO-(CG|CL|CF|IF)$",
+      "label": "SFO commercial and flex districts",
+      "section": "SFOSP ch. 6",
+      "standards": {
+        "densityDuAc": {
+          "source": "sfosp",
+          "cite": "Table 6-1 (p. 88)",
+          "text": "Not applicable (Table 6-1: dwelling units per acre N/A)"
+        }
+      }
+    },
+    {
+      "match": "^LA-CG$",
+      "label": "LA-CG (Lincoln Avenue Specific Plan)",
+      "section": "LASP ch. 6 (PMC ch. 17.37)",
+      "standards": {
+        "heightFt": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "value": 39,
+          "text": "39 ft"
+        },
+        "densityDuAc": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "text": "Not applicable (Table 6-1: N/A)"
+        },
+        "far": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "value": 1.0,
+          "text": "1.0"
+        }
+      }
+    },
+    {
+      "match": "^LA-CL$",
+      "label": "LA-CL (Lincoln Avenue Specific Plan)",
+      "section": "LASP ch. 6 (PMC ch. 17.37)",
+      "standards": {
+        "heightFt": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "value": 36,
+          "text": "36 ft"
+        },
+        "densityDuAc": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "text": "Not applicable (Table 6-1: N/A)"
+        },
+        "far": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "value": 1.0,
+          "text": "1.0"
+        }
+      }
+    },
+    {
+      "match": "^LA-CF$",
+      "label": "LA-CF (Lincoln Avenue Specific Plan)",
+      "section": "LASP ch. 6 (PMC ch. 17.37)",
+      "standards": {
+        "heightFt": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "value": 39,
+          "text": "39 ft"
+        },
+        "densityDuAc": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "text": "Not applicable (Table 6-1: N/A)"
+        },
+        "far": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "value": 1.0,
+          "text": "1.0"
+        }
+      }
+    },
+    {
+      "match": "^LA-MU-N$",
+      "label": "LA-MU-N (Lincoln Avenue Specific Plan)",
+      "section": "LASP ch. 6 (PMC ch. 17.37)",
+      "standards": {
+        "heightFt": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "value": 36,
+          "text": "36 ft"
+        },
+        "densityDuAc": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "value": 32,
+          "text": "32 units per acre"
+        },
+        "far": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "value": 1.0,
+          "text": "1.0"
+        }
+      }
+    },
+    {
+      "match": "^LA-RM-16$",
+      "label": "LA-RM-16 (Lincoln Avenue Specific Plan)",
+      "section": "LASP ch. 6 (PMC ch. 17.37)",
+      "standards": {
+        "heightFt": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "value": 36,
+          "text": "36 ft"
+        },
+        "densityDuAc": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "value": 16,
+          "text": "16 units per acre"
+        },
+        "far": {
+          "source": "lasp",
+          "cite": "Table 6-1 (p. 64)",
+          "text": "None set (Table 6-1: N/A); citywide RM rules apply",
+          "noMax": true
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-CG-B$",
+      "label": "EPSP d2-CG-B (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 60,
+          "text": "60 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "value": 2.0,
+          "text": "2.00 (specific plan maximum; interim limited development 1.20; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "text": "48 units per acre; 60 within a quarter mile of the rail station (Table 6.4 allows housing in CG areas north of Foothill Boulevard at 32 to 48)",
+          "range": [
+            48,
+            60
+          ]
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-CG-B-1$",
+      "label": "EPSP d2-CG-B-1 (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 60,
+          "text": "60 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "value": 2.0,
+          "text": "2.00 (specific plan maximum; 1.50 on the transit site / joint development site (B-1 + B-2); interim 1.50; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "text": "48 units per acre; 60 within a quarter mile of the rail station (Table 6.4 allows housing in CG areas north of Foothill Boulevard at 32 to 48)",
+          "range": [
+            48,
+            60
+          ]
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-CG-B-2$",
+      "label": "EPSP d2-CG-B-2 (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 60,
+          "text": "60 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "value": 2.0,
+          "text": "2.00 (specific plan maximum; 1.50 on the transit site / joint development site (B-1 + B-2); interim 1.50; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "text": "48 units per acre; 60 within a quarter mile of the rail station (Table 6.4 allows housing in CG areas north of Foothill Boulevard at 32 to 48)",
+          "range": [
+            48,
+            60
+          ]
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-CG-B-3$",
+      "label": "EPSP d2-CG-B-3 (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 60,
+          "text": "60 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "value": 2.0,
+          "text": "2.00 (specific plan maximum; interim limited development 0.77; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "text": "48 units per acre; 60 within a quarter mile of the rail station (Table 6.4 allows housing in CG areas north of Foothill Boulevard at 32 to 48)",
+          "range": [
+            48,
+            60
+          ]
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-CG-C$",
+      "label": "EPSP d2-CG-C (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 40,
+          "text": "40 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "value": 0.4,
+          "text": "0.40 (specific plan maximum; interim limited development 0.40; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "text": "48 units per acre; 60 within a quarter mile of the rail station (Table 6.4 allows housing in CG areas north of Foothill Boulevard at 32 to 48)",
+          "range": [
+            48,
+            60
+          ]
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-CO-B-5$",
+      "label": "EPSP d2-CO-B-5 (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 56,
+          "text": "56 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "value": 1.5,
+          "text": "1.50 (specific plan maximum; interim limited development 1.00; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "value": 48,
+          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-CO-D$",
+      "label": "EPSP d2-CO-D (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "text": "40–56 ft",
+          "range": [
+            40,
+            56
+          ]
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "value": 1.2,
+          "text": "1.20 (specific plan maximum; interim limited development 0.60; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "value": 48,
+          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-CO-D-1$",
+      "label": "EPSP d2-CO-D-1 (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "text": "40–56 ft",
+          "range": [
+            40,
+            56
+          ]
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "value": 1.2,
+          "text": "1.20 (specific plan maximum; interim limited development 0.87; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "value": 48,
+          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-CO-D-2$",
+      "label": "EPSP d2-CO-D-2 (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 32,
+          "text": "32 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "value": 0.5,
+          "text": "0.50 (specific plan maximum; interim limited development 0.30; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "value": 48,
+          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-D2-CL$",
+      "label": "EPSP D2-CL (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 36,
+          "text": "36 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 1.0,
+          "text": "1.00 (specific plan maximum; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13)",
+          "value": 32,
+          "text": "32 units per acre"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-IG-A$",
+      "label": "EPSP d2-IG-A (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 60,
+          "text": "60 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "value": 1.2,
+          "text": "1.20 (specific plan maximum; interim limited development 0.60; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-IG-B-4$",
+      "label": "EPSP d2-IG-B-4 (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 60,
+          "text": "60 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "value": 1.2,
+          "text": "1.20 (specific plan maximum; interim limited development 0.77; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d2-PS$",
+      "label": "EPSP d2-PS (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "value": 32,
+          "text": "32 ft"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d3-CG-F$",
+      "label": "EPSP d3-CG-F (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.5 (p. 6-28)",
+          "value": 45,
+          "text": "45 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.5 (p. 6-28)",
+          "value": 0.5,
+          "text": "0.50"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d3-CG-E-1$",
+      "label": "EPSP d3-CG-E-1 (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.5 (p. 6-28)",
+          "value": 40,
+          "text": "40 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.5 (p. 6-28)",
+          "value": 0.4,
+          "text": "0.40"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d3-CO-E-2$",
+      "label": "EPSP d3-CO-E-2 (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.5 (p. 6-28)",
+          "value": 40,
+          "text": "40 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.5 (p. 6-28)",
+          "value": 0.7,
+          "text": "0.70"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "value": 48,
+          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d3-CO-D-3$",
+      "label": "EPSP d3-CO-D-3 (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.5 (p. 6-28)",
+          "value": 32,
+          "text": "32 ft"
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.5 (p. 6-28)",
+          "value": 0.5,
+          "text": "0.50"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "value": 48,
+          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+        }
+      }
+    },
+    {
+      "match": "^EPSP-d3-CG-E$",
+      "label": "EPSP d3-CG-E (East Pasadena Specific Plan)",
+      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "standards": {
+        "heightFt": {
+          "source": "epsp",
+          "cite": "Table 6.5 (p. 6-28)",
+          "text": "32 ft adjacent to residential; 40 ft along Foothill Boulevard",
+          "range": [
+            32,
+            40
+          ]
+        },
+        "far": {
+          "source": "epsp",
+          "cite": "Table 6.5 (p. 6-28)",
+          "value": 0.4,
+          "text": "0.40"
+        }
+      }
+    },
+    {
+      "match": "^FGSP-CL-1[AB]$",
+      "label": "FGSP District 1 (La Pintoresca) commercial nodes",
+      "section": "FGSP ch. 5 (PMC ch. 17.36)",
+      "standards": {
+        "densityDuAc": {
+          "source": "fgsp",
+          "cite": "Table 5-1 (p. 116)",
+          "value": 16,
+          "text": "16 units per acre (residential component of mixed use, at the Tremont and Howard nodes); lots under 10,000 sq ft at most 2–6 units",
+          "unitsByLot": [
+            {
+              "under": 4000,
+              "units": 2
+            },
+            {
+              "under": 5500,
+              "units": 3
+            },
+            {
+              "under": 7000,
+              "units": 4
+            },
+            {
+              "under": 8500,
+              "units": 5
+            },
+            {
+              "under": 10000,
+              "units": 6
+            }
+          ]
+        },
+        "heightFt": {
+          "source": "fgsp",
+          "cite": "§ 5.6.1 (p. 109)",
+          "value": 36,
+          "text": "36 ft for commercial and mixed-use development at the nodes; 32 ft for residential development"
+        },
+        "far": {
+          "source": "fgsp",
+          "cite": "Table 5-1 (p. 116)",
+          "text": "None in the plan’s development standards (Table 5-1 sets density, height and yards only)"
+        }
+      }
+    },
+    {
+      "match": "^FGSP-C-3[ABCD]$",
+      "label": "FGSP District 3 (Renaissance Commercial)",
+      "section": "FGSP ch. 5",
+      "standards": {
+        "densityDuAc": {
+          "source": "fgsp",
+          "cite": "Table 5-1 (p. 116)",
+          "text": "32 units per acre along Orange Grove and south of Peoria/Esther to Maple; 40 along Fair Oaks from Mountain to Esther (east side) and Orange Grove (west side)",
+          "range": [
+            32,
+            40
+          ]
+        },
+        "heightFt": {
+          "source": "fgsp",
+          "cite": "§ 5.6.1 (p. 109); Table 5-1 (p. 116)",
+          "value": 36,
+          "text": "36 ft (to the top plate for commercial-office and mixed use); commercial-office only along Fair Oaks Avenue 40 ft and three stories"
+        },
+        "far": {
+          "source": "fgsp",
+          "cite": "Table 5-1 (p. 116)",
+          "text": "None in the plan’s development standards (Table 5-1 sets density, height and yards only)"
+        }
+      }
+    },
+    {
+      "match": "^FGSP-C-3A$",
+      "label": "FGSP C-3A",
+      "section": "FGSP ch. 5",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); FGSP Table 5-1",
+          "value": 40,
+          "text": "40 units per acre",
+          "unitsByLot": [
+            {
+              "under": 4000,
+              "units": 2
+            },
+            {
+              "under": 5500,
+              "units": 3
+            },
+            {
+              "under": 7000,
+              "units": 4
+            },
+            {
+              "under": 8500,
+              "units": 5
+            },
+            {
+              "under": 10000,
+              "units": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^FGSP-C-3[BD]$",
+      "label": "FGSP C-3B / C-3D",
+      "section": "FGSP ch. 5",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Element Table B-6 (p. B-13); FGSP Table 5-1",
+          "value": 32,
+          "text": "32 units per acre",
+          "unitsByLot": [
+            {
+              "under": 4000,
+              "units": 2
+            },
+            {
+              "under": 5500,
+              "units": 3
+            },
+            {
+              "under": 7000,
+              "units": 4
+            },
+            {
+              "under": 8500,
+              "units": 5
+            },
+            {
+              "under": 10000,
+              "units": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^FGSP-C-2$",
+      "label": "FGSP District 2 (Robinson Park)",
+      "section": "FGSP ch. 5",
+      "standards": {
+        "heightFt": {
+          "source": "fgsp",
+          "cite": "§ 5.6.1 (p. 109)",
+          "value": 36,
+          "text": "36 ft in non-residential areas"
+        }
+      }
+    },
+    {
+      "match": "^WGSP-1[ABC]$",
+      "label": "West Gateway Specific Plan",
+      "section": "PMC Article 3 (West Gateway Specific Plan)",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.20.020.A.3 (specific plan standards in Article 3)",
+          "text": "Set by the West Gateway Specific Plan (PMC Article 3); not yet recorded here"
+        }
+      }
+    },
+    {
+      "overlay": "(^|[\\s-])HL-28\\b",
+      "label": "HL-28 Height Limit overlay",
+      "section": "PMC § 17.28.040",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.28.040; § 17.28.020.C",
+          "value": 28,
+          "text": "28 ft (HL-28 overlay; where it conflicts with the base zone or plan, the more restrictive controls)"
+        }
+      }
+    },
+    {
+      "overlay": "(^|[\\s-])HL-36\\b",
+      "label": "HL-36 Height Limit overlay",
+      "section": "PMC § 17.28.040",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.28.040; § 17.28.020.C",
+          "value": 36,
+          "text": "36 ft (HL-36 overlay; where it conflicts with the base zone or plan, the more restrictive controls)"
+        }
+      }
+    },
+    {
+      "overlay": "(^|[\\s-])HL-56\\b",
+      "label": "HL-56 Height Limit overlay",
+      "section": "PMC § 17.28.040",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.28.040; § 17.28.020.C",
+          "value": 56,
+          "text": "56 ft (HL-56 overlay; where it conflicts with the base zone or plan, the more restrictive controls)"
+        }
+      }
+    },
+    {
+      "match": "^SFO-",
+      "overlay": "(^|[\\s-])HL-56\\b",
+      "label": "HL-56 Height Limit overlay in South Fair Oaks",
+      "section": "PMC § 17.28.040",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.28.040; § 17.28.020.C; SFOSP Map 6.1-3 (p. 92)",
+          "text": "35–56 ft by location: the plan’s Map 6.1-3 (35–63 ft), capped at 56 ft by the HL-56 overlay, the more restrictive controlling",
+          "range": [
+            35,
+            56
+          ]
+        }
+      }
+    },
+    {
+      "match": "RM-",
+      "overlay": "(^|[\\s-])HL-1\\b",
+      "label": "HL-1 Height Limit overlay",
+      "section": "PMC § 17.28.050",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.28.050.D",
+          "value": 32,
+          "text": "On lots 60 ft or wider, the rear 40% is limited to 23 ft to the top plate and 32 ft to the ridge; two stories at the garden rectangle"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RS-1(?![\\d-])",
+      "overlay": "(^|\\s)HD(-SR)?(\\s|$)",
+      "label": "RS-1-HD Hillside Development overlay",
+      "section": "PMC § 17.29.060",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.060.B.2",
+          "value": 28,
+          "text": "28 ft above a plane parallel to existing grade, and 35 ft from the lowest point where the structure meets grade to the top of the roof"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.060.A",
+          "text": "0.20 × lot area + 500 sq ft (0.30 + 500 sq ft on a lot under 10,000 sq ft; reduced for slopes over 15%; at least 3,000 sq ft on larger lots)"
+        },
+        "lotCoveragePct": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.050.E",
+          "value": 35,
+          "text": "35%"
+        },
+        "frontSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.050.B.1",
+          "value": 25,
+          "text": "25 ft (San Rafael area per § 17.29.100)"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RS-2(?![\\d-])",
+      "overlay": "(^|\\s)HD(-SR)?(\\s|$)",
+      "label": "RS-2-HD Hillside Development overlay",
+      "section": "PMC § 17.29.060",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.060.B.2",
+          "value": 28,
+          "text": "28 ft above a plane parallel to existing grade, and 35 ft from the lowest point where the structure meets grade to the top of the roof"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.060.A",
+          "text": "0.225 × lot area + 500 sq ft (0.30 + 500 sq ft on a lot under 10,000 sq ft; reduced for slopes over 15%; at least 3,000 sq ft on larger lots)"
+        },
+        "lotCoveragePct": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.050.E",
+          "value": 35,
+          "text": "35%"
+        },
+        "frontSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.050.B.1",
+          "value": 25,
+          "text": "25 ft (San Rafael area per § 17.29.100)"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RS-4(?![\\d-])",
+      "overlay": "(^|\\s)HD(-SR)?(\\s|$)",
+      "label": "RS-4-HD Hillside Development overlay",
+      "section": "PMC § 17.29.060",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.060.B.2",
+          "value": 28,
+          "text": "28 ft above a plane parallel to existing grade, and 35 ft from the lowest point where the structure meets grade to the top of the roof"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.060.A",
+          "text": "0.25 × lot area + 500 sq ft (0.30 + 500 sq ft on a lot under 10,000 sq ft; reduced for slopes over 15%; at least 3,000 sq ft on larger lots)"
+        },
+        "lotCoveragePct": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.050.E",
+          "value": 35,
+          "text": "35%"
+        },
+        "frontSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.050.B.1",
+          "value": 25,
+          "text": "25 ft (San Rafael area per § 17.29.100)"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RS-6(?![\\d-])",
+      "overlay": "(^|\\s)HD(-SR)?(\\s|$)",
+      "label": "RS-6-HD Hillside Development overlay",
+      "section": "PMC § 17.29.060",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.060.B.2",
+          "value": 28,
+          "text": "28 ft above a plane parallel to existing grade, and 35 ft from the lowest point where the structure meets grade to the top of the roof"
+        },
+        "far": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.060.A",
+          "text": "0.275 × lot area + 500 sq ft (0.30 + 500 sq ft on a lot under 10,000 sq ft; reduced for slopes over 15%; at least 3,000 sq ft on larger lots)"
+        },
+        "lotCoveragePct": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.050.E",
+          "value": 35,
+          "text": "35%"
+        },
+        "frontSetbackFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.050.B.1",
+          "value": 25,
+          "text": "25 ft (San Rafael area per § 17.29.100)"
+        }
+      }
+    },
+    {
+      "overlay": "(^|\\s)HD-1(\\s|$)",
+      "label": "HD-1 Upper Hastings Ranch overlay",
+      "section": "PMC § 17.29.090",
+      "standards": {
+        "heightFt": {
+          "source": "pmc",
+          "cite": "PMC § 17.29.090",
+          "value": 25,
+          "text": "25 ft or two stories"
+        }
+      }
+    },
+    {
+      "overlay": "(^|\\s)SP-1[a-e]\\b",
+      "label": "North Lake Specific Plan (2025): NL-MU-C / NL-MU-N",
+      "section": "PMC ch. 17.34",
+      "standards": {
+        "densityDuAc": {
+          "source": "nl",
+          "cite": "Ordinance implementing the 2025 North Lake Specific Plan, Exhibit 1, Figure NLSP-6 (PDF p. 32)",
+          "text": "6–87 units per acre by location, set by Figure NLSP-6 (the city’s zoning layer still shows this parcel’s pre-2026 zone)",
+          "range": [
+            6,
+            87
+          ]
+        },
+        "far": {
+          "source": "nl",
+          "cite": "Ordinance implementing the 2025 North Lake Specific Plan, Exhibit 1, Figure NLSP-7 (PDF p. 34)",
+          "text": "1.0–2.25 by location, set by Figure NLSP-7; residential floor area counts in mixed-use projects",
+          "range": [
+            1.0,
+            2.25
+          ]
+        },
+        "heightFt": {
+          "source": "nl",
+          "cite": "Ordinance implementing the 2025 North Lake Specific Plan, Exhibit 1, Figure NLSP-8 (PDF p. 36)",
+          "text": "39–51 ft by location, set by Figure NLSP-8; up to 63 ft over 30% of the footprint with height averaging",
+          "range": [
+            39,
+            51
+          ]
+        },
+        "frontSetbackFt": {
+          "source": "nl",
+          "cite": "Ordinance implementing the 2025 North Lake Specific Plan, Exhibit 1, Table NLSP-2 (PDF p. 28)",
+          "text": "By location, Figure NLSP-10"
         }
       }
     }

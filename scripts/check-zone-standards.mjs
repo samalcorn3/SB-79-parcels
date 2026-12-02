@@ -54,7 +54,10 @@ function validate(file, index) {
   const srcIds = new Set();
   for (const s of file.sources || []) {
     if (!s.id || !s.url || !s.title || !s.sha256 || !s.retrieved) errs.push(`source ${s.id || '?'}: needs id, url, title, sha256, retrieved`);
-    if (/amlegal|municode|ecode360|qcode|codepublishing/i.test(s.url || '') && !s.directlyReadable) errs.push(`source ${s.id}: ${s.url} is a code publisher that blocks automated reading; use the city's own page`);
+    // A code publisher's page can be used only as a copy the user exported and supplied (`supplied`),
+    // fingerprinted from that copy; the site never fetches it.
+    if (/amlegal|municode|ecode360|qcode|codepublishing/i.test(s.url || '') && !s.directlyReadable && !s.supplied) errs.push(`source ${s.id}: ${s.url} is a code publisher that blocks automated reading; use the city's own page`);
+    if (s.supplied && (!s.supplied.file || !/^\d{4}-\d{2}-\d{2}$/.test(s.supplied.exported || ''))) errs.push(`source ${s.id}: supplied needs file and exported (YYYY-MM-DD)`);
     srcIds.add(s.id);
   }
   if (!srcIds.size) errs.push('no sources');
@@ -62,7 +65,8 @@ function validate(file, index) {
   const isUrl = (u) => /^https:\/\/[^\s]+$/.test(u || '');
   if (file.code && (!file.code.name || !isUrl(file.code.url))) errs.push('code: needs name and an https url (the zoning code itself, for links)');
   for (const z of file.zones || []) {
-    try { new RegExp(z.match, 'i'); } catch { errs.push(`zone ${z.label}: bad match regex ${z.match}`); }
+    if (!z.match && !z.overlay) errs.push(`zone ${z.label}: needs match (zone code) or overlay`);
+    for (const k of ['match', 'overlay']) if (z[k] != null) { try { new RegExp(z[k], 'i'); } catch { errs.push(`zone ${z.label}: bad ${k} regex ${z[k]}`); } }
     if (z.url && !isUrl(z.url)) errs.push(`zone ${z.label}: url must be https`);
     if (z.url && !z.section) errs.push(`zone ${z.label}: a url needs the section it links to (section)`);
     for (const [k, v] of Object.entries(z.standards || {})) {
@@ -70,6 +74,10 @@ function validate(file, index) {
       if (v.value == null && !v.text) errs.push(`zone ${z.label} ${k}: needs value or text`);
       if (v.value != null && !(typeof v.value === 'number' && v.value >= 0)) errs.push(`zone ${z.label} ${k}: value must be a non-negative number`);
       if (v.noMax && (v.value != null || !['densityDuAc', 'heightFt', 'far', 'unitsPerLot'].includes(k))) errs.push(`zone ${z.label} ${k}: noMax is for density, height, FAR or units per lot, with text and no value`);
+      if (v.range != null && !(Array.isArray(v.range) && v.range.length === 2 && v.range.every((x) => typeof x === 'number' && x >= 0) && v.range[0] <= v.range[1] && v.value == null && v.text)) errs.push(`zone ${z.label} ${k}: range is [lowest, highest] for a figure set by map, with text and no value`);
+      if (v.rangeBy != null && (typeof v.rangeBy !== 'string' || !v.range)) errs.push(`zone ${z.label} ${k}: rangeBy names what a range depends on (e.g. "lot width"), with range`);
+      if (v.round != null && !(k === 'densityDuAc' && ['nearest', 'over-0.75'].includes(v.round))) errs.push(`zone ${z.label} ${k}: round is nearest or over-0.75, on densityDuAc`);
+      if (v.unitsByLot != null && !(k === 'densityDuAc' && Array.isArray(v.unitsByLot) && v.unitsByLot.every((x) => x.under > 0 && Number.isInteger(x.units) && x.units >= 0))) errs.push(`zone ${z.label} ${k}: unitsByLot is [{under: sq ft, units}] on densityDuAc`);
       if (!srcIds.has(v.source)) errs.push(`zone ${z.label} ${k}: unknown source ${v.source}`);
       if (!v.cite) errs.push(`zone ${z.label} ${k}: needs cite (table, section or page)`);
     }
@@ -106,6 +114,7 @@ const index = JSON.parse(await readFile(new URL('../data/zone-standards/index.js
 const files = (await loadZoneStandards()).filter((f) => !only.length || only.includes(f.id));
 let bad = 0;
 const lines = [];
+const notes = []; // sources supplied by hand: listed, not re-fetched
 for (const id of Object.keys(index.jurisdictions || {})) {
   if (!files.find((f) => f.id === id) && !only.length) { console.log(`FAIL ${id}: listed in the index but has no file`); bad++; }
 }
@@ -114,6 +123,11 @@ for (const f of files) {
   if (errs.length) { bad++; console.log(`FAIL ${f.id}: ${errs.join('; ')}`); } else console.log(`ok   ${f.id} (${f.status}, ${f.zones?.length || 0} zone entries, checked ${f.checked})`);
   if (!checkSources) continue;
   for (const s of f.sources || []) {
+    if (s.supplied) {
+      notes.push(`- **${f.id}** — [${s.title}](${s.url}) is a copy supplied by hand (exported ${s.supplied.exported}); it cannot be re-read automatically. Ask for a fresh export when the code is amended.`);
+      console.log(`SUPPLIED ${f.id} ${s.id} (exported ${s.supplied.exported}): not re-fetched`);
+      continue;
+    }
     try {
       const now = await fetchFingerprint(s.url);
       if (now.sha256 !== s.sha256) {
@@ -129,8 +143,9 @@ for (const f of files) {
   }
 }
 if (reportFile) {
-  await writeFile(reportFile, lines.length
+  const head = lines.length
     ? `The zoning standards these jurisdictions publish have changed or could not be fetched. The nightly zone-standards session re-reads changed sources (docs/ZONE-STANDARDS.md).\n\n${lines.join('\n')}\n`
-    : 'All zone-standards sources unchanged.\n');
+    : 'All zone-standards sources unchanged.\n';
+  await writeFile(reportFile, head + (notes.length ? `\nNot re-read automatically (copies supplied by hand):\n\n${notes.join('\n')}\n` : ''));
 }
 process.exit(bad ? 1 : 0);

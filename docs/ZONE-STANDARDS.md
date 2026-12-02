@@ -22,7 +22,9 @@ This file is the session's instructions. Follow it exactly.
    (curl or Node's fetch) or the project's own user agent. If a source answers with a challenge,
    403, or a "Just a moment…" page, record the jurisdiction as `blocked` with the reason. The code
    publishers (American Legal, Municode, eCode360 / General Code, Quality Code, Code Publishing)
-   all do this; look for the city's own pages first.
+   all do this; look for the city's own pages first. The one exception: a copy of a code page
+   the repository owner exported and supplied by hand (e.g. a Municode Word export) may be used,
+   recorded as a source with `supplied` (below) and fingerprinted from that file.
 3. **Never estimate.** A rule with no single figure ("20% of lot depth, 25 ft max") is recorded
    as `text`, with `value` only for its plain upper or stated figure if the source gives one.
    Leave a measure out rather than guess.
@@ -82,6 +84,17 @@ This file is the session's instructions. Follow it exactly.
       `densityDuAc` as `{ "noMax": true, "text": "<the source's words>", "source", "cite" }`, with no
       `value`. Do the same for height or FAR only where the source says so. Never infer "no
       maximum" from silence.
+   5a. **Set by map, or by lot.** Where a specific plan sets density, FAR or height by a map and no
+      city layer maps it, record the plan's lowest and highest figures as `range: [low, high]`,
+      with `text` and the map's page as `cite`, and no `value`. A range that depends on something
+      else (a lot's width) names it in `rangeBy` ("lot width"). Where the code rounds fractional
+      units, add `round` to `densityDuAc` (`nearest`, or `over-0.75` for "fractions exceeding
+      0.75 round up"); where it caps small lots with a table of units, add
+      `unitsByLot: [{ "under": 4000, "units": 2 }, …]`.
+   5b. **Overlays.** If the zoning layer keeps overlays in their own field, map it as `overlay`
+      (and `overlay2`) in `data/zoning/<id>.json` `fields`, and write overlay entries with an
+      `overlay` regular expression (tested against those fields; `match` may be added to limit it
+      to some base zones). Place them after the base zones so their figures replace the base ones.
    6. **Code section links.** For each zone entry, record `section` (the code section that sets the
       zone's standards, short: "LAMC § 12.10", "WHMC ch. 19.10") from your source, and `url`, the
       address of that section on the jurisdiction's code host, so a visitor can click straight to
@@ -126,7 +139,8 @@ This file is the session's instructions. Follow it exactly.
       "page": "https://… the page that links to it (optional)",
       "kind": "bytes | text",
       "sha256": "from --fingerprint",
-      "retrieved": "YYYY-MM-DD"
+      "retrieved": "YYYY-MM-DD",
+      "supplied": { "by": "the site owner", "file": "… the file name", "exported": "YYYY-MM-DD", "note": "optional (only for a copy supplied by hand; never re-fetched)" }
     }
   ],
   "code": { "name": "Los Angeles Municipal Code, Chapter 1", "url": "https://… the code's front page (linked, never read)" },
@@ -152,6 +166,19 @@ This file is the session's instructions. Follow it exactly.
         "sideSetbackFt": { "text": "5 ft, or 10% of lot width …", "source": "summary", "cite": "Table 1b" },
         "densityDuAc": { "noMax": true, "text": "only where the source says there is no maximum", "source": "summary", "cite": "…" }
       }
+    },
+    {
+      "match": "^CD-MU-[CGN]$",
+      "label": "Central District Specific Plan",
+      "standards": {
+        "far": { "range": [1.0, 3.0], "text": "1.0–3.0 by location, set by Map 6.1-2", "source": "cdsp", "cite": "Map 6.1-2 (p. 105)" },
+        "densityDuAc": { "value": 32.0294, "round": "nearest", "unitsByLot": [{ "under": 4000, "units": 2 }], "text": "1 unit per 1,360 sq ft", "source": "pmc", "cite": "…" }
+      }
+    },
+    {
+      "overlay": "(^|\\s)HL-36\\b",
+      "label": "HL-36 Height Limit overlay",
+      "standards": { "heightFt": { "value": 36, "text": "36 ft", "source": "pmc", "cite": "PMC § 17.28.040" } }
     }
   ]
 }
@@ -161,6 +188,9 @@ This file is the session's instructions. Follow it exactly.
   the same measure replaces an earlier one. Use this for zone strings that combine parts (Los
   Angeles: a base-zone entry for density and yards, then a height-district entry for height and
   FAR, then a "D limitation" entry that replaces them with text).
+- A `range` shows in the comparison table as "low–high by location" (or by its `rangeBy`), with
+  the homes and floor area it allows on the lot; `noMax` on `far` shows as "none set"; a measure
+  with only `text` shows as a rule to read on the Local zoning tab.
 - Anchor patterns at the start and allow the prefixes the layer uses (e.g. `[Q]`, `(T)`).
 - `status`: `complete` when every zone that allows homes is covered; `partial` otherwise (say what
   is missing in `notes`); `blocked` when no readable source exists.

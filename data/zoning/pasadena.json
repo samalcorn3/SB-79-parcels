@@ -4,7 +4,9 @@
   "publisher": "City of Pasadena Planning — Zoning",
   "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Zoning/FeatureServer/0",
   "fields": {
-    "code": "ZONE_CODE"
+    "code": "ZONE_CODE",
+    "overlay": "OVERLAY_CODE",
+    "overlay2": "OVERLAY_CODE2"
   },
   "rules": [
     {
