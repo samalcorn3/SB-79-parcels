@@ -5,6 +5,21 @@
   "checked": "2026-12-02",
   "sources": [
     {
+      "id": "r1",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-18 to 12-18.9.1 (R-1 One-Family Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "38bf2b03c35dd80111a4749fd98e05dd196285ed966c8195e7e705d5b1f03b0d",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_R-1_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
       "id": "r15",
       "title": "Inglewood Municipal Code, Chapter 12, §§ 12-19 to 12-19.7 (R-1½ Two-family Zone)",
       "publisher": "City of Inglewood (published by eCode360 / General Code)",
@@ -78,6 +93,81 @@
         "exported": "2026-12-02",
         "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
       }
+    },
+    {
+      "id": "cs",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-26 to 12-26.4 (C-S Commercial Service Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "315b49b5b8f11c2d237b299550b3cff7001cb3dce739fff937d74eed44b22c56",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_C-S_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "cr",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-27 to 12-31.1 (C-R Commercial and Recreation Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "f22f9adddc135707910687a3e1adc2899ce32b3a8c4b68a72e2dc685e551e738",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_C-R_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "hpsp",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-31.5 to 12-31.15 (HPSP Hollywood Park Specific Plan Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "3b8a915b1e06ea23b20ee20da0ad22b73270b3c08f665c8742d25f9417279999",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_HPSP_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "ac",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-31.16 to 12-31.17 (A-C Airport Campus Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "24c01157a94c61b86b2154adeda8efa15678c6ceb1a64050fe8a955f81dd765a",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_A-C_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "mu1",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-31.20 to 12-31.22.2 (MU-1 Mixed Use-1 Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "0f0f66d20b3eae2d57f2733f32e8631ac351e9fe0beac0799100d7fea4b92218",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_MU-1_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
     }
   ],
   "code": {
@@ -86,12 +176,56 @@
   },
   "notes": [
     "The City of Inglewood's website (www.cityofinglewood.org) answers automated requests with a Cloudflare challenge, and its code is on eCode360, which blocks automated reading. These standards come from PDF prints of the eCode360 pages that the site owner exported and supplied on 2026-12-02; they are not re-read automatically.",
-    "The R-1½, R-2 and R-2A side and rear yards are 'same as R-1 zone'; the R-1 section was not supplied, so no figure is recorded.",
-    "R-2 lots inside the Transit Oriented Development plan areas follow that plan's standards where they conflict (§ 12-20.8). New multifamily and mixed-use buildings of two or more units must meet the city's Objective Design Standards and Guidelines outside specific plan areas (§§ 12-18.10, 12-20.9, 12-20.13).",
-    "Not covered (not supplied): R-1, R-3, R-4, R-M, C-1, C-N, C-3, C-S, H-C, the MU-1 to MU-4, MU-2A, MU-A and MU-C mixed-use zones, the TOD MU-1A overlay (C-2,MU-1A and R-3, MU-1A) and the Hollywood Park Specific Plan.",
+    "The R-1½, R-2 and R-2A side and rear yards are 'same as R-1 zone' (§§ 12-19.3, 12-19.4, 12-20.3, 12-20.4, 12-20.11) and are recorded from the R-1 sections.",
+    "R-1 and R-2 lots inside the Transit Oriented Development plan areas follow those plans' standards where they conflict (§§ 12-18.9, 12-20.8). New multifamily and mixed-use buildings of two or more units must meet the city's Objective Design Standards and Guidelines outside specific plan areas (§§ 12-18.9.1, 12-18.10, 12-20.9, 12-20.13).",
+    "MU-1 takes its permitted uses from the Downtown Inglewood and Fairview Heights Transit Oriented Development Plan (§ 12-31.21), and A-C from the Westchester/Veterans TOD Plan (§ 12-31.17); neither plan was supplied, so neither zone has an entry. In MU-1, affordable housing developments in the Westchester/Veterans and Crenshaw/Imperial TOD plan areas that provide 20% lower-income units are allowed by right without planning approval (§ 12-31.22).",
+    "The Hollywood Park Specific Plan itself (its land use plan and development standards) was not supplied; the HPSP entry records only what IMC Article 10.1 says.",
+    "Not covered (not supplied): R-3, R-4, R-M, C-1, C-N, C-3, H-C, the MU-2 to MU-4, MU-2A, MU-A and MU-C mixed-use zones, and the TOD MU-1A overlay (C-2,MU-1A and R-3, MU-1A).",
     "Inclusionary: not recorded; no current city source could be read."
   ],
   "zones": [
+    {
+      "match": "^R-1$",
+      "label": "R-1 One-Family Residential",
+      "section": "IMC §§ 12-18 to 12-18.9.1",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "r1",
+          "cite": "§ 12-18.5",
+          "value": 6000,
+          "text": "At least 6,000 sq ft of lot area per family; a smaller lot of record as of December 17, 1946 may be occupied by not more than one family"
+        },
+        "heightFt": {
+          "source": "r1",
+          "cite": "§ 12-18.1",
+          "value": 35
+        },
+        "stories": {
+          "source": "r1",
+          "cite": "§ 12-18.1",
+          "value": 2.5,
+          "text": "two and one-half stories"
+        },
+        "frontSetbackFt": {
+          "source": "r1",
+          "cite": "§ 12-18.2",
+          "value": 25,
+          "text": "25% of lot depth, need not exceed 25 ft; where 40% or more of the block frontage is built with an average front yard varying by no more than 6 ft, no building may project beyond that average line"
+        },
+        "sideSetbackFt": {
+          "source": "r1",
+          "cite": "§ 12-18.3",
+          "value": 5,
+          "text": "At least 10% of lot width, not less than 3 ft and need not exceed 5 ft; on a reversed corner lot, a street side yard of at least half the front yard required on the lots behind it"
+        },
+        "rearSetbackFt": {
+          "source": "r1",
+          "cite": "§ 12-18.4",
+          "value": 25,
+          "text": "At least 25% of lot depth, need not exceed 25 ft; on corner lots an interior side yard of equal area, at least 20 ft wide on the rear half of the lot, may be provided instead; no main building closer than 5 ft to the rear property line"
+        }
+      }
+    },
     {
       "match": "^R-1\\.5$",
       "label": "R-1½ Two-family Residential",
@@ -114,14 +248,16 @@
           "text": "25% of lot depth, need not exceed 20 ft; where 40% or more of the block frontage is built with an average front yard varying by no more than 6 ft, no building may project beyond that average line"
         },
         "sideSetbackFt": {
-          "source": "r15",
-          "cite": "§ 12-19.3",
-          "text": "Same as the R-1 zone"
+          "source": "r1",
+          "cite": "§ 12-18.3 (applied by § 12-19.3)",
+          "value": 5,
+          "text": "Same as the R-1 zone: At least 10% of lot width, not less than 3 ft and need not exceed 5 ft; on a reversed corner lot, a street side yard of at least half the front yard required on the lots behind it"
         },
         "rearSetbackFt": {
-          "source": "r15",
-          "cite": "§ 12-19.4",
-          "text": "Same as the R-1 zone"
+          "source": "r1",
+          "cite": "§ 12-18.4 (applied by § 12-19.4)",
+          "value": 25,
+          "text": "Same as the R-1 zone: At least 25% of lot depth, need not exceed 25 ft; on corner lots an interior side yard of equal area, at least 20 ft wide on the rear half of the lot, may be provided instead; no main building closer than 5 ft to the rear property line"
         },
         "lotAreaPerUnit": {
           "source": "r15",
@@ -216,14 +352,16 @@
           "text": "25% of lot depth, need not exceed 20 ft; where 40% or more of the block frontage is built with an average front yard varying by no more than 6 ft, no building may project beyond that average line"
         },
         "sideSetbackFt": {
-          "source": "r2",
-          "cite": "§ 12-20.3",
-          "text": "Same as the R-1 zone"
+          "source": "r1",
+          "cite": "§ 12-18.3 (applied by § 12-20.3)",
+          "value": 5,
+          "text": "Same as the R-1 zone: At least 10% of lot width, not less than 3 ft and need not exceed 5 ft; on a reversed corner lot, a street side yard of at least half the front yard required on the lots behind it"
         },
         "rearSetbackFt": {
-          "source": "r2",
-          "cite": "§ 12-20.4",
-          "text": "Same as the R-1 zone"
+          "source": "r1",
+          "cite": "§ 12-18.4 (applied by § 12-20.4)",
+          "value": 25,
+          "text": "Same as the R-1 zone: At least 25% of lot depth, need not exceed 25 ft; on corner lots an interior side yard of equal area, at least 20 ft wide on the rear half of the lot, may be provided instead; no main building closer than 5 ft to the rear property line"
         },
         "lotAreaPerUnit": {
           "source": "r2",
@@ -261,14 +399,16 @@
           "text": "25% of lot depth, need not exceed 20 ft; where 40% or more of the block frontage is built with an average front yard varying by no more than 6 ft, no building may project beyond that average line"
         },
         "sideSetbackFt": {
-          "source": "r2",
-          "cite": "§ 12-20.3",
-          "text": "Same as the R-1 zone"
+          "source": "r1",
+          "cite": "§ 12-18.3 (applied by §§ 12-20.11, 12-20.3)",
+          "value": 5,
+          "text": "Same as the R-1 zone: At least 10% of lot width, not less than 3 ft and need not exceed 5 ft; on a reversed corner lot, a street side yard of at least half the front yard required on the lots behind it"
         },
         "rearSetbackFt": {
-          "source": "r2",
-          "cite": "§ 12-20.4",
-          "text": "Same as the R-1 zone"
+          "source": "r1",
+          "cite": "§ 12-18.4 (applied by §§ 12-20.11, 12-20.4)",
+          "value": 25,
+          "text": "Same as the R-1 zone: At least 25% of lot depth, need not exceed 25 ft; on corner lots an interior side yard of equal area, at least 20 ft wide on the rear half of the lot, may be provided instead; no main building closer than 5 ft to the rear property line"
         },
         "lotAreaPerUnit": {
           "source": "r2a",
@@ -320,6 +460,108 @@
           "source": "c2",
           "cite": "§ 12-24.8(4)",
           "text": "Morningside Park mixed use only: at least 1,400 sq ft of site area per dwelling unit, on a site of at least 6,000 sq ft (§ 12-24.8(3))"
+        }
+      }
+    },
+    {
+      "match": "^C-S$",
+      "label": "C-S Commercial Service",
+      "section": "IMC §§ 12-26 to 12-26.4",
+      "multifamily": {
+        "allowed": "no",
+        "text": "No new residential structure shall be constructed nor any existing residential structure enlarged in the C-S Zone",
+        "source": "cs",
+        "cite": "§ 12-26.4"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "cs",
+          "cite": "§ 12-26.1",
+          "value": 75
+        },
+        "stories": {
+          "source": "cs",
+          "cite": "§ 12-26.1",
+          "value": 6
+        },
+        "frontSetbackFt": {
+          "source": "cs",
+          "cite": "§ 12-26.2",
+          "value": 0,
+          "text": "No front, side or rear setbacks required, except as necessary to provide landscaped buffers along streets"
+        },
+        "sideSetbackFt": {
+          "source": "cs",
+          "cite": "§ 12-26.2",
+          "value": 0,
+          "text": "No front, side or rear setbacks required, except as necessary to provide landscaped buffers along streets"
+        },
+        "rearSetbackFt": {
+          "source": "cs",
+          "cite": "§ 12-26.2",
+          "value": 0,
+          "text": "No front, side or rear setbacks required, except as necessary to provide landscaped buffers along streets"
+        }
+      }
+    },
+    {
+      "match": "^C-R$",
+      "label": "C-R Commercial and Recreation",
+      "section": "IMC §§ 12-27 to 12-31.1",
+      "multifamily": {
+        "allowed": "no",
+        "text": "No dwelling use is listed among the zone's permitted uses (§ 12-27) or supplementary uses (§ 12-28: hotels, restaurants, office buildings, accessory commercial uses, government facilities)",
+        "source": "cr",
+        "cite": "§§ 12-27, 12-28"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "cr",
+          "cite": "§ 12-27.5",
+          "value": 150,
+          "text": "No new building, tent or structure over 150 ft above natural grade"
+        },
+        "frontSetbackFt": {
+          "source": "cr",
+          "cite": "§ 12-27.4",
+          "value": 30,
+          "text": "No permanent building or structure within 30 ft of any property line; also none within 200 ft of a single-family residential zone (§ 12-27.8)"
+        },
+        "sideSetbackFt": {
+          "source": "cr",
+          "cite": "§ 12-27.4",
+          "value": 30,
+          "text": "No permanent building or structure within 30 ft of any property line"
+        },
+        "rearSetbackFt": {
+          "source": "cr",
+          "cite": "§ 12-27.4",
+          "value": 30,
+          "text": "No permanent building or structure within 30 ft of any property line"
+        },
+        "minLotSqFt": {
+          "source": "cr",
+          "cite": "§ 12-27.7",
+          "value": 43560,
+          "text": "No lot of less than one acre (43,560 sq ft), or with less than 100 ft of frontage on a dedicated public street, may be created"
+        }
+      }
+    },
+    {
+      "match": "^HPSP$",
+      "label": "HPSP Hollywood Park Specific Plan",
+      "section": "IMC §§ 12-31.5 to 12-31.15",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Residential and mixed-use are among the land uses allowed, in the locations shown on the Hollywood Park Specific Plan's land use plan (§ 12-31.7); permitted uses are those the specific plan lists (§ 12-31.9)",
+        "source": "hpsp",
+        "cite": "§§ 12-31.7, 12-31.9"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "hpsp",
+          "cite": "§ 12-31.13",
+          "text": "Set by the Hollywood Park Specific Plan, which governs setbacks, building height, parking and other development standards in the zone"
         }
       }
     }
