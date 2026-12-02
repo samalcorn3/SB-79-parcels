@@ -272,7 +272,8 @@
         "frontSetbackFt": {
           "source": "he",
           "cite": "Table 48",
-          "text": "R3050: 25 ft min.; R2250, R1650, R1250: 20 ft min. and an average of 23 ft for any garage or first residential floor, 23 ft min. and an average of 26 ft for the 2nd and 3rd floors"
+          "value": 20,
+          "text": "20 ft min. and an average of 23 ft for any garage or first residential floor; 23 ft min. and an average of 26 ft for the 2nd and 3rd residential floors"
         },
         "sideSetbackFt": {
           "source": "he",
@@ -311,7 +312,8 @@
         "frontSetbackFt": {
           "source": "he",
           "cite": "Table 48",
-          "text": "R3050: 25 ft min.; R2250, R1650, R1250: 20 ft min. and an average of 23 ft for any garage or first residential floor, 23 ft min. and an average of 26 ft for the 2nd and 3rd floors"
+          "value": 20,
+          "text": "20 ft min. and an average of 23 ft for any garage or first residential floor; 23 ft min. and an average of 26 ft for the 2nd and 3rd residential floors"
         },
         "sideSetbackFt": {
           "source": "he",
@@ -350,7 +352,8 @@
         "frontSetbackFt": {
           "source": "he",
           "cite": "Table 48",
-          "text": "R3050: 25 ft min.; R2250, R1650, R1250: 20 ft min. and an average of 23 ft for any garage or first residential floor, 23 ft min. and an average of 26 ft for the 2nd and 3rd floors"
+          "value": 20,
+          "text": "20 ft min. and an average of 23 ft for any garage or first residential floor; 23 ft min. and an average of 26 ft for the 2nd and 3rd residential floors"
         },
         "sideSetbackFt": {
           "source": "he",
