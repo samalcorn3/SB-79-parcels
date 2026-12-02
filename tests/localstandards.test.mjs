@@ -65,6 +65,10 @@ test('comparison: routes, highlights, affordability, builder’s remedy only whe
   const near = Object.fromEntries(compareColumns({ ...r, transitStops: { stops: [{ distanceFt: 500 }] } }, ab).map((c) => [c.id, c]));
   assert.equal(near.dbl100.values.units.text, 'no limit');
   assert.equal(near.dbl100.values.heightFt, 78);
+  // "No limit" is the highest figure, above any number.
+  const nearBest = bestCells(Object.values(near));
+  assert.deepEqual([...nearBest.units], ['dbl100']);
+  assert.deepEqual([...nearBest.densityDuAc], ['dbl100']);
   // Out of compliance: the builder's remedy appears, last.
   const out = compareColumns({ ...r, builderRemedy: { ...r.builderRemedy, status: 'out' } }, ab);
   assert.equal(out.at(-1).id, 'br');

@@ -28,10 +28,12 @@ const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 export function bestCells(cols) {
   const best = {};
   for (const row of ROWS) {
-    const live = cols.filter((c) => !['none', 'loading'].includes(c.status.kind) && isNum(c.values?.[row.key]));
+    // "No limit" (marked unbounded) is higher than any number.
+    const val = (c) => { const v = c.values?.[row.key]; return isNum(v) ? v : v?.unbounded ? Infinity : null; };
+    const live = cols.filter((c) => !['none', 'loading'].includes(c.status.kind) && val(c) != null);
     if (!live.length) { best[row.key] = new Set(); continue; }
-    const top = Math.max(...live.map((c) => c.values[row.key]));
-    best[row.key] = new Set(live.filter((c) => c.values[row.key] === top).map((c) => c.id));
+    const top = Math.max(...live.map(val));
+    best[row.key] = new Set(live.filter((c) => val(c) === top).map((c) => c.id));
   }
   return best;
 }
@@ -75,7 +77,7 @@ export function compareCard(r, ab) {
       <tbody>${measureRows}${affordRows}</tbody>
     </table></div>
     ${hidden.length ? `<div class="fine notshown"><b>Not shown — does not apply here:</b><ul class="plain">${hidden.map((c) => `<li><b>${esc(c.title)}${c.subtitle ? ` (${esc(c.subtitle.toLowerCase())})` : ''}:</b> ${esc(c.why || c.status.text)}</li>`).join('')}</ul></div>` : ''}
-    <p class="fine">Highlighted: the highest figure in each of the first five rows among the routes shown. “—” means the route sets no figure or the city publishes none that this site has read. Lettered counts (<sup>a</sup>, <sup>b</sup>, <sup>c</sup>) are alternatives: a project picks one lettered set. Percentages appear where the zone sets no number of homes. Homes and affordable homes are counted before any density bonus unless the column is a density bonus column. The builder’s remedy column appears only where the housing element is not found compliant.</p>
+    <p class="fine">Highlighted: the highest figure in each of the first five rows among the routes shown; “no limit” counts as the highest. “—” means the route sets no figure or the city publishes none that this site has read. Lettered counts (<sup>a</sup>, <sup>b</sup>, <sup>c</sup>) are alternatives: a project picks one lettered set. Percentages appear where the zone sets no number of homes. Homes and affordable homes are counted before any density bonus unless the column is a density bonus column. The builder’s remedy column appears only where the housing element is not found compliant.</p>
     <details class="fine"><summary>How each column is worked out</summary><ul class="plain">${notes}</ul></details>
   </div>`;
 }

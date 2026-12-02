@@ -138,8 +138,8 @@ export function routesFor(r, ab) {
     status: ls?.any ? { kind: 'applies', text: 'Base zoning' } : { kind: 'unknown', text: 'Limits not yet read' },
     values: {
       heightFt: localHeight ?? byMap(m.heightFt, fmt, ' ft') ?? rule(m.heightFt),
-      far: m.far?.value ?? (m.far?.noMax ? { text: 'none set' } : byMap(m.far, fmt) ?? rule(m.far)),
-      densityDuAc: noMax ? { text: 'no maximum' } : localDensity ?? byMap(m.densityDuAc, fmt),
+      far: m.far?.value ?? (m.far?.noMax ? { text: 'none set', unbounded: true } : byMap(m.far, fmt) ?? rule(m.far)),
+      densityDuAc: noMax ? { text: 'no maximum', unbounded: true } : localDensity ?? byMap(m.densityDuAc, fmt),
       units: noMax ? { text: 'set by floor area and height' } : localUnits ?? spanText(ls?.lot?.unitsRange, fmt),
       floorAreaSqFt: ls?.lot?.floorAreaSqFt ?? spanText(ls?.lot?.floorAreaRange, fmt, 'location', ' sq ft'),
     },
@@ -200,8 +200,8 @@ export function routesFor(r, ab) {
       values: {
         heightFt: unlimited && localHeight != null ? localHeight + 33 : localHeight,
         far: null,
-        densityDuAc: unlimited ? { text: 'no limit' } : noMax ? { text: '1.8 × study' } : perAcre(total) ?? localDensity * 1.8,
-        units: unlimited ? { text: 'no limit' } : noMax ? { text: '1.8 × study' } : total,
+        densityDuAc: unlimited ? { text: 'no limit', unbounded: true } : noMax ? { text: '1.8 × study' } : perAcre(total) ?? localDensity * 1.8,
+        units: unlimited ? { text: 'no limit', unbounded: true } : noMax ? { text: '1.8 × study' } : total,
         floorAreaSqFt: null,
       },
       afford: { all: 'LI', text: 'all, up to 20% moderate' },
