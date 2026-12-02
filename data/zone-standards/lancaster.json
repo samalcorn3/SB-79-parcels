@@ -1,0 +1,483 @@
+{
+  "id": "lancaster",
+  "jurisdiction": "Lancaster",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "he",
+      "title": "Lancaster General Plan 2021–2029 Housing Element (adopted 2022), Tables H-4.2, H-4.4 to H-4.6 and H-4.8",
+      "publisher": "City of Lancaster, as published by HCD",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/lancaster-6th-adopted062422.pdf",
+      "kind": "bytes",
+      "sha256": "69fd071f21f6b220aae8a60260eba411fc99e15415ff5834577dda696a2e30eb",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "notes": [
+    "The city's website (cityoflancasterca.org) answers automated requests with HTTP 403 (Access Denied), so the standards are read from the city's adopted Housing Element (2022) as HCD publishes it. Its tables cite the Municipal Code as of 2020–2021; zoning adopted since then (including Program H-4.2's mixed-use amendments) is not reflected.",
+    "Density ranges come from the General Plan designation each zone implements (Table H-4.2). Not covered: commercial zones, the Downtown Specific Plan, the TOD zones (MU-TOD/TOD), the Health District master plan and other specific plans.",
+    "Inclusionary: from the 2022 Housing Element; a later ordinance would not be reflected."
+  ],
+  "inclusionary": {
+    "status": "none",
+    "source": "he",
+    "cite": "Locally Adopted Ordinances (p. H-76): \"The City of Lancaster does not have any requirements specific to inclusionary housing\""
+  },
+  "zones": [
+    {
+      "match": "^RR-2\\.5$",
+      "label": "RR-2.5 Rural Residential",
+      "section": "LMC Title 17 (Zoning)",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.2",
+          "value": 2,
+          "text": "0.4 to 2.0 units per acre (Non-Urban Residential)"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 100000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 40
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 30
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 20,
+          "text": "20 ft interior; 40 ft street side"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 40
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 30
+        }
+      }
+    },
+    {
+      "match": "^RR-1$",
+      "label": "RR-1 Rural Residential",
+      "section": "LMC Title 17 (Zoning)",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.2",
+          "value": 2,
+          "text": "0.4 to 2.0 units per acre (Non-Urban Residential)"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 40000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 30
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 25
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 15,
+          "text": "15 ft interior; 30 ft street side"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 40
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 40
+        }
+      }
+    },
+    {
+      "match": "^SRR$",
+      "label": "SRR Rural Residential",
+      "section": "LMC Title 17 (Zoning)",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.2",
+          "value": 2,
+          "text": "0.4 to 2.0 units per acre (Non-Urban Residential)"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 20000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 30
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 10,
+          "text": "10 ft interior; 20 ft street side"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 35
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.4",
+          "value": 40
+        }
+      }
+    },
+    {
+      "match": "^R-15,000$",
+      "label": "R-15,000 Single-Family Residential",
+      "section": "LMC Title 17 (Zoning)",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.2",
+          "value": 6.5,
+          "text": "2.1 to 6.5 units per acre based upon infill requirements (Urban Residential)"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 15000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "text": "Front yard build-to-line 20-32 ft"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 5,
+          "text": "5 ft min. interior, 20 ft total of the two; 15 ft street side"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 35
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 40
+        }
+      }
+    },
+    {
+      "match": "^R-10,000$",
+      "label": "R-10,000 Single-Family Residential",
+      "section": "LMC Title 17 (Zoning)",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.2",
+          "value": 6.5,
+          "text": "2.1 to 6.5 units per acre based upon infill requirements (Urban Residential)"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 10000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "text": "Front yard build-to-line 16-28 ft"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 5,
+          "text": "5 ft min. interior, 15 ft total of the two; 15 ft street side"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 35
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 40
+        }
+      }
+    },
+    {
+      "match": "^R-7,?000$",
+      "label": "R-7,000 Single-Family Residential",
+      "section": "LMC Title 17 (Zoning)",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.2",
+          "value": 6.5,
+          "text": "2.1 to 6.5 units per acre based upon infill requirements (Urban Residential)"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 7000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "text": "Front yard build-to-line 14-26 ft"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 5,
+          "text": "5 ft min. interior, 15 ft total of the two; 10 ft street side"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 35
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.5",
+          "value": 50,
+          "text": "50%; infill R-7,000 with RPD 55% (60% with alley access)"
+        }
+      }
+    },
+    {
+      "match": "^MDR$",
+      "label": "MDR Medium Density Multi-Family",
+      "section": "LMC Title 17 (Zoning)",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.2; Housing Plan p. on Table H-5.22",
+          "value": 15,
+          "text": "6.6 to 15 units per acre; \"a density maximum of 15 units per acre\""
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "value": 6000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "text": "0–12 ft on a local or collector street with on-street parking; 8–20 ft adjacent to single-family uses; 20–32 ft on an arterial with no on-street parking"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "value": 15,
+          "text": "Interior 10 ft (2–15 units) or 15 ft (large buildings); street side 15 or 20 ft"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "value": 50
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "value": 72,
+          "text": "55 ft for 2–15 units; 72 ft for large buildings; 35 ft within 100 ft of an SFR zone"
+        }
+      }
+    },
+    {
+      "match": "^HDR$",
+      "label": "HDR High Density Multi-Family",
+      "section": "LMC Title 17 (Zoning)",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.2",
+          "value": 30,
+          "text": "15.1 to 30 units per acre"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "value": 6000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "text": "0–12 ft on a local or collector street with on-street parking; 8–20 ft adjacent to single-family uses; 20–32 ft on an arterial with no on-street parking"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "value": 15,
+          "text": "Interior 10 ft (2–15 units) or 15 ft (large buildings); street side 15 or 20 ft"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "value": 50
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.6",
+          "value": 72,
+          "text": "55 ft for 2–15 units; 72 ft for large buildings; 35 ft within 100 ft of an SFR zone"
+        }
+      }
+    },
+    {
+      "match": "^MU-N$",
+      "label": "MU-N Mixed Use-Neighborhood",
+      "section": "LMC Title 17 (Zoning)",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Resources (vacant mixed-use sites)",
+          "noMax": true,
+          "text": "Vacant mixed-use sites (zoned MU-N, MU-E, and MU-TOD) have no maximum density limit"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "value": 10000,
+          "text": "Single-family 4,750 sq ft; 2–15 units 10,000; 16+ units 40,000; mixed-use 10,000"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "value": 10
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "text": "Build-to-line: 10–18 ft single-family; 12–18 ft for 2–15 units; 12–20 ft for 16+ units; 0–12 ft mixed-use (10–18 on major arterials)"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "value": 5,
+          "text": "2 stories single-family; 3 for 2–15 units; 4 for 16+ units and mixed-use (5 on major arterials)"
+        }
+      }
+    },
+    {
+      "match": "^MU-E$",
+      "label": "MU-E Mixed Use-Employment",
+      "section": "LMC Title 17 (Zoning)",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Housing Resources (vacant mixed-use sites)",
+          "noMax": true,
+          "text": "Vacant mixed-use sites (zoned MU-N, MU-E, and MU-TOD) have no maximum density limit"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "value": 10000,
+          "text": "Single-family 4,750 sq ft; 2–15 units 10,000; 16+ units 40,000; mixed-use 10,000"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "value": 10
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "text": "Build-to-line: 10–18 ft single-family; 12–18 ft for 2–15 units; 12–20 ft for 16+ units; 0–12 ft mixed-use (10–18 on major arterials)"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "value": 5,
+          "text": "2 stories single-family; 3 for 2–15 units; 4 for 16+ units and mixed-use (5 on major arterials)"
+        }
+      }
+    },
+    {
+      "match": "^MU-C$",
+      "label": "MU-C Mixed Use-Commercial",
+      "section": "LMC Title 17 (Zoning)",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "value": 10000,
+          "text": "Single-family 4,750 sq ft; 2–15 units 10,000; 16+ units 40,000; mixed-use 10,000"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "value": 10
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "text": "Build-to-line: 10–18 ft single-family; 12–18 ft for 2–15 units; 12–20 ft for 16+ units; 0–12 ft mixed-use (10–18 on major arterials)"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.8",
+          "value": 5,
+          "text": "2 stories single-family; 3 for 2–15 units; 4 for 16+ units and mixed-use (5 on major arterials)"
+        }
+      }
+    }
+  ]
+}

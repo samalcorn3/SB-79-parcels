@@ -26,6 +26,11 @@
       "checked": "2026-12-02",
       "zones": 14
     },
+    "lancaster": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 11
+    },
     "lb-city": {
       "status": "partial",
       "checked": "2026-12-02",
