@@ -474,6 +474,15 @@ export function shraCard(r, ab) {
   </div>`;
 }
 
+/** The parcels making up the site, and the controls to add or remove one (handled in app.js). */
+function siteBlock(p) {
+  const list = p.site
+    ? `<p class="site-head"><b>One site of ${p.site.length} parcels.</b> Every route below treats them as one lot of ${fmt(p.lotSqFt)} sq ft; where the parcels are zoned differently, each zone is listed and the comparison uses the most permissive.</p>
+    <ul class="plain siteparcels">${p.site.map((x) => `<li>${esc(x.apn || 'Parcel')}${x.address ? ` · ${esc(x.address)}` : ''} · ${fmt(x.lotSqFt)} sq ft${x.pointIndex != null ? ` <button type="button" class="linkbtn" data-site-remove="${x.pointIndex}">remove</button>` : ''}</li>`).join('')}</ul>`
+    : '';
+  return `<div class="site">${list}<button type="button" class="linkbtn" data-site-add>+ Add an adjacent parcel to this site</button> <span class="fine">(or shift-click it on the map)</span></div>`;
+}
+
 export function renderReport(r, { standardsDoc } = {}) {
   const p = r.parcel;
   const regime = r.regime;
@@ -493,17 +502,18 @@ export function renderReport(r, { standardsDoc } = {}) {
 
   return `
   <div class="card">
-    <p class="addr">${esc(p.address || r.input.geocoded?.label || 'Parcel')}</p>
+    <p class="addr">${p.site ? `${esc(p.site[0].address || p.site[0].apn || 'Parcel')} and ${p.site.length - 1} more parcel${p.site.length > 2 ? 's' : ''}` : esc(p.address || r.input.geocoded?.label || 'Parcel')}</p>
     ${r.input.geocoded ? `<p class="matched">Your search “${esc(r.input.geocoded.query || '')}” matched <b>${esc(r.input.geocoded.label)}</b> (${esc(r.input.geocoded.type || 'match')}, score ${Math.round(r.input.geocoded.score)}).</p>` : ''}
     <dl class="kv">
       <dt>APN</dt><dd>${esc(p.apn || p.id || '—')}</dd>
       <dt>Jurisdiction</dt><dd>${esc(r.jurisdiction.name)}</dd>
       <dt>County</dt><dd>${esc(r.county.name)}</dd>
-      <dt>Lot area</dt><dd>${fmt(p.lotSqFt)} sq ft</dd>
+      <dt>Lot area</dt><dd>${fmt(p.lotSqFt)} sq ft${p.site ? ` <span class="fine">(${p.site.length} parcels combined)</span>` : ''}</dd>
       ${p.use ? `<dt>Assessor use</dt><dd>${esc(p.use)}</dd>` : ''}
       ${zoning}
       ${housingElementLine(r.housingElement)}
     </dl>
+    ${siteBlock(p)}
   </div>
 
   ${compareCard(r, undefined)}

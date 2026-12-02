@@ -241,7 +241,39 @@ export function outOfCoverageMessage(sources, countyName) {
  * Build the full report for a WGS84 point.
  * @param {{sources, standards, registry}} data  the three data/*.json documents
  */
-export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
+/**
+ * Several adjacent parcels as one site (an assemblage for one project): their outlines merged,
+ * their areas summed, and each parcel kept for the report. `parcels[0]` is the first one picked.
+ */
+export function combineParcels(parcels) {
+  const seen = new Set();
+  const list = parcels.filter((p) => {
+    const k = p.properties.apn || p.properties.id || JSON.stringify(p.geometry.coordinates).slice(0, 200);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  if (list.length === 1) return list[0];
+  const merged = turf.union(turf.featureCollection(list.map((p) => ({ type: 'Feature', properties: {}, geometry: p.geometry }))));
+  const first = list[0].properties;
+  return {
+    type: 'Feature',
+    geometry: merged.geometry,
+    properties: {
+      ...first,
+      id: list.map((p) => p.properties.id).join(' + '),
+      apn: list.map((p) => p.properties.apn || p.properties.id).join(', '),
+      address: [...new Set(list.map((p) => p.properties.address).filter(Boolean))].join('; ') || null,
+      use: [...new Set(list.map((p) => p.properties.use).filter(Boolean))].join('; ') || null,
+      // Zoning read from the parcel records (where the county publishes it): every zone on the site.
+      zoning: [...new Set(list.flatMap((p) => String(p.properties.zoning || '').split('|').map((x) => x.trim())).filter(Boolean))].join('|') || null,
+      zoningDescription: new Set(list.map((p) => p.properties.zoning)).size === 1 ? first.zoningDescription : null,
+      site: list.map((p) => ({ pointIndex: p.properties.pointIndex ?? null, apn: p.properties.apn || p.properties.id, address: p.properties.address, use: p.properties.use, lotSqFt: Math.round(turf.area(p) * SQFT_PER_SQM), geometry: p.geometry })),
+    },
+  };
+}
+
+export async function reportForPoint(data, [lon, lat], { geocoded, more = [] } = {}) {
   const { sources, standards, registry } = data;
   const errors = [];
 
@@ -253,10 +285,15 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
   // exclusions and local zoning still run; the SB 79 zone and standards queries are skipped.
   const mpo = sb79Applies(county.config) ? sources.mpos.find((m) => m.id === county.config.mpo) : null;
 
-  const parcel = pickParcel(await parcelsAtPoint(county.config, [lon, lat]));
-  if (!parcel) {
+  const first = pickParcel(await parcelsAtPoint(county.config, [lon, lat]));
+  if (!first) {
     return { ok: false, reason: 'no-parcel', message: 'No assessor parcel at this point (it may be a street or other right-of-way). Try clicking inside a lot.', county: county.config.name };
   }
+  // More parcels picked for the same site: merged into one lot for every route.
+  const others = (await Promise.all(more.map((pt, i) => parcelsAtPoint(county.config, pt).then(pickParcel).then((p) => p && { ...p, properties: { ...p.properties, pointIndex: i + 1 } }).catch(() => null)))).filter(Boolean);
+  if (others.length < more.length) errors.push(`${more.length - others.length} of the added points did not land on a parcel in ${county.config.name}, so ${more.length - others.length === 1 ? 'it was' : 'they were'} left out of the site.`);
+  const parcel = others.length ? combineParcels([{ ...first, properties: { ...first.properties, pointIndex: 0 } }, ...others]) : first;
+  const site = parcel.properties.site || null;
 
   const interior = turf.pointOnFeature(parcel).geometry;
   const zoneInfo = {};
@@ -286,7 +323,8 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
     : determineRegime({ zones, county: county.config, jurisdiction, cityName: city?.name || null, coverage });
   if (zoneInfo.fallback) regime.notes = [...(regime.notes || []), `The main map server of the ${mpo.name} did not answer, so the TOD zones were read from ${zoneInfo.fallback}.`];
   const std = computeStandards(standards, zones);
-  const lotSqFt = Math.round(turf.area(parcel) * SQFT_PER_SQM);
+  // A site of several parcels: the sum of their areas (the merged outline can differ by slivers).
+  const lotSqFt = site ? site.reduce((a, x) => a + x.lotSqFt, 0) : Math.round(turf.area(parcel) * SQFT_PER_SQM);
   const heName = hcdJurisdictionName({ cityName: city?.name, countyName: county.config.name });
   const [zoning, housingElement, opportunity, transitStops, vmt, heSites] = await Promise.all([
     localZoning(data, county.config.id, parcel, city?.name),
@@ -300,13 +338,14 @@ export async function reportForPoint(data, [lon, lat], { geocoded } = {}) {
   const report = {
     ok: true,
     generatedAt: new Date().toISOString(),
-    input: { lon, lat, geocoded },
+    input: { lon, lat, geocoded, more },
     county: { id: county.config.id, name: county.config.name, sb79Status: county.config.sb79Status, statusNote: county.config.statusNote },
     sb79Applies: !!mpo,
     mpo: mpo ? { id: mpo.id, name: mpo.name, mapPage: mpo.mapPage, draft: !!mpo.draft, notes: mpo.notes || [] } : null,
     parcel: {
       ...parcel.properties,
       raw: undefined,
+      site: site ? site.map(({ geometry, ...x }) => x) : null,
       lotSqFt,
       geometry: parcel.geometry,
       publisher: parcel.properties.publisher,

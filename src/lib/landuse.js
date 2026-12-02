@@ -197,9 +197,21 @@ export function landUseAt(features, point) {
  * @param parcel     subject Feature (properties.raw = assessor record)
  * @param neighbors  nearby parcel Features with land-use fields
  */
-export function useTests(cfg, parcel, neighbors) {
+export function useTests(cfg, parcel, neighbors, { parts = null } = {}) {
   if (!cfg) return null;
-  const site = landUseOf(cfg, parcel.properties.raw);
+  let site = landUseOf(cfg, parcel.properties.raw);
+  // A site of several parcels: the use of each, combined. Homes on any of them make the site
+  // residential (with their units added up); otherwise the first parcel that is not vacant.
+  if (parts?.length > 1) {
+    const us = parts.map((x) => landUseOf(cfg, x.properties.raw)).filter(Boolean);
+    if (us.length) {
+      const pick = us.find((u) => /^residential/.test(u.class)) || us.find((u) => u.class !== 'vacant') || us[0];
+      const units = us.some((u) => u.units != null) ? us.reduce((a, u) => a + (u.units || 0), 0) : null;
+      let cls = pick.class;
+      if (units > 0 && /^residential/.test(cls)) cls = units <= 4 ? 'residential-small' : 'residential';
+      site = { ...pick, class: cls, label: CLASS_LABEL[cls], units, description: [...new Set(us.map((u) => u.description).filter(Boolean))].join('; ') || pick.description };
+    }
+  }
   // Streets mapped as right-of-way parcels are looked through: a parcel across a street adjoins
   // (§ 65912.111(c); § 65912.121(e)), so the ray continues to the parcel on the other side.
   const isStreet = (n) => {

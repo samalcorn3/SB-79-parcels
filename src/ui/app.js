@@ -219,7 +219,7 @@ async function refreshParcels({ force = false } = {}) {
     if (parcelGroup) map.removeLayer(parcelGroup); // swap only when the new layer is ready
     currentParcels = loaded.parcels;
     loadedArea = { bbox, truncated: loaded.truncated };
-    parcelGroup = parcelLayer(L, currentParcels, (e) => lookupPoint([e.latlng.lng, e.latlng.lat])).addTo(map);
+    parcelGroup = parcelLayer(L, currentParcels, (e) => pickAt(e)).addTo(map);
     $('dl-parcels').disabled = !currentParcels.length;
     const parts = [`${currentParcels.length.toLocaleString()} parcels${loaded.truncated ? ' (truncated — zoom in)' : ''}`, `${stats.inZone.toLocaleString()} in a TOD zone`];
     if (stats.excluded) parts.push(`${stats.excluded.toLocaleString()} excluded locally`);
@@ -240,7 +240,14 @@ map.on('moveend', () => {
     refreshFire();
   }, 350);
 });
-map.on('click', (e) => lookupPoint([e.latlng.lng, e.latlng.lat]));
+// A click looks up the parcel there; shift-click, or a click after "Add an adjacent parcel",
+// adds it to the current site (several parcels for one project, treated as one lot).
+function pickAt(e) {
+  const pt = [e.latlng.lng, e.latlng.lat];
+  if ((e.originalEvent?.shiftKey || addMode) && sitePoints.length) addSitePoint(pt);
+  else lookupPoint(pt);
+}
+map.on('click', pickAt);
 ['tog-parcels', 'tog-excl'].forEach((id) => $(id).addEventListener('change', () => refreshParcels({ force: true })));
 $('tog-stops').addEventListener('change', refreshZones);
 $('tog-fire').addEventListener('change', () => refreshFire({ force: true }));
@@ -256,6 +263,8 @@ async function run(promise, label) {
       return;
     }
     reportEl.innerHTML = renderReport(r, { standardsDoc: data.standards });
+    // Addresses start a site too, so a parcel can be added to the one an address found.
+    sitePoints = [[r.input.lon, r.input.lat], ...(r.input.more || [])];
     showParcel(r.parcel.geometry);
     lastFrontages = [];
     // Where SB 79 does not apply, open AB 2011 without changing the visitor's saved tab.
@@ -335,10 +344,39 @@ function showParcel(geometry) {
   if (!map.getBounds().contains(b) || map.getZoom() < 16) map.fitBounds(b, { maxZoom: 18, padding: [40, 40] });
 }
 
-function lookupPoint([lon, lat]) {
-  setQuery({ pt: `${lon.toFixed(6)},${lat.toFixed(6)}` });
-  run(reportForPoint(data, [lon, lat]), 'Querying parcel, TOD zones, and local instruments…');
+// ---------- the site: one parcel, or several adjacent parcels for one project ----------
+let sitePoints = [];
+let addMode = false;
+function setAddMode(on) {
+  addMode = on;
+  map.getContainer().classList.toggle('adding', on);
+  const b = reportEl.querySelector('[data-site-add]');
+  if (b) b.textContent = on ? 'Click the parcel to add on the map (or press Esc)' : '+ Add an adjacent parcel to this site';
 }
+function lookupSite() {
+  setAddMode(false);
+  setQuery({ pt: sitePoints.map(([lon, lat]) => `${lon.toFixed(6)},${lat.toFixed(6)}`).join(';') });
+  const [first, ...more] = sitePoints;
+  run(reportForPoint(data, first, { more }), more.length ? `Querying the ${sitePoints.length} parcels as one site…` : 'Querying parcel, TOD zones, and local instruments…');
+}
+function lookupPoint(pt) {
+  sitePoints = [pt];
+  lookupSite();
+}
+function addSitePoint(pt) {
+  sitePoints = [...sitePoints, pt];
+  lookupSite();
+}
+reportEl.addEventListener('click', (e) => {
+  if (e.target.closest('[data-site-add]')) setAddMode(!addMode);
+  const rm = e.target.closest('[data-site-remove]');
+  if (rm) {
+    const i = Number(rm.dataset.siteRemove);
+    sitePoints = sitePoints.filter((_, k) => k !== i);
+    if (sitePoints.length) lookupSite();
+  }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && addMode) setAddMode(false); });
 
 // ---------- search: suggestions while typing, confident matches only ----------
 const qEl = $('q');
@@ -465,8 +503,12 @@ if (params.get('q')) {
   $('q').value = params.get('q');
   run(reportForAddress(data, params.get('q')), 'Querying live sources…');
 } else if (params.get('pt')) {
-  const [lon, lat] = params.get('pt').split(',').map(Number);
-  if (Number.isFinite(lon) && Number.isFinite(lat)) run(reportForPoint(data, [lon, lat]), 'Querying live sources…');
+  // One point, or several separated by ";" for a site of several parcels.
+  const pts = params.get('pt').split(';').map((x) => x.split(',').map(Number)).filter(([lon, lat]) => Number.isFinite(lon) && Number.isFinite(lat));
+  if (pts.length) {
+    sitePoints = pts;
+    lookupSite();
+  }
 }
 refreshZones();
 refreshParcels();

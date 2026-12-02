@@ -234,3 +234,9 @@ ul.plain li { margin: 4px 0; }
 .compare .notshown { margin: 8px 0 0; }
 .compare .notshown ul { margin: 4px 0 0; }
 .envelope .zone-name .sect { color: var(--ink-2); font-size: 12px; }
+/* Adding a parcel to the site: a crosshair until the next click. */
+.leaflet-container.adding, .leaflet-container.adding .leaflet-interactive { cursor: crosshair; }
+.site { margin-top: 10px; }
+.site .site-head { margin: 0 0 4px; }
+.siteparcels { margin: 0 0 6px; font-size: 13px; }
+.siteparcels li { margin: 2px 0; }

@@ -361,6 +361,19 @@ export function planCriterion(plans) {
  * @param ctx   { parcel (GeoJSON Feature), county (config), city ({name, population}|null), zones (SB 79 zones), zoning, lotSqFt,
  *               exclusions (exclusionsFor('ab2011', …) items, or null) }
  */
+/** Demolition records looked up by APN: for a site of several parcels, each parcel's, together. */
+async function siteDemolitions(sources, parcel, parts, where) {
+  if (!parts || parts.length < 2) return demolitionsForParcel(sources, parcel, where);
+  const each = await Promise.all(parts.map((p) => demolitionsForParcel(sources, p, where)));
+  const merge = (k, list) => {
+    const xs = each.map((e) => e[k]).filter(Boolean);
+    if (!xs.length) return null;
+    const ok = xs.filter((x) => !x.error);
+    return ok.length ? { ...ok[0], [list]: ok.flatMap((x) => x[list] || []), note: undefined } : xs[0];
+  };
+  return { city: merge('city', 'permits'), apr: merge('apr', 'rows'), years: each[0].years };
+}
+
 export async function ab2011ForParcel(data, ctx) {
   const { sources } = data;
   const { parcel, county, city, zones, zoning, lotSqFt, exclusions } = ctx;
@@ -374,9 +387,13 @@ export async function ab2011ForParcel(data, ctx) {
   const [x0, y0, x1, y1] = turf.bbox(parcel);
   const pad = 0.00075; // ~270 ft: corridors are at most 150 ft wide; rays stop at 250 ft
   const around = await soft('Neighbouring parcels', parcelsInBBox(county, [x0 - pad, y0 - pad, x1 + pad, y1 + pad], { maxFeatures: 3000, withLandUse: true }));
-  const neighbours = around?.features || [];
+  // A site of several parcels: its own parcels are not neighbours; their uses make up the site's.
+  const siteApns = new Set((parcel.properties.site || []).map((x) => x.apn).filter(Boolean));
+  const all = around?.features || [];
+  const parts = siteApns.size ? all.filter((n) => siteApns.has(n.properties.apn)) : null;
+  const neighbours = siteApns.size ? all.filter((n) => !siteApns.has(n.properties.apn)) : all;
   const frontages = neighbours.length ? measureFrontages(parcel, neighbours) : [];
-  let uses = neighbours.length ? useTests(county.parcels.landUse, parcel, neighbours) : null;
+  let uses = neighbours.length ? useTests(county.parcels.landUse, parcel, neighbours, { parts }) : null;
   if (uses) Object.assign(uses, { url: county.parcels.url, recorder: 'the assessor', roll: 'the assessor roll' });
   // Where the county's parcel layer carries no use, a city's own existing-land-use layer can.
   const lu = !uses && (sources.landUseLayers || []).find((l) => (l.city && l.city === city?.name) || (!l.city && (l.counties || []).includes(county.id) && (l.allJurisdictions || !city)));
@@ -408,7 +425,7 @@ export async function ab2011ForParcel(data, ctx) {
 
   const where = { cityName: city?.name, countyId: county.id, countyName: county.name, county };
   const [nr, lihtc, demo, former, localReg, plans] = await Promise.all([
-    nationalRegisterForParcel(sources, parcel), lihtcForParcel(sources, parcel), demolitionsForParcel(sources, parcel, where),
+    nationalRegisterForParcel(sources, parcel), lihtcForParcel(sources, parcel), siteDemolitions(sources, parcel, parts, where),
     uses?.vacantNeighbors?.length ? formerUrbanUses(sources, uses.vacantNeighbors, where) : null,
     localRegistersForParcel(sources, parcel, city?.name, county.id), planAreasForParcel(sources, parcel, city?.name, county.id),
   ]);
