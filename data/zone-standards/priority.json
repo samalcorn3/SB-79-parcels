@@ -1,0 +1,4 @@
+{
+  "note": "Counties whose jurisdictions the nightly zone-standards sessions do first, in this order (the repository owner's request). scripts/zone-standards-queue.mjs lists them ahead of the rest; remove a county once its jurisdictions are done.",
+  "counties": ["los-angeles"]
+}

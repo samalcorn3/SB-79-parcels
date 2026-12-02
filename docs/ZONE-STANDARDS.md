@@ -44,11 +44,20 @@ This file is the session's instructions. Follow it exactly.
    unreachable, leave the file alone and mention it in your summary.
 4. **Then finish partial files.** For each jurisdiction in `index.json` with status `partial`,
    read its `notes` for what is missing (zones not yet read, inclusionary, section links) and fill
-   in what its sources allow, before starting new jurisdictions. Spend no more than about a
-   third of the session on this.
-5. **Then new jurisdictions.** Run `NODE_USE_ENV_PROXY=1 node scripts/zone-standards-queue.mjs 15`
-   (largest population first). Work down the list until you have finished about 10–20
-   jurisdictions or are running low on session budget. For each:
+   in what its sources allow, before starting new jurisdictions. Skip any claimed in
+   `claims.json` in the last 20 hours, and claim the ones you take as in step 5. Spend no more
+   than about a third of the session on this.
+5. **Then new jurisdictions.** Run `NODE_USE_ENV_PROXY=1 node scripts/zone-standards-queue.mjs 15`.
+   It lists the counties in `data/zone-standards/priority.json` first (the owner's priorities;
+   Los Angeles County now), then the rest, largest population first, and leaves out jurisdictions
+   another session has claimed. **Claim before you start:** add each jurisdiction you will work on
+   to `data/zone-standards/claims.json` (`"<id>": { "at": "<ISO time>" }`), commit
+   (`Zone standards: claim …`) and push right away, so a session running at the same time skips
+   them. Work down the list until you have finished about 10–20 jurisdictions or are running low
+   on session budget. **Commit and push after each jurisdiction** (and remove its claim in that
+   commit): run `git pull --rebase` first; if `index.json` or `claims.json` conflicts, keep both
+   sides' entries. When every jurisdiction of a priority county has a file, remove the county from
+   `priority.json`. For each:
    1. Read `data/zoning/<id>.json` for the zone codes the site sees (its `rules` match patterns,
       and, if needed, a sample of the live layer's distinct codes via its `url`).
    2. Find the jurisdiction's own source: start from its planning department's zoning pages, then

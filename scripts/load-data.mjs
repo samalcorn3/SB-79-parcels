@@ -19,8 +19,8 @@ export async function loadZoningSources() {
   return Promise.all(files.map((f) => read(`zoning/${f}`)));
 }
 
-/** Every jurisdiction's zone-standards file (data/zone-standards/*.json except the index). */
+/** Every jurisdiction's zone-standards file (data/zone-standards/*.json except index, priority and claims). */
 export async function loadZoneStandards() {
-  const files = (await readdir(new URL('zone-standards/', root))).filter((f) => f.endsWith('.json') && f !== 'index.json').sort();
+  const files = (await readdir(new URL('zone-standards/', root))).filter((f) => f.endsWith('.json') && !['index.json', 'priority.json', 'claims.json'].includes(f)).sort();
   return Promise.all(files.map((f) => read(`zone-standards/${f}`)));
 }
