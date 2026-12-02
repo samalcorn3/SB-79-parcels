@@ -2,7 +2,7 @@
   "id": "la-city",
   "jurisdiction": "Los Angeles",
   "status": "partial",
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "sources": [
     {
       "id": "summary",
@@ -12,7 +12,7 @@
       "page": "https://planning.lacity.gov/zoning/regulations-summary",
       "kind": "bytes",
       "sha256": "2b1eae9e25dfed14193cae65e93c79195a70bbf8652a6b5f680f296010b46446",
-      "retrieved": "2026-12-01"
+      "retrieved": "2026-12-02"
     }
   ],
   "code": {
@@ -21,8 +21,10 @@
   },
   "notes": [
     "City Planning's summary says it is a guide and that the Municipal Code (Chapter 1) governs.",
-    "Covered so far: multifamily (RD, R3, RAS3, R4, RAS4, R5), commercial (CR, C1, C1.5, C2, C4, C5, CM) and industrial height districts. Not yet: single-family and agricultural zones (Table 1a, R1 variation zones), parking and open space, Chapter 1A (downtown and new-code) zones.",
-    "Q and T conditions, overlays (CPIO, CDO, RIO, HPOZ), specific plans and the D limitation can change these figures."
+    "Covered: agricultural and single-family zones (A1, A2, RA, RE, RS, R1 and the R1V, R1F, R1R and R1H variation zones, RU, RZ, RW1), two-family zones (R2, RW2), RMP, multifamily (RD, R3, RAS3, R4, RAS4, R5), commercial (CR, C1, C1.5, C2, C4, C5, CM) and their height districts. Not covered: Chapter 1A (Downtown and new-code) zones, which the summary does not include; zones the summary does not list (RE without a number, RZ5, and the 'P'-suffixed combinations such as R1P); parking and open space.",
+    "Single-family zones: residential floor area ratio (RFAR) for the standard RA, RE, RS and R1 zones is set in subsection C.5 of each zone and is not tabulated in the summary, so FAR is recorded as text there. Hillside Areas (LAMC §§ 12.21 A.17 and 12.21 C.10) and the Coastal Zone change height, yards and floor area.",
+    "Inclusionary: not recorded. Chapter 1A § 5C.3.1 (Inclusionary Housing Program, https://planning.lacity.gov/odocument/c6d24c56-d5cf-4b31-a149-207f1bb463d7/Art05-Use_v2025.1.0._Adopted.pdf) requires restricted affordable units in projects of 10 or more homes only on lots on the Chapter 1A Inclusionary Housing Map (Sets A–C), with an in-lieu fee alternative; lots not on that map are not subject to it (§ 5C.3.1 B.2). The Mello Act sets separate requirements in the Coastal Zone. No city page read in this session states the rule for the rest of the city, so neither 'none' nor a citywide requirement is recorded.",
+    "Q and T conditions, overlays (CPIO, CDO, RIO, HPOZ, RFA), specific plans and the D limitation can change these figures."
   ],
   "zones": [
     {
@@ -1240,6 +1242,1493 @@
           "source": "summary",
           "cite": "Table 2, Height District 4",
           "value": 6
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 13
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*A1-",
+      "label": "A1 Agricultural",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 2,
+          "text": "One-family dwellings; a maximum of two dwelling units per lot based on certain lot area regulations (footnote 15)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 217800,
+          "text": "5 acres"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "20% of lot depth, 25 ft max (Hillside Area: LAMC § 12.21 A.17 may govern)"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "10% of lot width, 25 ft max (Hillside Area: LAMC § 12.21 A.17 may govern)"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "25% of lot depth, 25 ft max"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*A2-",
+      "label": "A2 Agricultural",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 2,
+          "text": "A1 uses; a maximum of two dwelling units per lot based on certain lot area regulations (footnote 15)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 87120,
+          "text": "2 acres"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "20% of lot depth, 25 ft max (Hillside Area: LAMC § 12.21 A.17 may govern)"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "10% of lot width, 25 ft max (Hillside Area: LAMC § 12.21 A.17 may govern)"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "25% of lot depth, 25 ft max"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RA-",
+      "label": "RA Suburban",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 1,
+          "text": "One-family dwellings; two-family dwellings allowed when adjoining commercial or industrial zones under certain lot location and area restrictions (footnote 14)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 17500,
+          "text": "17,500 sq ft; Hillside (H) areas may alter this (footnote 1)"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "20% of lot depth, 25 ft max, but not less than prevailing (Hillside Area: LAMC § 12.21 C.10 may govern)"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 10,
+          "text": "10 ft min; for lots recorded before 7/1/66, 10% of lot width where the lot is under 70 ft wide, not less than 3 ft; plus 1 ft for each 10 ft of height above 18 ft (footnote 7); Hillside Area lots: LAMC § 12.21 C.10"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "25% of lot depth, 25 ft max"
+        }
+      },
+      "section": "LAMC § 12.07",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lapz/0-0-0-1818"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RE40-",
+      "label": "RE40 Residential Estate",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 1,
+          "text": "One-family dwellings; two-family dwellings allowed when adjoining commercial or industrial zones under certain lot location and area restrictions (footnote 14)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 40000,
+          "text": "40,000 sq ft; Hillside (H) areas may alter this (footnote 1)"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "20% of lot depth, 25 ft max, but not less than prevailing (Hillside Area: LAMC § 12.21 C.10 may govern)"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 10,
+          "text": "10 ft, plus 1 ft for each 10 ft of height above 18 ft (footnote 7)"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "25% of lot depth, 25 ft max"
+        }
+      },
+      "section": "LAMC § 12.07.01"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RE20-",
+      "label": "RE20 Residential Estate",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 1,
+          "text": "One-family dwellings; two-family dwellings allowed when adjoining commercial or industrial zones under certain lot location and area restrictions (footnote 14)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 20000,
+          "text": "20,000 sq ft; Hillside (H) areas may alter this (footnote 1)"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "20% of lot depth, 25 ft max, but not less than prevailing (Hillside Area: LAMC § 12.21 C.10 may govern)"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 10,
+          "text": "10 ft, plus 1 ft for each 10 ft of height above 18 ft (footnote 7)"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "25% of lot depth, 25 ft max"
+        }
+      },
+      "section": "LAMC § 12.07.01"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RE15-",
+      "label": "RE15 Residential Estate",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 1,
+          "text": "One-family dwellings; two-family dwellings allowed when adjoining commercial or industrial zones under certain lot location and area restrictions (footnote 14)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 15000,
+          "text": "15,000 sq ft; Hillside (H) areas may alter this (footnote 1)"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "20% of lot depth, 25 ft max, but not less than prevailing (Hillside Area: LAMC § 12.21 C.10 may govern)"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 10,
+          "text": "10% of lot width, not less than 5 ft, 10 ft max, plus 1 ft for each 10 ft of height above 18 ft (footnote 7)"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "25% of lot depth, 25 ft max"
+        }
+      },
+      "section": "LAMC § 12.07.01"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RE11-",
+      "label": "RE11 Residential Estate",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 1,
+          "text": "One-family dwellings; two-family dwellings allowed when adjoining commercial or industrial zones under certain lot location and area restrictions (footnote 14)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 11000,
+          "text": "11,000 sq ft; Hillside (H) areas may alter this (footnote 1)"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "20% of lot depth, 25 ft max, but not less than prevailing (Hillside Area: LAMC § 12.21 C.10 may govern)"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 7,
+          "text": "7 ft, or 10% of lot width where the lot is under 70 ft wide, not less than 3 ft; plus 1 ft for each 10 ft of height above 18 ft (footnote 7)"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "25% of lot depth, 25 ft max"
+        }
+      },
+      "section": "LAMC § 12.07.01"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RE9-",
+      "label": "RE9 Residential Estate",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 1,
+          "text": "One-family dwellings; two-family dwellings allowed when adjoining commercial or industrial zones under certain lot location and area restrictions (footnote 14)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 9000,
+          "text": "9,000 sq ft; Hillside (H) areas may alter this (footnote 1)"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "20% of lot depth, 25 ft max, but not less than prevailing (Hillside Area: LAMC § 12.21 C.10 may govern)"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 7,
+          "text": "7 ft, or 10% of lot width where the lot is under 70 ft wide, not less than 3 ft; plus 1 ft for each 10 ft of height above 18 ft (footnote 7)"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "25% of lot depth, 25 ft max"
+        }
+      },
+      "section": "LAMC § 12.07.01"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RS-",
+      "label": "RS Suburban",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 1,
+          "text": "One-family dwellings; two-family dwellings allowed when adjoining commercial or industrial zones under certain lot location and area restrictions (footnote 14)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 7500
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 25,
+          "text": "20% of lot depth, 25 ft max, but not less than prevailing (Hillside Area: LAMC § 12.21 C.10 may govern)"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 5,
+          "text": "5 ft, or 10% of lot width where the lot is under 50 ft wide, not less than 3 ft; plus 1 ft for each 10 ft of height above 18 ft (footnote 7)"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 20,
+          "text": "20 ft min"
+        }
+      },
+      "section": "LAMC § 12.07.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1(?:[VFRH][1-4])?(?![0-9A-Z.])",
+      "label": "R1 One-Family Residential (including the R1V, R1F, R1R and R1H variation zones)",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 1,
+          "text": "One-family dwellings (RS uses); two-family dwellings allowed when adjoining commercial or industrial zones under certain lot location and area restrictions (footnote 14)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 20,
+          "text": "20% of lot depth, 20 ft max, but not less than prevailing (Hillside Area: LAMC § 12.21 C.10 may govern)"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 5,
+          "text": "5 ft, or 10% of lot width where the lot is under 50 ft wide, not less than 3 ft; plus 1 ft for each 10 ft of height above 18 ft (footnote 7); an additional 5 ft offset for side walls over 45 ft long and over 14 ft high"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 15,
+          "text": "15 ft min"
+        }
+      },
+      "section": "LAMC § 12.08",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lapz/0-0-0-2052"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RU-",
+      "label": "RU Residential Urban",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 30
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 3500
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 3
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 10
+        }
+      },
+      "section": "LAMC § 12.08.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RZ2\\.5-",
+      "label": "RZ2.5 Residential Zero Side Yard",
+      "standards": {
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 2500
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 10,
+          "text": "10 ft min"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "text": "Zero (LAMC § 12.08.3 C.2 and 3), or 3 ft plus 1 ft for each story over the 2nd"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 15,
+          "text": "Zero (LAMC § 12.08.3 C.2 and 3), or 15 ft"
+        }
+      },
+      "section": "LAMC § 12.08.3"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RZ3-",
+      "label": "RZ3 Residential Zero Side Yard",
+      "standards": {
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 3000
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 10,
+          "text": "10 ft min"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "text": "Zero (LAMC § 12.08.3 C.2 and 3), or 3 ft plus 1 ft for each story over the 2nd"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 15,
+          "text": "Zero (LAMC § 12.08.3 C.2 and 3), or 15 ft"
+        }
+      },
+      "section": "LAMC § 12.08.3"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RZ4-",
+      "label": "RZ4 Residential Zero Side Yard",
+      "standards": {
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 4000
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 10,
+          "text": "10 ft min"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "text": "Zero (LAMC § 12.08.3 C.2 and 3), or 3 ft plus 1 ft for each story over the 2nd"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 15,
+          "text": "Zero (LAMC § 12.08.3 C.2 and 3), or 15 ft"
+        }
+      },
+      "section": "LAMC § 12.08.3"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RW1-",
+      "label": "RW1 One-Family Residential Waterways",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 1,
+          "text": "One-family dwellings"
+        },
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 30
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 2300
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 10,
+          "text": "10 ft min"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 3,
+          "text": "10% of lot width, 3 ft min; one side may be zero if the other is 6 ft (footnote 10)"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 15
+        }
+      },
+      "section": "LAMC § 12.08.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R2-",
+      "label": "R2 Two-Family Dwelling",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 2,
+          "text": "Two-family dwellings; a maximum of two dwelling units per lot based on certain lot area regulations (footnote 15)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 20,
+          "text": "20% of lot depth, 20 ft max, but not less than prevailing"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 5,
+          "text": "5 ft, or 10% of lot width where the lot is under 50 ft wide, 3 ft min; plus 1 ft for each 10 ft of height above 18 ft (footnote 7)"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 15
+        }
+      },
+      "section": "LAMC § 12.09",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lapz/0-0-0-2307"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RW2-",
+      "label": "RW2 Two-Family Residential Waterways",
+      "standards": {
+        "unitsPerLot": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 2,
+          "text": "One-family and two-family dwellings; a maximum of two dwelling units per lot based on certain lot area regulations (footnote 15)"
+        },
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 2300
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 3,
+          "text": "10% of lot width, 3 ft min, plus 1 ft for each story over the 2nd"
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1a",
+          "value": 15
+        }
+      },
+      "section": "LAMC § 12.09.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*RMP-",
+      "label": "RMP Mobile Home Park",
+      "standards": {
+        "minLotSqFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 20000
+        },
+        "lotAreaPerUnit": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 20000,
+          "text": "20,000 sq ft per dwelling unit, as the summary lists it"
+        },
+        "frontSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 25,
+          "text": "20% of lot depth, 25 ft max"
+        },
+        "sideSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 10
+        },
+        "rearSetbackFt": {
+          "source": "summary",
+          "cite": "Table 1b",
+          "value": 25,
+          "text": "25% of lot depth, 25 ft max"
+        }
+      }
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1V1(?![0-9])",
+      "label": "R1V1 R1 Variable-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 30,
+          "text": "Height of building 30 ft; encroachment plane from 22 ft at 45°; not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 0.65,
+          "text": "Residential floor area ratio 0.65 on lots up to 6,000 sq ft, stepping down to 0.55 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1V2(?![0-9])",
+      "label": "R1V2 R1 Variable-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 30,
+          "text": "Height of building 30 ft; encroachment plane from 22 ft at 45°; not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 0.55,
+          "text": "Residential floor area ratio 0.55 on lots up to 6,000 sq ft, stepping down to 0.45 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1V3(?![0-9])",
+      "label": "R1V3 R1 Variable-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 28,
+          "text": "Height of building 28 ft; encroachment plane from 20 ft at 45°; not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 0.45,
+          "text": "Residential floor area ratio 0.45 on lots up to 6,000 sq ft, stepping down to 0.35 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1V4(?![0-9])",
+      "label": "R1V4 R1 Variable-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 20,
+          "text": "Height of building 20 ft; encroachment plane from 14 ft at 45°; not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 0.4,
+          "text": "Residential floor area ratio 0.40 on lots up to 6,000 sq ft, stepping down to 0.30 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(b)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1F1(?![0-9])",
+      "label": "R1F1 R1 Front-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 30,
+          "text": "Front mass 30 ft (encroachment plane from 22 ft); rear mass, within 25 ft of the rear yard, 24 ft (plane from 16 ft); not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 0.65,
+          "text": "Residential floor area ratio 0.65 on lots up to 6,000 sq ft, stepping down to 0.55 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1F2(?![0-9])",
+      "label": "R1F2 R1 Front-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 30,
+          "text": "Front mass 30 ft (encroachment plane from 22 ft); rear mass, within 25 ft of the rear yard, 24 ft (plane from 16 ft); not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 0.55,
+          "text": "Residential floor area ratio 0.55 on lots up to 6,000 sq ft, stepping down to 0.45 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1F3(?![0-9])",
+      "label": "R1F3 R1 Front-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 28,
+          "text": "Front mass 28 ft (encroachment plane from 20 ft); rear mass, within 25 ft of the rear yard, 20 ft (plane from 14 ft); not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 0.45,
+          "text": "Residential floor area ratio 0.45 on lots up to 6,000 sq ft, stepping down to 0.35 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1F4(?![0-9])",
+      "label": "R1F4 R1 Front-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 26,
+          "text": "Front mass 26 ft (encroachment plane from 18 ft); rear mass, within 25 ft of the rear yard, 18 ft (plane from 14 ft); not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 0.4,
+          "text": "Residential floor area ratio 0.40 on lots up to 6,000 sq ft, stepping down to 0.30 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(c)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1R1(?![0-9])",
+      "label": "R1R1 R1 Rear-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 30,
+          "text": "Front mass, within 30 ft of the front yard, 24 ft (encroachment plane from 16 ft); rear mass 30 ft (plane from 22 ft); not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 0.65,
+          "text": "Residential floor area ratio 0.65 on lots up to 6,000 sq ft, stepping down to 0.55 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1R2(?![0-9])",
+      "label": "R1R2 R1 Rear-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 30,
+          "text": "Front mass, within 30 ft of the front yard, 24 ft (encroachment plane from 16 ft); rear mass 30 ft (plane from 22 ft); not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 0.55,
+          "text": "Residential floor area ratio 0.55 on lots up to 6,000 sq ft, stepping down to 0.45 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1R3(?![0-9])",
+      "label": "R1R3 R1 Rear-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 28,
+          "text": "Front mass, within 30 ft of the front yard, 20 ft (encroachment plane from 12 ft); rear mass 28 ft (plane from 20 ft); not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 0.45,
+          "text": "Residential floor area ratio 0.45 on lots up to 6,000 sq ft, stepping down to 0.35 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1R4(?![0-9])",
+      "label": "R1R4 R1 Rear-Mass Variation Zone",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 26,
+          "text": "Front mass, within 30 ft of the front yard, 18 ft (encroachment plane from 12 ft); rear mass 26 ft (plane from 18 ft); not part of any height district"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 0.4,
+          "text": "Residential floor area ratio 0.40 on lots up to 6,000 sq ft, stepping down to 0.30 on lots over 10,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "summary",
+          "cite": "Table 12.08 C.5(d)",
+          "value": 50,
+          "text": "50% on lots up to 6,000 sq ft, stepping down 2 points per 1,000 sq ft to 40% on lots over 10,000 sq ft"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1H1(?![0-9])",
+      "label": "R1H1 R1 Hillside Variation Zone",
+      "standards": {
+        "far": {
+          "source": "summary",
+          "cite": "R1H Zones; Table 12.21 C.10-2b",
+          "value": 0.65,
+          "text": "Residential floor area: the sum of each slope band's area times its ratio — 0.65 (0–14.99% slope), 0.60, 0.55, 0.50, 0.45 (60–99.99%), 0 (100%+); otherwise the R1 Hillside Area standards of LAMC § 12.21 C.10 apply"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1H2(?![0-9])",
+      "label": "R1H2 R1 Hillside Variation Zone",
+      "standards": {
+        "far": {
+          "source": "summary",
+          "cite": "R1H Zones; Table 12.21 C.10-2b",
+          "value": 0.55,
+          "text": "Residential floor area: the sum of each slope band's area times its ratio — 0.55 (0–14.99% slope), 0.50, 0.45, 0.40, 0.35 (60–99.99%), 0 (100%+); otherwise the R1 Hillside Area standards of LAMC § 12.21 C.10 apply"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1H3(?![0-9])",
+      "label": "R1H3 R1 Hillside Variation Zone",
+      "standards": {
+        "far": {
+          "source": "summary",
+          "cite": "R1H Zones; Table 12.21 C.10-2b",
+          "value": 0.45,
+          "text": "Residential floor area: the sum of each slope band's area times its ratio — 0.45 (0–14.99% slope), 0.45, 0.40, 0.35, 0.30 (60–99.99%), 0 (100%+); otherwise the R1 Hillside Area standards of LAMC § 12.21 C.10 apply"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*R1H4(?![0-9])",
+      "label": "R1H4 R1 Hillside Variation Zone",
+      "standards": {
+        "far": {
+          "source": "summary",
+          "cite": "R1H Zones; Table 12.21 C.10-2b",
+          "value": 0.4,
+          "text": "Residential floor area: the sum of each slope band's area times its ratio — 0.40 (0–14.99% slope), 0.35, 0.30, 0.25, 0.20 (60–99.99%), 0 (100%+); otherwise the R1 Hillside Area standards of LAMC § 12.21 C.10 apply"
+        }
+      },
+      "section": "LAMC § 12.08 C.5"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:A1|A2|RZ2\\.5|RZ3|RZ4|RMP|RW2)-1(?![LVXS0-9])",
+      "label": "A1, A2, RZ, RMP and RW2, Height District 1",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 45,
+          "text": "A1 and A2 in Hillside Areas: 36 or 45 ft (LAMC § 12.21 A.17)"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 3
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:A1|A2|RZ2\\.5|RZ3|RZ4|RMP|RW2)-1VL(?![LVXS0-9])",
+      "label": "A1, A2, RZ, RMP and RW2, Height District 1VL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 45,
+          "text": "A1 and A2 in Hillside Areas: 36 or 45 ft (LAMC § 12.21 A.17)"
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3,
+          "text": "Buildings used entirely for residential are only limited as to feet, not stories (†)"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:A1|A2|RZ2\\.5|RZ3|RZ4|RMP|RW2)-1XL(?![LVXS0-9])",
+      "label": "A1, A2, RZ, RMP and RW2, Height District 1XL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 30,
+          "text": "A1 and A2 in Hillside Areas: 36 or 45 ft (LAMC § 12.21 A.17)"
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 2,
+          "text": "Buildings used entirely for residential are only limited as to feet, not stories (†)"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 3
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:A1|A2|RZ2\\.5|RZ3|RZ4|RMP|RW2)-2(?![LVXS0-9])",
+      "label": "A1, A2, RZ, RMP and RW2, Height District 2",
+      "standards": {
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:A1|A2|RZ2\\.5|RZ3|RZ4|RMP|RW2)-3(?![LVXS0-9])",
+      "label": "A1, A2, RZ, RMP and RW2, Height District 3",
+      "standards": {
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 10
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:A1|A2|RZ2\\.5|RZ3|RZ4|RMP|RW2)-4(?![LVXS0-9])",
+      "label": "A1, A2, RZ, RMP and RW2, Height District 4",
+      "standards": {
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 13
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RA|RE40|RE20|RE15|RE11)-1(?![LVXS0-9])",
+      "label": "RA, RE40, RE20, RE15 and RE11, Height District 1",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 36,
+          "text": "36 ft where the roof slope is 25% or more; 30 ft where less; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "text": "Residential floor area ratio set by subsection C.5 of each zone (Hillside Area: LAMC § 12.21 C.10); Coastal Zone outside Hillside Areas: floor area per LAMC § 12.21.1 A"
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RA|RE40|RE20|RE15|RE11)-1L(?![LVXS0-9])",
+      "label": "RA, RE40, RE20, RE15 and RE11, Height District 1L",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 36,
+          "text": "36 ft where the roof slope is 25% or more; 30 ft where less; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "text": "Residential floor area ratio set by subsection C.5 of each zone (Hillside Area: LAMC § 12.21 C.10); Coastal Zone outside Hillside Areas: floor area per LAMC § 12.21.1 A"
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RA|RE40|RE20|RE15|RE11)-1VL(?![LVXS0-9])",
+      "label": "RA, RE40, RE20, RE15 and RE11, Height District 1VL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 36,
+          "text": "36 ft where the roof slope is 25% or more; 30 ft where less; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "text": "Residential floor area ratio set by subsection C.5 of each zone (Hillside Area: LAMC § 12.21 C.10); Coastal Zone outside Hillside Areas: floor area per LAMC § 12.21.1 A"
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RA|RE40|RE20|RE15|RE11)-1XL(?![LVXS0-9])",
+      "label": "RA, RE40, RE20, RE15 and RE11, Height District 1XL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 30,
+          "text": "30 ft where the roof slope is 25% or more; 30 ft where less"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "text": "Residential floor area ratio set by subsection C.5 of each zone (Hillside Area: LAMC § 12.21 C.10); Coastal Zone outside Hillside Areas: floor area per LAMC § 12.21.1 A"
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RA|RE40|RE20|RE15|RE11)-1SS(?![LVXS0-9])",
+      "label": "RA, RE40, RE20, RE15 and RE11, Height District 1SS",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1SS",
+          "value": 18,
+          "text": "18 ft (22 ft in a Hillside Area where the roof slope is 25% or more)"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1SS",
+          "text": "Residential floor area ratio set by subsection C.5 of each zone (Hillside Area: LAMC § 12.21 C.10); Coastal Zone outside Hillside Areas: floor area per LAMC § 12.21.1 A"
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RA|RE40|RE20|RE15|RE11)-2(?![LVXS0-9])",
+      "label": "RA, RE40, RE20, RE15 and RE11, Height District 2",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 36,
+          "text": "36 ft where the roof slope is 25% or more; 30 ft where less; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RA|RE40|RE20|RE15|RE11)-3(?![LVXS0-9])",
+      "label": "RA, RE40, RE20, RE15 and RE11, Height District 3",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 36,
+          "text": "36 ft where the roof slope is 25% or more; 30 ft where less; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 10
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RA|RE40|RE20|RE15|RE11)-4(?![LVXS0-9])",
+      "label": "RA, RE40, RE20, RE15 and RE11, Height District 4",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 36,
+          "text": "36 ft where the roof slope is 25% or more; 30 ft where less; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 13
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RE9|RS|R1)-1(?![LVXS0-9])",
+      "label": "RE9, RS and R1, Height District 1",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 33,
+          "text": "33 ft where the roof slope is 25% or more; 28 ft where less; R1 subject to the encroachment plane; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "text": "Residential floor area ratio set by subsection C.5 of each zone (Hillside Area: LAMC § 12.21 C.10); Coastal Zone outside Hillside Areas: floor area per LAMC § 12.21.1 A"
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RE9|RS|R1)-1L(?![LVXS0-9])",
+      "label": "RE9, RS and R1, Height District 1L",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "value": 33,
+          "text": "33 ft where the roof slope is 25% or more; 28 ft where less; R1 subject to the encroachment plane; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1L",
+          "text": "Residential floor area ratio set by subsection C.5 of each zone (Hillside Area: LAMC § 12.21 C.10); Coastal Zone outside Hillside Areas: floor area per LAMC § 12.21.1 A"
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RE9|RS|R1)-1VL(?![LVXS0-9])",
+      "label": "RE9, RS and R1, Height District 1VL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 33,
+          "text": "33 ft where the roof slope is 25% or more; 28 ft where less; R1 subject to the encroachment plane; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "text": "Residential floor area ratio set by subsection C.5 of each zone (Hillside Area: LAMC § 12.21 C.10); Coastal Zone outside Hillside Areas: floor area per LAMC § 12.21.1 A"
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RE9|RS|R1)-1XL(?![LVXS0-9])",
+      "label": "RE9, RS and R1, Height District 1XL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 30,
+          "text": "30 ft where the roof slope is 25% or more; 28 ft where less; R1 subject to the encroachment plane"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "text": "Residential floor area ratio set by subsection C.5 of each zone (Hillside Area: LAMC § 12.21 C.10); Coastal Zone outside Hillside Areas: floor area per LAMC § 12.21.1 A"
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RE9|RS|R1)-1SS(?![LVXS0-9])",
+      "label": "RE9, RS and R1, Height District 1SS",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1SS",
+          "value": 18,
+          "text": "18 ft (22 ft in a Hillside Area where the roof slope is 25% or more); R1 subject to the encroachment plane"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1SS",
+          "text": "Residential floor area ratio set by subsection C.5 of each zone (Hillside Area: LAMC § 12.21 C.10); Coastal Zone outside Hillside Areas: floor area per LAMC § 12.21.1 A"
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RE9|RS|R1)-2(?![LVXS0-9])",
+      "label": "RE9, RS and R1, Height District 2",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 33,
+          "text": "33 ft where the roof slope is 25% or more; 28 ft where less; R1 subject to the encroachment plane; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RE9|RS|R1)-3(?![LVXS0-9])",
+      "label": "RE9, RS and R1, Height District 3",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 33,
+          "text": "33 ft where the roof slope is 25% or more; 28 ft where less; R1 subject to the encroachment plane; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 10
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:RE9|RS|R1)-4(?![LVXS0-9])",
+      "label": "RE9, RS and R1, Height District 4",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 33,
+          "text": "33 ft where the roof slope is 25% or more; 28 ft where less; R1 subject to the encroachment plane; Coastal Zone outside Hillside Areas: 45 ft"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 13
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R2)-1(?![LVXS0-9])",
+      "label": "R2, Height District 1",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 33
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1",
+          "value": 3
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R2)-1VL(?![LVXS0-9])",
+      "label": "R2, Height District 1VL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 33
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3,
+          "text": "Buildings used entirely for residential are only limited as to feet, not stories (†)"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1VL",
+          "value": 3
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R2)-1XL(?![LVXS0-9])",
+      "label": "R2, Height District 1XL",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 30
+        },
+        "stories": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 2,
+          "text": "Buildings used entirely for residential are only limited as to feet, not stories (†)"
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 1XL",
+          "value": 3
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R2)-2(?![LVXS0-9])",
+      "label": "R2, Height District 2",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 33
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 2",
+          "value": 6
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R2)-3(?![LVXS0-9])",
+      "label": "R2, Height District 3",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 33
+        },
+        "far": {
+          "source": "summary",
+          "cite": "Table 2, Height District 3",
+          "value": 10
+        }
+      },
+      "section": "LAMC § 12.21.1"
+    },
+    {
+      "match": "^(?:[\\[(][^\\])]*[\\])])*(?:R2)-4(?![LVXS0-9])",
+      "label": "R2, Height District 4",
+      "standards": {
+        "heightFt": {
+          "source": "summary",
+          "cite": "Table 2, Height District 4",
+          "value": 33
         },
         "far": {
           "source": "summary",

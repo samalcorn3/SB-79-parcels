@@ -4,8 +4,8 @@
   "jurisdictions": {
     "la-city": {
       "status": "partial",
-      "checked": "2026-12-01",
-      "zones": 59
+      "checked": "2026-12-02",
+      "zones": 121
     },
     "west-hollywood": {
       "status": "partial",

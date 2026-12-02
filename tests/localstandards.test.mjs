@@ -89,14 +89,16 @@ test('zone standards from a city’s published source: entries merge in order; t
   const d = codeStandardsFor(la, 'R4-2D').standards; // the D limitation replaces the district's FAR with text
   assert.equal(d.far.value, undefined);
   assert.match(d.far.text, /D \(development\) limitation/);
-  assert.equal(codeStandardsFor(la, 'R1-1'), null); // single-family zones not read yet
+  const r1 = codeStandardsFor(la, 'R1-1').standards; // base zone, then its height district
+  assert.equal(r1.minLotSqFt.value, 5000);
+  assert.equal(r1.heightFt.value, 33);
   const ls = localStandards({ zones: [{ code: 'R3-1', limits: [] }] }, { lotSqFt: 7500, zoneStandards: la });
   assert.equal(ls.max.lotAreaPerUnit.value, 800);
   assert.equal(ls.lot.units, 9); // 7,500 / 800 = 9.4
   assert.equal(ls.max.heightFt.value, 45);
   assert.equal(ls.lot.floorAreaSqFt, 22500); // FAR 3
   assert.equal(ls.max.lotAreaPerUnit.from, 'code');
-  assert.match(ls.max.lotAreaPerUnit.source.name, /checked 2026-12-01/);
+  assert.match(ls.max.lotAreaPerUnit.source.name, /checked \d{4}-\d{2}-\d{2}/);
   // A figure in the city's own zoning layer outranks the published standards.
   const both = localStandards({ zones: [{ code: 'R3-1', limits: [{ label: 'Maximum height', value: '40 ft', from: 'layer' }] }] }, { lotSqFt: 7500, zoneStandards: la });
   assert.equal(both.max.heightFt.value, 40);
