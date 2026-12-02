@@ -1,0 +1,8 @@
+{
+  "id": "inglewood",
+  "jurisdiction": "Inglewood",
+  "status": "blocked",
+  "checked": "2026-12-02",
+  "blocked": "https://www.cityofinglewood.org/ answered HTTP 403 with a Cloudflare 'Just a moment...' challenge on 2026-12-02. No adopted 6th-cycle housing element for Inglewood was found on www.hcd.ca.gov (only HCD's April 2022 review of the draft), so no fallback source was available.",
+  "sources": []
+}
