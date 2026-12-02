@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git fetch origin claude/ab2011)",
+      "Bash(git pull --rebase origin claude/ab2011)",
+      "Bash(git push origin claude/ab2011)",
+      "Bash(git push -u origin claude/ab2011)",
+      "Bash(git push -q origin claude/ab2011)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)"
+    ]
+  }
+}
