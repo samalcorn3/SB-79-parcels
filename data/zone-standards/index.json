@@ -12,6 +12,10 @@
       "checked": "2026-12-02",
       "zones": 19
     },
+    "palmdale": {
+      "status": "blocked",
+      "checked": "2026-12-02"
+    },
     "pasadena": {
       "status": "partial",
       "checked": "2026-12-02",

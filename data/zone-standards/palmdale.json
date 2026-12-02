@@ -1,0 +1,15 @@
+{
+  "id": "palmdale",
+  "jurisdiction": "Palmdale",
+  "status": "blocked",
+  "checked": "2026-12-02",
+  "blocked": "https://ecode360.com/PA4578 (Palmdale Municipal Code, linked from the city's Forms & Resources page) answered HTTP 403 with a Cloudflare 'Just a moment...' challenge. The city's own pages (cityofpalmdaleca.gov) publish only how-to user manuals that point to the code's tables (e.g. Table 17.36.010-2) without the figures.",
+  "sources": [],
+  "code": {
+    "name": "Palmdale Municipal Code, Title 17 (Zoning)",
+    "url": "https://ecode360.com/PA4578"
+  },
+  "notes": [
+    "The city's current Zoning Code uses new zone names (e.g. RN3, Residential Neighborhood 3; Division 3, Residential Zones), while the city's zoning map layer still carries the earlier names (R-1-7,000, R-2, R-3, R-4 (30), C-1 … with a 'PZ' suffix on some), so the adopted housing element's older zone standards were not used: they would not reflect the current code."
+  ]
+}
