@@ -5,6 +5,37 @@
   "checked": "2026-12-02",
   "sources": [
     {
+      "id": "tod",
+      "title": "The New Downtown Inglewood and Fairview Heights Transit Oriented Development Plan and Design Guidelines (adopted October 2016), Figures 3.3, 4.3, 6.3 and 7.3",
+      "publisher": "City of Inglewood",
+      "url": "https://www.cityofinglewood.org/DocumentCenter/View/16438/Adopted-DT-and-FV-TOD-Plan_low-resolution",
+      "page": "https://www.cityofinglewood.org/834/Transit-Oriented-Development",
+      "kind": "bytes",
+      "sha256": "e3a0f31fb00ce0a28a2a744ed2b3862179e39a623b21673e87d2b27ea166cfc2",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Adopted DT and FV TOD Plan_low resolution.pdf",
+        "exported": "2026-12-02",
+        "note": "Downloaded by the site owner from the city's Document Center, which answers automated requests with a Cloudflare challenge; the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "hpord",
+      "title": "Ordinance No. 09-12, approving the Hollywood Park Specific Plan (SP-08-01), adopted July 8, 2009",
+      "publisher": "City of Inglewood",
+      "url": "https://www.cityofinglewood.org/DocumentCenter/View/113/Ordinance-09-12-HP-Specific-Plan",
+      "kind": "bytes",
+      "sha256": "a33416a01648d4949084273cc75f6f60487f6bf11b2569f2b97be9a6c17b7832",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Ordinance 2009-12 (HP Specific Plan) (PDF).PDF",
+        "exported": "2026-12-02",
+        "note": "Scanned copy downloaded by the site owner from the city's Document Center; the fingerprint is of that file."
+      }
+    },
+    {
       "id": "r1",
       "title": "Inglewood Municipal Code, Chapter 12, §§ 12-18 to 12-18.9.1 (R-1 One-Family Zone)",
       "publisher": "City of Inglewood (published by eCode360 / General Code)",
@@ -385,13 +416,14 @@
     "url": "https://ecode360.com/IN4942"
   },
   "notes": [
-    "The City of Inglewood's website (www.cityofinglewood.org) answers automated requests with a Cloudflare challenge, and its code is on eCode360, which blocks automated reading. These standards come from PDF prints of the eCode360 pages that the site owner exported and supplied on 2026-12-02; they are not re-read automatically.",
+    "The City of Inglewood's website (www.cityofinglewood.org) answers automated requests with a Cloudflare challenge, and its code is on eCode360, which blocks automated reading. These standards come from PDF prints of the eCode360 pages and from city documents (the Downtown and Fairview Heights TOD Plan, Ordinance 09-12) that the site owner downloaded and supplied on 2026-12-02; they are not re-read automatically.",
     "The R-1½, R-2 and R-2A side and rear yards are 'same as R-1 zone' (§§ 12-19.3, 12-19.4, 12-20.3, 12-20.4, 12-20.11) and are recorded from the R-1 sections.",
     "R-1, R-2, R-3, R-4 and C-3 lots inside the Transit Oriented Development plan areas follow those plans' standards where they conflict (§§ 12-18.9, 12-20.8, 12-21.8, 12-22.7, 12-25.7). New multifamily and mixed-use buildings of two or more units must meet the city's Objective Design Standards and Guidelines outside specific plan areas (§§ 12-18.9.1, 12-18.10, 12-20.9, 12-20.13, 12-21.9, 12-22.8).",
-    "These zones take their permitted uses from Transit Oriented Development plans that were not supplied, so they have no entry. Downtown Inglewood and Fairview Heights TOD Plan: MU-1 (§ 12-31.21), MU-3 (residential, retail, office or institutional uses on Redondo Boulevard; § 12-31.31), MU-4 (medium densities along West Boulevard; § 12-31.36) and H-C (Historic Downtown, its purpose names ground-floor retail and residential uses; §§ 12-31.45, 12-31.46) and C-N (office and retail uses on Hyde Park Boulevard; §§ 12-31.50, 12-31.51). Westchester/Veterans TOD Plan: MU-2A (Freeway Corridor District offices, flex and light industry; § 12-31.29), MU-A (arts cluster; § 12-31.38) and A-C (§ 12-31.17). Both plans: MU-2 (TechTown offices, flex and light industry; § 12-31.26). The TOD plans generally: MU-C (Mixed Use Corridor; § 12-31.41).",
+    "MU-1, MU-2, MU-3, MU-4, MU-C, H-C and C-N are read from the adopted Downtown and Fairview Heights TOD Plan (October 2016), which the code makes their source of permitted uses (§§ 12-31.21, 12-31.26, 12-31.31, 12-31.36, 12-31.41, 12-31.46, 12-31.51). Where a plan figure is a range (MU-1 height and lot size by subdistrict), the subdistrict map is Figures 3.1 and 6.1; the zoning layer does not tell the subdistricts apart. Amendments to the plan after 2016, if any, are not reflected.",
+    "Not read from a plan: MU-2A, MU-A and A-C (Westchester/Veterans TOD Plan; §§ 12-31.29, 12-31.38, 12-31.17) and the MU-1A overlay (Crenshaw/Imperial TOD Plan). The copies supplied of those two plans are marked 'Third Public Review Draft – September 2021', not the versions the City Council adopted (Ord. 22-03, December 2021), so no figures were taken from them.",
+    "Inside the Downtown TOD area, R-3 and R-4 follow the plan's Figure 4.3: R-3 3 stories or 40 ft and R-4 4 stories or 55 ft, with a 'prevailing' street setback (defined in § A.6); in Fairview Heights, R-3 is 3 stories or 40 ft with a 10–20 ft street setback (Figure 7.3). The R-3 and R-4 entries give the citywide code figures, because the zoning layer does not mark which lots are inside a TOD area.",
     "The Downtown TOD plan also supersedes the C-1 regulations where applicable (§ 12-23.7). In MU-1, affordable housing developments in the Westchester/Veterans and Crenshaw/Imperial TOD plan areas that provide 20% lower-income units are allowed by right without planning approval (§ 12-31.22).",
-    "The Hollywood Park Specific Plan itself (its land use plan and development standards) was not supplied; the HPSP entry records only what IMC Article 10.1 says.",
-    "Not covered (not supplied): the TOD MU-1A overlay (C-2,MU-1A and R-3, MU-1A).",
+    "The Hollywood Park Specific Plan itself (its land use plan and development standards) was not supplied; the HPSP entry records only what IMC Article 10.1 says. Ordinance 09-12 (supplied) approves the plan with conditions but does not contain its standards.",
     "Inclusionary: not recorded. The supplied density bonus article (§§ 12-128 to 12-132, Ord. 14-02) carries out the State Density Bonus Law for projects that choose to use it; it does not say whether the city has a mandatory inclusionary requirement. Its own bonus and incentive tables (§§ 12-130, 12-132(A)) are read together with Government Code § 65915 (§ 12-129(E)); the site applies current state law for the bonus itself."
   ],
   "densityBonus": {
@@ -1033,6 +1065,271 @@
           "source": "hpsp",
           "cite": "§ 12-31.13",
           "text": "Set by the Hollywood Park Specific Plan, which governs setbacks, building height, parking and other development standards in the zone"
+        }
+      }
+    },
+    {
+      "match": "^MU-1$",
+      "label": "TOD Mixed-Use 1",
+      "section": "IMC §§ 12-31.20 to 12-31.22.2; Downtown and Fairview Heights TOD Plan",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Residential units: P (Downtown and Fairview Heights use tables)",
+        "source": "tod",
+        "cite": "Figure 3.3a (p. 34); Figure 6.3a (p. 66)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37); Figure 7.3 (p. 69)",
+          "text": "No density figure is set; the plan's standards table gives height, lot size, setbacks and parking only, and it says density bonuses are to be translated into added stories (§§ 4.7, 7.7)"
+        },
+        "heightFt": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37); Figure 7.3 (p. 69)",
+          "text": "North Station 9 stories or 116 ft; North Market Place 8 stories or 104 ft; South Market Place 6 stories or 80 ft; Fairview Heights Industrial Triangle 6 stories or 90 ft; the more restrictive of stories and feet applies; corner towers up to 15 ft higher (note 1)",
+          "range": [
+            80,
+            116
+          ],
+          "rangeBy": "TOD subdistrict"
+        },
+        "stories": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37); Figure 7.3 (p. 69)",
+          "text": "North Station 9; North Market Place 8; South Market Place 6; Fairview Heights Industrial Triangle 6",
+          "range": [
+            6,
+            9
+          ],
+          "rangeBy": "TOD subdistrict"
+        },
+        "minLotSqFt": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37); Figure 7.3 (p. 69); §§ 4.7, 7.7",
+          "text": "North Station 120,000 sq ft; North Market Place 80,000; South Market Place 40,000; Fairview Heights Industrial Triangle 80,000; owners of smaller lots may build only up to their current height and with current uses",
+          "range": [
+            40000,
+            120000
+          ],
+          "rangeBy": "TOD subdistrict"
+        },
+        "frontSetbackFt": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37); Figure 7.3 (p. 69)",
+          "value": 0,
+          "text": "Public street setback 0 ft; public alley setback 0–2 ft"
+        }
+      }
+    },
+    {
+      "match": "^H-C$",
+      "label": "Historic Core",
+      "section": "IMC §§ 12-31.45 to 12-31.49; Downtown TOD Plan",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Residential units: P",
+        "source": "tod",
+        "cite": "Figure 3.3a (p. 34)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37)",
+          "text": "No density figure is set; the plan's standards table gives height, lot size, setbacks and parking only, and it says density bonuses are to be translated into added stories (§§ 4.7, 7.7)"
+        },
+        "heightFt": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37)",
+          "value": 68,
+          "text": "5 stories or 68 ft; where a parcel abuts Market Street, 3 stories or 45 ft within 20 ft of Market Street and 4 stories or 55 ft within 40 ft (note 8)"
+        },
+        "stories": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37)",
+          "value": 5
+        },
+        "frontSetbackFt": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37)",
+          "value": 0,
+          "text": "Public street setback 0 ft; public alley setback 0–2 ft"
+        }
+      }
+    },
+    {
+      "match": "^MU-2$",
+      "label": "TOD Mixed-Use 2 (TechTown)",
+      "section": "IMC §§ 12-31.25 to 12-31.27; Downtown TOD Plan",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Residential units: N (live-work units in existing structures and a residential caretaker's unit: P)",
+        "source": "tod",
+        "cite": "Figure 3.3a (p. 34)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37)",
+          "value": 60,
+          "text": "4 stories or 60 ft"
+        },
+        "stories": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37)",
+          "value": 4
+        },
+        "minLotSqFt": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37); § 4.7",
+          "value": 80000,
+          "text": "80,000 sq ft; owners of smaller lots may build only up to their current height and with current uses"
+        },
+        "frontSetbackFt": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37)",
+          "value": 0,
+          "text": "Public street setback 0–10 ft; public alley setback 0–2 ft"
+        }
+      }
+    },
+    {
+      "match": "^MU-C$",
+      "label": "TOD Mixed-Use Corridor",
+      "section": "IMC §§ 12-31.40 to 12-31.42; Downtown TOD Plan",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Residential units: P",
+        "source": "tod",
+        "cite": "Figure 3.3a (p. 34)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37)",
+          "text": "No density figure is set; the plan's standards table gives height, lot size, setbacks and parking only, and it says density bonuses are to be translated into added stories (§§ 4.7, 7.7)"
+        },
+        "heightFt": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37)",
+          "value": 55,
+          "text": "4 stories or 55 ft"
+        },
+        "stories": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37)",
+          "value": 4
+        },
+        "frontSetbackFt": {
+          "source": "tod",
+          "cite": "Figure 4.3 (p. 37)",
+          "value": 0,
+          "text": "Public street setback 0–5 ft; public alley setback 0–2 ft"
+        }
+      }
+    },
+    {
+      "match": "^MU-3$",
+      "label": "TOD Mixed-Use 3 (Redondo Boulevard)",
+      "section": "IMC §§ 12-31.30 to 12-31.31; Fairview Heights TOD Plan",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Residential units: P",
+        "source": "tod",
+        "cite": "Figure 6.3a (p. 66)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "text": "No density figure is set; the plan's standards table gives height, lot size, setbacks and parking only, and it says density bonuses are to be translated into added stories (§§ 4.7, 7.7)"
+        },
+        "heightFt": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "value": 75,
+          "text": "5 stories or 75 ft; at most 3 stories or 33.5 ft (including parapets and roof forms) within 25 ft of the rear alley, and 4 stories or 43.5 ft within 50 ft (note 8)"
+        },
+        "stories": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "value": 5
+        },
+        "frontSetbackFt": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "value": 0,
+          "text": "Public street setback 0–5 ft; public alley setback 0–2 ft, or more if required for parking access"
+        }
+      }
+    },
+    {
+      "match": "^MU-4$",
+      "label": "TOD Mixed-Use 4 (West Boulevard)",
+      "section": "IMC §§ 12-31.35 to 12-31.36; Fairview Heights TOD Plan",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Residential units: P",
+        "source": "tod",
+        "cite": "Figure 6.3a (p. 66)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "text": "No density figure is set; the plan's standards table gives height, lot size, setbacks and parking only, and it says density bonuses are to be translated into added stories (§§ 4.7, 7.7)"
+        },
+        "heightFt": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "value": 50,
+          "text": "4 stories or 50 ft; 2 stories or 25 ft within 20 ft of a rear alley abutting an R-2A zone, and 3 stories or 40 ft within 35 ft (note 9)"
+        },
+        "stories": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "value": 4
+        },
+        "frontSetbackFt": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "value": 0,
+          "text": "Public street setback 0–10 ft; alley setback per the prototype requirements"
+        }
+      }
+    },
+    {
+      "match": "^C-N$",
+      "label": "C-N Neighborhood Commercial (Hyde Park Boulevard)",
+      "section": "IMC §§ 12-31.50 to 12-31.51; Fairview Heights TOD Plan",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Residential units: P",
+        "source": "tod",
+        "cite": "Figure 6.3a (p. 66)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "text": "No density figure is set; the plan's standards table gives height, lot size, setbacks and parking only, and it says density bonuses are to be translated into added stories (§§ 4.7, 7.7)"
+        },
+        "heightFt": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "value": 40,
+          "text": "3 stories or 40 ft"
+        },
+        "stories": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "value": 3
+        },
+        "frontSetbackFt": {
+          "source": "tod",
+          "cite": "Figure 7.3 (p. 69)",
+          "value": 0,
+          "text": "Public street setback 0–5 ft; alley setback per the prototype requirements"
         }
       }
     }
