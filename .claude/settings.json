@@ -1,6 +1,7 @@
 {
   "permissions": {
     "allow": [
+      "Bash(git checkout claude/ab2011)",
       "Bash(git add *)",
       "Bash(git commit *)",
       "Bash(git fetch origin claude/ab2011)",
