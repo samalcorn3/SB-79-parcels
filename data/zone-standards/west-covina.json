@@ -1,0 +1,8 @@
+{
+  "id": "west-covina",
+  "jurisdiction": "West Covina",
+  "status": "blocked",
+  "checked": "2026-12-02",
+  "blocked": "https://www.westcovina.org/ answered HTTP 403 'Access Denied' to automated requests on 2026-12-02. No adopted 6th-cycle housing element for West Covina was found on www.hcd.ca.gov (HCD's January 2023 letter reviewed an element adopted November 15, 2022, but the element itself was not found there), so no fallback source was available.",
+  "sources": []
+}

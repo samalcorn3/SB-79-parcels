@@ -58,6 +58,10 @@
       "checked": "2026-12-02",
       "zones": 9
     },
+    "west-covina": {
+      "status": "blocked",
+      "checked": "2026-12-02"
+    },
     "west-hollywood": {
       "status": "partial",
       "checked": "2026-12-01",
