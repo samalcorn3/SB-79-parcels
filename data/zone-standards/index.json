@@ -7,6 +7,10 @@
       "checked": "2026-12-02",
       "zones": 4
     },
+    "downey": {
+      "status": "blocked",
+      "checked": "2026-12-02"
+    },
     "glendale": {
       "status": "partial",
       "checked": "2026-12-02",
@@ -35,6 +39,10 @@
       "status": "partial",
       "checked": "2026-12-02",
       "zones": 9
+    },
+    "pomona": {
+      "status": "blocked",
+      "checked": "2026-12-02"
     },
     "torrance": {
       "status": "partial",

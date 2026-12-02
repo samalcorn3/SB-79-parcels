@@ -1,0 +1,11 @@
+{
+  "id": "pomona",
+  "jurisdiction": "Pomona",
+  "status": "blocked",
+  "checked": "2026-12-02",
+  "blocked": "https://www.pomonaca.gov/ (and https://www.pomonaca.gov/government/departments/development-services/planning) answered HTTP 403 'Access Denied' to automated requests on 2026-12-02.",
+  "sources": [],
+  "notes": [
+    "The city's zoning map uses the form-based zones of the 2024 Pomona Zoning Code (e.g. HM1-N1-R1, LM2-G1-CX1, specific plans), which the 2022 adopted housing element does not describe, so no fallback source was used."
+  ]
+}

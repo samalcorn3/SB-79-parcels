@@ -1,0 +1,11 @@
+{
+  "id": "downey",
+  "jurisdiction": "Downey",
+  "status": "blocked",
+  "checked": "2026-12-02",
+  "blocked": "https://www.downeyca.org/ (and https://www.downeyca.org/our-city/departments/community-development/planning) answered HTTP 403 'Access Denied' to automated requests on 2026-12-02.",
+  "sources": [],
+  "notes": [
+    "The city's zoning layer carries only zone categories (e.g. 'Residential Zones', 'Commercial Zones') and specific plan names, not zone codes, so even a housing element's per-zone table could not be matched to parcels; no fallback source was used."
+  ]
+}
