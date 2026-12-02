@@ -32,8 +32,9 @@
       "standards": {
         "minLotSqFt": {
           "source": "he",
-          "cite": "Table III-18",
-          "value": 5000
+          "cite": "Table III-18; Minimum Lot Sizes (p. 134)",
+          "value": 5000,
+          "text": "5,000 sq ft; the minimum lot size in zones that permit residential uses is generally 5,000 sq ft, but there are areas with larger lot size requirements"
         },
         "heightFt": {
           "source": "he",
@@ -67,8 +68,9 @@
       "standards": {
         "minLotSqFt": {
           "source": "he",
-          "cite": "Table III-18",
-          "value": 10000
+          "cite": "Table III-18; Minimum Lot Sizes (p. 134)",
+          "value": 10000,
+          "text": "10,000 sq ft; the minimum lot size in zones that permit residential uses is generally 5,000 sq ft, but there are areas with larger lot size requirements"
         },
         "heightFt": {
           "source": "he",
@@ -102,8 +104,9 @@
       "standards": {
         "minLotSqFt": {
           "source": "he",
-          "cite": "Table III-18",
-          "value": 5000
+          "cite": "Table III-18; Minimum Lot Sizes (p. 134)",
+          "value": 5000,
+          "text": "5,000 sq ft; the minimum lot size in zones that permit residential uses is generally 5,000 sq ft, but there are areas with larger lot size requirements"
         },
         "heightFt": {
           "source": "he",
@@ -137,8 +140,9 @@
       "standards": {
         "minLotSqFt": {
           "source": "he",
-          "cite": "Table III-18",
-          "value": 5000
+          "cite": "Table III-18; Minimum Lot Sizes (p. 134)",
+          "value": 5000,
+          "text": "5,000 sq ft; the minimum lot size in zones that permit residential uses is generally 5,000 sq ft, but there are areas with larger lot size requirements"
         },
         "heightFt": {
           "source": "he",
@@ -172,9 +176,9 @@
       "standards": {
         "minLotSqFt": {
           "source": "he",
-          "cite": "Table III-18",
+          "cite": "Table III-18; Minimum Lot Sizes (p. 134)",
           "value": 5000,
-          "text": "5,000 sq ft, or 1,200 in a compact lot subdivision"
+          "text": "5,000 sq ft, or 1,200 in a compact lot subdivision; the minimum lot size in zones that permit residential uses is generally 5,000 sq ft, but there are areas with larger lot size requirements"
         },
         "heightFt": {
           "source": "he",
@@ -208,9 +212,9 @@
       "standards": {
         "minLotSqFt": {
           "source": "he",
-          "cite": "Table III-18",
+          "cite": "Table III-18; Minimum Lot Sizes (p. 134)",
           "value": 5000,
-          "text": "5,000 sq ft, or 1,200 in a compact lot subdivision"
+          "text": "5,000 sq ft, or 1,200 in a compact lot subdivision; the minimum lot size in zones that permit residential uses is generally 5,000 sq ft, but there are areas with larger lot size requirements"
         },
         "heightFt": {
           "source": "he",
@@ -244,9 +248,9 @@
       "standards": {
         "minLotSqFt": {
           "source": "he",
-          "cite": "Table III-18",
+          "cite": "Table III-18; Minimum Lot Sizes (p. 134)",
           "value": 5000,
-          "text": "5,000 sq ft, or 1,200 in a compact lot subdivision"
+          "text": "5,000 sq ft, or 1,200 in a compact lot subdivision; the minimum lot size in zones that permit residential uses is generally 5,000 sq ft, but there are areas with larger lot size requirements"
         },
         "heightFt": {
           "source": "he",
@@ -280,8 +284,9 @@
       "standards": {
         "minLotSqFt": {
           "source": "he",
-          "cite": "Table III-18",
-          "value": 5000
+          "cite": "Table III-18; Minimum Lot Sizes (p. 134)",
+          "value": 5000,
+          "text": "5,000 sq ft; the minimum lot size in zones that permit residential uses is generally 5,000 sq ft, but there are areas with larger lot size requirements"
         },
         "heightFt": {
           "source": "he",
@@ -315,8 +320,9 @@
       "standards": {
         "minLotSqFt": {
           "source": "he",
-          "cite": "Table III-18",
-          "value": 5000
+          "cite": "Table III-18; Minimum Lot Sizes (p. 134)",
+          "value": 5000,
+          "text": "5,000 sq ft; the minimum lot size in zones that permit residential uses is generally 5,000 sq ft, but there are areas with larger lot size requirements"
         },
         "heightFt": {
           "source": "he",
