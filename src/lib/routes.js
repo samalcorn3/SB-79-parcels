@@ -157,6 +157,8 @@ export function routesFor(r, ab) {
   const base = capped ? localUnits : localDensity && acres ? ceil(localDensity * acres) : null; // fractional units round up, (f)(5)
   const perAcre = (n) => (capped && acres ? n / acres : null);
   const studyNote = 'The zone sets no density in units per acre, so base density is the realistic capacity under its floor area, height and other standards, shown by a base-density study the city must accept (§ 65915(o)(6)).';
+  // A city's own concession menu for density bonus projects (zone-standards `densityBonus`).
+  const menu = r.zoning?.zoneStandards?.densityBonus?.text ? ` Local menu (${r.zoning.zoneStandards.densityBonus.cite}): ${r.zoning.zoneStandards.densityBonus.text}` : '';
   const dbl = (() => {
     const col = { id: 'dbl', title: 'Density bonus', subtitle: 'Mostly market-rate' };
     if (noMax) {
@@ -166,7 +168,7 @@ export function routesFor(r, ab) {
         status: { kind: 'applies', text: '+100% on a base-density study' },
         values: { heightFt: localHeight, far: m.far?.value ?? null, densityDuAc: { text: '2 × study' }, units: { text: '2 × study' }, floorAreaSqFt: null },
         afford: { options: [izLocal.status === 'percent' ? roundPct(maxPerLevel(own, izLocal.totalPct[0])) : own], pct: true },
-        affordNote: `${studyNote} 15% very low and 15% moderate income of the base homes give +100%; 15% very low income alone gives +50% (§ 65915(f)(2), (v)). Waivers can relax height and floor area to fit the bonus (§ 65915(e)).${izLocal.status === 'percent' ? ' Includes the local inclusionary requirement (the larger at each level, as shares of all homes).' : ''}`,
+        affordNote: `${studyNote} 15% very low and 15% moderate income of the base homes give +100%; 15% very low income alone gives +50% (§ 65915(f)(2), (v)). Waivers can relax height and floor area to fit the bonus (§ 65915(e)).${izLocal.status === 'percent' ? ' Includes the local inclusionary requirement (the larger at each level, as shares of all homes).' : ''}${menu}`,
       };
     }
     if (base == null) return { ...col, status: { kind: 'unknown', text: 'Needs the zoning’s density' }, values: {} };
@@ -180,7 +182,7 @@ export function routesFor(r, ab) {
       status: { kind: 'applies', text: '+100%: 15% very low and 15% moderate income' },
       values: { heightFt: localHeight, far: m.far?.value ?? null, densityDuAc: perAcre(base + bonus) ?? localDensity * 2, units: base + bonus, floorAreaSqFt: null },
       afford: { options },
-      affordNote: `Of the ${base} base homes; a 50% bonus needs only the 15% very low income homes (§ 65915(f)(2), (v)). Waivers can relax height and floor area where needed to fit the bonus (§ 65915(e)).${iz.status === 'applies' ? ' Includes the local inclusionary requirement (the larger at each level).' : ''}`,
+      affordNote: `Of the ${base} base homes; a 50% bonus needs only the 15% very low income homes (§ 65915(f)(2), (v)). Waivers can relax height and floor area where needed to fit the bonus (§ 65915(e)).${iz.status === 'applies' ? ' Includes the local inclusionary requirement (the larger at each level).' : ''}${menu}`,
     };
   })();
   out.push(dbl);
@@ -203,7 +205,7 @@ export function routesFor(r, ab) {
         floorAreaSqFt: null,
       },
       afford: { all: 'LI', text: 'all, up to 20% moderate' },
-      affordNote: `Every home for lower income households (up to 20% may be moderate income) (§ 65915(b)(1)(G)).${unlimited ? ' Height: up to three more stories or 33 ft above the local limit (§ 65915(d)(2)(D)).' : noMax ? ` ${studyNote}` : ''}`,
+      affordNote: `Every home for lower income households (up to 20% may be moderate income) (§ 65915(b)(1)(G)).${unlimited ? ' Height: up to three more stories or 33 ft above the local limit (§ 65915(d)(2)(D)).' : noMax ? ` ${studyNote}` : ''}${menu}`,
     };
   })());
 

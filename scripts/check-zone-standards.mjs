@@ -82,6 +82,11 @@ function validate(file, index) {
       if (!v.cite) errs.push(`zone ${z.label} ${k}: needs cite (table, section or page)`);
     }
   }
+  const db = file.densityBonus;
+  if (db) {
+    if (!srcIds.has(db.source)) errs.push(`densityBonus: unknown source ${db.source}`);
+    if (!db.cite || !db.text) errs.push('densityBonus: needs cite and text');
+  }
   const iz = file.inclusionary;
   if (iz) {
     if (!['none', 'requirement'].includes(iz.status)) errs.push('inclusionary.status must be none or requirement');

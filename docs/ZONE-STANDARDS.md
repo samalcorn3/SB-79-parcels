@@ -155,6 +155,10 @@ This file is the session's instructions. Follow it exactly.
         "text": "optional: the requirement in the source's words" }
     ]
   },
+  "densityBonus": {
+    "source": "id of the source", "cite": "section",
+    "text": "optional: a city's own concession menu or other density bonus rule that goes beyond state law, in one or two sentences; shown in the density bonus columns' notes"
+  },
   "zones": [
     {
       "match": "regular expression tested against the zone code (case-insensitive)",

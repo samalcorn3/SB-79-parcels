@@ -20,6 +20,21 @@
       }
     },
     {
+      "id": "pmc4",
+      "title": "Pasadena Municipal Code, Title 17, Article 4 (Site Planning and General Development Standards), Supp. No. 80, Update 1",
+      "publisher": "City of Pasadena (published by Municode)",
+      "url": "https://library.municode.com/ca/pasadena/codes/code_of_ordinances?nodeId=TIT17ZOCO_ART4SIPLGEDEST",
+      "kind": "bytes",
+      "sha256": "4014cded59880c9384f6b96bc845a3d7a92fe023cdc64069ee62ff21fc3f9703",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Article_4___Site_Planning_and_General_Development_Standards.docx",
+        "exported": "2026-11-29",
+        "note": "Word export of the Municode page (footer: \"Created: 2026-11-29 14:38:11 [EST] (Supp. No. 80, Update 1)\"), covering chs. 17.40–17.48, including 17.42 (Inclusionary Housing) and 17.43 (Density Bonus); the fingerprint is of that file."
+      }
+    },
+    {
       "id": "pmc30",
       "title": "Pasadena Municipal Code, Title 17, ch. 17.30 (Central District Specific Plan), Supp. No. 80, Update 1",
       "publisher": "City of Pasadena (published by Municode)",
@@ -150,14 +165,15 @@
     "North Lake: Ordinance 7477 (August 24, 2026; PMC ch. 17.34) rezoned the area to NL-MU-C, NL-MU-N, NL-RM and NL-RS districts. The city’s zoning layer (last edited January 2026) still shows the earlier CO and CL zones with SP-1 overlays there; those parcels get the 2025 plan’s figures. RM and RS parcels the ordinance moved into NL districts cannot be told apart in the layer and keep the citywide RM/RS figures.",
     "The City Council approved a new Fair Oaks Orange Grove Specific Plan on September 29, 2026; its zoning ordinance had not yet been adopted, so PMC ch. 17.33 applies until it is.",
     "Article 3 (specific plans) is read from the code for every chapter, 17.30–17.39: Central District, East Colorado 2022, East Pasadena, Fair Oaks/Orange Grove, North Lake, South Fair Oaks, West Gateway, Lincoln Avenue, Lamanda Park and East Colorado 2003. Central District RM-32/RM-48 and East Colorado EC-RM-32 follow the citywide RM rules (PMC ch. 17.22), as the plans direct. West Gateway has no floor area ratio; development is limited by a per-acre allocation (§ 17.36.060.A).",
+    "Density bonus: PMC ch. 17.43 still has the older state bonus table (up to 35%) and a 50% Central District bonus for subdistricts CD-1 to CD-4 that no longer exist; the current state law (Gov. Code § 65915) governs where it gives more, and the density bonus columns use it. The city’s own concession menu (§ 17.43.055) is shown in their notes.",
     "Not stated in the code: residential density in East Pasadena’s d3 CG districts (Table 3-9 gives 48 units per acre for CO only, though Table 3-6 permits multi-family housing there).",
     "Overlays read from the layer’s OVERLAY_CODE fields: HL-28/36/56 and HL-1 height limits, HD/HD-SR hillside and HD-1 Upper Hastings Ranch. LD landmark and ND neighborhood overlays add design rules but no figures.",
     "Inclusionary: Ordinance 7353 applies to residential and mixed-use projects of 10 or more units; a February 2026 Planning Commission SB 79 presentation (https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-02-11-Planning-Commission-5A.-SB-79-Presentation.pdf) confirms the 20% requirement is current."
   ],
   "inclusionary": {
     "status": "requirement",
-    "source": "iz",
-    "cite": "PMC § 17.42.040 A",
+    "source": "pmc4",
+    "cite": "PMC § 17.42.040.A",
     "rules": [
       {
         "tenure": "rental",
@@ -169,7 +185,7 @@
             "MOD": 10
           }
         ],
-        "text": "20% of units: at least 5% to very low income households, 5% to very low or low income households, and 10% to very low, low or moderate income households"
+        "text": "20% of units: at least 5% to very low income households, 5% to very low or low income households, and 10% to very low, low or moderate income households. Fractions of 0.75 or more round up for 10–20 units, 0.50 or more for 21 or more; at least one unit each (§ 17.42.040.B)."
       },
       {
         "tenure": "ownership",
@@ -179,9 +195,14 @@
             "MOD": 20
           }
         ],
-        "text": "At least 20% of units sold to very low, low or moderate income households"
+        "text": "At least 20% of units sold to very low, low or moderate income households. Fractions of 0.75 or more round up for 10–20 units, 0.50 or more for 21 or more (§ 17.42.040.B)."
       }
     ]
+  },
+  "densityBonus": {
+    "source": "pmc4",
+    "cite": "PMC § 17.43.055",
+    "text": "with the inclusionary homes built on site, up to two of these without the usual findings: 12 ft more height over up to 60% of each building’s footprint; 0.5 more floor area ratio; side and rear setbacks cut by up to half (not next to an RS zone or a historic resource); no loading spaces; half the parking within the Central District transit area or ½ mile of a Metro A Line station other than Sierra Madre Villa."
   },
   "zones": [
     {

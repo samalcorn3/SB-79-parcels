@@ -229,4 +229,7 @@ test('Pasadena: code rounding, the small-lot table, overlays and plans that set 
   const small = cols(at('RM-48', 7500));
   assert.equal(small.find((c) => c.id === 'dbl').values.units, 10);
   assert.equal(small.find((c) => c.id === 'dbl100').values.units, 9);
+  // Pasadena's own concession menu shows in the density bonus notes (§ 17.43.055).
+  assert.match(small.find((c) => c.id === 'dbl').affordNote, /Local menu \(PMC § 17\.43\.055\): .*0\.5 more floor area ratio/);
+  assert.match(small.find((c) => c.id === 'dbl100').affordNote, /17\.43\.055/);
 });
