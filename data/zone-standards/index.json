@@ -32,8 +32,9 @@
       "zones": 13
     },
     "inglewood": {
-      "status": "blocked",
-      "checked": "2026-12-02"
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 5
     },
     "la-city": {
       "status": "partial",

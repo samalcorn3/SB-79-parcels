@@ -1,8 +1,327 @@
 {
   "id": "inglewood",
   "jurisdiction": "Inglewood",
-  "status": "blocked",
+  "status": "partial",
   "checked": "2026-12-02",
-  "blocked": "https://www.cityofinglewood.org/ answered HTTP 403 with a Cloudflare 'Just a moment...' challenge on 2026-12-02. No adopted 6th-cycle housing element for Inglewood was found on www.hcd.ca.gov (only HCD's April 2022 review of the draft), so no fallback source was available.",
-  "sources": []
+  "sources": [
+    {
+      "id": "r15",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-19 to 12-19.7 (R-1½ Two-family Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "d85b261859524e9584a84a9165275774d2960c3db9fdfed8fc921b7970979d7f",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_R-1.5_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "r1z",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-18.10 to 12-18.19 (R-1Z Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "76039f95626b31f9f8e223b81b9ae753cc815ebadea5ac79dec3a07796740c54",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_R-1Z_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "r2",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-20 to 12-20.9 (R-2 Limited Multiple-Family Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "d77a95c963e8907cb556223a73ba911d9be796e935b083e680cfb39d2ff21fe3",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_R-2_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "r2a",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-20.10 to 12-20.13 (R-2A Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "028227f6988fb99cb0ee9eb8353df4879973a61e8e51b41abf4a11f0551866c5",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_R-2A_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-24 to 12-24.9.1 (C-2 General Commercial Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "dff21a7dff1e0df0c51780fcfd6f5b15fe16729bd81b8babfad5f5f0880be058",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_C-2_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    }
+  ],
+  "code": {
+    "name": "Inglewood Municipal Code, Chapter 12 (Planning and Zoning)",
+    "url": "https://ecode360.com/IN4942"
+  },
+  "notes": [
+    "The City of Inglewood's website (www.cityofinglewood.org) answers automated requests with a Cloudflare challenge, and its code is on eCode360, which blocks automated reading. These standards come from PDF prints of the eCode360 pages that the site owner exported and supplied on 2026-12-02; they are not re-read automatically.",
+    "The R-1½, R-2 and R-2A side and rear yards are 'same as R-1 zone'; the R-1 section was not supplied, so no figure is recorded.",
+    "R-2 lots inside the Transit Oriented Development plan areas follow that plan's standards where they conflict (§ 12-20.8). New multifamily and mixed-use buildings of two or more units must meet the city's Objective Design Standards and Guidelines outside specific plan areas (§§ 12-18.10, 12-20.9, 12-20.13).",
+    "Not covered (not supplied): R-1, R-3, R-4, R-M, C-1, C-N, C-3, C-S, H-C, the MU-1 to MU-4, MU-2A, MU-A and MU-C mixed-use zones, the TOD MU-1A overlay (C-2,MU-1A and R-3, MU-1A) and the Hollywood Park Specific Plan.",
+    "Inclusionary: not recorded; no current city source could be read."
+  ],
+  "zones": [
+    {
+      "match": "^R-1\\.5$",
+      "label": "R-1½ Two-family Residential",
+      "section": "IMC §§ 12-19 to 12-19.7",
+      "standards": {
+        "heightFt": {
+          "source": "r15",
+          "cite": "§ 12-19.1",
+          "value": 20
+        },
+        "stories": {
+          "source": "r15",
+          "cite": "§ 12-19.1",
+          "value": 1
+        },
+        "frontSetbackFt": {
+          "source": "r15",
+          "cite": "§ 12-19.2",
+          "value": 20,
+          "text": "25% of lot depth, need not exceed 20 ft; where 40% or more of the block frontage is built with an average front yard varying by no more than 6 ft, no building may project beyond that average line"
+        },
+        "sideSetbackFt": {
+          "source": "r15",
+          "cite": "§ 12-19.3",
+          "text": "Same as the R-1 zone"
+        },
+        "rearSetbackFt": {
+          "source": "r15",
+          "cite": "§ 12-19.4",
+          "text": "Same as the R-1 zone"
+        },
+        "lotAreaPerUnit": {
+          "source": "r15",
+          "cite": "§ 12-19.5",
+          "value": 5000,
+          "text": "Two-family dwellings: at least 5,000 sq ft of lot area per family (single-family dwellings as in R-1); a lot with less area, of record as of December 17, 1946, may be occupied by not more than one family"
+        },
+        "lotCoveragePct": {
+          "source": "r15",
+          "cite": "§ 12-19.5",
+          "text": "Main and accessory buildings together: not more than 60% of an inside lot, 70% of a corner lot",
+          "range": [
+            60,
+            70
+          ],
+          "rangeBy": "inside or corner lot"
+        }
+      }
+    },
+    {
+      "match": "^R-1Z$",
+      "label": "R-1Z One-family Residential (zero lot line)",
+      "section": "IMC §§ 12-18.11 to 12-18.19",
+      "standards": {
+        "unitsPerLot": {
+          "source": "r1z",
+          "cite": "§ 12-18.11(1)",
+          "value": 1,
+          "text": "One-family dwellings, not to exceed one dwelling per lot (plus accessory dwelling units under Article 35)"
+        },
+        "heightFt": {
+          "source": "r1z",
+          "cite": "§ 12-18.12",
+          "value": 35
+        },
+        "stories": {
+          "source": "r1z",
+          "cite": "§ 12-18.12",
+          "value": 2.5,
+          "text": "two and one-half stories"
+        },
+        "frontSetbackFt": {
+          "source": "r1z",
+          "cite": "§ 12-18.13",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "r1z",
+          "cite": "§ 12-18.14",
+          "text": "Zero side yard on one side (or within 5 ft of it), with an open side yard of at least 10 ft on the other; or side yards as in R-1 where the lot does not abut an adjacent zero side yard"
+        },
+        "rearSetbackFt": {
+          "source": "r1z",
+          "cite": "§ 12-18.15",
+          "value": 16,
+          "text": "Minimum average depth of 16 ft; no part of the residence closer than 10 ft to the rear lot line"
+        },
+        "lotCoveragePct": {
+          "source": "r1z",
+          "cite": "§ 12-18.17",
+          "value": 50,
+          "text": "Dwelling, additions and accessory structures together"
+        }
+      }
+    },
+    {
+      "match": "^R-2$",
+      "label": "R-2 Limited Multiple-Family Residential",
+      "section": "IMC §§ 12-20 to 12-20.9",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple dwellings (§ 12-20(3)); one or more one-family dwellings per lot (§ 12-20(2))",
+        "source": "r2",
+        "cite": "§ 12-20"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "r2",
+          "cite": "§ 12-20.1",
+          "value": 35
+        },
+        "stories": {
+          "source": "r2",
+          "cite": "§ 12-20.1",
+          "value": 2.5,
+          "text": "two and one-half stories"
+        },
+        "frontSetbackFt": {
+          "source": "r2",
+          "cite": "§ 12-20.2",
+          "value": 20,
+          "text": "25% of lot depth, need not exceed 20 ft; where 40% or more of the block frontage is built with an average front yard varying by no more than 6 ft, no building may project beyond that average line"
+        },
+        "sideSetbackFt": {
+          "source": "r2",
+          "cite": "§ 12-20.3",
+          "text": "Same as the R-1 zone"
+        },
+        "rearSetbackFt": {
+          "source": "r2",
+          "cite": "§ 12-20.4",
+          "text": "Same as the R-1 zone"
+        },
+        "lotAreaPerUnit": {
+          "source": "r2",
+          "cite": "§ 12-20.5",
+          "text": "2,500 sq ft of site area per unit on a lot with one or two units; 8,000 sq ft for a lot with three units; 3,000 sq ft more for each unit over three"
+        }
+      }
+    },
+    {
+      "match": "^R-2A$",
+      "label": "R-2A Limited Multiple-Family Residential",
+      "section": "IMC §§ 12-20.10 to 12-20.13",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Any use permitted in the R-2 zone (§ 12-20.10), which includes multiple dwellings (§ 12-20(3))",
+        "source": "r2a",
+        "cite": "§ 12-20.10"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "r2a",
+          "cite": "§ 12-20.11 (as R-2, § 12-20.1)",
+          "value": 35
+        },
+        "stories": {
+          "source": "r2a",
+          "cite": "§ 12-20.11 (as R-2, § 12-20.1)",
+          "value": 2.5,
+          "text": "two and one-half stories"
+        },
+        "frontSetbackFt": {
+          "source": "r2",
+          "cite": "§ 12-20.2",
+          "value": 20,
+          "text": "25% of lot depth, need not exceed 20 ft; where 40% or more of the block frontage is built with an average front yard varying by no more than 6 ft, no building may project beyond that average line"
+        },
+        "sideSetbackFt": {
+          "source": "r2",
+          "cite": "§ 12-20.3",
+          "text": "Same as the R-1 zone"
+        },
+        "rearSetbackFt": {
+          "source": "r2",
+          "cite": "§ 12-20.4",
+          "text": "Same as the R-1 zone"
+        },
+        "lotAreaPerUnit": {
+          "source": "r2a",
+          "cite": "§ 12-20.12",
+          "text": "2,500 sq ft of site area per unit on a lot with one or two units; 9,000 sq ft for a lot with three units; 4,000 sq ft more for each unit over three"
+        }
+      }
+    },
+    {
+      "match": "^C-2$",
+      "label": "C-2 General Commercial",
+      "section": "IMC §§ 12-24 to 12-24.9.1",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "No new dwelling structure or added residential units (§ 12-24.5), except mixed use (commercial with residential above or behind it) with a Special Use Permit on C-2 lots in the Morningside Park area bounded by 85th Street, Crenshaw Boulevard, Manchester Boulevard and Crenshaw Drive (§ 12-24.8); residential without a commercial use on the site is prohibited",
+        "source": "c2",
+        "cite": "§§ 12-24.5, 12-24.8"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "c2",
+          "cite": "§ 12-24.1",
+          "value": 75
+        },
+        "stories": {
+          "source": "c2",
+          "cite": "§ 12-24.1",
+          "value": 6
+        },
+        "frontSetbackFt": {
+          "source": "c2",
+          "cite": "§ 12-24.2",
+          "value": 0,
+          "text": "No front yard required, except as necessary to provide landscaped buffers along a street (Morningside Park mixed use: 8 ft landscaped front and street-side setback for the commercial part, § 12-24.8(9))"
+        },
+        "sideSetbackFt": {
+          "source": "c2",
+          "cite": "§ 12-24.3",
+          "value": 0,
+          "text": "No side yards required, except as necessary to provide landscaped buffers along a street (Morningside Park mixed use: residential part 7 ft interior side, 10 ft for buildings of three or more stories, § 12-24.8(9))"
+        },
+        "rearSetbackFt": {
+          "source": "c2",
+          "cite": "§ 12-24.4",
+          "value": 0,
+          "text": "No rear yard required (Morningside Park mixed use: residential part 7 ft, 10 ft for buildings of three or more stories, § 12-24.8(9))"
+        },
+        "lotAreaPerUnit": {
+          "source": "c2",
+          "cite": "§ 12-24.8(4)",
+          "text": "Morningside Park mixed use only: at least 1,400 sq ft of site area per dwelling unit, on a site of at least 6,000 sq ft (§ 12-24.8(3))"
+        }
+      }
+    }
+  ]
 }
