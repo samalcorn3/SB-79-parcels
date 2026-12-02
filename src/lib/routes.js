@@ -87,6 +87,15 @@ export function localInclusionary(r, homes, { tenure = 'rental' } = {}) {
   };
 }
 
+/** Inclusionary requirements of several projects, added up option by option. */
+function sumInclusionary(list) {
+  const applying = list.filter((x) => x.status === 'applies');
+  if (!applying.length) return list[0] || { status: 'unknown' };
+  if (list.some((x) => !['applies', 'below-threshold'].includes(x.status))) return list.find((x) => !['applies', 'below-threshold'].includes(x.status));
+  const n = Math.min(...applying.map((x) => x.options.length));
+  return { ...applying[0], options: Array.from({ length: n }, (_, i) => option(Object.fromEntries(LEVELS.map((l) => [l, applying.reduce((a, x) => a + (x.options[i][l] || 0), 0)])), applying[0].options[i].label)) };
+}
+
 const roundPct = (o) => option(Object.fromEntries(LEVELS.map((l) => [l, Math.round((o[l] || 0) * 10) / 10])), o.label);
 const sum = (o) => LEVELS.reduce((a, l) => a + (o[l] || 0), 0);
 
@@ -280,16 +289,20 @@ export function routesFor(r, ab) {
     const col = { id: 'shra', title: 'SHRA', subtitle: 'Small-lot subdivision' };
     if (ab === undefined) return { ...col, status: { kind: 'loading', text: 'Checking…' }, values: {} };
     const x = shraFor(r, ab);
-    const u = x.units.minUnits != null && x.units.minUnits > 10 ? null : x.units.maxUnits;
-    const far = u == null ? null : u >= 8 ? 1.25 : u >= 3 ? 1.0 : null;
-    const iz = localInclusionary(r, u, { tenure: 'ownership' });
+    const p = x.plan;
+    const u = p.homes || null;
+    const each = p.mode === 'each';
+    // Kept as separate lots, each parcel's project meets the inclusionary ordinance on its own homes.
+    const iz = each ? sumInclusionary(x.parts.filter((q) => q.homes > 0).map((q) => localInclusionary(r, q.homes, { tenure: 'ownership' }))) : localInclusionary(r, u, { tenure: 'ownership' });
+    const far = each ? (p.floorAreaSqFt && lotSqFt ? Math.round((p.floorAreaSqFt / lotSqFt) * 100) / 100 : null) : p.far;
     return {
       ...col,
+      subtitle: each ? `Each of ${p.parcels} parcels subdivided` : col.subtitle,
       status: x.status === 'fails' ? { kind: 'none', text: 'Not eligible' } : x.status === 'meets' ? { kind: 'applies', text: 'Eligible' } : { kind: 'maybe', text: 'Possibly eligible' },
       why: whyFails(x),
-      values: { heightFt: null, far, densityDuAc: u != null && acres ? u / acres : null, units: u, floorAreaSqFt: far && lotSqFt ? Math.round(far * lotSqFt) : null },
+      values: { heightFt: null, far, densityDuAc: u != null && acres ? u / acres : null, units: u, floorAreaSqFt: p.floorAreaSqFt },
       afford: iz.status === 'applies' ? { options: iz.options } : { none: true },
-      affordNote: `No affordable homes required by the SHRA itself; a local inclusionary ordinance applies (§ 66499.41(a)(7)).${iz.status === 'unknown' ? ' Not yet read for this jurisdiction.' : ''} FAR is the lowest the city may impose, not a cap.`,
+      affordNote: `No affordable homes required by the SHRA itself; a local inclusionary ordinance applies (§ 66499.41(a)(7)).${iz.status === 'unknown' ? ' Not yet read for this jurisdiction.' : ''}${each ? ` Each original parcel kept as its own lot and subdivided separately, up to 10 homes each (§ 66499.41(a)(1)(A)); merged, the site would allow ${x.one.homes || 'no'} home${x.one.homes === 1 ? '' : 's'}. Inclusionary homes counted parcel by parcel.` : ''} FAR is the lowest the city may impose, not a cap.`,
     };
   })());
 

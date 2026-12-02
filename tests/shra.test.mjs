@@ -83,3 +83,27 @@ test('existing homes: two or more on one parcel are rental housing; a condo or s
   const single = ab({ site: { ...ab().site, use: { class: 'residential-small', label: 'residential', description: 'Single', units: 1 } } });
   assert.equal(shraFor(report(), single).criteria.find((x) => x.id === 'housing').status, 'confirm');
 });
+
+test('a site of several parcels: each original parcel subdivided on its own, up to 10 homes each', () => {
+  // Four parcels of 10,000 sq ft (0.23 acres each, 0.92 together) zoned for 50 du/ac.
+  const site = ['1', '2', '3', '4'].map((n, i) => ({ pointIndex: i, apn: `5000-00${n}`, address: `${n}0 Main St`, lotSqFt: 10000 }));
+  const r = report({ parcel: { lotSqFt: 40000, address: '10 Main St, Somewhere CA 90046', site } });
+  const parts = site.map((p) => ({ apn: p.apn, use: { class: 'commercial', label: 'commercial', description: 'Stores' } }));
+  const x = shraFor(r, ab({ site: { ...ab().site, parts } }));
+  // Merged, the site needs ceil(0.66 × 50 × 0.918) = 31 homes, more than 10: it cannot use the SHRA.
+  assert.equal(x.one.homes, 0);
+  // Separately, each needs ceil(0.66 × 50 × 0.2296) = 8 and allows 10, on lots of at least 600 sq ft.
+  assert.deepEqual(x.parts.map((p) => [p.minUnits, p.homes, p.far, p.floorAreaSqFt]), Array(4).fill([8, 10, 1.25, 12500]));
+  assert.equal(x.plan.mode, 'each');
+  assert.equal(x.plan.homes, 40);
+  assert.equal(x.plan.floorAreaSqFt, 50000);
+  assert.equal(x.criteria.find((c) => c.id === 'min-units').status, 'meets');
+  assert.equal(x.status, 'meets');
+
+  // Two houses on two of the parcels are not two homes on one parcel; four on one parcel are rental housing.
+  const homes = parts.map((p, i) => (i === 0 ? { ...p, use: { class: 'residential', description: 'Four units', units: 4 } } : i === 1 ? { ...p, use: { class: 'residential-small', description: 'Single family residence', units: 1 } } : p));
+  const y = shraFor(r, ab({ site: { ...ab().site, use: { class: 'residential-small', units: 5, description: 'Four units; Single family residence' }, parts: homes } }));
+  assert.equal(y.criteria.find((c) => c.id === 'housing').status, 'confirm'); // the other parcels can go ahead
+  assert.deepEqual(y.parts.map((p) => p.homes), [0, 10, 10, 10]);
+  assert.equal(y.plan.homes, 30);
+});

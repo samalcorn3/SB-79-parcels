@@ -2,7 +2,7 @@
   "source": "Legislative Counsel of California \u2014 leginfo database export",
   "archive": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip",
   "archiveLastModified": "Mon, 30 Nov 2026 05:26:04 GMT",
-  "retrieved": "2026-12-01T22:07:49+00:00",
+  "retrieved": "2026-12-02T04:41:54+00:00",
   "web": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=GOV&division=1.&title=7.&part=&chapter=4.1.5.&article=",
   "sections": {
     "PRC-4102": {
@@ -51,6 +51,14 @@
       "history": "Amended by Stats. 2026, Ch. 1006, Sec. 2.   (SB 1090)   Effective September 30, 2026.   Inoperative January 1, 2027, pursuant to Sec. 7 of Stats. 2026, Ch. 1006.   Repealed as of January 1, 2030, by its own provisions.   See same-numbered section amended by Sec. 2.3 of Stats. 2026, Ch. 1006.",
       "effective": "2026-09-30",
       "sha256": "8247b288893b6394ec57c121d2c689f421cadcefd85bdc6fefe20dacaf4371d9",
+      "archive": "pubinfo_2025.zip"
+    },
+    "GOV-66411.7": {
+      "code": "GOV",
+      "section": "66411.7",
+      "history": "Amended by Stats. 2026, Ch. 56, Sec. 9.   (SB 1426)   Effective June 30, 2026.",
+      "effective": "2026-06-30",
+      "sha256": "d34bfd3eeaca9ad7a3b0f75a149181e0719c1224c27b9a5c716ae5d5a8e13acd",
       "archive": "pubinfo_2025.zip"
     },
     "65912.100": {

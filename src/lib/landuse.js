@@ -200,10 +200,12 @@ export function landUseAt(features, point) {
 export function useTests(cfg, parcel, neighbors, { parts = null } = {}) {
   if (!cfg) return null;
   let site = landUseOf(cfg, parcel.properties.raw);
+  let partUses = null;
   // A site of several parcels: the use of each, combined. Homes on any of them make the site
   // residential (with their units added up); otherwise the first parcel that is not vacant.
   if (parts?.length > 1) {
-    const us = parts.map((x) => landUseOf(cfg, x.properties.raw)).filter(Boolean);
+    partUses = parts.map((x) => ({ apn: x.properties.apn, use: landUseOf(cfg, x.properties.raw) || null }));
+    const us = partUses.map((x) => x.use).filter(Boolean);
     if (us.length) {
       const pick = us.find((u) => /^residential/.test(u.class)) || us.find((u) => u.class !== 'vacant') || us[0];
       const units = us.some((u) => u.units != null) ? us.reduce((a, u) => a + (u.units || 0), 0) : null;
@@ -243,6 +245,7 @@ export function useTests(cfg, parcel, neighbors, { parts = null } = {}) {
     lengths,
     publisher: cfg.publisher,
     site,
+    partUses,
     perimeterFt: Math.round(perimeterFt),
     share: { urban: lengths.urban / total, nonUrban: lengths.nonUrban / total, undetermined: lengths.undetermined / total },
     byClass: Object.fromEntries(Object.entries(byClass).map(([k, v]) => [k, v / total])),

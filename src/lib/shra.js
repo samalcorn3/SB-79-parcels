@@ -51,17 +51,34 @@ export function shraFor(r, ab) {
   const vacant = use?.class === 'vacant';
   const criteria = [];
 
+  // The homes, for the lot as it stands, and for each parcel of a site of several kept separate:
+  // the limits are per "lot proposed to be subdivided" (§ 66499.41(a)(1)(A), (a)(2)(B)), so each
+  // existing parcel can be its own map of up to 10 lots and 10 homes.
+  const opts = { minLot: mf || !sfOnly ? 600 : 1200, limit: sfOnly ? 1.5 : 5, sfOnly };
+  const siteParcels = r.parcel?.site?.length > 1 ? r.parcel.site : null;
+  const partUse = (apn) => (site.parts || []).find((x) => apnKey(x.apn) === apnKey(apn))?.use || null;
+  const one = lotPlan(r, { lotSqFt, uses: siteParcels && site.parts ? siteParcels.map((p) => partUse(p.apn)) : [use] }, opts);
+  const parts = siteParcels ? siteParcels.map((p) => ({ ...lotPlan(r, { lotSqFt: p.lotSqFt, apn: p.apn, uses: [partUse(p.apn)] }, opts), address: p.address || null, use: partUse(p.apn) })) : null;
+  const each = parts && { homes: parts.reduce((a, p) => a + p.homes, 0), floorAreaSqFt: parts.reduce((a, p) => a + (p.floorAreaSqFt || 0), 0) || null, parcels: parts.filter((p) => p.homes > 0).length };
+  const plan = each && each.homes > one.homes ? { mode: 'each', ...each } : { mode: 'one', homes: one.homes, floorAreaSqFt: one.floorAreaSqFt, far: one.far };
+
   // (a)(2)(A)–(B): zoning, vacancy and lot size.
   const zoneNames = zones.map((z) => `${z.code}${z.description && z.description !== z.code ? ` (${z.description})` : ''}`).join(' / ') || 'no zone found';
   if (!zones.length) {
     criteria.push(C('zone', '§ 66499.41(a)(2)(A)–(B)', 'Zoned for multifamily homes (lot up to 5 acres), or vacant and zoned single-family (up to 1.5 acres)', 'confirm', 'No zoning layer was found for this parcel.'));
   } else if (mf) {
-    criteria.push(C('zone', '§ 66499.41(a)(2)(A)(i), (B)(i)', 'Zoned for multifamily homes, on a lot of 5 acres or less', acres <= 5 ? 'meets' : 'fails',
-      `Zoned ${zoneNames}, which allows multifamily homes; the lot is ${acres?.toFixed(2)} acres${acres > 5 ? ', over the 5-acre limit' : ''}.`));
+    const small = parts?.filter((p) => p.acres <= 5) || [];
+    criteria.push(C('zone', '§ 66499.41(a)(2)(A)(i), (B)(i)', 'Zoned for multifamily homes, on a lot of 5 acres or less', acres <= 5 || small.length ? 'meets' : 'fails',
+      `Zoned ${zoneNames}, which allows multifamily homes; the lot is ${acres?.toFixed(2)} acres${acres > 5 ? `, over the 5-acre limit${small.length ? `, but ${small.length === parts.length ? 'each of its parcels is' : `${small.length} of its ${parts.length} parcels are`} 5 acres or less and can be subdivided on its own` : ''}` : ''}.`));
   } else if (sfOnly) {
-    const status = acres > 1.5 ? 'fails' : use ? (vacant ? 'meets' : 'fails') : 'confirm';
+    // Kept separate, a site's vacant parcels can be subdivided even where another is built on.
+    const vacantParts = parts?.filter((p) => p.acres <= 1.5 && p.use?.class === 'vacant') || [];
+    const status = parts && site.parts
+      ? vacantParts.length ? 'meets' : parts.some((p) => !p.use && p.acres <= 1.5) ? 'confirm' : 'fails'
+      : acres > 1.5 ? 'fails' : use ? (vacant ? 'meets' : 'fails') : 'confirm';
+    const partNote = parts && site.parts ? ` Of its ${parts.length} parcels, ${vacantParts.length ? `${vacantParts.map((p) => p.apn).join(', ')} ${vacantParts.length === 1 ? 'is' : 'are'} vacant, 1.5 acres or less, and can be subdivided on ${vacantParts.length === 1 ? 'its' : 'their'} own` : 'none is both vacant and 1.5 acres or less'}.` : '';
     criteria.push(C('zone', '§ 66499.41(a)(2)(A)(ii), (B)(ii)', 'Zoned single-family: the lot must be vacant and 1.5 acres or less', status,
-      `Zoned ${zoneNames} (single-family); the lot is ${acres?.toFixed(2)} acres${acres > 1.5 ? ', over the 1.5-acre limit' : ''}. ${use ? (vacant ? `${cap(site.recorder || 'the assessor')} records it as vacant.` : `${cap(site.recorder || 'the assessor')} records ${use.description || use.label} on it, so it is not vacant.`) : ab === undefined ? 'Whether it is vacant is being checked.' : 'Whether it is vacant is not recorded in a public layer for this county.'} A permanent structure counts unless abandoned and uninhabitable.`));
+      `Zoned ${zoneNames} (single-family); the lot is ${acres?.toFixed(2)} acres${acres > 1.5 ? ', over the 1.5-acre limit' : ''}. ${use ? (vacant ? `${cap(site.recorder || 'the assessor')} records it as vacant.` : `${cap(site.recorder || 'the assessor')} records ${use.description || use.label} on it, so it is not vacant.`) : ab === undefined ? 'Whether it is vacant is being checked.' : 'Whether it is vacant is not recorded in a public layer for this county.'} A permanent structure counts unless abandoned and uninhabitable.${partNote}`));
   } else {
     const kinds = [...new Set(types.map((x) => x.t))];
     const why = kinds.includes('two-family') ? 'a two-family zone; whether it counts as zoned for multifamily use is not settled'
@@ -95,8 +112,18 @@ export function shraFor(r, ab) {
   criteria.push(housingTest(r, site, ab));
 
   // (a)(5): the housing element and the minimum number of homes.
-  const units = unitFigures(r, acres, mf || !sfOnly ? 600 : 1200);
-  criteria.push(C('min-units', '§ 66499.41(a)(5)', 'Enough homes: at least the housing element’s count for the site, or 66% of the maximum density', units.minUnits == null ? 'confirm' : units.minUnits > 10 ? 'fails' : 'meets', units.minText));
+  const units = unitFigures(r, acres, opts.minLot);
+  let minStatus = units.minUnits == null ? 'confirm' : units.minUnits > 10 ? 'fails' : 'meets';
+  let minText = units.minText;
+  if (parts) {
+    minText = `Merged into one lot: ${minText.replace('so this lot is too large for it', 'so the merged lot is too large for it')}`;
+    const fits = parts.filter((p) => p.minUnits != null && p.minUnits <= 10);
+    const unknown = parts.some((p) => p.minUnits == null);
+    const partStatus = fits.length ? 'meets' : unknown ? 'confirm' : 'fails';
+    minStatus = [minStatus, partStatus].includes('meets') ? 'meets' : [minStatus, partStatus].includes('confirm') ? 'confirm' : 'fails';
+    minText += ` Kept as separate lots, each original parcel is its own subdivision with its own minimum: ${parts.map((p) => `${p.apn || 'parcel'} (${fmtN(p.lotSqFt)} sq ft) ${p.minUnits == null ? 'minimum not known' : p.minUnits > 10 ? `at least ${p.minUnits}, more than 10` : `at least ${Math.max(p.minUnits, 1)}`}`).join('; ')}.`;
+  }
+  criteria.push(C('min-units', '§ 66499.41(a)(5)', 'Enough homes: at least the housing element’s count for the site, or 66% of the maximum density', minStatus, minText));
 
   // ZIP codes 91001 and 91003 (Altadena, after the Eaton fire), applications from October 1, 2026.
   const zip = (String(r.parcel?.address || '').match(/\b9\d{4}\b/) || String(r.input?.geocoded?.label || '').match(/\b9\d{4}\b/) || [null])[0];
@@ -106,7 +133,7 @@ export function shraFor(r, ab) {
 
   // Not decidable from public data: water and sewer service, an earlier SHRA lot, Ellis Act withdrawals.
   const status = criteria.some((c) => c.status === 'fails') ? 'fails' : criteria.every((c) => ['meets', 'none-mapped'].includes(c.status)) ? 'meets' : 'confirm';
-  return { status, criteria, units, acres, zoneType: mf ? 'multifamily' : sfOnly ? 'single-family' : 'unclear', parking: parkingRule(r) };
+  return { status, criteria, units, acres, plan, parts, one, zoneType: mf ? 'multifamily' : sfOnly ? 'single-family' : 'unclear', parking: parkingRule(r) };
 }
 
 const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
@@ -136,7 +163,16 @@ function housingTest(r, site, ab) {
     return C('housing', cite, text, 'fails', `HCD’s Annual Progress Report records ${x.units} renter-occupied unit${x.units === 1 ? '' : 's'} demolished${x.address ? ` at ${x.address}` : ''}, reported in ${x.year}.`);
   }
   const u = site.use;
-  const rental = rentalHomes(u);
+  // A site of several parcels: each parcel's own homes (two houses on two parcels are not two
+  // homes on one parcel). A parcel with rental housing can be left out; the others can go ahead.
+  if (r.parcel?.site?.length > 1 && site.parts) {
+    const rentals = site.parts.map((x) => ({ ...x, rental: rentalHomes(x.use) })).filter((x) => x.rental);
+    if (rentals.length) {
+      const list = rentals.map((x) => `${x.rental.what} on ${x.apn || 'one parcel'}`).join('; ');
+      return C('housing', cite, text, rentals.length === site.parts.length ? 'fails' : 'confirm', `${cap(site.recorder || 'the assessor')} records ${list}. Only one home on a parcel can be the owner’s own, so the rest are rental housing: unless every one has stood empty for five years, the SHRA cannot be used to demolish or alter ${rentals.length === 1 ? 'it' : 'them'}.${rentals.length < site.parts.length ? ' The site’s other parcels can still be subdivided on their own, or the building kept on a remainder parcel (§ 66499.41(a)(1)(B)).' : ''}`);
+    }
+  }
+  const rental = r.parcel?.site?.length > 1 && site.parts ? null : rentalHomes(u);
   if (rental) {
     return C('housing', cite, text, 'fails', `${cap(site.recorder || 'the assessor')} records ${rental.what} on this one parcel. Only one of them can be the owner’s own home, so the rest are rental housing: unless every one has stood empty for five years, the SHRA cannot be used to demolish or alter it. Only a project that leaves the building untouched, on a remainder parcel, avoids this (§ 66499.41(a)(1)(B)).`);
   }
@@ -151,12 +187,11 @@ function housingTest(r, site, ab) {
  * The homes: the fewest the project must have (§ 66499.41(a)(5)), the most (10), how many lots the
  * minimum parcel size allows (§ 66499.41(a)(3)), and the floor area the city must allow (§ 65852.28(b)(2)(G)).
  */
-export function unitFigures(r, acres, minParcelSqFt) {
-  const lotSqFt = r.parcel?.lotSqFt || null;
+export function unitFigures(r, acres, minParcelSqFt, { lotSqFt = r.parcel?.lotSqFt || null, apn = null } = {}) {
   const maxLots = lotSqFt ? Math.min(10, Math.floor(lotSqFt / minParcelSqFt)) : null;
   const he = r.housingElement;
   const heCompliant = he && he.compliant === true;
-  const site = (r.heSites?.sites || []).filter((s) => s.total).sort((a, b) => b.total - a.total)[0];
+  const site = (r.heSites?.sites || []).filter((s) => s.total && (apn == null || apnKey(s.apn) === apnKey(apn))).sort((a, b) => b.total - a.total)[0];
   const local = r.localStandards?.max?.densityDuAc;
   const localDensity = local && local.from !== 'housing element' ? local.value : null;
   const dd = r.builderRemedy?.defaultDensity ?? null;
@@ -183,6 +218,30 @@ export function unitFigures(r, acres, minParcelSqFt) {
     floorAreaAt10: lotSqFt ? Math.round(lotSqFt * 1.0) : null,
     maxAvgUnitSqFt: 1750,
   };
+}
+
+const apnKey = (a) => String(a ?? '').replace(/\D/g, '');
+
+/** The lowest floor area ratio the city may impose for this many homes (§ 65852.28(b)(2)(G)). */
+export const farFloor = (homes) => (homes >= 8 ? 1.25 : homes >= 3 ? 1.0 : null);
+
+/**
+ * One lot subdivided under the SHRA: its figures, why it cannot be (if it cannot), and the homes
+ * and floor area it allows. `uses` are the recorded uses of the parcels it is made of.
+ */
+function lotPlan(r, { lotSqFt, apn = null, uses = [] }, { minLot, limit, sfOnly }) {
+  const acres = lotSqFt ? lotSqFt / SQFT_PER_ACRE : null;
+  const u = unitFigures(r, acres, minLot, { lotSqFt, apn });
+  const why = [];
+  if (acres > limit) why.push(`over ${limit} acres`);
+  if (u.maxLots != null && u.maxLots < 1) why.push(`smaller than one ${fmtN(minLot)} sq ft lot`);
+  if (u.minUnits != null && u.minUnits > 10) why.push(`needs at least ${u.minUnits} homes, more than 10`);
+  if (sfOnly && uses.some((x) => x && x.class !== 'vacant')) why.push('not vacant (single-family zone)');
+  const rental = uses.map(rentalHomes).find(Boolean);
+  if (rental) why.push(`${rental.what}: rental housing`);
+  const homes = why.length ? 0 : u.maxUnits;
+  const far = farFloor(homes);
+  return { ...u, apn, lotSqFt, acres, why, homes, far, floorAreaSqFt: far && lotSqFt ? Math.round(far * lotSqFt) : null };
 }
 
 const STOP_KIND = { major_stop_rail: 'a rail station', major_stop_brt: 'a bus rapid transit station', major_stop_ferry: 'a ferry terminal', major_stop_bus: 'an intersection of frequent bus routes' };

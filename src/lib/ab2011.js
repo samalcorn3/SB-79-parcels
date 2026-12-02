@@ -550,6 +550,8 @@ export async function ab2011ForParcel(data, ctx) {
     // Shared with other laws' tests (the SHRA small-lot subdivision tab).
     site: {
       use: uses?.site || null,
+      // Each parcel of a site of several, with its own use (the SHRA can subdivide each separately).
+      parts: uses?.partUses || null,
       recorder: uses?.recorder || null,
       urbanShare: uses?.share || null,
       lihtc: lihtc?.projects || null,
