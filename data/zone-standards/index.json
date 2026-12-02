@@ -7,6 +7,11 @@
       "checked": "2026-12-02",
       "zones": 121
     },
+    "lb-city": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 19
+    },
     "west-hollywood": {
       "status": "partial",
       "checked": "2026-12-01",

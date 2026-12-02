@@ -1,0 +1,964 @@
+{
+  "id": "lb-city",
+  "jurisdiction": "Long Beach",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "s",
+      "title": "Table 31-2A: Residential Development Standards and Table 31-2B: Residential Densities for Multi-family Districts (revised 03/13/2025)",
+      "publisher": "City of Long Beach, Community Development Department, Planning Bureau",
+      "url": "https://longbeach.gov/globalassets/lbcd/media-library/documents/planning/current-planning/zoning-regulations-and-design-guidelines/title-21-residential-development-standards",
+      "kind": "bytes",
+      "sha256": "f73aa8ad3ce9705cc0bed75761abc2555fd3a8b28246997852b274466a3cfda6",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "code": {
+    "name": "Long Beach Municipal Code, Title 21 (Zoning)",
+    "url": "https://library.municode.com/ca/long_beach/codes/municipal_code?nodeId=TIT21ZO"
+  },
+  "notes": [
+    "Covered: the Title 21 residential districts in Table 31-2A (R-1, R-2, R-3, R-4, RM). Minimum lot size and width apply to new subdivisions only (footnote c). Height overlays shown in the zone string, e.g. (H), (HL-25/2), change the height limit.",
+    "Not covered: commercial districts that allow homes (CNR, CCR, CCN and others; Title 21 Table 32-3 was not found on the city's site), the Title 22 mixed-use and multifamily zones (MU-1, MU-2, MU-3, RMU, MFR-L, MFR-M; only a pending draft of Title 22 was found), planned development (PD) and specific plan (SP) districts.",
+    "Inclusionary: not recorded because the requirement varies by area, which this file format cannot express. LBMC § 21.67.050 as described in the city's Inclusionary Housing Implementation Guidelines for Rental Residential Developments (8/7/25, https://longbeach.gov/globalassets/lbcd/media-library/documents/planning/inclusionary-housing/inclusionary-housing-implementation-guidelines-for-rental-residential-developments--8-7-25-), Table 1: rental projects of 10 or more homes — Downtown Submarket 6% very low and 6% low income; Midtown 12% low income; High Resource Areas 5% very low + 3% low (2026), 8% + 4% (2027 on); Moderate Resource 4% + 4% (2026), 6% + 6% (2027 on); Low Resource 7% low (2026), 12% (2027 on), by date of complete application. Ownership projects of 10 or more homes: 10% of units, at affordability levels stepping down to moderate income (ownership guidelines, 8/7/25)."
+  ],
+  "zones": [
+    {
+      "match": "^R\\-1\\-S(?![A-Z0-9-])",
+      "label": "R-1-S Single-Family, Small Lot",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 2400
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 2400,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 8,
+          "text": "8 ft; front yard averaging may apply"
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 8,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 28,
+          "text": "24 ft to the roof midpoint and 28 ft to the peak"
+        },
+        "far": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1.2,
+          "text": "Floor area ratio"
+        }
+      }
+    },
+    {
+      "match": "^R\\-1\\-M(?![A-Z0-9-])",
+      "label": "R-1-M Single-Family, Medium Lot",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3600
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3600,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 8
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 4
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 8,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 25,
+          "text": "25 ft (2 stories)"
+        },
+        "far": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 0.67,
+          "text": "Floor area ratio"
+        }
+      }
+    },
+    {
+      "match": "^R\\-1\\-N(?![A-Z0-9-])",
+      "label": "R-1-N Single-Family, Standard Lot",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 6000
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 6000,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 4,
+          "text": "4 ft; lots 27 ft wide or less: § 21.31.215.F"
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 30,
+          "text": "1st story 10 ft; 2nd story 30 ft; measured from the centerline of an abutting alley"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 25,
+          "text": "25 ft (2 stories)"
+        },
+        "lotCoveragePct": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 50
+        },
+        "far": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 0.6,
+          "text": "Floor area ratio"
+        }
+      }
+    },
+    {
+      "match": "^R\\-1\\-L(?![A-Z0-9-])",
+      "label": "R-1-L Single-Family, Large Lot",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 12000
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 12000,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 25
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 6
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 30,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 25,
+          "text": "25 ft (2 stories)"
+        },
+        "lotCoveragePct": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 40
+        },
+        "far": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 0.6,
+          "text": "Floor area ratio"
+        }
+      }
+    },
+    {
+      "match": "^R\\-1\\-T(?![A-Z0-9-])",
+      "label": "R-1-T Single-Family, Townhouse",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3000
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3000,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 8,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 25,
+          "text": "25 ft (2 stories)"
+        },
+        "far": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1.2,
+          "text": "Floor area ratio"
+        }
+      }
+    },
+    {
+      "match": "^R\\-2\\-S(?![A-Z0-9-])",
+      "label": "R-2-S Two-Family, Small Lot",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 2
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1200
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 4800,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 15,
+          "text": "15 ft; front yard averaging may apply"
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 28,
+          "text": "24 ft to the roof midpoint and 28 ft to the peak (2 stories); 2 ft more for roof access stairs"
+        },
+        "far": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1.3,
+          "text": "Floor area ratio"
+        }
+      }
+    },
+    {
+      "match": "^R\\-2\\-I(?![A-Z0-9-])",
+      "label": "R-2-I Two-Family, Intensified",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 2
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1000
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 4800,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3,
+          "text": "3 ft; front yard averaging may apply"
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 8,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 35,
+          "text": "32 ft to the roof midpoint and 35 ft to the peak (3 stories); 2 ft more for roof access stairs"
+        }
+      }
+    },
+    {
+      "match": "^R\\-2\\-N(?![A-Z0-9-])",
+      "label": "R-2-N Two-Family, Standard Lot",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 2
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3000
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 6000,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 4,
+          "text": "4 ft; lots 27 ft wide or less: § 21.31.215.F"
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 20,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 25,
+          "text": "25 ft (2 stories)"
+        },
+        "lotCoveragePct": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 60
+        },
+        "far": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 0.6,
+          "text": "Floor area ratio"
+        }
+      }
+    },
+    {
+      "match": "^R\\-2\\-A(?![A-Z0-9-])",
+      "label": "R-2-A Two-Family, Accessory",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 2,
+          "text": "2 units; one unit limited to 800 sq ft or 12% of lot area, whichever is greater"
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3000
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 6000,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 4,
+          "text": "4 ft; lots 27 ft wide or less: § 21.31.215.F"
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 20,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 25,
+          "text": "25 ft (2 stories)"
+        },
+        "lotCoveragePct": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 60
+        },
+        "far": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 0.6,
+          "text": "Floor area ratio"
+        }
+      }
+    },
+    {
+      "match": "^R\\-2\\-L(?![A-Z0-9-])",
+      "label": "R-2-L Two-Family, Large Lot",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 2
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 4000
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 8000,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 4
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 35,
+          "text": "35 ft (2 stories)"
+        },
+        "lotCoveragePct": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 40
+        }
+      }
+    },
+    {
+      "match": "^R\\-3\\-S(?![A-Z0-9-])",
+      "label": "R-3-S Three-Family, Small Lot",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 2100
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 6300,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10,
+          "text": "10% of lot width on each side, interior side not over 10 ft; street side 15% of lot width, not over 15 ft; never less than 3 ft"
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 20,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 25,
+          "text": "25 ft (2 stories)"
+        }
+      }
+    },
+    {
+      "match": "^R\\-3\\-4(?![A-Z0-9-])",
+      "label": "R-3-4 Three- and Four-Family",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 4
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1700
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 4500,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10,
+          "text": "10% of lot width on each side, interior side not over 10 ft; street side 15% of lot width, not over 15 ft; never less than 3 ft"
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 20,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 25,
+          "text": "25 ft (2 stories)"
+        }
+      }
+    },
+    {
+      "match": "^R\\-3\\-T(?![A-Z0-9-])",
+      "label": "R-3-T Multi-Family, Townhouse",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2B",
+          "value": 2400,
+          "text": "1 unit per lot on sites up to 3,200 sq ft (0–25 ft wide); 1 per 3,000 sq ft on 3,201–15,000 sq ft (26–120 ft); 1 per 2,400 sq ft on 15,001 sq ft or more (121 ft or more); where width and area fall in different rows, the higher density applies"
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3000,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10,
+          "text": "10% of lot width on each side, interior side not over 10 ft; street side 15% of lot width, not over 15 ft; never less than 3 ft"
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 20,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 28,
+          "text": "28 ft (2 stories); special height provisions in § 21.31.220"
+        }
+      }
+    },
+    {
+      "match": "^R\\-4\\-R(?![A-Z0-9-])",
+      "label": "R-4-R Multi-Family, Moderate Density",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2B",
+          "value": 1450,
+          "text": "1 unit per lot on sites up to 3,200 sq ft; 1 per 1,500 sq ft on 3,201–15,000 sq ft; 1 per 1,450 sq ft on 15,001 sq ft or more (width tiers 0–25, 26–120, 121+ ft; the higher density of the two applies)"
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 18000,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10,
+          "text": "10% of lot width on each side, interior side not over 10 ft; street side 15% of lot width, not over 15 ft; never less than 3 ft"
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 20,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 28,
+          "text": "28 ft (2 stories); special height provisions in § 21.31.220"
+        }
+      }
+    },
+    {
+      "match": "^R\\-4\\-N(?![A-Z0-9-])",
+      "label": "R-4-N Multi-Family, Medium Density",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2B",
+          "value": 975,
+          "text": "1 unit per lot on sites up to 3,200 sq ft; 1 per 1,500 sq ft on 3,201–15,000; 1 per 1,200 sq ft on 15,001–22,500; 1 per 975 sq ft on 22,501 sq ft or more (with matching width tiers; the higher density of the two applies)"
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 18000,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10,
+          "text": "10% of lot width on each side, interior side not over 10 ft; street side 15% of lot width, not over 15 ft; never less than 3 ft (see also § 21.31.215.E.3)"
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 20,
+          "text": "20 ft; special restrictions in § 21.31.215.D.3; measured from the centerline of an abutting alley"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 38,
+          "text": "38 ft (3 stories); special height provisions in § 21.31.220"
+        }
+      }
+    },
+    {
+      "match": "^R\\-4\\-H(?![A-Z0-9-])",
+      "label": "R-4-H Multi-Family, High Density",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2B",
+          "value": 1200,
+          "text": "1 unit per lot on sites up to 3,200 sq ft; 1 per 1,500 sq ft on 3,201–15,000; 1 per 1,200 sq ft on 15,001–22,500; sites of 22,501 sq ft or more: Table 31-3A"
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 18000,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10,
+          "text": "10% of lot width on each side, interior side not over 10 ft; street side 15% of lot width, not over 15 ft; never less than 3 ft (see also § 21.31.215.E.3)"
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 20,
+          "text": "20 ft; special restrictions in § 21.31.215.D.3; measured from the centerline of an abutting alley"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "text": "See Table 31-3A"
+        },
+        "lotCoveragePct": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 50
+        }
+      }
+    },
+    {
+      "match": "^RM(?![A-Z0-9-])",
+      "label": "RM Mobile Home Park",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 2400
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 18000,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 4
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 30,
+          "text": "30 ft (2 stories)"
+        },
+        "lotCoveragePct": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 65
+        }
+      }
+    },
+    {
+      "match": "^R\\-4\\-U(?![A-Z0-9-])",
+      "label": "R-4-U Multi-Family, Urban",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2B",
+          "value": 400,
+          "text": "1 unit per lot on sites up to 3,200 sq ft; 1 per 1,500 sq ft on 3,201–15,000; 1 per 975 on 15,001–22,500; 1 per 500 on 22,501–30,000; 1 per 400 sq ft on 30,000 sq ft or more (with matching width tiers)"
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 22500,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 10,
+          "text": "10% of lot width on each side, interior side not over 10 ft; street side 15% of lot width, not over 15 ft; never less than 3 ft (see also § 21.31.215.E.3)"
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 20,
+          "text": "20 ft; special restrictions in § 21.31.215.D.3; measured from the centerline of an abutting alley"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 65,
+          "text": "65 ft (5 stories); special height provisions in § 21.31.220"
+        },
+        "far": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3.0,
+          "text": "Floor area ratio"
+        }
+      }
+    },
+    {
+      "match": "^R\\-4\\-M(?![A-Z0-9-])",
+      "label": "R-4-M Mobile Home",
+      "section": "LBMC ch. 21.31, Table 31-2A",
+      "standards": {
+        "unitsPerLot": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 1
+        },
+        "lotAreaPerUnit": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3100
+        },
+        "minLotSqFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3100,
+          "text": "Applies to new subdivisions only"
+        },
+        "frontSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 0
+        },
+        "sideSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 3,
+          "text": "Measured from the centerline of an abutting alley where one exists"
+        },
+        "heightFt": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 20
+        },
+        "lotCoveragePct": {
+          "source": "s",
+          "cite": "Table 31-2A",
+          "value": 75
+        }
+      }
+    }
+  ]
+}
