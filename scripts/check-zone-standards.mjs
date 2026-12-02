@@ -71,7 +71,7 @@ function validate(file, index) {
     if (z.url && !z.section) errs.push(`zone ${z.label}: a url needs the section it links to (section)`);
     if (z.multifamily) {
       const mf = z.multifamily;
-      if (!['permitted', 'conditional', 'no'].includes(mf.allowed)) errs.push(`zone ${z.label} multifamily: allowed is permitted, conditional or no`);
+      if (!['permitted', 'conditional', 'limited', 'no'].includes(mf.allowed)) errs.push(`zone ${z.label} multifamily: allowed is permitted, conditional, limited or no`);
       if (!srcIds.has(mf.source)) errs.push(`zone ${z.label} multifamily: unknown source ${mf.source}`);
       if (!mf.cite || !mf.text) errs.push(`zone ${z.label} multifamily: needs cite and text`);
     }

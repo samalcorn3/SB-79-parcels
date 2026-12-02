@@ -73,13 +73,16 @@ export function shraFor(r, ab) {
   // What the use table says, for the detail: "Multi-family housing permitted (PMC § 17.31.040, Table ECSP-2)".
   const tableNote = types.filter((x) => x.u).map((x) => `${zones.length > 1 ? `${x.z.code}: ` : ''}${x.u.text}, ${x.u.cite}`).join('; ');
   const fromTable = types.filter((x) => x.u);
-  const conditional = types.some((x) => x.t === 'multifamily' && x.u?.allowed === 'conditional') && !types.some((x) => x.t === 'multifamily' && x.u?.allowed !== 'conditional');
+  // Allowed only with a conditional use permit, or only in part (in a mixed-use project, near a
+  // station): whether that is "zoned to allow" multifamily use is for the city or a court.
+  const partial = (x) => ['conditional', 'limited'].includes(x.u?.allowed);
+  const conditional = types.some((x) => x.t === 'multifamily' && partial(x)) && !types.some((x) => x.t === 'multifamily' && !partial(x));
   if (!zones.length) {
     criteria.push(C('zone', '§ 66499.41(a)(2)(A)–(B)', 'Zoned for multifamily homes (lot up to 5 acres), or vacant and zoned single-family (up to 1.5 acres)', 'confirm', 'No zoning layer was found for this parcel.'));
   } else if (mf) {
     const small = parts?.filter((p) => p.acres <= 5) || [];
     criteria.push(C('zone', '§ 66499.41(a)(2)(A)(i), (B)(i)', 'Zoned for multifamily homes, on a lot of 5 acres or less', !(acres <= 5 || small.length) ? 'fails' : conditional ? 'confirm' : 'meets',
-      `Zoned ${zoneNames}, which allows multifamily homes${tableNote ? ` (${tableNote})` : ''}${conditional ? '; only with a conditional use permit, and whether that counts as “zoned to allow” multifamily use is not settled' : ''}; the lot is ${acres?.toFixed(2)} acres${acres > 5 ? `, over the 5-acre limit${small.length ? `, but ${small.length === parts.length ? 'each of its parcels is' : `${small.length} of its ${parts.length} parcels are`} 5 acres or less and can be subdivided on its own` : ''}` : ''}.`, fromTable[0]?.u.source ? { source: fromTable[0].u.source } : {}));
+      `Zoned ${zoneNames}${conditional ? '' : ', which allows multifamily homes'}${tableNote ? ` (${tableNote})` : ''}${conditional ? '; whether that counts as “zoned to allow” multifamily use is not settled' : ''}; the lot is ${acres?.toFixed(2)} acres${acres > 5 ? `, over the 5-acre limit${small.length ? `, but ${small.length === parts.length ? 'each of its parcels is' : `${small.length} of its ${parts.length} parcels are`} 5 acres or less and can be subdivided on its own` : ''}` : ''}.`, fromTable[0]?.u.source ? { source: fromTable[0].u.source } : {}));
   } else if (sfOnly) {
     // Kept separate, a site's vacant parcels can be subdivided even where another is built on.
     const vacantParts = parts?.filter((p) => p.acres <= 1.5 && p.use?.class === 'vacant') || [];

@@ -221,7 +221,24 @@ test('Pasadena: code rounding, the small-lot table, overlays and plans that set 
   assert.equal(at('EC-MU-G', 10000).max.far.value, 1);
   assert.equal(at('EC-MU-G', 10000).zones[0].multifamily.allowed, 'permitted'); // Table ECSP-2
   assert.equal(at('EC-MU-N', 10000).zones[0].multifamily.cite, 'PMC § 17.31.040, Table ECSP-2');
-  assert.equal(at('CD-CL', 10000).zones[0].multifamily, null); // not recorded
+  // Use tables (Article 2 and each specific plan): whether multifamily housing is allowed.
+  const mf = (code, overlay = '') => at(code, 10000, overlay).zones[0].multifamily;
+  assert.equal(mf('CO').allowed, 'permitted'); // Table 2-5
+  assert.equal(mf('CL-2').allowed, 'permitted');
+  assert.equal(mf('CG').allowed, 'no');
+  assert.equal(mf('PS-1').allowed, 'conditional'); // accessory only, Table 2-7
+  assert.equal(mf('CD-CL').allowed, 'no'); // Table CDSP-1
+  assert.equal(mf('CD-RM-32').cite, 'PMC § 17.22.030, Table 2-2'); // citywide RM rules
+  assert.equal(mf('EPSP-d3-CG-E-1').allowed, 'permitted'); // Table 3-6
+  assert.equal(mf('FGSP-C-3A').allowed, 'limited'); // only in a mixed-use project
+  assert.equal(mf('FGSP-C-3D').allowed, 'permitted'); // note 12
+  assert.equal(mf('ECSP-CG-6').allowed, 'limited'); // within ¼ mile of light rail
+  assert.equal(mf('LA-RM-16').cite, 'PMC § 17.37.040, Table LASP-2');
+  assert.equal(mf('CO', 'SP-1a').cite, 'PMC § 17.34.030, Table NLSP-1'); // North Lake, rezoned NL-MU
+  assert.equal(mf('RS-6'), null); // left to the zone's name (SB 9 two-unit developments only)
+  assert.equal(mf('PD-12'), null); // its own ordinance
+  // A use-table entry adds no figures, so it is not listed as a source of them.
+  assert.deepEqual(at('CO', 10000).max.far && at('CO', 10000).zones[0].codeLink.section, 'PMC § 17.24.040');
   assert.deepEqual(at('EC-MU-N', 10000).max.heightFt.range, [39, 63]);
   // Fair Oaks/Orange Grove (ch. 17.33): no housing in C-3c; no FAR in Table 3-15.
   assert.equal(at('FGSP-C-3C', 20000).max.densityDuAc.value, null);

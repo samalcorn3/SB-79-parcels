@@ -167,6 +167,7 @@
     "Article 3 (specific plans) is read from the code for every chapter, 17.30–17.39: Central District, East Colorado 2022, East Pasadena, Fair Oaks/Orange Grove, North Lake, South Fair Oaks, West Gateway, Lincoln Avenue, Lamanda Park and East Colorado 2003. Central District RM-32/RM-48 and East Colorado EC-RM-32 follow the citywide RM rules (PMC ch. 17.22), as the plans direct. West Gateway has no floor area ratio; development is limited by a per-acre allocation (§ 17.36.060.A).",
     "Density bonus: PMC ch. 17.43 still has the older state bonus table (up to 35%) and a 50% Central District bonus for subdistricts CD-1 to CD-4 that no longer exist; the current state law (Gov. Code § 65915) governs where it gives more, and the density bonus columns use it. The city’s own concession menu (§ 17.43.055) is shown in their notes.",
     "Not stated in the code: residential density in East Pasadena’s d3 CG districts (Table 3-9 gives 48 units per acre for CO only, though Table 3-6 permits multi-family housing there).",
+    "Whether each zone allows multifamily housing (the SHRA’s zoning test) is read from the code’s allowed-use tables: Article 2 Tables 2-2, 2-5 and 2-7 and each specific plan’s table. RS zones are left to their name (Table 2-2 allows multi-family housing there only as an SB 9 two-unit development), and PD districts follow their own ordinances.",
     "Overlays read from the layer’s OVERLAY_CODE fields: HL-28/36/56 and HL-1 height limits, HD/HD-SR hillside and HD-1 Upper Hastings Ranch. LD landmark and ND neighborhood overlays add design rules but no figures.",
     "Inclusionary: Ordinance 7353 applies to residential and mixed-use projects of 10 or more units; a February 2026 Planning Commission SB 79 presentation (https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-02-11-Planning-Commission-5A.-SB-79-Presentation.pdf) confirms the 20% requirement is current."
   ],
@@ -993,12 +994,6 @@
             63
           ]
         }
-      },
-      "multifamily": {
-        "allowed": "permitted",
-        "text": "Multi-Family Housing is permitted (P), needing only a Code Compliance Certificate",
-        "source": "pmc31",
-        "cite": "PMC § 17.31.040, Table ECSP-2"
       }
     },
     {
@@ -1025,12 +1020,6 @@
           "value": 39,
           "text": "39 ft; up to 30% of the footprint may exceed it by up to 12 ft (varied roof lines)"
         }
-      },
-      "multifamily": {
-        "allowed": "permitted",
-        "text": "Multi-Family Housing is permitted (P), needing only a Code Compliance Certificate",
-        "source": "pmc31",
-        "cite": "PMC § 17.31.040, Table ECSP-2"
       }
     },
     {
@@ -2375,6 +2364,414 @@
           "cite": "PMC § 17.34.050, Table NLSP-2",
           "text": "By location, Figure NLSP-10"
         }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RM-12$",
+      "label": "Use table: Table 2-2",
+      "section": "PMC § 17.22.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P)",
+        "source": "pmc",
+        "cite": "PMC § 17.22.030, Table 2-2"
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RM-(16|16-1|32|48)$",
+      "label": "Use table: Table 2-2",
+      "section": "PMC § 17.22.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P); two units on a lot follow the RM-12 standards (note 7)",
+        "source": "pmc",
+        "cite": "PMC § 17.22.030, Table 2-2"
+      }
+    },
+    {
+      "match": "^CO$",
+      "label": "Use table: Table 2-5",
+      "section": "PMC § 17.24.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P)",
+        "source": "pmc",
+        "cite": "PMC § 17.24.030, Table 2-5"
+      }
+    },
+    {
+      "match": "^CL(-2)?$",
+      "label": "Use table: Table 2-5",
+      "section": "PMC § 17.24.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P)",
+        "source": "pmc",
+        "cite": "PMC § 17.24.030, Table 2-5"
+      }
+    },
+    {
+      "match": "^CG$",
+      "label": "Use table: Table 2-5",
+      "section": "PMC § 17.24.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Neither Multi-Family Housing nor Mixed-Use Projects are allowed (—); work/live units need a Conditional Use Permit",
+        "source": "pmc",
+        "cite": "PMC § 17.24.030, Table 2-5"
+      }
+    },
+    {
+      "match": "^IG$",
+      "label": "Use table: Table 2-5",
+      "section": "PMC § 17.24.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Neither Multi-Family Housing nor Mixed-Use Projects are allowed (—)",
+        "source": "pmc",
+        "cite": "PMC § 17.24.030, Table 2-5"
+      }
+    },
+    {
+      "match": "^OS$",
+      "label": "Use table: Table 2-7",
+      "section": "PMC § 17.26.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family Housing is not allowed (—)",
+        "source": "pmc",
+        "cite": "PMC § 17.26.030, Table 2-7"
+      }
+    },
+    {
+      "match": "^PS(-1)?$",
+      "label": "Use table: Table 2-7",
+      "section": "PMC § 17.26.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "conditional",
+        "text": "Multi-Family Housing only with a Conditional Use Permit, and only as an accessory facility of a principal use (C, note 2)",
+        "source": "pmc",
+        "cite": "PMC § 17.26.030, Table 2-7"
+      }
+    },
+    {
+      "match": "^CD-MU-[CGN]$",
+      "label": "Use table: Table CDSP-1",
+      "section": "PMC § 17.30.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P)",
+        "source": "pmc30",
+        "cite": "PMC § 17.30.030, Table CDSP-1"
+      }
+    },
+    {
+      "match": "^CD-RM-87$",
+      "label": "Use table: Table CDSP-1",
+      "section": "PMC § 17.30.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P)",
+        "source": "pmc30",
+        "cite": "PMC § 17.30.030, Table CDSP-1"
+      }
+    },
+    {
+      "match": "^CD-CL$",
+      "label": "Use table: Table CDSP-1",
+      "section": "PMC § 17.30.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Neither Multi-Family Housing nor Mixed-Use Projects are allowed (—)",
+        "source": "pmc30",
+        "cite": "PMC § 17.30.030, Table CDSP-1"
+      }
+    },
+    {
+      "match": "^EC-MU-[CGN]$",
+      "label": "Use table: Table ECSP-2",
+      "section": "PMC § 17.31.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P), needing only a Code Compliance Certificate",
+        "source": "pmc31",
+        "cite": "PMC § 17.31.040, Table ECSP-2"
+      }
+    },
+    {
+      "match": "^EPSP-d[23]-(CO|CL|CG)(-|$)",
+      "label": "Use table: Table 3-6",
+      "section": "PMC § 17.32.050",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P)",
+        "source": "pmc3c",
+        "cite": "PMC § 17.32.050, Table 3-6"
+      }
+    },
+    {
+      "match": "^EPSP-d2-IG(-|$)",
+      "label": "Use table: Table 3-6",
+      "section": "PMC § 17.32.050",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Neither Multi-Family Housing nor Mixed-Use Projects are allowed (—)",
+        "source": "pmc3c",
+        "cite": "PMC § 17.32.050, Table 3-6"
+      }
+    },
+    {
+      "match": "^EPSP-d2-PS$",
+      "label": "Use table: Table 3-6",
+      "section": "PMC § 17.32.050",
+      "standards": {},
+      "multifamily": {
+        "allowed": "conditional",
+        "text": "Multi-Family Housing only with a Conditional Use Permit, and only as an accessory facility of a principal use (C, note 5)",
+        "source": "pmc3c",
+        "cite": "PMC § 17.32.050, Table 3-6"
+      }
+    },
+    {
+      "match": "^FGSP-RM-1[26]$",
+      "label": "Use table: Table 3-13",
+      "section": "PMC § 17.33.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P); two units on a lot follow the RM-12 standards (note 5)",
+        "source": "pmc3b",
+        "cite": "PMC § 17.33.040, Table 3-13"
+      }
+    },
+    {
+      "match": "^FGSP-PS$",
+      "label": "Use table: Table 3-13",
+      "section": "PMC § 17.33.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "conditional",
+        "text": "Multi-Family Housing only with a Conditional Use Permit, and only as an accessory facility of a principal use (C, note 3)",
+        "source": "pmc3b",
+        "cite": "PMC § 17.33.040, Table 3-13"
+      }
+    },
+    {
+      "match": "^FGSP-OS$",
+      "label": "Use table: Table 3-13",
+      "section": "PMC § 17.33.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family Housing is not allowed (—)",
+        "source": "pmc3b",
+        "cite": "PMC § 17.33.040, Table 3-13"
+      }
+    },
+    {
+      "match": "^FGSP-CL-1A$",
+      "label": "Use table: Table 3-14",
+      "section": "PMC § 17.33.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Neither Multi-Family Housing nor Mixed-Use Projects are allowed (—)",
+        "source": "pmc3b",
+        "cite": "PMC § 17.33.040, Table 3-14"
+      }
+    },
+    {
+      "match": "^FGSP-CL-1B$",
+      "label": "Use table: Table 3-14",
+      "section": "PMC § 17.33.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P); two units on a lot follow the RM-12 standards (note 14)",
+        "source": "pmc3b",
+        "cite": "PMC § 17.33.040, Table 3-14"
+      }
+    },
+    {
+      "match": "^FGSP-C-2$",
+      "label": "Use table: Table 3-14",
+      "section": "PMC § 17.33.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Neither Multi-Family Housing nor Mixed-Use Projects are allowed (—)",
+        "source": "pmc3b",
+        "cite": "PMC § 17.33.040, Table 3-14"
+      }
+    },
+    {
+      "match": "^FGSP-C-3[AB]$",
+      "label": "Use table: Table 3-14",
+      "section": "PMC § 17.33.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multi-Family Housing is not allowed on its own (—), but Mixed-Use Projects are permitted (P, note 3: a Conditional Use Permit for new construction over 25,000 sq ft), so homes can be built as part of a mixed-use project",
+        "source": "pmc3b",
+        "cite": "PMC § 17.33.040, Table 3-14"
+      }
+    },
+    {
+      "match": "^FGSP-C-3C$",
+      "label": "Use table: Table 3-14",
+      "section": "PMC § 17.33.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Neither Multi-Family Housing nor Mixed-Use Projects are allowed (—)",
+        "source": "pmc3b",
+        "cite": "PMC § 17.33.040, Table 3-14"
+      }
+    },
+    {
+      "match": "^FGSP-C-3D$",
+      "label": "Use table: Table 3-14",
+      "section": "PMC § 17.33.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted in C-3d (note 12)",
+        "source": "pmc3b",
+        "cite": "PMC § 17.33.040, Table 3-14"
+      }
+    },
+    {
+      "match": "^SFO-MU-[CGNT]$",
+      "label": "Use table: Table SFOSP-1",
+      "section": "PMC § 17.35.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P)",
+        "source": "pmc3",
+        "cite": "PMC § 17.35.030, Table SFOSP-1"
+      }
+    },
+    {
+      "match": "^SFO-(CG|CL|CF|IF)$",
+      "label": "Use table: Table SFOSP-1",
+      "section": "PMC § 17.35.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Neither Multi-Family Housing nor Mixed-Use Projects are allowed (—)",
+        "source": "pmc3",
+        "cite": "PMC § 17.35.030, Table SFOSP-1"
+      }
+    },
+    {
+      "match": "^WGSP-1[ABC]$",
+      "label": "Use table: Table 3-16",
+      "section": "PMC § 17.36.050",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P)",
+        "source": "pmc3",
+        "cite": "PMC § 17.36.050, Table 3-16"
+      }
+    },
+    {
+      "match": "^LA-(MU-N|RM-16)$",
+      "label": "Use table: Table LASP-2",
+      "section": "PMC § 17.37.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P)",
+        "source": "pmc3",
+        "cite": "PMC § 17.37.040, Table LASP-2"
+      }
+    },
+    {
+      "match": "^LA-(CG|CL|CF)$",
+      "label": "Use table: Table LASP-2",
+      "section": "PMC § 17.37.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Neither Multi-Family Housing nor Mixed-Use Projects are allowed (—)",
+        "source": "pmc3",
+        "cite": "PMC § 17.37.040, Table LASP-2"
+      }
+    },
+    {
+      "match": "^LP-MU-[GN]$",
+      "label": "Use table: Table LPSP-1",
+      "section": "PMC § 17.38.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P)",
+        "source": "pmc3",
+        "cite": "PMC § 17.38.030, Table LPSP-1"
+      }
+    },
+    {
+      "match": "^LP-CF$",
+      "label": "Use table: Table LPSP-1",
+      "section": "PMC § 17.38.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Neither Multi-Family Housing nor Mixed-Use Projects are allowed (—)",
+        "source": "pmc3",
+        "cite": "PMC § 17.38.030, Table LPSP-1"
+      }
+    },
+    {
+      "match": "^ECSP-CG-5$",
+      "label": "Use table: Table 3-3",
+      "section": "PMC § 17.39.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multi-Family Housing is not allowed on its own (—), but Mixed-Use Projects are permitted (P, note 4: a Conditional Use Permit for new construction over 25,000 sq ft), so homes can be built as part of a mixed-use project",
+        "source": "pmc3",
+        "cite": "PMC § 17.39.040, Table 3-3"
+      }
+    },
+    {
+      "match": "^ECSP-CG-6$",
+      "label": "Use table: Table 3-3",
+      "section": "PMC § 17.39.040",
+      "standards": {},
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multi-Family Housing and Mixed-Use Projects are permitted only within ¼ mile of a light rail platform (P, note 2)",
+        "source": "pmc3",
+        "cite": "PMC § 17.39.040, Table 3-3"
+      }
+    },
+    {
+      "overlay": "(^|\\s)SP-1[a-e]\\b",
+      "label": "Use table: Table NLSP-1",
+      "section": "PMC § 17.34.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "NL-MU-C and NL-MU-N: Multi-Family Housing is permitted (P)",
+        "source": "pmc3b",
+        "cite": "PMC § 17.34.030, Table NLSP-1"
       }
     }
   ]

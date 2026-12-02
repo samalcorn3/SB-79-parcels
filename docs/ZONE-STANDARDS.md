@@ -112,8 +112,10 @@ This file is the session's instructions. Follow it exactly.
       none). Leave `inclusionary` out if you could not find a readable source.
       For zones whose name does not say whether apartments are allowed (mixed-use, commercial,
       specific-plan districts), read the code's allowed-use table and record its entry for
-      multifamily housing on the zone entry as `multifamily` (`permitted`, `conditional` or `no`,
-      with the table cited). The SHRA tab's zoning test uses it ahead of the zone's name.
+      multifamily housing on the zone entry as `multifamily` (`permitted`; `conditional` with a
+      use permit; `limited` where a note restricts it, e.g. only in a mixed-use project or near a
+      station; or `no`), with the table and note cited. An entry with only `multifamily` and empty
+      `standards` is fine. The SHRA tab's zoning test uses it ahead of the zone's name.
    8. Write `data/zone-standards/<id>.json` (format below) and add the jurisdiction to
       `data/zone-standards/index.json` with its `status`, `checked` date and number of entries.
    9. Check the `match` patterns against real codes: `node -e` with `codeStandardsFor` from
@@ -169,7 +171,7 @@ This file is the session's instructions. Follow it exactly.
       "label": "R3 Multiple Dwelling",
       "section": "LAMC § 12.10",
       "url": "https://… this section on the code host (optional; see step 6)",
-      "multifamily": { "allowed": "permitted | conditional | no", "text": "the use table's entry, e.g. Multi-Family Housing permitted (P)", "source": "id of the source", "cite": "the use table" },
+      "multifamily": { "allowed": "permitted | conditional | limited | no", "text": "the use table's entry, e.g. Multi-Family Housing permitted (P)", "source": "id of the source", "cite": "the use table" },
       "standards": {
         "lotAreaPerUnit": { "value": 800, "source": "summary", "cite": "Table 1b" },
         "sideSetbackFt": { "text": "5 ft, or 10% of lot width …", "source": "summary", "cite": "Table 1b" },

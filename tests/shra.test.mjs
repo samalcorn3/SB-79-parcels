@@ -117,4 +117,6 @@ test('zoning test: the code’s use table decides before the zone’s name', () 
   assert.match(yes.detail, /Table 9/);
   assert.equal(shraFor(table('conditional'), ab()).criteria.find((c) => c.id === 'zone').status, 'confirm');
   assert.equal(shraFor(table('no'), ab()).criteria.find((c) => c.id === 'zone').status, 'fails');
+  assert.equal(shraFor(table('limited'), ab()).criteria.find((c) => c.id === 'zone').status, 'confirm');
+  assert.doesNotMatch(shraFor(table('limited'), ab()).criteria.find((c) => c.id === 'zone').detail, /which allows multifamily homes/);
 });

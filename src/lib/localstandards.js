@@ -80,7 +80,7 @@ const RANK = { layer: 6, map: 5, code: 4, name: 3, inventory: 2, 'housing elemen
  * order (a base-zone entry, then e.g. a height-district or overlay entry that refines it).
  * Each entry: { match?: regex tested against the zone code, overlay?: regex tested against the
  * parcel's overlay codes (both must hold when both are given), label, standards: { key: { value?,
- * text?, range?, noMax?, source, cite } }, multifamily?: { allowed: 'permitted'|'conditional'|'no',
+ * text?, range?, noMax?, source, cite } }, multifamily?: { allowed: 'permitted'|'conditional'|'limited'|'no',
  * text, source, cite } (whether the zone's use table allows multifamily housing) }.
  */
 export function codeStandardsFor(file, zoneCode, overlay = '') {
@@ -96,12 +96,14 @@ export function codeStandardsFor(file, zoneCode, overlay = '') {
     if (!e.match && !e.overlay) continue;
     if (e.match && !test(e.match, code)) continue;
     if (e.overlay && !(ov && test(e.overlay, ov))) continue;
+    if (e.multifamily) multifamily = { ...e.multifamily, entry: e.label || e.match };
+    // An entry with only a use-table reading adds no figures, so it is not listed as a source of them.
+    if (!Object.keys(e.standards || {}).length) continue;
     labels.push(e.label || e.match);
     if (e.section && !e.overlay) refs.push({ label: e.label || e.match, section: e.section, url: e.url || file.code?.url || null });
     for (const [k, v] of Object.entries(e.standards || {})) out[k] = { ...v, entry: e.label || e.match };
-    if (e.multifamily) multifamily = { ...e.multifamily, entry: e.label || e.match };
   }
-  return labels.length ? { labels, refs, standards: out, multifamily } : null;
+  return labels.length || multifamily ? { labels, refs, standards: out, multifamily } : null;
 }
 
 /**
