@@ -35,6 +35,36 @@
       }
     },
     {
+      "id": "pmc3c",
+      "title": "Pasadena Municipal Code, Title 17, Article 3 (Specific Plan Standards), ch. 17.32 (East Pasadena Specific Plan), Supp. No. 80, Update 1",
+      "publisher": "City of Pasadena (published by Municode)",
+      "url": "https://library.municode.com/ca/pasadena/codes/code_of_ordinances?nodeId=TIT17ZOCO_ART3SPPLST",
+      "kind": "bytes",
+      "sha256": "0d22030c74dac6489e0bbdf36c93ab6ce405ce22cc7089de5c06a834cc881c4a",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Article_3___Specific_Plan_Standards-8.docx",
+        "exported": "2026-11-29",
+        "note": "Word export of the Municode page (footer: \"Created: 2026-11-29 14:38:04 [EST] (Supp. No. 80, Update 1)\"), covering chs. 17.32–17.34; used here for ch. 17.32 (East Pasadena); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "pmc3b",
+      "title": "Pasadena Municipal Code, Title 17, Article 3 (Specific Plan Standards), chs. 17.33–17.34, Supp. No. 80, Update 1",
+      "publisher": "City of Pasadena (published by Municode)",
+      "url": "https://library.municode.com/ca/pasadena/codes/code_of_ordinances?nodeId=TIT17ZOCO_ART3SPPLST",
+      "kind": "bytes",
+      "sha256": "49269795b6022f2955e48f23d13b5a7aaa00c5b5053cc19cf6c45c228cc03186",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Article_3___Specific_Plan_Standards-6_2.docx",
+        "exported": "2026-11-29",
+        "note": "Word export of the Municode page (footer: \"Created: 2026-11-29 14:38:05 [EST] (Supp. No. 80, Update 1)\"), covering chs. 17.33 (Fair Oaks/Orange Grove) and 17.34 (North Lake, Ord. 7477 of August 24, 2026); the fingerprint is of that file."
+      }
+    },
+    {
       "id": "page",
       "title": "Current Planning and Zoning: Zoning Designations",
       "publisher": "City of Pasadena Planning & Community Development Department",
@@ -159,10 +189,10 @@
   "notes": [
     "Base and overlay districts are read from the city’s zoning code, Article 2 (Supp. No. 80, Update 1, exported from Municode on November 29, 2026 and supplied by hand, since Municode blocks automated reading). Specific plans are read from the plan documents the Planning Division publishes.",
     "Where a specific plan sets density, floor area ratio or height by map (Central District, East Colorado, Lamanda Park, South Fair Oaks, North Lake), the city publishes no layer of those maps, so the plan’s lowest and highest figures are given and the map page is cited.",
-    "North Lake: an ordinance introduced July 20, 2026 rezoned the area to NL-MU-C, NL-MU-N and NL-RM districts. The city’s zoning layer (last edited January 2026) still shows the earlier CO and CL zones with SP-1 overlays there; those parcels get the 2025 plan’s figures. RM and RS parcels the ordinance moved into NL districts cannot be told apart in the layer and keep the citywide RM/RS figures.",
-    "The City Council approved a new Fair Oaks Orange Grove Specific Plan on September 29, 2026; its zoning ordinance had not yet been adopted, so the 2003 plan’s standards apply until it is.",
-    "Article 3 (specific plans) is read for chs. 17.35–17.39 (South Fair Oaks, West Gateway, Lincoln Avenue, Lamanda Park, East Colorado 2003) from the owner’s export; chs. 17.30–17.34 (Central District, East Colorado 2021, East Pasadena, Fair Oaks/Orange Grove, North Lake) are read from the plan documents and the North Lake ordinance, not yet checked against the code text. West Gateway has no floor area ratio; development is limited by a per-acre allocation (§ 17.36.060.A).",
-    "Not recorded: residential density in East Pasadena’s d3 CG districts (the plan’s Table 6.5 and the housing element give none).",
+    "North Lake: Ordinance 7477 (August 24, 2026; PMC ch. 17.34) rezoned the area to NL-MU-C, NL-MU-N, NL-RM and NL-RS districts. The city’s zoning layer (last edited January 2026) still shows the earlier CO and CL zones with SP-1 overlays there; those parcels get the 2025 plan’s figures. RM and RS parcels the ordinance moved into NL districts cannot be told apart in the layer and keep the citywide RM/RS figures.",
+    "The City Council approved a new Fair Oaks Orange Grove Specific Plan on September 29, 2026; its zoning ordinance had not yet been adopted, so PMC ch. 17.33 applies until it is.",
+    "Article 3 (specific plans) is read for chs. 17.35–17.39 (South Fair Oaks, West Gateway, Lincoln Avenue, Lamanda Park, East Colorado 2003) from the owner’s export; chs. 17.32–17.34 (East Pasadena, Fair Oaks/Orange Grove, North Lake) from two more exports; chs. 17.30–17.31 (Central District, East Colorado 2021) are read from the plan documents, not yet checked against the code text. West Gateway has no floor area ratio; development is limited by a per-acre allocation (§ 17.36.060.A).",
+    "Not stated in the code: residential density in East Pasadena’s d3 CG districts (Table 3-9 gives 48 units per acre for CO only, though Table 3-6 permits multi-family housing there).",
     "Overlays read from the layer’s OVERLAY_CODE fields: HL-28/36/56 and HL-1 height limits, HD/HD-SR hillside and HD-1 Upper Hastings Ranch. LD landmark and ND neighborhood overlays add design rules but no figures.",
     "Inclusionary: Ordinance 7353 applies to residential and mixed-use projects of 10 or more units; a February 2026 Planning Commission SB 79 presentation (https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-02-11-Planning-Commission-5A.-SB-79-Presentation.pdf) confirms the 20% requirement is current."
   ],
@@ -1291,176 +1321,185 @@
     {
       "match": "^EPSP-d2-CG-B$",
       "label": "EPSP d2-CG-B (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "value": 60,
           "text": "60 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 2.0,
-          "text": "2.00 (specific plan maximum; interim limited development 1.20; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "2.00; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
-          "text": "48 units per acre; 60 within a quarter mile of the rail station (Table 6.4 allows housing in CG areas north of Foothill Boulevard at 32 to 48)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
+          "text": "48 units per acre; 60 within a quarter mile of a light rail station (RM-48 standards, or § 17.50.350 near the station)",
           "range": [
             48,
             60
-          ]
+          ],
+          "rangeBy": "distance from the rail station"
         }
       }
     },
     {
       "match": "^EPSP-d2-CG-B-1$",
       "label": "EPSP d2-CG-B-1 (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "value": 60,
-          "text": "60 ft"
+          "text": "60 ft; TOD options to keep a historic structure: FAR 2.0 with 60 ft, or FAR 1.5 with 85 ft (§ 17.32.080.C.2)"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 2.0,
-          "text": "2.00 (specific plan maximum; 1.50 on the transit site / joint development site (B-1 + B-2); interim 1.50; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "2.00; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
-          "text": "48 units per acre; 60 within a quarter mile of the rail station (Table 6.4 allows housing in CG areas north of Foothill Boulevard at 32 to 48)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
+          "text": "48 units per acre; 60 within a quarter mile of a light rail station (RM-48 standards, or § 17.50.350 near the station)",
           "range": [
             48,
             60
-          ]
+          ],
+          "rangeBy": "distance from the rail station"
         }
       }
     },
     {
       "match": "^EPSP-d2-CG-B-2$",
       "label": "EPSP d2-CG-B-2 (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "value": 60,
-          "text": "60 ft"
+          "text": "60 ft; TOD options to keep a historic structure: FAR 2.0 with 60 ft, or FAR 1.5 with 85 ft (§ 17.32.080.C.2)"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 2.0,
-          "text": "2.00 (specific plan maximum; 1.50 on the transit site / joint development site (B-1 + B-2); interim 1.50; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "2.00; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
-          "text": "48 units per acre; 60 within a quarter mile of the rail station (Table 6.4 allows housing in CG areas north of Foothill Boulevard at 32 to 48)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
+          "text": "48 units per acre; 60 within a quarter mile of a light rail station (RM-48 standards, or § 17.50.350 near the station)",
           "range": [
             48,
             60
-          ]
+          ],
+          "rangeBy": "distance from the rail station"
         }
       }
     },
     {
       "match": "^EPSP-d2-CG-B-3$",
       "label": "EPSP d2-CG-B-3 (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "value": 60,
           "text": "60 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 2.0,
-          "text": "2.00 (specific plan maximum; interim limited development 0.77; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "2.00; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
-          "text": "48 units per acre; 60 within a quarter mile of the rail station (Table 6.4 allows housing in CG areas north of Foothill Boulevard at 32 to 48)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
+          "text": "48 units per acre; 60 within a quarter mile of a light rail station (RM-48 standards, or § 17.50.350 near the station)",
           "range": [
             48,
             60
-          ]
+          ],
+          "rangeBy": "distance from the rail station"
         }
       }
     },
     {
       "match": "^EPSP-d2-CG-C$",
       "label": "EPSP d2-CG-C (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "value": 40,
           "text": "40 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 0.4,
-          "text": "0.40 (specific plan maximum; interim limited development 0.40; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "0.40; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
-          "text": "48 units per acre; 60 within a quarter mile of the rail station (Table 6.4 allows housing in CG areas north of Foothill Boulevard at 32 to 48)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
+          "text": "48 units per acre; 60 within a quarter mile of a light rail station (RM-48 standards, or § 17.50.350 near the station)",
           "range": [
             48,
             60
-          ]
+          ],
+          "rangeBy": "distance from the rail station"
         }
       }
     },
     {
       "match": "^EPSP-d2-CO-B-5$",
       "label": "EPSP d2-CO-B-5 (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "value": 56,
           "text": "56 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 1.5,
-          "text": "1.50 (specific plan maximum; interim limited development 1.00; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "1.50; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
-          "value": 48,
-          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
+          "text": "48 units per acre; 60 within a quarter mile of a light rail station (RM-48 standards, or § 17.50.350 near the station)",
+          "range": [
+            48,
+            60
+          ],
+          "rangeBy": "distance from the rail station"
         }
       }
     },
     {
       "match": "^EPSP-d2-CO-D$",
       "label": "EPSP d2-CO-D (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "text": "40–56 ft",
           "range": [
             40,
@@ -1468,27 +1507,31 @@
           ]
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 1.2,
-          "text": "1.20 (specific plan maximum; interim limited development 0.60; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "1.20; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
-          "value": 48,
-          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
+          "text": "48 units per acre; 60 within a quarter mile of a light rail station (RM-48 standards, or § 17.50.350 near the station)",
+          "range": [
+            48,
+            60
+          ],
+          "rangeBy": "distance from the rail station"
         }
       }
     },
     {
       "match": "^EPSP-d2-CO-D-1$",
       "label": "EPSP d2-CO-D-1 (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "text": "40–56 ft",
           "range": [
             40,
@@ -1496,64 +1539,72 @@
           ]
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 1.2,
-          "text": "1.20 (specific plan maximum; interim limited development 0.87; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "1.20; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
-          "value": 48,
-          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
+          "text": "48 units per acre; 60 within a quarter mile of a light rail station (RM-48 standards, or § 17.50.350 near the station)",
+          "range": [
+            48,
+            60
+          ],
+          "rangeBy": "distance from the rail station"
         }
       }
     },
     {
       "match": "^EPSP-d2-CO-D-2$",
       "label": "EPSP d2-CO-D-2 (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "value": 32,
           "text": "32 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 0.5,
-          "text": "0.50 (specific plan maximum; interim limited development 0.30; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "0.50; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
-          "value": 48,
-          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
+          "text": "48 units per acre; 60 within a quarter mile of a light rail station (RM-48 standards, or § 17.50.350 near the station)",
+          "range": [
+            48,
+            60
+          ],
+          "rangeBy": "distance from the rail station"
         }
       }
     },
     {
       "match": "^EPSP-D2-CL$",
       "label": "EPSP D2-CL (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "value": 36,
           "text": "36 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 1.0,
-          "text": "1.00 (specific plan maximum; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "1.00; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 32,
           "text": "32 units per acre"
         }
@@ -1562,150 +1613,180 @@
     {
       "match": "^EPSP-d2-IG-A$",
       "label": "EPSP d2-IG-A (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "value": 60,
           "text": "60 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 1.2,
-          "text": "1.20 (specific plan maximum; interim limited development 0.60; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "1.20; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
+        },
+        "densityDuAc": {
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8; § 17.32.050, Table 3-6",
+          "text": "Housing is not an allowed use (Table 3-6: multi-family housing “—”; Table 3-8: density N.A.)"
         }
       }
     },
     {
       "match": "^EPSP-d2-IG-B-4$",
       "label": "EPSP d2-IG-B-4 (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "value": 60,
           "text": "60 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21) and Table 6-4a",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
           "value": 1.2,
-          "text": "1.20 (specific plan maximum; interim limited development 0.77; plus 1.0 sq ft of retail per 1.5 sq ft of housing built)"
+          "text": "1.20; the table’s note on interim limits points to § 17.32.090, repealed by Ord. 7277 in 2016; plus 1 sq ft of retail per 1.5 sq ft of housing built (§ 17.32.080.C.3)"
+        },
+        "densityDuAc": {
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8; § 17.32.050, Table 3-6",
+          "text": "Housing is not an allowed use (Table 3-6: multi-family housing “—”; Table 3-8: density N.A.)"
         }
       }
     },
     {
       "match": "^EPSP-d2-PS$",
       "label": "EPSP d2-PS (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.4 (pp. 6-20–6-21)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-12; parcel letters from EPSP Table 6.4 (pp. 6-20–6-21)",
           "value": 32,
           "text": "32 ft"
+        },
+        "far": {
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8",
+          "text": "Set by the conditional use permit (Table 3-8, note 3)"
+        },
+        "densityDuAc": {
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-8; § 17.32.050, Table 3-6",
+          "text": "Multi-family housing only with a conditional use permit; Table 3-8 sets no density (N.A.)"
         }
       }
     },
     {
       "match": "^EPSP-d3-CG-F$",
       "label": "EPSP d3-CG-F (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.5 (p. 6-28)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-13; parcel letters from EPSP Table 6.5 (p. 6-28)",
           "value": 45,
           "text": "45 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.5 (p. 6-28)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-9",
           "value": 0.5,
           "text": "0.50"
+        },
+        "densityDuAc": {
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-9; § 17.32.050, Table 3-6",
+          "text": "Not stated: Table 3-9 sets 48 units per acre for the CO district only, though Table 3-6 permits multi-family housing in d3 CG"
         }
       }
     },
     {
       "match": "^EPSP-d3-CG-E-1$",
       "label": "EPSP d3-CG-E-1 (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.5 (p. 6-28)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-13; parcel letters from EPSP Table 6.5 (p. 6-28)",
           "value": 40,
           "text": "40 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.5 (p. 6-28)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-9",
           "value": 0.4,
           "text": "0.40"
+        },
+        "densityDuAc": {
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-9; § 17.32.050, Table 3-6",
+          "text": "Not stated: Table 3-9 sets 48 units per acre for the CO district only, though Table 3-6 permits multi-family housing in d3 CG"
         }
       }
     },
     {
       "match": "^EPSP-d3-CO-E-2$",
       "label": "EPSP d3-CO-E-2 (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.5 (p. 6-28)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-13; parcel letters from EPSP Table 6.5 (p. 6-28)",
           "value": 40,
           "text": "40 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.5 (p. 6-28)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-9",
           "value": 0.7,
           "text": "0.70"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-9",
           "value": 48,
-          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+          "text": "48 units per acre (RM-48 standards)"
         }
       }
     },
     {
       "match": "^EPSP-d3-CO-D-3$",
       "label": "EPSP d3-CO-D-3 (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.5 (p. 6-28)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-13; parcel letters from EPSP Table 6.5 (p. 6-28)",
           "value": 32,
           "text": "32 ft"
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.5 (p. 6-28)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-9",
           "value": 0.5,
           "text": "0.50"
         },
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); EPSP Table 6.4",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-9",
           "value": 48,
-          "text": "48 units per acre (Table 6.4: 32 to 48 in all CO areas; up to 60 within a quarter mile of the transit station)"
+          "text": "48 units per acre (RM-48 standards)"
         }
       }
     },
     {
       "match": "^EPSP-d3-CG-E$",
       "label": "EPSP d3-CG-E (East Pasadena Specific Plan)",
-      "section": "EPSP ch. 6 (PMC ch. 17.32)",
+      "section": "PMC § 17.32.070",
       "standards": {
         "heightFt": {
-          "source": "epsp",
-          "cite": "Table 6.5 (p. 6-28)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Figure 3-13; parcel letters from EPSP Table 6.5 (p. 6-28)",
           "text": "32 ft adjacent to residential; 40 ft along Foothill Boulevard",
           "range": [
             32,
@@ -1713,23 +1794,58 @@
           ]
         },
         "far": {
-          "source": "epsp",
-          "cite": "Table 6.5 (p. 6-28)",
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-9",
           "value": 0.4,
           "text": "0.40"
+        },
+        "densityDuAc": {
+          "source": "pmc3c",
+          "cite": "PMC § 17.32.070, Table 3-9; § 17.32.050, Table 3-6",
+          "text": "Not stated: Table 3-9 sets 48 units per acre for the CO district only, though Table 3-6 permits multi-family housing in d3 CG"
         }
       }
     },
     {
-      "match": "^FGSP-CL-1[AB]$",
-      "label": "FGSP District 1 (La Pintoresca) commercial nodes",
-      "section": "FGSP ch. 5 (PMC ch. 17.36)",
+      "match": "^FGSP-CL-1A$",
+      "label": "FGSP-CL-1a",
+      "section": "PMC § 17.33.050",
       "standards": {
         "densityDuAc": {
-          "source": "fgsp",
-          "cite": "Table 5-1 (p. 116)",
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.040, Table 3-14",
+          "text": "Housing is not an allowed use in CL-1a (Table 3-14: multi-family housing and mixed use “—”)"
+        },
+        "heightFt": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15",
+          "value": 36,
+          "text": "36 ft for nonresidential and mixed-use projects"
+        },
+        "far": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15",
+          "text": "None set: Table 3-15 has no floor area ratio for the Fair Oaks/Orange Grove districts",
+          "noMax": true
+        },
+        "frontSetbackFt": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15",
+          "value": 5,
+          "text": "5 ft for nonresidential"
+        }
+      }
+    },
+    {
+      "match": "^FGSP-CL-1B$",
+      "label": "FGSP-CL-1b",
+      "section": "PMC § 17.33.050",
+      "standards": {
+        "densityDuAc": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050.A; § 17.33.050.E.2",
           "value": 16,
-          "text": "16 units per acre (residential component of mixed use, at the Tremont and Howard nodes); lots under 10,000 sq ft at most 2–6 units",
+          "text": "16 units per acre; lots under 10,000 sq ft at most 2–6 units (mixed use)",
           "unitsByLot": [
             {
               "under": 4000,
@@ -1754,55 +1870,96 @@
           ]
         },
         "heightFt": {
-          "source": "fgsp",
-          "cite": "§ 5.6.1 (p. 109)",
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15",
           "value": 36,
-          "text": "36 ft for commercial and mixed-use development at the nodes; 32 ft for residential development"
+          "text": "36 ft for nonresidential and mixed-use projects; residential as § 17.22.060 (RM districts)"
         },
         "far": {
-          "source": "fgsp",
-          "cite": "Table 5-1 (p. 116)",
-          "text": "None in the plan’s development standards (Table 5-1 sets density, height and yards only)"
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15",
+          "text": "None set: Table 3-15 has no floor area ratio for the Fair Oaks/Orange Grove districts",
+          "noMax": true
+        },
+        "frontSetbackFt": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15",
+          "value": 15,
+          "text": "15 ft for residential; 5 ft for nonresidential"
+        },
+        "minLotSqFt": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050.A",
+          "value": 7200,
+          "text": "7,200 sq ft, 55 ft wide, for new lots"
+        }
+      }
+    },
+    {
+      "match": "^FGSP-C-2$",
+      "label": "FGSP-C-2",
+      "section": "PMC § 17.33.050",
+      "standards": {
+        "densityDuAc": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.040, Table 3-14",
+          "text": "Housing is not an allowed use in C-2 (Table 3-14: multi-family housing and mixed use “—”)"
+        },
+        "heightFt": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15",
+          "value": 36,
+          "text": "36 ft"
+        },
+        "far": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15",
+          "text": "None set: Table 3-15 has no floor area ratio for the Fair Oaks/Orange Grove districts",
+          "noMax": true
+        },
+        "frontSetbackFt": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15",
+          "value": 10,
+          "text": "10 ft"
         }
       }
     },
     {
       "match": "^FGSP-C-3[ABCD]$",
-      "label": "FGSP District 3 (Renaissance Commercial)",
-      "section": "FGSP ch. 5",
+      "label": "FGSP-C-3 (District 3)",
+      "section": "PMC § 17.33.050",
       "standards": {
-        "densityDuAc": {
-          "source": "fgsp",
-          "cite": "Table 5-1 (p. 116)",
-          "text": "32 units per acre along Orange Grove and south of Peoria/Esther to Maple; 40 along Fair Oaks from Mountain to Esther (east side) and Orange Grove (west side)",
-          "range": [
-            32,
-            40
-          ]
-        },
         "heightFt": {
-          "source": "fgsp",
-          "cite": "§ 5.6.1 (p. 109); Table 5-1 (p. 116)",
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15, Maximum height and note 2",
           "value": 36,
-          "text": "36 ft (to the top plate for commercial-office and mixed use); commercial-office only along Fair Oaks Avenue 40 ft and three stories"
+          "text": "36 ft for nonresidential and mixed-use projects; 40 ft and 3 stories for office buildings in C-3a, b and c on Fair Oaks Avenue (mixed use and office measured to the top plate)"
         },
         "far": {
-          "source": "fgsp",
-          "cite": "Table 5-1 (p. 116)",
-          "text": "None in the plan’s development standards (Table 5-1 sets density, height and yards only)"
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15",
+          "text": "None set: Table 3-15 has no floor area ratio for the Fair Oaks/Orange Grove districts",
+          "noMax": true
+        },
+        "frontSetbackFt": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15; § 17.33.050.E.3",
+          "value": 5,
+          "text": "5 ft (10 ft for the residential portion of mixed use)"
         }
       }
     },
     {
       "match": "^FGSP-C-3A$",
-      "label": "FGSP C-3A",
-      "section": "FGSP ch. 5",
+      "label": "FGSP-C-3a",
+      "section": "PMC § 17.33.050",
       "standards": {
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); FGSP Table 5-1",
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050.A; § 17.33.050.E.2",
           "value": 40,
-          "text": "40 units per acre",
+          "text": "40 units per acre; lots under 10,000 sq ft at most 2–6 units (mixed use)",
           "unitsByLot": [
             {
               "under": 4000,
@@ -1830,14 +1987,14 @@
     },
     {
       "match": "^FGSP-C-3[BD]$",
-      "label": "FGSP C-3B / C-3D",
-      "section": "FGSP ch. 5",
+      "label": "FGSP-C-3b / C-3d",
+      "section": "PMC § 17.33.050",
       "standards": {
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13); FGSP Table 5-1",
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050.A; § 17.33.050.E.2",
           "value": 32,
-          "text": "32 units per acre",
+          "text": "32 units per acre; lots under 10,000 sq ft at most 2–6 units (mixed use)",
           "unitsByLot": [
             {
               "under": 4000,
@@ -1864,15 +2021,31 @@
       }
     },
     {
-      "match": "^FGSP-C-2$",
-      "label": "FGSP District 2 (Robinson Park)",
-      "section": "FGSP ch. 5",
+      "match": "^FGSP-C-3C$",
+      "label": "FGSP-C-3c",
+      "section": "PMC § 17.33.050",
+      "standards": {
+        "densityDuAc": {
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.040, Table 3-14",
+          "text": "Housing is not an allowed use in C-3c (Table 3-14: multi-family housing and mixed use “—”)"
+        }
+      }
+    },
+    {
+      "match": "^FGSP-RM-12$",
+      "label": "FGSP-RM-12",
+      "section": "PMC § 17.33.050",
       "standards": {
         "heightFt": {
-          "source": "fgsp",
-          "cite": "§ 5.6.1 (p. 109)",
-          "value": 36,
-          "text": "36 ft in non-residential areas"
+          "source": "pmc3b",
+          "cite": "PMC § 17.33.050, Table 3-15",
+          "text": "As Table 2-3 (28 ft on lots under 75 ft wide, 32 ft wider) in Districts 1 and 2; 32 ft in District 3",
+          "range": [
+            28,
+            32
+          ],
+          "rangeBy": "lot width and district"
         }
       }
     },
@@ -2167,21 +2340,21 @@
     },
     {
       "overlay": "(^|\\s)SP-1[a-e]\\b",
-      "label": "North Lake Specific Plan (2025): NL-MU-C / NL-MU-N",
+      "label": "North Lake Specific Plan (PMC ch. 17.34, Ord. 7477): NL-MU-C / NL-MU-N",
       "section": "PMC ch. 17.34",
       "standards": {
         "densityDuAc": {
-          "source": "nl",
-          "cite": "Ordinance implementing the 2025 North Lake Specific Plan, Exhibit 1, Figure NLSP-6 (PDF p. 32)",
-          "text": "6–87 units per acre by location, set by Figure NLSP-6 (the city’s zoning layer still shows this parcel’s pre-2026 zone)",
+          "source": "pmc3b",
+          "cite": "PMC § 17.34.060.A, Figure NLSP-6",
+          "text": "6–87 units per acre by location, set by Figure NLSP-6 (fractions to the nearest unit); the city’s zoning layer still shows this parcel’s pre-2026 zone",
           "range": [
             6,
             87
           ]
         },
         "far": {
-          "source": "nl",
-          "cite": "Ordinance implementing the 2025 North Lake Specific Plan, Exhibit 1, Figure NLSP-7 (PDF p. 34)",
+          "source": "pmc3b",
+          "cite": "PMC § 17.34.060.B, Figure NLSP-7",
           "text": "1.0–2.25 by location, set by Figure NLSP-7; residential floor area counts in mixed-use projects",
           "range": [
             1.0,
@@ -2189,17 +2362,17 @@
           ]
         },
         "heightFt": {
-          "source": "nl",
-          "cite": "Ordinance implementing the 2025 North Lake Specific Plan, Exhibit 1, Figure NLSP-8 (PDF p. 36)",
-          "text": "39–51 ft by location, set by Figure NLSP-8; up to 63 ft over 30% of the footprint with height averaging",
+          "source": "pmc3b",
+          "cite": "PMC § 17.34.060.C, Figure NLSP-8",
+          "text": "39–51 ft by location, set by Figure NLSP-8; up to 63 ft over 30% of the footprint with height averaging (Design Commission)",
           "range": [
             39,
             51
           ]
         },
         "frontSetbackFt": {
-          "source": "nl",
-          "cite": "Ordinance implementing the 2025 North Lake Specific Plan, Exhibit 1, Table NLSP-2 (PDF p. 28)",
+          "source": "pmc3b",
+          "cite": "PMC § 17.34.050, Table NLSP-2",
           "text": "By location, Figure NLSP-10"
         }
       }

@@ -210,6 +210,15 @@ test('Pasadena: code rounding, the small-lot table, overlays and plans that set 
   assert.equal(at('WGSP-1B', 20000).lot.units, 6); // 6.67: only fractions over 0.75 round up
   assert.equal(at('ECSP-CG-5', 20000, 'HL-1').max.heightFt.value, 45);
   assert.equal(at('ECSP-CG-6', 20000).max.far.noMax, true);
+  // Fair Oaks/Orange Grove (ch. 17.33): no housing in C-3c; no FAR in Table 3-15.
+  assert.equal(at('FGSP-C-3C', 20000).max.densityDuAc.value, null);
+  assert.equal(at('FGSP-C-3A', 20000).max.densityDuAc.value, 40);
+  assert.equal(at('FGSP-C-3A', 20000).max.far.noMax, true);
+  // East Pasadena (ch. 17.32): 48 units per acre, 60 near the rail station.
+  const ep = at('EPSP-d2-CO-D', 20000);
+  assert.deepEqual(ep.max.densityDuAc.range, [48, 60]);
+  assert.equal(local(ep).densityDuAc.text, '48–60 by distance from the rail station');
+  assert.equal(ep.max.far.value, 1.2);
   // The density bonus builds on the code's small-lot cap, not the density alone (5 homes, not 9).
   const small = cols(at('RM-48', 7500));
   assert.equal(small.find((c) => c.id === 'dbl').values.units, 10);
