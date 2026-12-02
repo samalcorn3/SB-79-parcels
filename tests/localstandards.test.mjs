@@ -204,6 +204,12 @@ test('Pasadena: code rounding, the small-lot table, overlays and plans that set 
   assert.equal(local(at('RM-32', 10000)).far.text, 'none set');
   assert.match(local(at('RS-6', 7200)).far.text, /rule/);
   assert.equal(local(at('RS-6', 7200)).heightFt.text, '28–32 ft by lot width');
+  // West Gateway and East Colorado 2003 (Article 3).
+  assert.equal(at('WGSP-1A', 20000).max.heightFt.value, 72);
+  assert.deepEqual(at('WGSP-1C', 20000).max.heightFt.range, [40, 85]);
+  assert.equal(at('WGSP-1B', 20000).lot.units, 6); // 6.67: only fractions over 0.75 round up
+  assert.equal(at('ECSP-CG-5', 20000, 'HL-1').max.heightFt.value, 45);
+  assert.equal(at('ECSP-CG-6', 20000).max.far.noMax, true);
   // The density bonus builds on the code's small-lot cap, not the density alone (5 homes, not 9).
   const small = cols(at('RM-48', 7500));
   assert.equal(small.find((c) => c.id === 'dbl').values.units, 10);

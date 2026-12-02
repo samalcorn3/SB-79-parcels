@@ -20,6 +20,21 @@
       }
     },
     {
+      "id": "pmc3",
+      "title": "Pasadena Municipal Code, Title 17, Article 3 (Specific Plan Standards), chs. 17.35–17.39, Supp. No. 80, Update 1",
+      "publisher": "City of Pasadena (published by Municode)",
+      "url": "https://library.municode.com/ca/pasadena/codes/code_of_ordinances?nodeId=TIT17ZOCO_ART3SPPLST",
+      "kind": "bytes",
+      "sha256": "6e4841167e5264d4e67e924721ffe2acb76f1cfcdd4cb0c603b22a41b5a12640",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Article_3___Specific_Plan_Standards-3.docx",
+        "exported": "2026-11-29",
+        "note": "Word export of the Municode page (footer: \"Created: 2026-11-29 14:38:07 [EST] (Supp. No. 80, Update 1)\"), covering chs. 17.35 (South Fair Oaks) to 17.39 (East Colorado 2003); the fingerprint is of that file."
+      }
+    },
+    {
       "id": "page",
       "title": "Current Planning and Zoning: Zoning Designations",
       "publisher": "City of Pasadena Planning & Community Development Department",
@@ -146,7 +161,8 @@
     "Where a specific plan sets density, floor area ratio or height by map (Central District, East Colorado, Lamanda Park, South Fair Oaks, North Lake), the city publishes no layer of those maps, so the plan’s lowest and highest figures are given and the map page is cited.",
     "North Lake: an ordinance introduced July 20, 2026 rezoned the area to NL-MU-C, NL-MU-N and NL-RM districts. The city’s zoning layer (last edited January 2026) still shows the earlier CO and CL zones with SP-1 overlays there; those parcels get the 2025 plan’s figures. RM and RS parcels the ordinance moved into NL districts cannot be told apart in the layer and keep the citywide RM/RS figures.",
     "The City Council approved a new Fair Oaks Orange Grove Specific Plan on September 29, 2026; its zoning ordinance had not yet been adopted, so the 2003 plan’s standards apply until it is.",
-    "West Gateway (WGSP-1A, -1B, -1C): its standards are in PMC Article 3, which has not been supplied; no figures are recorded.",
+    "Article 3 (specific plans) is read for chs. 17.35–17.39 (South Fair Oaks, West Gateway, Lincoln Avenue, Lamanda Park, East Colorado 2003) from the owner’s export; chs. 17.30–17.34 (Central District, East Colorado 2021, East Pasadena, Fair Oaks/Orange Grove, North Lake) are read from the plan documents and the North Lake ordinance, not yet checked against the code text. West Gateway has no floor area ratio; development is limited by a per-acre allocation (§ 17.36.060.A).",
+    "Not recorded: residential density in East Pasadena’s d3 CG districts (the plan’s Table 6.5 and the housing element give none).",
     "Overlays read from the layer’s OVERLAY_CODE fields: HL-28/36/56 and HL-1 height limits, HD/HD-SR hillside and HD-1 Upper Hastings Ranch. LD landmark and ND neighborhood overlays add design rules but no figures.",
     "Inclusionary: Ordinance 7353 applies to residential and mixed-use projects of 10 or more units; a February 2026 Planning Commission SB 79 presentation (https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-02-11-Planning-Commission-5A.-SB-79-Presentation.pdf) confirms the 20% requirement is current."
   ],
@@ -995,54 +1011,66 @@
     {
       "match": "^ECSP-CG-[56]$",
       "label": "East Colorado Specific Plan (2003), CG-5 / CG-6",
-      "section": "ECSP 2003",
+      "section": "PMC § 17.39.050",
       "standards": {
         "far": {
-          "source": "ecsp03",
-          "cite": "2003 East Colorado Specific Plan, p. 117 (development capacity)",
-          "text": "None set: the 2003 plan says “we have not incorporated Floor Area Ratios on any of the sub-areas”",
+          "source": "pmc3",
+          "cite": "PMC § 17.39.050, Table 3-4",
+          "text": "None set: Table 3-4 has no floor area ratio (the 2003 plan: “we have not incorporated Floor Area Ratios on any of the sub-areas”, p. 117)",
           "noMax": true
         }
       }
     },
     {
       "match": "^ECSP-CG-5$",
-      "label": "ECSP CG-5",
-      "section": "ECSP 2003",
+      "label": "ECSP-CG-5 (Lamanda Park area)",
+      "section": "PMC § 17.39.050",
       "standards": {
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13)",
+          "source": "pmc3",
+          "cite": "PMC § 17.39.050, Table 3-4, Maximum density",
           "value": 48,
-          "text": "48 units per acre"
+          "text": "48 units per acre, as part of a mixed-use project only (Table 3-4 note 3)"
         },
         "heightFt": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13)",
+          "source": "pmc3",
+          "cite": "PMC § 17.39.050, Table 3-4, Maximum height",
           "value": 45,
           "text": "45 ft"
+        },
+        "frontSetbackFt": {
+          "source": "pmc3",
+          "cite": "PMC § 17.39.050, Table 3-4, Setbacks",
+          "value": 5,
+          "text": "5 ft, used as sidewalk or pedestrian area"
         }
       }
     },
     {
       "match": "^ECSP-CG-6$",
-      "label": "ECSP CG-6",
-      "section": "ECSP 2003",
+      "label": "ECSP-CG-6 (Chihuahuita area)",
+      "section": "PMC § 17.39.050",
       "standards": {
         "densityDuAc": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13)",
+          "source": "pmc3",
+          "cite": "PMC § 17.39.050, Table 3-4, Maximum density; § 17.39.040",
           "value": 60,
-          "text": "60 units per acre"
+          "text": "60 units per acre; housing and mixed use are allowed only within ¼ mile of a light rail platform (Table 3-4 notes 2–4)"
         },
         "heightFt": {
-          "source": "he",
-          "cite": "Housing Element Table B-6 (p. B-13)",
-          "text": "45 ft; 60 ft within a quarter mile of a rail station",
+          "source": "pmc3",
+          "cite": "PMC § 17.39.050, Table 3-4, Maximum height and note 6",
+          "text": "45 ft; 60 ft within ¼ mile of the Allen Avenue and Sierra Madre Villa light rail platforms (45 ft for multi-family housing that is not mixed use)",
           "range": [
             45,
             60
           ]
+        },
+        "frontSetbackFt": {
+          "source": "pmc3",
+          "cite": "PMC § 17.39.050, Table 3-4, Setbacks",
+          "value": 5,
+          "text": "5 ft, landscaped"
         }
       }
     },
@@ -1849,14 +1877,84 @@
       }
     },
     {
-      "match": "^WGSP-1[ABC]$",
-      "label": "West Gateway Specific Plan",
-      "section": "PMC Article 3 (West Gateway Specific Plan)",
+      "match": "^WGSP-1A$",
+      "label": "WGSP-1A (Ambassador campus west of St. John Avenue)",
+      "section": "PMC § 17.36.060",
       "standards": {
+        "densityDuAc": {
+          "source": "pmc3",
+          "cite": "PMC § 17.36.060, Table 3-17, Residential density",
+          "value": 47.8681,
+          "text": "48 units per acre: at least 910 sq ft of lot area per unit; the site’s development allocation also applies (§ 17.36.060.A)"
+        },
         "heightFt": {
-          "source": "pmc",
-          "cite": "PMC § 17.20.020.A.3 (specific plan standards in Article 3)",
-          "text": "Set by the West Gateway Specific Plan (PMC Article 3); not yet recorded here"
+          "source": "pmc3",
+          "cite": "PMC § 17.36.060, Table 3-17, Maximum height",
+          "value": 72,
+          "text": "72 ft"
+        },
+        "far": {
+          "source": "pmc3",
+          "cite": "PMC § 17.36.060.A–B",
+          "text": "No floor area ratio. Each site’s allocation of new development is 17,500 sq ft per acre (convertible to homes at 850 sq ft each), plus one-for-one replacement of what exists, and more by transfer of development rights (§ 17.36.060.A–B)"
+        }
+      }
+    },
+    {
+      "match": "^WGSP-1B$",
+      "label": "WGSP-1B (Ambassador campus east of Orange Grove Boulevard)",
+      "section": "PMC § 17.36.060",
+      "standards": {
+        "densityDuAc": {
+          "source": "pmc3",
+          "cite": "PMC § 17.36.060, Table 3-17, Residential density",
+          "value": 14.52,
+          "text": "14 units per acre: at least 3,000 sq ft of lot area per unit (RM-16-1 standards)",
+          "round": "over-0.75"
+        },
+        "heightFt": {
+          "source": "pmc3",
+          "cite": "PMC § 17.36.060, Table 3-17; PMC § 17.22.070.F.1.h",
+          "value": 36,
+          "text": "As RM-16-1: 36 ft to the highest ridge line"
+        },
+        "lotCoveragePct": {
+          "source": "pmc3",
+          "cite": "PMC § 17.36.060, Table 3-17",
+          "value": 35,
+          "text": "As RM-16-1: 35%"
+        },
+        "far": {
+          "source": "pmc3",
+          "cite": "PMC § 17.36.060.A–B",
+          "text": "No floor area ratio. Each site’s allocation of new development is 17,500 sq ft per acre (convertible to homes at 850 sq ft each), plus one-for-one replacement of what exists, and more by transfer of development rights (§ 17.36.060.A–B)"
+        }
+      }
+    },
+    {
+      "match": "^WGSP-1C$",
+      "label": "WGSP-1C (Colorado Boulevard area)",
+      "section": "PMC § 17.36.060",
+      "standards": {
+        "densityDuAc": {
+          "source": "pmc3",
+          "cite": "PMC § 17.36.060, Table 3-17, Residential density",
+          "value": 47.8681,
+          "text": "48 units per acre: at least 910 sq ft of lot area per unit; the site’s development allocation also applies (§ 17.36.060.A)"
+        },
+        "heightFt": {
+          "source": "pmc3",
+          "cite": "PMC § 17.36.060, Table 3-17; Figure 3-14",
+          "text": "40, 72 or 85 ft by location, set by Figure 3-14 (WGSP Height Limit and Yard Requirements Map)",
+          "range": [
+            40,
+            85
+          ]
+        },
+        "far": {
+          "source": "pmc3",
+          "cite": "PMC § 17.36.060.A–B",
+          "text": "No floor area ratio. Each site’s allocation of new development is 17,500 sq ft per acre (convertible to homes at 850 sq ft each), plus one-for-one replacement of what exists, and more by transfer of development rights (§ 17.36.060.A–B)"
         }
       }
     },
