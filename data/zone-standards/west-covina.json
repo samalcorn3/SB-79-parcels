@@ -1,8 +1,89 @@
 {
   "id": "west-covina",
   "jurisdiction": "West Covina",
-  "status": "blocked",
+  "status": "partial",
   "checked": "2026-12-02",
-  "blocked": "https://www.westcovina.org/ answered HTTP 403 'Access Denied' to automated requests on 2026-12-02. No adopted 6th-cycle housing element for West Covina was found on www.hcd.ca.gov (HCD's January 2023 letter reviewed an element adopted November 15, 2022, but the element itself was not found there), so no fallback source was available.",
-  "sources": []
+  "sources": [
+    {
+      "id": "zs",
+      "title": "Zoning Summary (Residential), R-1 and R-A Zones (last updated 06/2024)",
+      "publisher": "City of West Covina Community Development Department, Planning Division",
+      "url": "https://www.westcovina.gov/DocumentCenter/View/583/Zoning-Summary-Residential-PDF",
+      "kind": "bytes",
+      "sha256": "4c2f58fae21094a0767e2170d831320c438cfb99131eec15db933806936730f5",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "notes": [
+    "The Planning Division's summary says it should not be mistaken for the Zoning Code. Covered: R-1 and R-A. Not covered: the multifamily zones (MF-8, MF-15, MF-20, MF-45), the mixed-use zones (NMU, RMU, SMU, OPMU) and specific plans; their standards were found only in a Development Code update marked 'Draft 1'.",
+    "Inclusionary: not yet read."
+  ],
+  "zones": [
+    {
+      "match": "^R-1(?![0-9])",
+      "label": "R-1 Single-Family Residential",
+      "section": "WCMC ch. 26 (Zoning)",
+      "standards": {
+        "heightFt": {
+          "source": "zs",
+          "cite": "Zoning Summary (Residential)",
+          "value": 25
+        },
+        "frontSetbackFt": {
+          "source": "zs",
+          "cite": "Zoning Summary (Residential)",
+          "text": "Lots of 7,500 sq ft or less: 20 ft (1st story), 25 ft (2nd story); larger lots: 25 ft and 30 ft"
+        },
+        "sideSetbackFt": {
+          "source": "zs",
+          "cite": "Zoning Summary (Residential)",
+          "text": "1st story: 5 ft on lots up to 14,399 sq ft, 7 ft on 14,400–20,000 sq ft, 10 ft over 20,000 sq ft; 2nd story: 10 ft; 12½ ft on the street side of a corner lot"
+        },
+        "rearSetbackFt": {
+          "source": "zs",
+          "cite": "Zoning Summary (Residential)",
+          "text": "15 ft on lots of 7,500 sq ft or less; 25 ft on larger lots; structures up to 15 ft high may be 5 ft from the rear line if 60% of the required rear yard stays open"
+        },
+        "lotCoveragePct": {
+          "source": "zs",
+          "cite": "Zoning Summary (Residential)",
+          "value": 50,
+          "text": "Total building coverage and floor area: 50% of net lot area on lots of 5,000 sq ft or less; 2,500 sq ft + 30% of lot area over 5,000 (5,001–6,000 sq ft); 2,800 sq ft + 20% over 6,000 (6,001–7,500); 3,100 sq ft + 20% over 7,500 (7,501–10,000); 3,600 sq ft + 20% over 10,000 (larger lots)"
+        }
+      }
+    },
+    {
+      "match": "^R-A(?![A-Z])",
+      "label": "R-A Residential Agricultural",
+      "section": "WCMC ch. 26 (Zoning)",
+      "standards": {
+        "heightFt": {
+          "source": "zs",
+          "cite": "Zoning Summary (Residential)",
+          "value": 25
+        },
+        "frontSetbackFt": {
+          "source": "zs",
+          "cite": "Zoning Summary (Residential)",
+          "text": "Lots of 7,500 sq ft or less: 20 ft (1st story), 25 ft (2nd story); larger lots: 25 ft and 30 ft"
+        },
+        "sideSetbackFt": {
+          "source": "zs",
+          "cite": "Zoning Summary (Residential)",
+          "text": "1st story: 5 ft on lots up to 14,399 sq ft, 7 ft on 14,400–20,000 sq ft, 10 ft over 20,000 sq ft; 2nd story: 10 ft; 12½ ft on the street side of a corner lot"
+        },
+        "rearSetbackFt": {
+          "source": "zs",
+          "cite": "Zoning Summary (Residential)",
+          "text": "15 ft on lots of 7,500 sq ft or less; 25 ft on larger lots; structures up to 15 ft high may be 5 ft from the rear line if 60% of the required rear yard stays open"
+        },
+        "lotCoveragePct": {
+          "source": "zs",
+          "cite": "Zoning Summary (Residential)",
+          "value": 50,
+          "text": "Total building coverage and floor area: 50% of net lot area on lots of 5,000 sq ft or less; 2,500 sq ft + 30% of lot area over 5,000 (5,001–6,000 sq ft); 2,800 sq ft + 20% over 6,000 (6,001–7,500); 3,100 sq ft + 20% over 7,500 (7,501–10,000); 3,600 sq ft + 20% over 10,000 (larger lots)"
+        }
+      }
+    }
+  ]
 }
