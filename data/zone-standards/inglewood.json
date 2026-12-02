@@ -80,6 +80,66 @@
       }
     },
     {
+      "id": "r3",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-21 to 12-21.9 (R-3 Multiple-Family Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "d0f795b2e6f9b928484802deb1f977c2f8b8d159c630a4f1630fad3b4542efe8",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_R-3_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "r4",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-22 to 12-22.8 (R-4 Multiple Family Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "1c2773fa01198b6880edb4364ae91a805111eb11494d4bc06c6f241b60ee19ec",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_R-4_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "rm",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-22.20 to 12-22.29 (R-M Residential and Medical Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "10e3aaca120fd73e10418cf8db382c73870f3d8b1103ffe309e2f6575230495d",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_R-M_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "c1",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-23 to 12-23.7 (C-1 Limited Commercial Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "e7f8d3a1a67c4abee43279e45f3825b93da97108a171c8b481be04b7a2787d97",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_C-1_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
       "id": "c2",
       "title": "Inglewood Municipal Code, Chapter 12, §§ 12-24 to 12-24.9.1 (C-2 General Commercial Zone)",
       "publisher": "City of Inglewood (published by eCode360 / General Code)",
@@ -155,6 +215,21 @@
       }
     },
     {
+      "id": "mu2",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-31.25 to 12-31.27 (MU-2 Mixed Use-2 Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "9223977f658f510880be0dcc9f230f9a196911528d1321e52b6eac518f55c185",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_MU-2_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
       "id": "mu1",
       "title": "Inglewood Municipal Code, Chapter 12, §§ 12-31.20 to 12-31.22.2 (MU-1 Mixed Use-1 Zone)",
       "publisher": "City of Inglewood (published by eCode360 / General Code)",
@@ -177,10 +252,10 @@
   "notes": [
     "The City of Inglewood's website (www.cityofinglewood.org) answers automated requests with a Cloudflare challenge, and its code is on eCode360, which blocks automated reading. These standards come from PDF prints of the eCode360 pages that the site owner exported and supplied on 2026-12-02; they are not re-read automatically.",
     "The R-1½, R-2 and R-2A side and rear yards are 'same as R-1 zone' (§§ 12-19.3, 12-19.4, 12-20.3, 12-20.4, 12-20.11) and are recorded from the R-1 sections.",
-    "R-1 and R-2 lots inside the Transit Oriented Development plan areas follow those plans' standards where they conflict (§§ 12-18.9, 12-20.8). New multifamily and mixed-use buildings of two or more units must meet the city's Objective Design Standards and Guidelines outside specific plan areas (§§ 12-18.9.1, 12-18.10, 12-20.9, 12-20.13).",
-    "MU-1 takes its permitted uses from the Downtown Inglewood and Fairview Heights Transit Oriented Development Plan (§ 12-31.21), and A-C from the Westchester/Veterans TOD Plan (§ 12-31.17); neither plan was supplied, so neither zone has an entry. In MU-1, affordable housing developments in the Westchester/Veterans and Crenshaw/Imperial TOD plan areas that provide 20% lower-income units are allowed by right without planning approval (§ 12-31.22).",
+    "R-1, R-2, R-3 and R-4 lots inside the Transit Oriented Development plan areas follow those plans' standards where they conflict (§§ 12-18.9, 12-20.8, 12-21.8, 12-22.7). New multifamily and mixed-use buildings of two or more units must meet the city's Objective Design Standards and Guidelines outside specific plan areas (§§ 12-18.9.1, 12-18.10, 12-20.9, 12-20.13, 12-21.9, 12-22.8).",
+    "MU-1 takes its permitted uses from the Downtown Inglewood and Fairview Heights Transit Oriented Development Plan (§ 12-31.21), MU-2 (the TechTown office, flex, research and light-industrial district) from the Downtown Inglewood, Fairview Heights and Westchester/Veterans TOD plans (§ 12-31.26), and A-C from the Westchester/Veterans TOD Plan (§ 12-31.17); the plans were not supplied, so these zones have no entry. The TOD plan also supersedes the C-1 regulations where applicable (§ 12-23.7). In MU-1, affordable housing developments in the Westchester/Veterans and Crenshaw/Imperial TOD plan areas that provide 20% lower-income units are allowed by right without planning approval (§ 12-31.22).",
     "The Hollywood Park Specific Plan itself (its land use plan and development standards) was not supplied; the HPSP entry records only what IMC Article 10.1 says.",
-    "Not covered (not supplied): R-3, R-4, R-M, C-1, C-N, C-3, H-C, the MU-2 to MU-4, MU-2A, MU-A and MU-C mixed-use zones, and the TOD MU-1A overlay (C-2,MU-1A and R-3, MU-1A).",
+    "Not covered (not supplied): C-N, C-3, H-C, the MU-3, MU-4, MU-2A, MU-A and MU-C mixed-use zones, and the TOD MU-1A overlay (C-2,MU-1A and R-3, MU-1A).",
     "Inclusionary: not recorded; no current city source could be read."
   ],
   "zones": [
@@ -414,6 +489,220 @@
           "source": "r2a",
           "cite": "§ 12-20.12",
           "text": "2,500 sq ft of site area per unit on a lot with one or two units; 9,000 sq ft for a lot with three units; 4,000 sq ft more for each unit over three"
+        }
+      }
+    },
+    {
+      "match": "^R-3$",
+      "label": "R-3 Multiple-Family Residential",
+      "section": "IMC §§ 12-21 to 12-21.9",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-unit dwellings (§ 12-21(2)), and any use permitted in R-1 or R-2",
+        "source": "r3",
+        "cite": "§ 12-21"
+      },
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "r3",
+          "cite": "§ 12-21.6",
+          "text": "1,400 sq ft of land per unit on lots under 12,000 sq ft or under 80 ft wide; 1,100 sq ft per unit on lots of at least 12,000 sq ft and at least 80 ft wide",
+          "range": [
+            1100,
+            1400
+          ],
+          "rangeBy": "lot area and width"
+        },
+        "heightFt": {
+          "source": "r3",
+          "cite": "§ 12-21.1",
+          "value": 40,
+          "text": "Three stories or 40 ft; parking under more than one story of dwellings must be at least half a story below grade; multiple-unit buildings (other than all-townhouse) are limited to two stories within 10 ft of the required front or street-side yard line"
+        },
+        "stories": {
+          "source": "r3",
+          "cite": "§ 12-21.1",
+          "value": 3
+        },
+        "frontSetbackFt": {
+          "source": "r3",
+          "cite": "§ 12-21.2",
+          "value": 20,
+          "text": "20% of lot depth, need not exceed 20 ft (15 ft on a key lot); a street-facing garage at least 22 ft from the front property line; 30 ft on the east side of Locust Street between Regent Street and Grace Avenue (§ 12-21.3)"
+        },
+        "sideSetbackFt": {
+          "source": "r3",
+          "cite": "§ 12-21.4",
+          "text": "Buildings of 2½ stories or fewer: at least 7 ft; increased 3 ft for each story over two; detached single-family homes of two stories or fewer may use the R-1 side yards",
+          "range": [
+            7,
+            10
+          ],
+          "rangeBy": "building height in stories"
+        },
+        "rearSetbackFt": {
+          "source": "r3",
+          "cite": "§ 12-21.5",
+          "value": 20,
+          "text": "20% of the lot, need not exceed 20 ft; detached single-family homes on corner lots may use the R-1 rear yard"
+        }
+      }
+    },
+    {
+      "match": "^R-4$",
+      "label": "R-4 Multiple-Family Residential",
+      "section": "IMC §§ 12-22 to 12-22.8",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple unit dwellings (§ 12-22(2)), and any use permitted in R-1 or R-2",
+        "source": "r4",
+        "cite": "§ 12-22"
+      },
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "r4",
+          "cite": "§ 12-22.5",
+          "text": "1,250 sq ft of land per unit on lots under 12,000 sq ft or under 80 ft wide; 800 sq ft per unit on lots of at least 12,000 sq ft and at least 80 ft wide",
+          "range": [
+            800,
+            1250
+          ],
+          "rangeBy": "lot area and width"
+        },
+        "heightFt": {
+          "source": "r4",
+          "cite": "§ 12-22.1",
+          "text": "52 ft and four stories on lots under 12,000 sq ft or under 80 ft wide; 75 ft and six stories on lots of at least 12,000 sq ft and at least 80 ft wide; parking under more than one story of dwellings must be at least half a story below grade",
+          "range": [
+            52,
+            75
+          ],
+          "rangeBy": "lot area and width"
+        },
+        "stories": {
+          "source": "r4",
+          "cite": "§ 12-22.1",
+          "text": "Four stories on lots under 12,000 sq ft or under 80 ft wide; six stories on lots of at least 12,000 sq ft and at least 80 ft wide",
+          "range": [
+            4,
+            6
+          ],
+          "rangeBy": "lot area and width"
+        },
+        "frontSetbackFt": {
+          "source": "r4",
+          "cite": "§ 12-22.2",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "r4",
+          "cite": "§ 12-22.3",
+          "text": "Buildings of 2½ stories or fewer: at least 7 ft; increased 3 ft for each story over two; detached single-family homes of two stories or fewer may use the R-1 side yards",
+          "range": [
+            7,
+            19
+          ],
+          "rangeBy": "building height in stories"
+        },
+        "rearSetbackFt": {
+          "source": "r4",
+          "cite": "§ 12-22.4",
+          "value": 15
+        }
+      }
+    },
+    {
+      "match": "^R-M$",
+      "label": "R-M Residential and Medical",
+      "section": "IMC §§ 12-22.20 to 12-22.29",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Any use permitted in the R-3 zone (§ 12-22.20(1)), which includes multiple-unit dwellings; commercial and residential uses may share a structure of four or more stories with 20% to 50% of its floor area in office or related commercial use (§ 12-22.20(11))",
+        "source": "rm",
+        "cite": "§ 12-22.20"
+      },
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "rm",
+          "cite": "§ 12-22.25",
+          "text": "No minimum lot area for residential units in structures of four or more stories; otherwise as in the R-3 zone"
+        },
+        "heightFt": {
+          "source": "rm",
+          "cite": "§ 12-22.21",
+          "value": 75,
+          "text": "Six stories or 75 ft; a structure containing only residential units follows the R-3 height limits (three stories or 40 ft); hospitals may exceed six stories with a Special Use Permit"
+        },
+        "stories": {
+          "source": "rm",
+          "cite": "§ 12-22.21",
+          "value": 6,
+          "text": "Six stories; residential-only structures as in R-3"
+        },
+        "frontSetbackFt": {
+          "source": "rm",
+          "cite": "§ 12-22.22",
+          "value": 15,
+          "text": "15 ft; 20 ft when built to the R-3 provisions"
+        },
+        "sideSetbackFt": {
+          "source": "rm",
+          "cite": "§ 12-22.23",
+          "value": 10,
+          "text": "10 ft, except when built to the R-3 provisions"
+        },
+        "rearSetbackFt": {
+          "source": "rm",
+          "cite": "§ 12-22.24",
+          "value": 20
+        },
+        "lotCoveragePct": {
+          "source": "rm",
+          "cite": "§ 12-22.26",
+          "value": 60,
+          "text": "Main and accessory buildings: 60% when the tallest building is six stories or fewer, 4% less for each story above six (not for residential buildings built to the R-3 provisions)"
+        }
+      }
+    },
+    {
+      "match": "^C-1$",
+      "label": "C-1 Limited Commercial",
+      "section": "IMC §§ 12-23 to 12-23.7",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Residential units when developed to the standards of § 12-23.0 (§ 12-23.0(A)(25)); new structures with residential units must be at least three stories, and buildings may combine commercial and residential uses with the residential units above the ground floor (§ 12-23.0(B)(2)-(3))",
+        "source": "c1",
+        "cite": "§ 12-23.0"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "c1",
+          "cite": "§ 12-23.0(B)(2)",
+          "text": "New structures containing residential units: there shall be no maximum height limit",
+          "noMax": true
+        },
+        "stories": {
+          "source": "c1",
+          "cite": "§ 12-23.0(B)(2)",
+          "text": "New structures containing residential units shall be not less than three stories in height"
+        },
+        "frontSetbackFt": {
+          "source": "c1",
+          "cite": "§ 12-23.0(B)(4)(a)",
+          "value": 0,
+          "text": "Residential portion: no front or street-side yard except as needed for a landscape buffer; buildings next to an intersection set back at least 10 ft from the property lines at the corner (§ 12-23.2)"
+        },
+        "sideSetbackFt": {
+          "source": "c1",
+          "cite": "§ 12-23.0(B)(4)(b)",
+          "value": 10,
+          "text": "Residential portion of new structures: 10 ft interior side yard (no side yard required otherwise, § 12-23.2)"
+        },
+        "rearSetbackFt": {
+          "source": "c1",
+          "cite": "§ 12-23.0(B)(4)(c)",
+          "value": 15,
+          "text": "Residential portion of new structures: 15 ft rear yard (no rear yard required otherwise, § 12-23.2)"
         }
       }
     },
