@@ -1,0 +1,398 @@
+{
+  "id": "torrance",
+  "jurisdiction": "Torrance",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "he",
+      "title": "City of Torrance General Plan, Chapter 6: Housing Element (adopted June 14, 2022), Tables H-38 and H-39",
+      "publisher": "City of Torrance Community Development Department",
+      "url": "https://www.torranceca.gov/files/assets/city/v/1/government/community-development/doc-files/planning/comprehensive-planning/chapter-6-housing-element-adopted-2022.pdf",
+      "page": "https://www.torranceca.gov/Government/Departments-Offices/Departments-Offices/Community-Development/Planning-Division/Comprehensive-Planning/General-Plan",
+      "kind": "bytes",
+      "sha256": "7626e3c73128ba49fd3374ec3dcb7fed2a2aa6aa7f2b6405c2022602c4c0e393",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "code": {
+    "name": "Torrance Municipal Code, Division 9 (Planning and Land Use)",
+    "url": "https://www.codepublishing.com/CA/Torrance/html/Torrance09/Torrance0901.html"
+  },
+  "notes": [
+    "Torrance's municipal code is hosted by Code Publishing, which blocks automated reading, and the Planning Division's own pages publish no base-zone standards table, so the standards are read from the city's adopted Housing Element (June 14, 2022) as the city publishes it. Its Table H-39 cites the Municipal Code as of 2022; zoning adopted since then (including the Housing Element rezoning and the Housing Corridor Overlay) is not reflected.",
+    "Densities for R-1 and RTH come from Table H-38 (zoning district density ranges). Condominium development can exceed these standards with a CUP (Land Use Code § 95.3.28).",
+    "Not covered: commercial districts that allow mixed use (C-1 to C-5, C-R), the Downtown R-MF district, the Hawthorne Boulevard Corridor Specific Plan, and planned development (PD) districts.",
+    "Inclusionary: not recorded. The 2022 Housing Element states the city did not then have an inclusionary housing program (Program 4 was to study one by October 15, 2024); no current city source was read."
+  ],
+  "zones": [
+    {
+      "match": "^R1(?:-PP)?$",
+      "label": "R-1 Single-Family Residential",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-38",
+          "value": 9,
+          "text": "0–9 du/acre"
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 0.6,
+          "text": "0.6:1"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 6000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 5,
+          "text": "10% of lot width, and 3–5 ft; 10 ft on the street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 20,
+          "text": "15 ft for a one-story house; 20 ft for two stories"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 27,
+          "text": "18 ft for one story; 27 ft for two stories"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 50,
+          "text": "50% for one story; 40% for two stories"
+        }
+      },
+      "section": "TMC Division 9 (Planning and Land Use Code)"
+    },
+    {
+      "match": "^R2(?:-PP)?$",
+      "label": "R-2 Two Family",
+      "standards": {
+        "unitsPerLot": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 2,
+          "text": "2 du/lot"
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 0.65,
+          "text": "0.65:1"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 6000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 5,
+          "text": "10% of lot width, and 3–5 ft; 10 ft on the street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 10
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 27
+        }
+      },
+      "section": "TMC Division 9 (Planning and Land Use Code)"
+    },
+    {
+      "match": "^RTH(?:-PP)?$",
+      "label": "RTH Residential Townhouse",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-38",
+          "value": 15,
+          "text": "0–12 du/ac in developments of less than 5 acres; 0–15 du/ac in developments of 5 acres or more"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 35
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "text": "Min. 15' between 1-story buildings and 20' between 2+ story buildings"
+        }
+      },
+      "section": "TMC Division 9 (Planning and Land Use Code)"
+    },
+    {
+      "match": "^R3(?:-PP)?$",
+      "label": "R-3 Limited Multiple Family Residential",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 1600,
+          "text": "1 du/1600 sf"
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 1.25,
+          "text": "0.6:1 FAR; 1.0 FAR for 3–7 units; 1.25 FAR for 8–10 units"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 6000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 5,
+          "text": "10% of lot width, and 3–5 ft; 10 ft on the street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 10
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 35
+        }
+      },
+      "section": "TMC Division 9 (Planning and Land Use Code)"
+    },
+    {
+      "match": "^RR3(?:-PP)?$",
+      "label": "R-R-3 Restricted Multiple Family Residential",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 1600,
+          "text": "1 du/1600 sf"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 5,
+          "text": "10% of lot width, and 3–5 ft; 10 ft on the street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 10
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 35
+        }
+      },
+      "section": "TMC Division 9 (Planning and Land Use Code)"
+    },
+    {
+      "match": "^R33(?:-PP)?$",
+      "label": "R-3-3 Three-Unit Multiple-family Residential",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 1600,
+          "text": "1 du/1600 sf"
+        },
+        "unitsPerLot": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 3,
+          "text": "only 3 du/lot"
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 0.6,
+          "text": "0.6:1 FAR"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 6000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 5,
+          "text": "10% of lot width, and 3–5 ft; 10 ft on the street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 10
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 35
+        }
+      },
+      "section": "TMC Division 9 (Planning and Land Use Code)"
+    },
+    {
+      "match": "^R4(?:-PP)?$",
+      "label": "R-4 Unlimited Multiple Family Residence",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 1000,
+          "text": "1 du/1000 sf"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 6000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 5,
+          "text": "10% of lot width, and 3–5 ft; 10 ft on the street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 10
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 50
+        }
+      },
+      "section": "TMC Division 9 (Planning and Land Use Code)"
+    },
+    {
+      "match": "^R5(?:-PP)?$",
+      "label": "R-5 Highrise Residential",
+      "standards": {
+        "far": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 3.12,
+          "text": "0.13:1 to 3.12:1"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 43560,
+          "text": "1 acre"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 30
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "text": "per Building Code"
+        }
+      },
+      "section": "TMC Division 9 (Planning and Land Use Code)"
+    },
+    {
+      "match": "^RD(?:-PP)?$",
+      "label": "RD",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 1000,
+          "text": "1 du/1000 sf"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 15000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 5,
+          "text": "5 ft; 10 ft on the street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 10
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-39",
+          "value": 35
+        }
+      },
+      "section": "TMC Division 9 (Planning and Land Use Code)"
+    }
+  ]
+}
