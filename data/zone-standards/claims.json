@@ -1,8 +1,41 @@
 {
   "note": "Jurisdictions a zone-standards session is working on now, so a second session running at the same time skips them (scripts/zone-standards-queue.mjs ignores claims older than 20 hours). Each session adds its list before starting and removes its entries when it commits that jurisdiction.",
   "claims": {
-    "west-hollywood": {
-      "at": "2026-12-02T01:31:38.019Z"
+    "la-county": {
+      "at": "2026-12-02T01:36:09.177Z"
+    },
+    "lb-city": {
+      "at": "2026-12-02T01:36:09.177Z"
+    },
+    "glendale": {
+      "at": "2026-12-02T01:36:09.177Z"
+    },
+    "lancaster": {
+      "at": "2026-12-02T01:36:09.177Z"
+    },
+    "palmdale": {
+      "at": "2026-12-02T01:36:09.177Z"
+    },
+    "pomona": {
+      "at": "2026-12-02T01:36:09.177Z"
+    },
+    "torrance": {
+      "at": "2026-12-02T01:36:09.177Z"
+    },
+    "pasadena": {
+      "at": "2026-12-02T01:36:09.177Z"
+    },
+    "downey": {
+      "at": "2026-12-02T01:36:09.177Z"
+    },
+    "west-covina": {
+      "at": "2026-12-02T01:36:09.177Z"
+    },
+    "inglewood": {
+      "at": "2026-12-02T01:36:09.177Z"
+    },
+    "burbank": {
+      "at": "2026-12-02T01:36:09.177Z"
     }
   }
 }
