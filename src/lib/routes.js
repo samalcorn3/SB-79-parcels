@@ -194,6 +194,15 @@ export function routesFor(r, ab) {
     const why = nearTransit ? 'within ½ mile of a major transit stop' : vlvta ? 'in a very low vehicle travel area in a designated county' : null;
     if (!unlimited && base == null && !noMax) return { ...col, status: { kind: 'unknown', text: 'Needs the zoning’s density' }, values: {} };
     const total = unlimited || noMax ? null : base + ceil(base * 0.8);
+    // A density bonus does not waive local rules other than development standards (§ 65915(j)(2)),
+    // so a local inclusionary requirement's extremely and very low income shares still apply: they
+    // are met by making that share of the lower income homes deeper. Shown as percentages, since a
+    // 100% affordable project's size is its own choice.
+    const izp = localInclusionary(r, null);
+    const floors = izp.status === 'percent'
+      ? izp.options.map((o) => ({ label: o.label, ELI: o.ELI || 0, VLI: o.VLI || 0 })).filter((o) => o.ELI || o.VLI)
+      : [];
+    const floorNote = floors.length ? ` The local inclusionary requirement still applies${izp.minUnits ? ` to projects of ${izp.minUnits} or more homes` : ''}: a density bonus does not waive local rules other than development standards (§ 65915(j)(2)), so at least the extremely and very low income shares shown must be among the lower income homes.` : '';
     return {
       ...col,
       status: { kind: 'applies', text: unlimited ? `No density limit: ${why}` : noMax ? '+80% on a base-density study' : '+80%' },
@@ -204,8 +213,8 @@ export function routesFor(r, ab) {
         units: unlimited ? { text: 'no limit', unbounded: true } : noMax ? { text: '1.8 × study' } : total,
         floorAreaSqFt: null,
       },
-      afford: { all: 'LI', text: 'all, up to 20% moderate' },
-      affordNote: `Every home for lower income households (up to 20% may be moderate income) (§ 65915(b)(1)(G)).${unlimited ? ' Height: up to three more stories or 33 ft above the local limit (§ 65915(d)(2)(D)).' : noMax ? ` ${studyNote}` : ''}${menu}`,
+      afford: { all: 'LI', text: floors.length ? 'the rest, up to 20% moderate' : 'all, up to 20% moderate', ...(floors.length ? { floors } : {}) },
+      affordNote: `Every home for lower income households (up to 20% may be moderate income) (§ 65915(b)(1)(G)).${floorNote}${unlimited ? ' Height: up to three more stories or 33 ft above the local limit (§ 65915(d)(2)(D)).' : noMax ? ` ${studyNote}` : ''}${menu}`,
     };
   })());
 

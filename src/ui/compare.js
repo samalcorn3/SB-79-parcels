@@ -49,6 +49,12 @@ function affordCell(col, level) {
   const a = col.afford;
   if (!a) return '<span class="na">—</span>';
   if (a.none) return '0';
+  if (a.all && a.floors && (level === 'ELI' || level === 'VLI')) {
+    // The deepest shares a local inclusionary requirement keeps, as a minimum.
+    const fs = a.floors.filter((f) => f[level] > 0);
+    if (!fs.length) return '0';
+    return fs.map((f) => `<span class="txt">at least ${num(f[level], 1)}%</span>${a.floors.length > 1 ? `<sup>${esc(f.label)}</sup>` : ''}`).join(' ');
+  }
   if (a.all) return level === a.all ? `<span class="txt">${esc(a.text || 'all')}</span>` : level === 'MOD' && col.id === 'dbl100' ? '<span class="txt">up to 20%</span>' : '0';
   const opts = (a.options || []).filter((o) => o[level] > 0);
   if (!opts.length) return a.pct ? '0%' : '0';

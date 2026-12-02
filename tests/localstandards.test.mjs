@@ -236,4 +236,8 @@ test('Pasadena: code rounding, the small-lot table, overlays and plans that set 
   // Pasadena's own concession menu shows in the density bonus notes (§ 17.43.055).
   assert.match(small.find((c) => c.id === 'dbl').affordNote, /Local menu \(PMC § 17\.43\.055\): .*0\.5 more floor area ratio/);
   assert.match(small.find((c) => c.id === 'dbl100').affordNote, /17\.43\.055/);
+  // A 100% affordable project still meets Pasadena's inclusionary very low income share (§ 65915(j)(2)).
+  const d100 = small.find((c) => c.id === 'dbl100');
+  assert.deepEqual(d100.afford.floors, [{ label: 'a', ELI: 0, VLI: 5 }]);
+  assert.match(d100.affordNote, /65915\(j\)\(2\)/);
 });
