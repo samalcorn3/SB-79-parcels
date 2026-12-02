@@ -1,0 +1,248 @@
+{
+  "id": "whittier",
+  "jurisdiction": "Whittier",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "he",
+      "title": "City of Whittier 2021–2029 Housing Element, as adopted and published by HCD (August 2022), Tables 3.2 and 3.3",
+      "publisher": "California Department of Housing and Community Development (adopted element of the City of Whittier)",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/whittier-6th-adopted081622.pdf",
+      "kind": "bytes",
+      "sha256": "f0c5b19afb24d64a2bcdc6305017088545e24bc8b43381ed884f97d15fae9e82",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "notes": [
+    "The City of Whittier's own website (www.cityofwhittier.org) answers automated requests with HTTP 403 'Access Denied' (Akamai), so the standards are read from the city's adopted Housing Element as HCD publishes it. Its Tables 3.2 and 3.3 cite the Whittier Municipal Code as of 2021; zoning adopted since then is not reflected.",
+    "R-1 and R-E density is not given in the source; Table 3.2 lists single-family dwellings as the permitted housing type there.",
+    "Not covered: R-5, MU-1, MU-2, MU-3 and C-2-HO, which the zoning layer shows but the 2022 element does not describe (they come from the zoning update that followed the 2021–2040 General Plan); the commercial zones where the element says residential is permitted in 'select commercial zones' without naming them; and the 'Specific Plan' areas (Uptown Whittier, Lincoln (Nelles) and others), which the layer does not tell apart.",
+    "Inclusionary: not recorded; no current city source could be read."
+  ],
+  "zones": [
+    {
+      "match": "^R-E$",
+      "label": "R-E Residential",
+      "section": "WMC Title 18",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 15000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 25
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 10,
+          "text": "10 ft interior; 25 ft street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 10
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 30
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 40,
+          "text": "including accessory buildings and structures"
+        }
+      }
+    },
+    {
+      "match": "^H-R$",
+      "label": "H-R Hillside Residential",
+      "section": "WMC ch. 18.14",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "text": "Set by a formula based on the natural average percentage of slope (WMC ch. 18.14); a Hillside Development Plan is required for residential development"
+        }
+      }
+    },
+    {
+      "match": "^R-1$",
+      "label": "R-1 Residential (single-family)",
+      "section": "WMC Title 18",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 7000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 5,
+          "text": "5 ft interior; 10 ft street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 5
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 35
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 40,
+          "text": "including accessory buildings and structures"
+        }
+      }
+    },
+    {
+      "match": "^R-2$",
+      "label": "R-2 Residential",
+      "section": "WMC Title 18",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-family (4 units or fewer) and (5 units or more): P",
+        "source": "he",
+        "cite": "Table 3.2 (Constraints, p. 5; PDF p. 33)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 7000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 5,
+          "text": "5 ft interior; 10 ft street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 5
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 35
+        },
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 3.2 (Constraints, p. 5; PDF p. 33)",
+          "value": 3000,
+          "text": "One dwelling unit/3,000 square feet of total lot area"
+        }
+      }
+    },
+    {
+      "match": "^R-3$",
+      "label": "R-3 Residential",
+      "section": "WMC Title 18",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-family (4 units or fewer) and (5 units or more): P",
+        "source": "he",
+        "cite": "Table 3.2 (Constraints, p. 5; PDF p. 33)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 7000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 5,
+          "text": "5 ft interior (at least 10% of lot width and not less than 5 ft); 10 ft street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 5
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 35
+        },
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 3.2 (Constraints, p. 5; PDF p. 33)",
+          "text": "One dwelling unit/2,050 square feet of total lot area on lots of 7,000 sq ft or less; one dwelling unit/1,750 square feet on lots over 7,000 sq ft"
+        }
+      }
+    },
+    {
+      "match": "^R-4$",
+      "label": "R-4 Residential",
+      "section": "WMC Title 18",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-family (4 units or fewer) and (5 units or more): P",
+        "source": "he",
+        "cite": "Table 3.2 (Constraints, p. 5; PDF p. 33)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 21000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 5,
+          "text": "5 ft interior (at least 10% of lot width and not less than 5 ft); 10 ft street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 5
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 3.3 (Constraints, p. 6; PDF p. 34)",
+          "value": 35
+        },
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 3.2 (Constraints, p. 5; PDF p. 33)",
+          "text": "One dwelling unit/2,050 square feet of total lot area on lots of 7,000 sq ft or less; 1,400 sq ft on lots over 7,000 and under 20,000 sq ft; 1,250 sq ft on lots of 20,000 sq ft or more"
+        }
+      }
+    }
+  ]
+}

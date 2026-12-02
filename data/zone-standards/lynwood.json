@@ -1,0 +1,180 @@
+{
+  "id": "lynwood",
+  "jurisdiction": "Lynwood",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "he",
+      "title": "City of Lynwood 2021–2029 Housing Element Update, May 2024 (final, HCD-approved), Tables IV-1 to IV-3",
+      "publisher": "City of Lynwood",
+      "url": "https://www.lynwoodca.gov/DocumentCenter/View/1490/City-of-Lynwood-2021-2029-Housing-Element-Update-May-2024---Final-State-HCD-Approved-Document",
+      "kind": "bytes",
+      "sha256": "014dd848cf6504ef27b36ab962524f87935e152d416086676a13e70b2fed57dc",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "code": {
+    "name": "Lynwood Municipal Code, Chapter 25 (Zoning)",
+    "url": "https://www.codepublishing.com/CA/Lynwood/"
+  },
+  "notes": [
+    "Lynwood's municipal code is hosted by Code Publishing, which blocks automated reading, so the standards are read from the city's own 2021–2029 Housing Element (the May 2024 final, HCD-approved document; its pages are footed 'Draft February 2024', and it does not state its adoption date).",
+    "The city's zoning layer carries General Plan designations, not zone codes. Table IV-1 pairs each residential designation with one zone (Single-family with R-1, Townhouse/Cluster with R-2, Multifamily with R-3), so parcels are given that zone's standards.",
+    "Not covered: Specific Plan Area (SPA), which mixes the Long Beach Boulevard Specific Plan, the Lynwood Transit Area Specific Plan and PRD districts; and C (commercial).",
+    "Inclusionary: not recorded. The code has an inclusionary zoning article (Chapter 25, Article 24), but it was not read, and the element describes it as applying only in part of the city."
+  ],
+  "zones": [
+    {
+      "match": "^SF$",
+      "label": "Single-family (R-1 Single-Family Residential)",
+      "section": "LMC ch. 25, art. 20",
+      "url": "https://www.codepublishing.com/CA/Lynwood/html/Lynwood25/Lynwood2520.html",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple Family (3 units +): prohibited (–) in R-1",
+        "source": "he",
+        "cite": "Table IV-2 (p. IV-6)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 5000
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 40
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 7
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 35
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 5,
+          "text": "5 ft interior; 10 ft street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 20
+        }
+      }
+    },
+    {
+      "match": "^TH$",
+      "label": "Townhouse/Cluster (R-2 Townhouse, Cluster and Two-Family Residential)",
+      "section": "LMC ch. 25, art. 20",
+      "url": "https://www.codepublishing.com/CA/Lynwood/html/Lynwood25/Lynwood2520.html",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple Family (3 units +): S (Site Plan Approval) in R-2",
+        "source": "he",
+        "cite": "Table IV-2 (p. IV-6)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 5000
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 50
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 14
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 35
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 5,
+          "text": "5 ft interior; 10 ft street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 15
+        }
+      }
+    },
+    {
+      "match": "^MF$",
+      "label": "Multifamily (R-3 Multi-Family Residential)",
+      "section": "LMC ch. 25, art. 20",
+      "url": "https://www.codepublishing.com/CA/Lynwood/html/Lynwood25/Lynwood2520.html",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple Family (3 units +): S (Site Plan Approval) in R-3",
+        "source": "he",
+        "cite": "Table IV-2 (p. IV-6)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 6500,
+          "text": "7,500 sq ft interior lots; 6,500 sq ft corner lots"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 60
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 18
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 35
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 5,
+          "text": "5 ft interior; 10 ft street side"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table IV-3 (p. IV-7)",
+          "value": 15
+        }
+      }
+    }
+  ]
+}

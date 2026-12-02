@@ -1,0 +1,336 @@
+{
+  "id": "gardena",
+  "jurisdiction": "Gardena",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "he",
+      "title": "City of Gardena 2021–2029 Housing Element (adopted July 13, 2022; readopted February 15, 2023)",
+      "publisher": "City of Gardena Community Development Department",
+      "url": "https://cityofgardena.org/wp-content/uploads/2023/03/Clean-Gardena-HE-Adopted-July-13-2022Readopted-February-15-2023.pdf",
+      "page": "https://cityofgardena.org/housing-element/",
+      "kind": "bytes",
+      "sha256": "02c0ad2aa0b6f80fd8fc3bf1e05fcbbef77c32280f4a765c49e0cced128f3f22",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "code": {
+    "name": "Gardena Municipal Code, Title 18 (Zoning)",
+    "url": "https://ecode360.com/GA4453"
+  },
+  "notes": [
+    "Gardena's municipal code is hosted by code publishers (eCode360 and Code Publishing), which block automated reading, and the Planning and Zoning pages publish no zone-standards table, so the standards are read from the city's adopted Housing Element (readopted February 15, 2023) as the city publishes it. Its Tables III-6 and III-7 cite the Zoning Code as of then; zoning adopted since (the Housing Element's rezoning program, the Housing Overlays HO-3 to HO-6 and the R-6 and AMU zones' own standards) is not reflected.",
+    "Not recorded: the R-6 (Very High Density Residential) and AMU (Artesia Mixed Use) zones. The Housing Element gives only the densities proposed for them before they were adopted (chart of land use and zoning changes, PDF p. 134), not the adopted standards, so parcels in those zones show no figures from this file.",
+    "The Mixed Use Overlay (MUO), which allows multiple-family housing on commercial land, is not a separate field in the city's zoning layer, so its standards (Table III-7) are not applied to parcels; they are summarised in the commercial zones' multifamily entry.",
+    "Not covered: the specific plans (AVSP, CPSP, CSP, ESSP, GTODSP, GVSP, ISP, NESP, NPSP, PRSP, RVSP, WASP); the city publishes each as a PDF on its Specific Plans page.",
+    "Inclusionary: not recorded. The Housing Element (Program 2.4) commits only to a feasibility study; no current city source was read."
+  ],
+  "zones": [
+    {
+      "match": "^R-?1$",
+      "label": "R-1 Single-Family Residential",
+      "section": "GMC Title 18",
+      "standards": {
+        "densityDuAc": {
+          "value": 9,
+          "text": "9 du/acre; 1 du/lot except ADUs",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "unitsPerLot": {
+          "value": 1,
+          "text": "1 du/lot except ADUs",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "heightFt": {
+          "value": 25,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "frontSetbackFt": {
+          "value": 20,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "sideSetbackFt": {
+          "value": 5,
+          "text": "5 ft; 10 ft street side corner lot",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "rearSetbackFt": {
+          "value": 10,
+          "text": "10 ft for new; 5 ft for existing 1 story",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        }
+      }
+    },
+    {
+      "match": "^R-?2$",
+      "label": "R-2 Low Density Multiple Family Residential",
+      "section": "GMC Title 18",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Family: --- (two-family permitted)",
+        "source": "he",
+        "cite": "Table IV-11 (p. 78)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "value": 17,
+          "text": "17 du/acre; 2 du/lot",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "unitsPerLot": {
+          "value": 2,
+          "text": "2 du/lot",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "heightFt": {
+          "value": 30,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "frontSetbackFt": {
+          "value": 20,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "sideSetbackFt": {
+          "value": 5,
+          "text": "5 ft; 10 ft street side corner lot; 10 ft if building fronts side yard; 10 ft with semi-subterranean parking",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "rearSetbackFt": {
+          "value": 10,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        }
+      }
+    },
+    {
+      "match": "^R-?3$",
+      "label": "R-3 Medium Density Multiple Family Residential",
+      "section": "GMC Title 18",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family: P (Site Plan Review for 4 or more units)",
+        "source": "he",
+        "cite": "Table IV-11 (p. 78)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "value": 17,
+          "text": "17 du/acre",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "heightFt": {
+          "value": 35,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "frontSetbackFt": {
+          "value": 20,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "sideSetbackFt": {
+          "value": 5,
+          "text": "5 ft for 1 or 2 stories; 7½ ft for 2 stories with semi-subterranean parking or 3 stories; 10 ft if building abuts R-1 or R-2; 10 ft street side corner lots; 10 ft if building fronts side yard",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "rearSetbackFt": {
+          "value": 5,
+          "text": "5 ft for 1 or 2 stories; 7½ ft for 2 stories with semi-subterranean parking or 3 stories; 10 ft if building abuts R-1 or R-2; 10 ft if building fronts rear yard",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        }
+      }
+    },
+    {
+      "match": "^R-?4$",
+      "label": "R-4 High Density Multiple Family Residential",
+      "section": "GMC Title 18",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family: P (Site Plan Review for 4 or more units)",
+        "source": "he",
+        "cite": "Table IV-11 (p. 78)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "range": [
+            25,
+            30
+          ],
+          "rangeBy": "site area",
+          "text": "25 du/ac if < ½ acre; 27 du/ac if ½ to 1 acre; 30 du/ac if > 1 acre; minimum 20 du/ac",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "heightFt": {
+          "value": 40,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "frontSetbackFt": {
+          "value": 15,
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "sideSetbackFt": {
+          "value": 5,
+          "text": "5 ft; 10 ft street side corner lots; 10 ft if building height ≤ 35 ft or building abuts R-1 or R-2; 15 ft if building height > 35 ft and abuts R-1 or R-2",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        },
+        "rearSetbackFt": {
+          "value": 5,
+          "text": "5 ft; 10 ft street side corner lots; 10 ft if building height ≤ 35 ft or building abuts R-1 or R-2; 15 ft if building height > 35 ft and abuts R-1 or R-2",
+          "source": "he",
+          "cite": "Table III-6 (p. 47)"
+        }
+      }
+    },
+    {
+      "match": "^H-?B$",
+      "label": "H-B Home Business",
+      "section": "GMC Title 18",
+      "standards": {
+        "densityDuAc": {
+          "value": 9,
+          "text": "9 du/acre (1 unit per lot)",
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        },
+        "unitsPerLot": {
+          "value": 1,
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        },
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        },
+        "heightFt": {
+          "value": 25,
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        },
+        "frontSetbackFt": {
+          "value": 20,
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        },
+        "sideSetbackFt": {
+          "value": 5,
+          "text": "5 ft if on front half of lot",
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        }
+      }
+    },
+    {
+      "match": "^C-?R$",
+      "label": "C-R Commercial Residential",
+      "section": "GMC Title 18",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family: P (Site Plan Review for all projects)",
+        "source": "he",
+        "cite": "Table IV-11 (p. 78)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "value": 34,
+          "text": "34 du/acre; minimum 24 du/acre if all residential",
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        },
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        },
+        "heightFt": {
+          "range": [
+            45,
+            55
+          ],
+          "rangeBy": "site area",
+          "text": "45 ft if < 0.5 acres; 55 ft if ≥ 0.5 acres; 4 story limit for residential",
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        },
+        "stories": {
+          "value": 4,
+          "text": "4 story limit for residential",
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        },
+        "far": {
+          "noMax": true,
+          "text": "the FAR requirement was eliminated",
+          "source": "he",
+          "cite": "Cumulative Impact of Development Standards (p. 46)"
+        },
+        "frontSetbackFt": {
+          "text": "Mixed use: 0 ft on 1st–2nd floors, 5 ft on 3rd–4th floors. Residential only: 5 ft on 1st–2nd floors, 10 ft on 3rd–4th floors",
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        },
+        "sideSetbackFt": {
+          "text": "Mixed use: 5 ft for 1 or 2 story building; 10 ft if building 2+ stories; 10 ft if street side corner lot; 10 ft if fronts side yard of multi-family. Residential only: 5 ft if building ≤ 2 stories, 10 ft for others",
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        },
+        "rearSetbackFt": {
+          "text": "Mixed use: 5 ft if adjacent to commercial; 10 ft on 1st–2nd and 15 ft on 3rd–4th floors if adjacent to multi-family. Residential only: 20 ft on 3rd–4th floors if adjacent to multi-family residential and > 45 ft",
+          "source": "he",
+          "cite": "Table III-7 (p. 48)"
+        }
+      }
+    },
+    {
+      "match": "^C-?[234P]$",
+      "label": "Commercial zones (C-P, C-2, C-3, C-4)",
+      "section": "GMC Title 18",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multiple-Family: --- in the C-P, C-2, C-3 and C-4 base zones; P (Site Plan Review) in the Mixed Use Overlay (MUO), where density is 20 du/ac if < ½ acre, 25 du/ac if ½ to 1 acre, 30 du/ac if > 1 acre, and height 40–55 ft by adjacent zone and street (Table III-7)",
+        "source": "he",
+        "cite": "Table IV-11 (p. 78); Table III-7 (p. 48)"
+      },
+      "standards": {}
+    }
+  ]
+}

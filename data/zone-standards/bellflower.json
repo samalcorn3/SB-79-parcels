@@ -1,0 +1,320 @@
+{
+  "id": "bellflower",
+  "jurisdiction": "Bellflower",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "he",
+      "title": "City of Bellflower 2021–2029 Housing Element (adopted September 7, 2022), Tables 5-2 and 5-3",
+      "publisher": "City of Bellflower Planning Division",
+      "url": "https://bellflower.ca.gov/Document%20Center/Department/Planning/Planning%20Division/Housing%20Element%20Update/2022-9-7_Bellflower%20HCD%20Review%20HE_Clean.pdf",
+      "kind": "bytes",
+      "sha256": "17b0064776b8eef088e6e4495dc0f602fdec255cc0fe160809eb6218f9a92b54",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "notes": [
+    "Bellflower's municipal code is hosted by a code publisher (eCode360), which blocks automated reading, and the Planning Division publishes no zone-standards table, so the standards are read from the city's adopted Housing Element (cover: 'September 7, 2022 ADOPTED'; the city's file name says 'HCD Review'). Its tables cite the Bellflower Municipal Code as of 2021; zoning adopted since then is not reflected.",
+    "Not covered: T-C standards; the specific plan areas the layer maps as SP (including the Downtown Bellflower Station Area (TOD) Specific Plan and its MUTOZ and MUCOZ overlays); the S-C-H, RPD, P-D, BVOZ, BVOZ-N and BAMU overlays, which the zoning layer does not map; and DFD.",
+    "Inclusionary: not recorded; no city inclusionary ordinance or program page was found."
+  ],
+  "zones": [
+    {
+      "match": "^A-E$",
+      "label": "A-E Agricultural Estate",
+      "section": "BMC Title 17",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple family: not permitted (–)",
+        "source": "he",
+        "cite": "Table 5-3 (p. 159)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 30,
+          "text": "2 stories or 30 ft, whichever is less"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 2
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 40,
+          "text": "40% (a maximum floor area of 50% also applies)"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "text": "15 ft on lots less than 150 ft deep; 20% of lot depth on lots 150 ft or more deep"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 10000
+        },
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "text": "The table gives both 9,900 sq ft of lot area per dwelling unit and a maximum density of 1 unit per 9,000 sq ft of net land area"
+        }
+      }
+    },
+    {
+      "match": "^S-F$",
+      "label": "S-F Single Family Residential",
+      "section": "BMC Title 17",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple family: not permitted (–)",
+        "source": "he",
+        "cite": "Table 5-3 (p. 159)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 30,
+          "text": "2 stories or 30 ft, whichever is less"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 2
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 45
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 15
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 7000
+        },
+        "unitsPerLot": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 1,
+          "text": "1 unit per lot"
+        }
+      }
+    },
+    {
+      "match": "^R-1$",
+      "label": "R-1 Low Density Residential",
+      "section": "BMC ch. 17.24",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple family: P",
+        "source": "he",
+        "cite": "Table 5-3 (p. 159)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 30,
+          "text": "2 stories or 30 ft, whichever is less"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 2
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 45
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 15
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 5000
+        },
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 5000
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 8.7
+        }
+      }
+    },
+    {
+      "match": "^R-2$",
+      "label": "R-2 Medium Density Residential",
+      "section": "BMC Title 17",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple family: P",
+        "source": "he",
+        "cite": "Table 5-3 (p. 159)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 30,
+          "text": "2 stories or 30 ft, whichever is less"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 2
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "text": "16 ft + 2 ft × (number of stories) + 1 ft × (building wall length) / 10"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "text": "Living area and bedroom walls 8 ft; secondary walls 5 ft"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "text": "Living area and bedroom walls 8 ft; secondary walls 5 ft"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 6000
+        },
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 3350
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 14
+        }
+      }
+    },
+    {
+      "match": "^R-3$",
+      "label": "R-3 Multiple Residential",
+      "section": "BMC ch. 17.32",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple family: P",
+        "source": "he",
+        "cite": "Table 5-3 (p. 159)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 35,
+          "text": "2.5 stories or 35 ft, whichever is less; 3 stories are allowed, but developments are typically required to be partly below grade (note 1)"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "text": "6 ft + 2 ft × (number of stories) + 1 ft × (building wall length) / 20"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "text": "Living area and bedroom walls 8 ft; secondary walls 5 ft"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "text": "Living area and bedroom walls 8 ft; secondary walls 5 ft"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 6000
+        },
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 1980
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 5-2 (p. 147)",
+          "value": 22
+        }
+      }
+    },
+    {
+      "match": "^T-C$",
+      "label": "T-C Town Center",
+      "section": "BMC Title 17",
+      "standards": {},
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multiple family: P in TC-1 and TC-2 (Table 5-3); residential uses are permitted on the second floor and above, upon approval of the Planning Commission (p. 144)",
+        "source": "he",
+        "cite": "Table 5-3 (p. 159); p. 144"
+      }
+    },
+    {
+      "match": "^C-G$",
+      "label": "C-G Commercial",
+      "section": "BMC Title 17",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple family: not permitted (–)",
+        "source": "he",
+        "cite": "Table 5-3 (p. 159)"
+      }
+    }
+  ]
+}

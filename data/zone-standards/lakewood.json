@@ -1,0 +1,257 @@
+{
+  "id": "lakewood",
+  "jurisdiction": "Lakewood",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "he",
+      "title": "City of Lakewood 2021–2029 Housing Element (September 14, 2022), Tables 25 and 26",
+      "publisher": "City of Lakewood",
+      "url": "https://www.lakewoodca.gov/files/assets/public/v/6/building-amp-planning/housing-element/lakewood-housing-element-9-14-2022.pdf",
+      "kind": "bytes",
+      "sha256": "ac4f1d6812652bac9191b032214a2898ee95c7ac7648ccb75b3d6893c97604a2",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "code": {
+    "name": "Lakewood Municipal Code",
+    "url": "https://ecode360.com/LA6869"
+  },
+  "notes": [
+    "Lakewood's municipal code is hosted by eCode360, which blocks automated reading, and the Planning Division's pages publish no zone-standards table, so the standards are read from the city's own 2022 Housing Element (Tables 25 and 26), which cites the Municipal Code as of then. Changes adopted since are not reflected: the element's programs planned new M-F-R standards, mixed-use development in the commercial and light-manufacturing zones, and rezoning of some R-1 sites to M-F-R.",
+    "Not covered: the commercial and industrial zones (C-1, C-3, C-4, M-1, M-2), which did not allow multifamily housing in 2022 but were to be opened to mixed use; the A zone; and the planned development zones' standards, which are set through planned development review.",
+    "Inclusionary: not recorded. The 2022 element (Program A-6) commits only to an inclusionary zoning feasibility study; no current city source was read."
+  ],
+  "zones": [
+    {
+      "match": "^R-1$",
+      "label": "R-1 Residential (single-family)",
+      "section": "LMC Article IX",
+      "standards": {
+        "unitsPerLot": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 1,
+          "text": "1 primary dwelling unit plus 1 ADU or JADU per lot"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 6000
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 35,
+          "text": "2.5 stories or 35 ft"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 45
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 0.6
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 20,
+          "text": "20 ft; 10 ft on cul-de-sac or knuckle intersections"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 10
+        }
+      },
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multifamily residences: not permitted",
+        "source": "he",
+        "cite": "Table 26 (p. 46)"
+      }
+    },
+    {
+      "match": "^R-A$",
+      "label": "R-A Residential (single-family)",
+      "section": "LMC Article IX",
+      "standards": {
+        "unitsPerLot": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 1,
+          "text": "1 primary dwelling unit plus 1 ADU or JADU per lot"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 6000
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 35,
+          "text": "2.5 stories or 35 ft"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 45
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 0.6
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 20,
+          "text": "20 ft; 10 ft on cul-de-sac or knuckle intersections"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 10
+        }
+      },
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multifamily residences: not permitted",
+        "source": "he",
+        "cite": "Table 26 (p. 46)"
+      }
+    },
+    {
+      "match": "^MFR$",
+      "label": "M-F-R Multiple-Family Residential",
+      "section": "LMC Article IX",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multifamily residences: P",
+        "source": "he",
+        "cite": "Table 26 (p. 46)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "text": "22 units/acre on lots under 12,500 sq ft; 24 on lots of 12,500–25,000 sq ft; 30 on lots over 25,000 sq ft",
+          "range": [
+            22,
+            30
+          ],
+          "rangeBy": "lot size"
+        },
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "text": "1,920 sq ft per unit on lots under 12,500 sq ft; 1,750 on lots of 12,500–25,000 sq ft; 1,452 on lots over 25,000 sq ft"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 15000
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 25,
+          "text": "2 stories or 25 ft, whichever is greater; taller with a Conditional Use Permit"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 2,
+          "text": "2 stories; more with a Conditional Use Permit"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 60,
+          "text": "60% for homes"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 20,
+          "text": "20–25 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 5,
+          "text": "5 ft for interior lots; 10 ft for corner lots"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 10,
+          "text": "10 ft plus 2½ ft for every story above the first"
+        }
+      }
+    },
+    {
+      "match": "^MHP$",
+      "label": "MHP Mobile Home Park",
+      "section": "LMC Article IX",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multifamily residences: not permitted (mobile homes permitted)",
+        "source": "he",
+        "cite": "Table 26 (p. 46)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 10
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 44)",
+          "value": 174240,
+          "text": "4 acres"
+        }
+      }
+    },
+    {
+      "match": "^PDMF$",
+      "label": "PD-MF Planned Development (multifamily)",
+      "section": "LMC Article IX",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multifamily residences: P",
+        "source": "he",
+        "cite": "Table 26 (p. 46)"
+      },
+      "standards": {}
+    },
+    {
+      "match": "^PDSF$",
+      "label": "PD-SF Planned Development (single-family)",
+      "section": "LMC Article IX",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multifamily residences: not permitted",
+        "source": "he",
+        "cite": "Table 26 (p. 46)"
+      },
+      "standards": {}
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "id": "monterey-park",
+  "jurisdiction": "Monterey Park",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "r1",
+      "title": "Residential Development Guidelines (R-1), Planning Division handout (revised June)",
+      "publisher": "City of Monterey Park Planning Division",
+      "url": "https://www.montereypark.ca.gov/DocumentCenter/View/19235/R1-DEV-STANDARDS---Revised-june",
+      "page": "https://www.montereypark.ca.gov/543/Zoning-Development-Standards",
+      "kind": "bytes",
+      "sha256": "7e3e70660f4409c355ab2a883ce483d5405b9bf4fa9c9be5feafa5062e0de1c2",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "r23",
+      "title": "Residential Development Guidelines (R-2 and R-3), Planning Division handout (effective 10/5/2024, Ord. 2247)",
+      "publisher": "City of Monterey Park Planning Division",
+      "url": "https://www.montereypark.ca.gov/DocumentCenter/View/19673/R2-and-R3-DEV-STANDARDS---Revised-Oct",
+      "page": "https://www.montereypark.ca.gov/543/Zoning-Development-Standards",
+      "kind": "bytes",
+      "sha256": "c079a53d58fc1ef42f8ddbe5b0872b4af28b7d26670af5cecd2536ce983c5fed",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "com",
+      "title": "Commercial Development Standards, Planning Division handout (revision 7/6/2022)",
+      "publisher": "City of Monterey Park Planning Division",
+      "url": "https://www.montereypark.ca.gov/DocumentCenter/View/15049",
+      "page": "https://www.montereypark.ca.gov/543/Zoning-Development-Standards",
+      "kind": "bytes",
+      "sha256": "671389590221b4fdc3232eb5450fa49cd1aa08e7d8392a9ba6d3c358ce169137",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "he",
+      "title": "City of Monterey Park Housing Element 2021–2029 (March 2023, with HCD-requested text changes made administratively under Resolutions 2022-R3 and 2022-R90)",
+      "publisher": "City of Monterey Park",
+      "url": "https://www.montereypark.ca.gov/DocumentCenter/View/14974",
+      "page": "https://www.montereypark.ca.gov/253/General-Plan",
+      "kind": "bytes",
+      "sha256": "2b9536f885e47acaed8397823a8e86b76d700550959ebbddde01d5e7fb0c4292",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "code": {
+    "name": "Monterey Park Municipal Code, Title 21 (Zoning)",
+    "url": "https://ecode360.com/MO4971"
+  },
+  "notes": [
+    "R-1, R-2 and R-3 figures come from the Planning Division's development-standards handouts (the R-2/R-3 handout reflects Ord. 2247, effective October 5, 2024, which sets R-3 at up to 30 units per acre); minimum lot sizes and R-1's one unit per lot come from the Housing Element's Table 3-6 (March 2023), whose R-3 density of 25 du/ac predates Ord. 2247.",
+    "Mixed-use zones: the Housing Element (PDF p. 115) states that R-S, C-B, C-S and GVC-S 'allow for a mix of residential and commercial uses' and 'do not have a maximum allowable residential density', while its Table 3-8 lists multi-family dwellings as not permitted in R-S, C-S and C-B; the element's Program 7 was to amend the code to allow 100% residential projects there. The current use rules were not read; these zones are recorded as limited (mixed use), with height, setbacks and FAR from the commercial handout.",
+    "Not covered: GVN-S, N-S, C-P, S-C, O-P and Saturn Park (S-P) zones, whose residential use was not confirmed from a city source; the P-D and S-C-H overlays.",
+    "Inclusionary: not recorded. The Housing Element's Program 15 was to consider adopting an inclusionary housing program by October 2024; no current city source was read."
+  ],
+  "zones": [
+    {
+      "match": "\\(R-1\\)",
+      "label": "R-1 Single-Family Residential",
+      "section": "MPMC § 21.08.080",
+      "standards": {
+        "unitsPerLot": {
+          "value": 1,
+          "text": "1 unit per lot",
+          "source": "he",
+          "cite": "Table 3-6 (PDF p. 64)"
+        },
+        "minLotSqFt": {
+          "value": 6000,
+          "source": "he",
+          "cite": "Table 3-6 (PDF p. 64)"
+        },
+        "far": {
+          "value": 0.5,
+          "text": "0.50 on lots under 6,000 sq ft; 0.40 on 6,000–10,000 sq ft; 0.35 over 10,000 sq ft",
+          "source": "r1",
+          "cite": "Lot Size and Densities (p. 1)"
+        },
+        "heightFt": {
+          "value": 30,
+          "text": "No building shall exceed two (2) stories or 30 ft; 15 ft within side yard setback",
+          "source": "r1",
+          "cite": "Building Height (p. 2)"
+        },
+        "stories": {
+          "value": 2,
+          "source": "r1",
+          "cite": "Building Height (p. 2)"
+        },
+        "frontSetbackFt": {
+          "value": 25,
+          "text": "25 ft; 10 ft on hillside; 10 ft for a garage with entrance at right angle to the street",
+          "source": "r1",
+          "cite": "Setbacks (p. 1)"
+        },
+        "sideSetbackFt": {
+          "value": 5,
+          "text": "5 ft 1st story, 10 ft 2nd story; street side 10 ft 1st floor, 15 ft 2nd floor",
+          "source": "r1",
+          "cite": "Setbacks (p. 1)"
+        },
+        "rearSetbackFt": {
+          "value": 25,
+          "source": "r1",
+          "cite": "Setbacks (p. 2)"
+        }
+      }
+    },
+    {
+      "match": "\\(R-[23]\\)",
+      "label": "R-2 / R-3 Residential",
+      "section": "MPMC § 21.08.080",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Dwellings: P",
+        "source": "he",
+        "cite": "Table 3-8 (PDF p. 70)"
+      },
+      "standards": {
+        "heightFt": {
+          "value": 30,
+          "text": "No building shall exceed two (2) stories or 30 ft; 15 ft within side yard setback",
+          "source": "r23",
+          "cite": "Building Height (p. 2)"
+        },
+        "stories": {
+          "value": 2,
+          "source": "r23",
+          "cite": "Building Height (p. 2)"
+        },
+        "frontSetbackFt": {
+          "value": 25,
+          "text": "25 ft; 10 ft on hillside; 10 ft for a garage with entrance at right angle to the street",
+          "source": "r23",
+          "cite": "Setbacks (p. 1)"
+        },
+        "sideSetbackFt": {
+          "value": 5,
+          "text": "5 ft 1st story, 10 ft 2nd story; street side 15 ft 1st floor, 25 ft 2nd floor",
+          "source": "r23",
+          "cite": "Setbacks (p. 1)"
+        },
+        "rearSetbackFt": {
+          "value": 25,
+          "source": "r23",
+          "cite": "Setbacks (p. 1)"
+        }
+      }
+    },
+    {
+      "match": "\\(R-2\\)",
+      "label": "R-2 Medium-Density Residential",
+      "section": "MPMC § 21.08.080",
+      "standards": {
+        "densityDuAc": {
+          "value": 16,
+          "text": "Up to 16 units per acre",
+          "source": "r23",
+          "cite": "Densities (p. 1)"
+        },
+        "minLotSqFt": {
+          "value": 6000,
+          "source": "he",
+          "cite": "Table 3-6 (PDF p. 64)"
+        }
+      }
+    },
+    {
+      "match": "\\(R-3\\)",
+      "label": "R-3 High-Density Residential",
+      "section": "MPMC § 21.08.080",
+      "standards": {
+        "densityDuAc": {
+          "value": 30,
+          "text": "Up to 30 units per acre",
+          "source": "r23",
+          "cite": "Densities (p. 1)"
+        },
+        "minLotSqFt": {
+          "value": 7200,
+          "source": "he",
+          "cite": "Table 3-6 (PDF p. 64)"
+        }
+      }
+    },
+    {
+      "match": "\\((R-S|C-B|C-S|GVC-S)\\)",
+      "label": "Mixed-use commercial zones (R-S, C-B, C-S, GVC-S)",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Zones 'that allow for a mix of residential and commercial uses: R-S, C-B, C-S, and GVC-S' (Housing Element, Mixed-Use Sites); Table 3-8 of the same element lists multi-family dwellings as not permitted in R-S, C-S and C-B",
+        "source": "he",
+        "cite": "Mixed-Use Sites (PDF p. 115); Table 3-8 (PDF p. 70)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "noMax": true,
+          "text": "These zones do not have a maximum allowable residential density.",
+          "source": "he",
+          "cite": "Mixed-Use Sites (PDF p. 115)"
+        }
+      }
+    },
+    {
+      "match": "\\(C-B\\)",
+      "label": "C-B Central Business",
+      "standards": {
+        "heightFt": {
+          "value": 40,
+          "text": "3 stories, maximum 40 ft (check MPMC for exceptions)",
+          "source": "com",
+          "cite": "C-B row"
+        },
+        "stories": {
+          "value": 3,
+          "source": "com",
+          "cite": "C-B row"
+        },
+        "far": {
+          "text": "Lot area less than 10,000 sq ft = 50%; 10,000–20,000 sq ft = 65%; > 20,000 sq ft = 65%; > 30,000 sq ft = 80%; > 65,000 sq ft = 120% with CUP; > 88,000 sq ft = 200% with CUP",
+          "source": "com",
+          "cite": "C-B row"
+        },
+        "frontSetbackFt": {
+          "value": 5,
+          "text": "5 ft (10 ft max.)",
+          "source": "com",
+          "cite": "C-B row"
+        },
+        "sideSetbackFt": {
+          "value": 0,
+          "text": "0 ft; 15 ft adjacent to residential",
+          "source": "com",
+          "cite": "C-B row"
+        },
+        "rearSetbackFt": {
+          "value": 0,
+          "text": "0 ft; 15 ft adjacent to residential",
+          "source": "com",
+          "cite": "C-B row"
+        }
+      }
+    },
+    {
+      "match": "\\(C-S\\)",
+      "label": "C-S Commercial Services",
+      "standards": {
+        "heightFt": {
+          "value": 40,
+          "text": "3 stories, maximum 40 ft; within 25 ft of residential = 15 ft; within 35 ft of residential = 25 ft",
+          "source": "com",
+          "cite": "C-S row"
+        },
+        "stories": {
+          "value": 3,
+          "source": "com",
+          "cite": "C-S row"
+        },
+        "far": {
+          "text": "Lot area less than 10,000 sq ft = 30%; 10,000–20,000 sq ft = 50%; 20,001–30,000 sq ft = 65%; over 30,000 sq ft = 80% or 100% with CUP",
+          "source": "com",
+          "cite": "C-S row"
+        },
+        "frontSetbackFt": {
+          "value": 0,
+          "source": "com",
+          "cite": "C-S row"
+        },
+        "sideSetbackFt": {
+          "value": 0,
+          "text": "0 ft; 15 ft adjacent to residential",
+          "source": "com",
+          "cite": "C-S row"
+        },
+        "rearSetbackFt": {
+          "value": 0,
+          "text": "0 ft; 15 ft adjacent to residential",
+          "source": "com",
+          "cite": "C-S row"
+        }
+      }
+    },
+    {
+      "match": "\\(R-S\\)",
+      "label": "R-S Regional Specialty Center",
+      "standards": {
+        "heightFt": {
+          "value": 50,
+          "text": "4 stories, maximum 50 ft; within 25 ft of residential = 15 ft; within 35 ft of residential = 25 ft",
+          "source": "com",
+          "cite": "R-S row"
+        },
+        "stories": {
+          "value": 4,
+          "source": "com",
+          "cite": "R-S row"
+        },
+        "far": {
+          "text": "Lot area less than 10,000 sq ft = 50%; 10,000–20,000 sq ft = 50%; > 20,000 = 65%; 30,001–65,000 sq ft = 150%; > 65,000 sq ft = 200% with CUP",
+          "source": "com",
+          "cite": "R-S row"
+        },
+        "frontSetbackFt": {
+          "value": 0,
+          "source": "com",
+          "cite": "R-S row"
+        },
+        "sideSetbackFt": {
+          "value": 0,
+          "text": "0 ft; 15 ft adjacent to residential",
+          "source": "com",
+          "cite": "R-S row"
+        },
+        "rearSetbackFt": {
+          "value": 0,
+          "text": "0 ft; 15 ft adjacent to residential",
+          "source": "com",
+          "cite": "R-S row"
+        }
+      }
+    }
+  ]
+}

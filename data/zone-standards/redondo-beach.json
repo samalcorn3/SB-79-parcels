@@ -1,0 +1,589 @@
+{
+  "id": "redondo-beach",
+  "jurisdiction": "Redondo Beach",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "he",
+      "title": "City of Redondo Beach 2021–2029 Housing Element (final adoption July 5, 2022), Tables H-33 to H-36",
+      "publisher": "City of Redondo Beach Community Development Department",
+      "url": "https://www.redondo.org/Community%20Development/Planning/Housing%20Element/%5BCD%5D%20RB%202021-2029%20HE%20(Final%20HCD%20Certified).pdf",
+      "kind": "bytes",
+      "sha256": "988ecad4c782f799ed5362b8e8547fc09bb131d55d5eb8bb017951f02850f0ab",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "notes": [
+    "Redondo Beach's municipal code is hosted by a code publisher (eCode360), which blocks automated reading, and the Planning Division publishes no zone-standards table, so the standards are read from the city's adopted 2021–2029 Housing Element (final adoption July 5, 2022). Its tables cite the Municipal Code as of 2021. The zoning adopted in 2024 to carry out the element (the source of the RH-4, MU-H and CR-H zones) is not reflected, and may have changed figures recorded here.",
+    "Table H-33 gives no standards for R-3 (it lists R-3A); only its use entry from Table H-35 is recorded.",
+    "Not covered: RH-4, MU-H, CR-H, the commercial (C-, CC-) and industrial zones, and the public zones.",
+    "Inclusionary: not recorded; the 2022 element describes an inclusionary ordinance only as being prepared, and no current city source was read."
+  ],
+  "zones": [
+    {
+      "match": "^R-1$",
+      "label": "R-1 Single Family",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: not permitted (--)",
+        "source": "he",
+        "cite": "Table H-35 (p. 53)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 8.8
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 20,
+          "text": "Average of 25% of lot depth, maximum 25 ft, minimum 20 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 15,
+          "text": "Average of 20% of lot depth, minimum 15 ft"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 30
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 2
+        }
+      }
+    },
+    {
+      "match": "^R-1A$",
+      "label": "R-1A Single Family",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: not permitted (--)",
+        "source": "he",
+        "cite": "Table H-35 (p. 53)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 17.5
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 20,
+          "text": "25 ft first story, 20 ft second story"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 3
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 10,
+          "text": "Average of 16 ft, minimum 10 ft"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 30
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 2
+        }
+      }
+    },
+    {
+      "match": "^R-2$",
+      "label": "R-2 Low Density Multiple-Family",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family (2–3 units on a lot): P; Multi-Family (4+ units on a lot): C",
+        "source": "he",
+        "cite": "Table H-35 (p. 53)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 14.6
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 15,
+          "text": "Average of 20 ft, minimum 15 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 10,
+          "text": "Average of 15 ft, minimum 10 ft"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 30
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 2
+        }
+      }
+    },
+    {
+      "match": "^R-3$",
+      "label": "R-3 Low Density Multiple-Family",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family (2–3 units on a lot): P; Multi-Family (4+ units on a lot): C",
+        "source": "he",
+        "cite": "Table H-35 (p. 53)"
+      },
+      "standards": {}
+    },
+    {
+      "match": "^R-3A$",
+      "label": "R-3A Low Density Multiple-Family",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family (2–3 units on a lot): P; Multi-Family (4+ units on a lot): C",
+        "source": "he",
+        "cite": "Table H-35 (p. 53)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 17.5
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 14,
+          "text": "Average of 18 ft, minimum 14 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 10,
+          "text": "Average of 15 ft, minimum 10 ft"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 30
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 2
+        }
+      }
+    },
+    {
+      "match": "^RMD$",
+      "label": "RMD Medium Density Multiple-Family",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family (2–3 units on a lot): P; Multi-Family (4+ units on a lot): C",
+        "source": "he",
+        "cite": "Table H-35 (p. 53)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 23.3
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 12,
+          "text": "Average of 18 ft, minimum 12 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 5,
+          "text": "5 ft; 6 ft for lots over 50 and under 100 ft wide; 10 ft for lots over 100 and under 150 ft wide; 15 ft for lots over 150 ft wide"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 10,
+          "text": "Average of 15 ft, minimum 10 ft"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 30
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 2
+        }
+      }
+    },
+    {
+      "match": "^RH-?1$",
+      "label": "RH-1 High Density Multiple-Family",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family (2–3 units on a lot): P; Multi-Family (4+ units on a lot): C",
+        "source": "he",
+        "cite": "Table H-35 (p. 53)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 28
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 12,
+          "text": "Average of 15 ft, minimum 12 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 5,
+          "text": "5 ft; 6 ft for lots over 50 and under 100 ft wide; 10 ft for lots over 100 and under 150 ft wide; 15 ft for lots over 150 ft wide"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 10,
+          "text": "Average of 15 ft, minimum 10 ft"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 30
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 2
+        }
+      }
+    },
+    {
+      "match": "^RH-?[23]$",
+      "label": "RH-2 / RH-3 High Density Multiple-Family",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family (2–3 units on a lot): P; Multi-Family (4+ units on a lot): C",
+        "source": "he",
+        "cite": "Table H-35 (p. 53)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 28
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 12,
+          "text": "Average of 15 ft, minimum 12 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 5,
+          "text": "5 ft; 6 ft for lots over 50 and under 100 ft wide; 10 ft for lots over 100 and under 150 ft wide; 15 ft for lots over 150 ft wide"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 10,
+          "text": "Average of 15 ft, minimum 10 ft"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 35,
+          "text": "35 ft; up to 45 ft and 3 stories for affordable housing (note 2)"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-33 (p. 50)",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^R-MHP$",
+      "label": "R-MHP Mobile Home Park",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: not permitted (--); mobile homes P",
+        "source": "he",
+        "cite": "Table H-35 (p. 53)"
+      },
+      "standards": {}
+    },
+    {
+      "match": "^MU-1$",
+      "label": "MU-1 Mixed Use",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multi-Family Residential: C; allowed only as part of a mixed use development, with homes on the second floor and above; lots may be wholly residential where the whole block frontage is residential",
+        "source": "he",
+        "cite": "Table H-36 (p. 53)"
+      },
+      "standards": {
+        "far": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 1.5
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 35
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 15000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 10
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 10
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 38,
+          "text": "38 ft (note 1: for residential uses in MU-3A, up to 45 ft and 3 stories; 30 ft for commercial-only uses)"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^MU-2$",
+      "label": "MU-2 Mixed Use",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "conditional",
+        "text": "Multi-Family Residential: C; in MU-2, lots may be developed exclusively for residential use",
+        "source": "he",
+        "cite": "Table H-36 (p. 53)"
+      },
+      "standards": {
+        "far": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 1.5
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 35
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 15000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 10
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 10
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 38,
+          "text": "38 ft (note 1: for residential uses in MU-3A, up to 45 ft and 3 stories; 30 ft for commercial-only uses)"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^MU-3$",
+      "label": "MU-3 Mixed Use",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multi-Family Residential: C; allowed only as part of a mixed use development, with homes on the second floor and above",
+        "source": "he",
+        "cite": "Table H-36 (p. 53)"
+      },
+      "standards": {
+        "far": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 1.5
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 35
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 15000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 10,
+          "text": "10 ft; 20 ft where the lot line is contiguous to a residential zone"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 0,
+          "text": "0 ft; 20 ft where the lot line is contiguous to a residential zone"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 38,
+          "text": "38 ft (note 1: for residential uses in MU-3A, up to 45 ft and 3 stories; 30 ft for commercial-only uses)"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^MU-3[ABC]$",
+      "label": "MU-3A / MU-3B / MU-3C Mixed Use",
+      "section": "RBMC Title 10, ch. 2",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multi-Family Residential: C; allowed only as part of a mixed use development, with homes on the second floor and above; in MU-3A, homes may be on any floor of buildings behind street-facing commercial or mixed-use buildings",
+        "source": "he",
+        "cite": "Table H-36 (p. 53)"
+      },
+      "standards": {
+        "far": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 1.5
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 35
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 15000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "text": "Given as '10 ft / 3 ft' for the MU-3A, MU-3B and MU-3C column without saying which applies where; where the lot adjoins a residentially zoned lot fronting the same street, that lot's setback (note 3)"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 10,
+          "text": "10 ft; 20 ft where the lot line is contiguous to a residential zone"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 0,
+          "text": "0 ft; 20 ft where the lot line is contiguous to a residential zone"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 38,
+          "text": "38 ft (note 1: for residential uses in MU-3A, up to 45 ft and 3 stories; 30 ft for commercial-only uses)"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-34 (p. 51)",
+          "value": 3,
+          "text": "2 in MU-3A; 3 in MU-3B and MU-3C"
+        }
+      }
+    }
+  ]
+}

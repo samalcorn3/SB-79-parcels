@@ -1,0 +1,134 @@
+{
+  "id": "pico-rivera",
+  "jurisdiction": "Pico Rivera",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "zc",
+      "title": "Ordinance No. 1201, Attachment A: City of Pico Rivera Title 18 Zoning Code (Comprehensive Zoning Code Update), Final Draft December 2025",
+      "publisher": "City of Pico Rivera Planning Division",
+      "url": "https://www.pico-rivera.org/wp-content/uploads/Ord.-1201.pdf",
+      "page": "https://www.pico-rivera.org/planning-division/",
+      "kind": "bytes",
+      "sha256": "6b0c570e86b33026441e68bec32485bb5cbfa25bd450bf510c828d63a07cfd0f",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "code": {
+    "name": "Pico Rivera Municipal Code, Title 18 (Zoning)",
+    "url": "https://ecode360.com/PI4985"
+  },
+  "notes": [
+    "Figures are read from Ordinance No. 1201 as the Planning Division publishes it: it repeals and replaces Title 18 with the Comprehensive Zoning Code Update (Attachment A, 'Final Draft December 2025'). The city's zoning layer uses this code's zones (R-M-M, R-M-H, C-C, C-G). The ordinance PDF as posted lacks its first page and signature page, so its adoption date was not read.",
+    "Multifamily in commercial zones (P-A, C-C, C-G, CPD): on lots of 20,000 sq ft or less, Table 18.12.040.A applies (30 du/ac, 42 ft, FAR 2.0, 75% coverage); on larger lots the applicable R-M zone's standards apply (§ 18.12.030.A.1), which the code does not tie to R-M-M or R-M-H. Figures shown are the stated small-lot figures.",
+    "Not covered: the Mixed-Use 30 and Mixed-Use 40 overlays (M-U-30, M-U-40; Table 18.15.030.A), which the zoning layer does not map; Specific Plan 301, Specific Plan 400 (layer: 'SP 400.4') and 'SP Mercury'; the PUD zone, where development is set by conditional use permit.",
+    "Inclusionary: not recorded; no city inclusionary ordinance or program page was found on the city's site."
+  ],
+  "zones": [
+    {
+      "match": "^R-E$",
+      "label": "R-E Single-Family Residential Estate",
+      "section": "PRMC § 18.11.030",
+      "standards": {
+        "unitsPerLot": { "value": 1, "text": "1 DU/lot", "source": "zc", "cite": "Table 18.11.030.A" },
+        "minLotSqFt": { "value": 15000, "source": "zc", "cite": "Table 18.11.030.A" },
+        "lotCoveragePct": { "value": 35, "source": "zc", "cite": "Table 18.11.030.A" },
+        "far": { "value": 0.5, "source": "zc", "cite": "Table 18.11.030.A" },
+        "frontSetbackFt": { "value": 30, "source": "zc", "cite": "Table 18.11.030.A" },
+        "sideSetbackFt": { "value": 5, "text": "5 ft interior; 10 ft street side", "source": "zc", "cite": "Table 18.11.030.A" },
+        "rearSetbackFt": { "value": 7, "text": "5 ft first story; 7 ft second story", "source": "zc", "cite": "Table 18.11.030.A" },
+        "heightFt": { "value": 26, "text": "26 ft; up to 6 ft more for architectural roof elements as approved by the Zoning Administrator (note b)", "source": "zc", "cite": "Table 18.11.030.A" }
+      }
+    },
+    {
+      "match": "^S-F$",
+      "label": "S-F Single-Family Residential",
+      "section": "PRMC § 18.11.030",
+      "standards": {
+        "unitsPerLot": { "value": 1, "text": "1 DU/lot", "source": "zc", "cite": "Table 18.11.030.A" },
+        "minLotSqFt": { "value": 6000, "source": "zc", "cite": "Table 18.11.030.A" },
+        "lotCoveragePct": { "value": 40, "source": "zc", "cite": "Table 18.11.030.A" },
+        "far": { "value": 0.5, "source": "zc", "cite": "Table 18.11.030.A" },
+        "frontSetbackFt": { "value": 20, "source": "zc", "cite": "Table 18.11.030.A" },
+        "sideSetbackFt": { "value": 5, "text": "5 ft interior and street side", "source": "zc", "cite": "Table 18.11.030.A" },
+        "rearSetbackFt": { "value": 7, "text": "5 ft first story; 7 ft second story", "source": "zc", "cite": "Table 18.11.030.A" },
+        "heightFt": { "value": 26, "text": "26 ft; up to 6 ft more for architectural roof elements as approved by the Zoning Administrator (note b)", "source": "zc", "cite": "Table 18.11.030.A" }
+      }
+    },
+    {
+      "match": "^R-I$",
+      "label": "R-I Residential Infill",
+      "section": "PRMC § 18.11.030",
+      "standards": {
+        "unitsPerLot": { "value": 1, "text": "1 DU/lot", "source": "zc", "cite": "Table 18.11.030.A" },
+        "minLotSqFt": { "value": 4200, "source": "zc", "cite": "Table 18.11.030.A" },
+        "lotCoveragePct": { "value": 40, "source": "zc", "cite": "Table 18.11.030.A" },
+        "far": { "value": 0.5, "source": "zc", "cite": "Table 18.11.030.A" },
+        "frontSetbackFt": { "value": 20, "source": "zc", "cite": "Table 18.11.030.A" },
+        "sideSetbackFt": { "value": 5, "text": "5 ft interior and street side", "source": "zc", "cite": "Table 18.11.030.A" },
+        "rearSetbackFt": { "value": 5, "text": "5 ft (first and second story)", "source": "zc", "cite": "Table 18.11.030.A" },
+        "heightFt": { "value": 26, "text": "26 ft; up to 6 ft more for architectural roof elements as approved by the Zoning Administrator (note b)", "source": "zc", "cite": "Table 18.11.030.A" }
+      }
+    },
+    {
+      "match": "^R-M-[MH]$",
+      "label": "R-M-M / R-M-H Multiple-Family Residential",
+      "section": "PRMC § 18.11.030",
+      "multifamily": { "allowed": "permitted", "text": "Multifamily Dwelling: P (Section 18.05.060(A) Zoning Consistency Review)", "source": "zc", "cite": "Table 18.11.020.A" },
+      "standards": {
+        "minLotSqFt": { "value": 12500, "source": "zc", "cite": "Table 18.11.030.A" },
+        "lotCoveragePct": { "value": 50, "source": "zc", "cite": "Table 18.11.030.A" },
+        "frontSetbackFt": { "value": 15, "source": "zc", "cite": "Table 18.11.030.A" },
+        "sideSetbackFt": { "value": 5, "text": "5 ft interior; 10 ft street side", "source": "zc", "cite": "Table 18.11.030.A" },
+        "rearSetbackFt": { "value": 10, "source": "zc", "cite": "Table 18.11.030.A" },
+        "heightFt": { "value": 42, "text": "42 ft; up to 6 ft more for architectural roof elements as approved by the Zoning Administrator (note b)", "source": "zc", "cite": "Table 18.11.030.A" }
+      }
+    },
+    {
+      "match": "^R-M-M$",
+      "label": "R-M-M Multiple-Family Residential Medium Density",
+      "section": "PRMC § 18.11.030",
+      "standards": {
+        "densityDuAc": { "value": 14, "text": "14 DU/acre", "source": "zc", "cite": "Table 18.11.030.A" }
+      }
+    },
+    {
+      "match": "^R-M-H$",
+      "label": "R-M-H Multiple-Family Residential High Density",
+      "section": "PRMC § 18.11.030",
+      "standards": {
+        "densityDuAc": { "value": 30, "text": "30 DU/acre", "source": "zc", "cite": "Table 18.11.030.A" }
+      }
+    },
+    {
+      "match": "^PUD$",
+      "label": "PUD Planned Residential Unit Development",
+      "section": "PRMC § 18.11.010",
+      "multifamily": { "allowed": "no", "text": "Multifamily Dwelling: — (not allowed); development is set by conditional use permit", "source": "zc", "cite": "Table 18.11.020.A; § 18.11.010.B.6" },
+      "standards": {}
+    },
+    {
+      "match": "^(P-A|C-C|C-G|CPD)$",
+      "label": "Commercial zones (P-A, C-C, C-G, CPD): multifamily",
+      "section": "PRMC § 18.12.040",
+      "multifamily": { "allowed": "permitted", "text": "Multifamily Dwelling: P, as a standalone use or as part of a mixed-use development (above the first floor in a mixed-use development); Section 18.05.060(A) Zoning Consistency Review", "source": "zc", "cite": "Table 18.12.020.A" },
+      "standards": {
+        "densityDuAc": { "value": 30, "text": "30 du/ac for infill multifamily on lots of 20,000 sq ft or less; on larger lots the applicable R-M zone's standards apply (§ 18.12.030.A.1)", "source": "zc", "cite": "Table 18.12.040.A" },
+        "heightFt": { "value": 42, "text": "42 ft for multifamily residential development (commercial development: 45–55 ft, Table 18.12.030.A)", "source": "zc", "cite": "Table 18.12.040.A" },
+        "far": { "text": "2.0 for infill multifamily on lots of 20,000 sq ft or less; larger lots follow the applicable R-M zone", "source": "zc", "cite": "Table 18.12.040.A; § 18.12.030.A.1" },
+        "lotCoveragePct": { "text": "75% for infill multifamily on lots of 20,000 sq ft or less; larger lots follow the applicable R-M zone (50%)", "source": "zc", "cite": "Table 18.12.040.A; Table 18.11.030.A" },
+        "frontSetbackFt": { "text": "5 ft for infill multifamily on lots of 20,000 sq ft or less; larger lots follow the applicable R-M zone (15 ft)", "source": "zc", "cite": "Table 18.12.040.A; Table 18.11.030.A" },
+        "sideSetbackFt": { "text": "Small infill lots: 5 ft street side; interior 5 ft for 1st and 2nd story, 10 ft for 3rd story", "source": "zc", "cite": "Table 18.12.040.A" },
+        "rearSetbackFt": { "text": "Small infill lots: 5 ft for 1st and 2nd story, 10 ft for 3rd story", "source": "zc", "cite": "Table 18.12.040.A" }
+      }
+    },
+    {
+      "match": "^C-M$",
+      "label": "C-M Commercial Manufacturing",
+      "section": "PRMC § 18.12.020",
+      "multifamily": { "allowed": "no", "text": "Multifamily Dwelling: — (not allowed)", "source": "zc", "cite": "Table 18.12.020.A" },
+      "standards": {}
+    }
+  ]
+}

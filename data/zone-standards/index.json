@@ -2,6 +2,16 @@
   "schemaVersion": 1,
   "note": "Per-zone development standards read from each jurisdiction's own current published sources (planning department zoning summaries, development-standards tables, or the city's own code pages). One file per zoning source id (data/zoning/<id>.json). Filled nightly by a scheduled Claude Code session following docs/ZONE-STANDARDS.md; every source is re-fetched daily by scripts/check-zone-standards.mjs and re-read when it changes.",
   "jurisdictions": {
+    "alhambra": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 9
+    },
+    "bellflower": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 7
+    },
     "burbank": {
       "status": "partial",
       "checked": "2026-12-02",
@@ -10,6 +20,11 @@
     "downey": {
       "status": "blocked",
       "checked": "2026-12-02"
+    },
+    "gardena": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 7
     },
     "glendale": {
       "status": "partial",
@@ -30,6 +45,11 @@
       "checked": "2026-12-02",
       "zones": 14
     },
+    "lakewood": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 6
+    },
     "lancaster": {
       "status": "partial",
       "checked": "2026-12-02",
@@ -40,6 +60,16 @@
       "checked": "2026-12-02",
       "zones": 19
     },
+    "lynwood": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 3
+    },
+    "monterey-park": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 8
+    },
     "palmdale": {
       "status": "blocked",
       "checked": "2026-12-02"
@@ -49,9 +79,19 @@
       "checked": "2026-12-02",
       "zones": 107
     },
+    "pico-rivera": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 9
+    },
     "pomona": {
       "status": "blocked",
       "checked": "2026-12-02"
+    },
+    "redondo-beach": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 13
     },
     "torrance": {
       "status": "partial",
@@ -67,6 +107,11 @@
       "status": "partial",
       "checked": "2026-12-01",
       "zones": 15
+    },
+    "whittier": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 6
     }
   }
 }

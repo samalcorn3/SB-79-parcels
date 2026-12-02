@@ -1,0 +1,497 @@
+{
+  "id": "alhambra",
+  "jurisdiction": "Alhambra",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "zc",
+      "title": "City of Alhambra Zoning Code Update (Objective Design Standards), October 2026",
+      "publisher": "City of Alhambra Community Development Department",
+      "url": "https://www.alhambraca.gov/DocumentCenter/View/8389/Alhambra-Zoning-Code-Update-October-2026",
+      "page": "https://www.alhambraca.gov/733/Alhambra-Zoning-Code",
+      "kind": "bytes",
+      "sha256": "177791419b45248e55b2d8972a2a39d75776a82ebdae79266518245d3e28446a",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "notes": [
+    "Figures are read from the city's own Zoning Code PDF (Title 23, October 2026 edition), linked from the Planning Division's Alhambra Zoning Code page.",
+    "RH and the employment districts set density, height and stories by area or lot size; the RH area figures are recorded as ranges because the city's zoning layer does not map those areas.",
+    "Housing developments in RH and in the commercial and mixed-use districts may use the flexible development standards of § 23.12.060, which are not recorded here.",
+    "Not covered: the specific plan (SP) areas. PF and OS do not allow multi-unit housing and are not recorded."
+  ],
+  "inclusionary": {
+    "status": "requirement",
+    "source": "zc",
+    "cite": "AMC §§ 23.15.020, 23.15.040, 23.15.050",
+    "rules": [
+      {
+        "tenure": "rental",
+        "minUnits": 5,
+        "options": [
+          {
+            "VLI": 7.5,
+            "LI": 7.5
+          }
+        ],
+        "text": "7.5% of new units for very low income and 7.5% for low income households; projects of 20 units or fewer may pay an in-lieu fee instead (§ 23.15.050.A)"
+      },
+      {
+        "tenure": "ownership",
+        "minUnits": 5,
+        "options": [
+          {
+            "MOD": 15
+          }
+        ],
+        "text": "15% of new units sold to moderate income households; projects of 20 units or fewer may pay an in-lieu fee instead (§ 23.15.050.A)"
+      }
+    ]
+  },
+  "densityBonus": {
+    "source": "zc",
+    "cite": "Table 23.05.030, note B (CBD)",
+    "text": "In the CBD district, a project in which all units (except managers' units) are for lower income households, with up to 20% moderate income, has no maximum density cap and gets five incentives or concessions plus up to three more stories or 33 ft of height, and 0.5 parking spaces per unit."
+  },
+  "zones": [
+    {
+      "match": "^RL$",
+      "label": "RL Residential Low Density",
+      "section": "AMC § 23.04.030",
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 5
+        },
+        "far": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 0.4
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 25
+        },
+        "stories": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 2
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 25
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 5,
+          "text": "First story 5 ft, second story 6 ft; street side 10 ft"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 15,
+          "text": "20% of lot depth, up to 15 ft"
+        }
+      },
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Unit Dwelling: not allowed (–)",
+        "source": "zc",
+        "cite": "Table 23.04.020"
+      }
+    },
+    {
+      "match": "^RM$",
+      "label": "RM Residential Medium Density",
+      "section": "AMC § 23.04.030",
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 18
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 35
+        },
+        "stories": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 3
+        },
+        "lotCoveragePct": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 45
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 20,
+          "text": "The greater of 20 ft or the average front setback of the two adjacent properties"
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 5,
+          "text": "First story 5 ft, upper stories 6 ft; street side 10 ft"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 10
+        }
+      },
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Unit Dwelling: P",
+        "source": "zc",
+        "cite": "Table 23.04.020"
+      }
+    },
+    {
+      "match": "^RH$",
+      "label": "RH Residential High Density",
+      "section": "AMC § 23.04.030",
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "text": "64 units per acre in the area bounded by Atlantic Blvd. (west), Woodward Ave. (north), Commonwealth Ave. (south) and Chapel Ave. (east); elsewhere 24 on lots under 10,000 sq ft and 43 on lots of 10,000 sq ft or more",
+          "range": [
+            24,
+            64
+          ]
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "text": "75 ft in the area bounded by Atlantic Blvd. (west), Woodward Ave. (north), Commonwealth Ave. (south) and Chapel Ave. (east) and on parcels on major arterial streets within 1,300 ft of a freeway interchange; 45 ft elsewhere",
+          "range": [
+            45,
+            75
+          ]
+        },
+        "stories": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "text": "6 stories in the same areas as the 75 ft height limit; 5 elsewhere",
+          "range": [
+            5,
+            6
+          ]
+        },
+        "lotCoveragePct": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 55
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 15,
+          "text": "15 ft on Curtis or Electric Lanes; elsewhere the greater of 15 ft or the average front setback of the two adjacent properties"
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 5,
+          "text": "First story 5 ft, upper stories 6 ft; street side 10 ft"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.04.030",
+          "value": 10,
+          "text": "10 ft; 15 ft for rear yards on Curtis or Electric Lanes"
+        }
+      },
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Unit Dwelling: P",
+        "source": "zc",
+        "cite": "Table 23.04.020"
+      }
+    },
+    {
+      "match": "^CBD$",
+      "label": "CBD Central Business District",
+      "section": "AMC § 23.05.030",
+      "standards": {
+        "far": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 3.0
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 0
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 0,
+          "text": "0 ft interior and street side; 10 ft interior side adjacent to a Residential Zoning District"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 0,
+          "text": "0 ft; 10 ft adjacent to a Residential Zoning District"
+        },
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 64,
+          "text": "64 units per acre; on lower-income Housing Element sites, a minimum of 20 units per acre (note C)"
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 75
+        },
+        "stories": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 5
+        }
+      },
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Unit Dwelling: P",
+        "source": "zc",
+        "cite": "Table 23.05.020"
+      }
+    },
+    {
+      "match": "^EMC$",
+      "label": "EMC East Main Commercial",
+      "section": "AMC § 23.05.030",
+      "standards": {
+        "far": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 2.0
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 0
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 0,
+          "text": "0 ft interior and street side; 10 ft interior side adjacent to a Residential Zoning District"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 0,
+          "text": "0 ft; 10 ft adjacent to a Residential Zoning District"
+        },
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 30,
+          "text": "30 units per acre; on lower-income Housing Element sites, a minimum of 20 units per acre (note C)"
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 35
+        },
+        "stories": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 3
+        }
+      },
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Unit Dwelling: P",
+        "source": "zc",
+        "cite": "Table 23.05.020"
+      }
+    },
+    {
+      "match": "^CMU$",
+      "label": "CMU Commercial Mixed-Use",
+      "section": "AMC § 23.05.030",
+      "standards": {
+        "far": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 2.0
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 0
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 0,
+          "text": "0 ft interior and street side; 10 ft interior side adjacent to a Residential Zoning District"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 0,
+          "text": "0 ft; 10 ft adjacent to a Residential Zoning District"
+        },
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 48,
+          "text": "48 units per acre; on lower-income Housing Element sites, a minimum of 20 units per acre (note C)"
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 75,
+          "text": "40 ft within 50 ft of a Residential Zoning District, otherwise 75 ft"
+        },
+        "stories": {
+          "source": "zc",
+          "cite": "Table 23.05.030",
+          "value": 5,
+          "text": "3 within 50 ft of a Residential Zoning District, otherwise 5"
+        }
+      },
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Unit Dwelling: P",
+        "source": "zc",
+        "cite": "Table 23.05.020"
+      }
+    },
+    {
+      "match": "^AC$",
+      "label": "AC Automotive Commercial",
+      "section": "AMC § 23.05.030",
+      "standards": {},
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Unit Dwelling: not allowed (–); Table 23.05.030 sets no residential density (–)",
+        "source": "zc",
+        "cite": "Tables 23.05.020 and 23.05.030"
+      }
+    },
+    {
+      "match": "^PO$",
+      "label": "PO Professional Office",
+      "section": "AMC § 23.06.030",
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "text": "24 units per acre on lots under 10,000 sq ft; 43 on lots over 10,000 sq ft",
+          "range": [
+            24,
+            43
+          ],
+          "rangeBy": "lot size"
+        },
+        "far": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 1.5
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 75,
+          "text": "40 ft within 50 ft of a Residential Zoning District, otherwise 75 ft"
+        },
+        "stories": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 5,
+          "text": "3 within 50 ft of a Residential Zoning District, otherwise 5"
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 5,
+          "text": "5 ft; street side 10 ft"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 10
+        }
+      },
+      "multifamily": {
+        "allowed": "conditional",
+        "text": "Multi-Unit Dwelling: C(3); by-right projects under state law are exempt from the CUP (note 3)",
+        "source": "zc",
+        "cite": "Table 23.06.020"
+      }
+    },
+    {
+      "match": "^I$",
+      "label": "I Industrial",
+      "section": "AMC § 23.06.030",
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 43
+        },
+        "far": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 2.0
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 55,
+          "text": "40 ft within 50 ft of a Residential Zoning District, otherwise 55 ft"
+        },
+        "stories": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 5,
+          "text": "3 within 50 ft of a Residential Zoning District, otherwise 5"
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 0,
+          "text": "0 ft; 10 ft adjacent to a Residential Zoning District; street side 10 ft"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 23.06.030",
+          "value": 0,
+          "text": "0 ft; 10 ft adjacent to a Residential Zoning District"
+        }
+      },
+      "multifamily": {
+        "allowed": "conditional",
+        "text": "Multi-Unit Dwelling: C(3); by-right projects under state law are exempt from the CUP (note 3)",
+        "source": "zc",
+        "cite": "Table 23.06.020"
+      }
+    }
+  ]
+}
