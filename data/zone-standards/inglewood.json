@@ -350,6 +350,21 @@
       }
     },
     {
+      "id": "cn",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-31.50 to 12-31.51 (C-N Neighborhood Commercial Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "9c4f74d537ad8fad243e1eab6b7c26f684c5bcee584d19f925c1b97ccf87813c",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglwood_C-N_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
       "id": "mu1",
       "title": "Inglewood Municipal Code, Chapter 12, §§ 12-31.20 to 12-31.22.2 (MU-1 Mixed Use-1 Zone)",
       "publisher": "City of Inglewood (published by eCode360 / General Code)",
@@ -373,10 +388,10 @@
     "The City of Inglewood's website (www.cityofinglewood.org) answers automated requests with a Cloudflare challenge, and its code is on eCode360, which blocks automated reading. These standards come from PDF prints of the eCode360 pages that the site owner exported and supplied on 2026-12-02; they are not re-read automatically.",
     "The R-1½, R-2 and R-2A side and rear yards are 'same as R-1 zone' (§§ 12-19.3, 12-19.4, 12-20.3, 12-20.4, 12-20.11) and are recorded from the R-1 sections.",
     "R-1, R-2, R-3, R-4 and C-3 lots inside the Transit Oriented Development plan areas follow those plans' standards where they conflict (§§ 12-18.9, 12-20.8, 12-21.8, 12-22.7, 12-25.7). New multifamily and mixed-use buildings of two or more units must meet the city's Objective Design Standards and Guidelines outside specific plan areas (§§ 12-18.9.1, 12-18.10, 12-20.9, 12-20.13, 12-21.9, 12-22.8).",
-    "These zones take their permitted uses from Transit Oriented Development plans that were not supplied, so they have no entry. Downtown Inglewood and Fairview Heights TOD Plan: MU-1 (§ 12-31.21), MU-3 (residential, retail, office or institutional uses on Redondo Boulevard; § 12-31.31), MU-4 (medium densities along West Boulevard; § 12-31.36) and H-C (Historic Downtown, its purpose names ground-floor retail and residential uses; §§ 12-31.45, 12-31.46). Westchester/Veterans TOD Plan: MU-2A (Freeway Corridor District offices, flex and light industry; § 12-31.29), MU-A (arts cluster; § 12-31.38) and A-C (§ 12-31.17). Both plans: MU-2 (TechTown offices, flex and light industry; § 12-31.26). The TOD plans generally: MU-C (Mixed Use Corridor; § 12-31.41).",
+    "These zones take their permitted uses from Transit Oriented Development plans that were not supplied, so they have no entry. Downtown Inglewood and Fairview Heights TOD Plan: MU-1 (§ 12-31.21), MU-3 (residential, retail, office or institutional uses on Redondo Boulevard; § 12-31.31), MU-4 (medium densities along West Boulevard; § 12-31.36) and H-C (Historic Downtown, its purpose names ground-floor retail and residential uses; §§ 12-31.45, 12-31.46) and C-N (office and retail uses on Hyde Park Boulevard; §§ 12-31.50, 12-31.51). Westchester/Veterans TOD Plan: MU-2A (Freeway Corridor District offices, flex and light industry; § 12-31.29), MU-A (arts cluster; § 12-31.38) and A-C (§ 12-31.17). Both plans: MU-2 (TechTown offices, flex and light industry; § 12-31.26). The TOD plans generally: MU-C (Mixed Use Corridor; § 12-31.41).",
     "The Downtown TOD plan also supersedes the C-1 regulations where applicable (§ 12-23.7). In MU-1, affordable housing developments in the Westchester/Veterans and Crenshaw/Imperial TOD plan areas that provide 20% lower-income units are allowed by right without planning approval (§ 12-31.22).",
     "The Hollywood Park Specific Plan itself (its land use plan and development standards) was not supplied; the HPSP entry records only what IMC Article 10.1 says.",
-    "Not covered (not supplied): C-N and the TOD MU-1A overlay (C-2,MU-1A and R-3, MU-1A).",
+    "Not covered (not supplied): the TOD MU-1A overlay (C-2,MU-1A and R-3, MU-1A).",
     "Inclusionary: not recorded. The supplied density bonus article (§§ 12-128 to 12-132, Ord. 14-02) carries out the State Density Bonus Law for projects that choose to use it; it does not say whether the city has a mandatory inclusionary requirement. Its own bonus and incentive tables (§§ 12-130, 12-132(A)) are read together with Government Code § 65915 (§ 12-129(E)); the site applies current state law for the bonus itself."
   ],
   "densityBonus": {
