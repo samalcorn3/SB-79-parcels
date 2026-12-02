@@ -1,0 +1,189 @@
+{
+  "id": "pasadena",
+  "jurisdiction": "Pasadena",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "page",
+      "title": "Current Planning and Zoning: Zoning Designations",
+      "publisher": "City of Pasadena Planning & Community Development Department",
+      "url": "https://www.cityofpasadena.net/planning/planning-division/current-planning-and-zoning/",
+      "kind": "text",
+      "sha256": "7907f91e7f0fa75eb0a3bd9b3ac6d58d32d56007391aa72bdb23709cd80a7f93",
+      "retrieved": "2026-12-02"
+    },
+    {
+      "id": "iz",
+      "title": "Ordinance No. 7353 (adopted November 4, 2019), amending PMC § 17.42.040 Inclusionary Unit Requirements",
+      "publisher": "City of Pasadena",
+      "url": "https://www.cityofpasadena.net/public-notices/wp-content/uploads/sites/16/2019-11-04-ORDINANCE-7353.pdf",
+      "kind": "bytes",
+      "sha256": "b8dee90884f59098969dc5fab395c863c2e76f3d460498f5d2897e5d7cae5323",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "code": {
+    "name": "Pasadena Municipal Code, Title 17 (Zoning Code)",
+    "url": "https://library.municode.com/ca/pasadena/codes/code_of_ordinances?nodeId=TIT17ZOCO"
+  },
+  "notes": [
+    "The city's online Zoning Code is hosted by Municode, which blocks automated reading, so only the density each residential designation states is recorded, from the Planning Division's Zoning Designations table. Height, setbacks, coverage, FAR and lot size are not yet recorded.",
+    "Specific plan prefixes (CD, EC, ECSP, EPSP, FGSP, LA, LP, SFO, WGSP) and overlays can change these figures; commercial and mixed-use districts (CO, CL, CG, MU-*) are not covered.",
+    "Inclusionary: Ordinance 7353 applies to residential and mixed-use projects of 10 or more units; a February 2026 Planning Commission SB 79 presentation (https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-02-11-Planning-Commission-5A.-SB-79-Presentation.pdf) confirms the 20% requirement is current."
+  ],
+  "inclusionary": {
+    "status": "requirement",
+    "source": "iz",
+    "cite": "PMC § 17.42.040 A",
+    "rules": [
+      {
+        "tenure": "rental",
+        "minUnits": 10,
+        "options": [
+          {
+            "VLI": 5,
+            "LI": 5,
+            "MOD": 10
+          }
+        ],
+        "text": "20% of units: at least 5% to very low income households, 5% to very low or low income households, and 10% to very low, low or moderate income households"
+      },
+      {
+        "tenure": "ownership",
+        "minUnits": 10,
+        "options": [
+          {
+            "MOD": 20
+          }
+        ],
+        "text": "At least 20% of units sold to very low, low or moderate income households"
+      }
+    ]
+  },
+  "zones": [
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RS-1(?!\\d)",
+      "label": "RS-1 Single-Family Residential",
+      "section": "PMC ch. 17.22",
+      "standards": {
+        "densityDuAc": {
+          "source": "page",
+          "cite": "Zoning Designations table",
+          "value": 1,
+          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RS-2(?!\\d)",
+      "label": "RS-2 Single-Family Residential",
+      "section": "PMC ch. 17.22",
+      "standards": {
+        "densityDuAc": {
+          "source": "page",
+          "cite": "Zoning Designations table",
+          "value": 2,
+          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RS-4(?!\\d)",
+      "label": "RS-4 Single-Family Residential",
+      "section": "PMC ch. 17.22",
+      "standards": {
+        "densityDuAc": {
+          "source": "page",
+          "cite": "Zoning Designations table",
+          "value": 4,
+          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RS-6(?!\\d)",
+      "label": "RS-6 Single-Family Residential",
+      "section": "PMC ch. 17.22",
+      "standards": {
+        "densityDuAc": {
+          "source": "page",
+          "cite": "Zoning Designations table",
+          "value": 6,
+          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RM-12(?!\\d)",
+      "label": "RM-12 Multi-Family Residential – Two Units Per Lot",
+      "section": "PMC ch. 17.22",
+      "standards": {
+        "densityDuAc": {
+          "source": "page",
+          "cite": "Zoning Designations table",
+          "value": 12,
+          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+        },
+        "unitsPerLot": {
+          "source": "page",
+          "cite": "Zoning Designations table",
+          "value": 2,
+          "text": "Multi-Family Residential – Two Units Per Lot"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RM-16(?!\\d)",
+      "label": "RM-16 Multi-Family Residential – City of Gardens",
+      "section": "PMC ch. 17.22",
+      "standards": {
+        "densityDuAc": {
+          "source": "page",
+          "cite": "Zoning Designations table",
+          "value": 16,
+          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RM-32(?!\\d)",
+      "label": "RM-32 Multi-Family Residential – City of Gardens",
+      "section": "PMC ch. 17.22",
+      "standards": {
+        "densityDuAc": {
+          "source": "page",
+          "cite": "Zoning Designations table",
+          "value": 32,
+          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RM-48(?!\\d)",
+      "label": "RM-48 Multi-Family Residential – City of Gardens",
+      "section": "PMC ch. 17.22",
+      "standards": {
+        "densityDuAc": {
+          "source": "page",
+          "cite": "Zoning Designations table",
+          "value": 48,
+          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+        }
+      }
+    },
+    {
+      "match": "^(?:[A-Za-z0-9]+-)*RM-87(?!\\d)",
+      "label": "RM-87 Multi-Family Residential",
+      "section": "PMC ch. 17.22",
+      "standards": {
+        "densityDuAc": {
+          "source": "page",
+          "cite": "Zoning Designations (density designator)",
+          "value": 87,
+          "text": "The residential units/acre designator in the zoning designation indicates permitted dwelling unit densities exclusive of any bonuses"
+        }
+      }
+    }
+  ]
+}

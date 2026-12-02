@@ -12,6 +12,11 @@
       "checked": "2026-12-02",
       "zones": 19
     },
+    "pasadena": {
+      "status": "partial",
+      "checked": "2026-12-02",
+      "zones": 9
+    },
     "west-hollywood": {
       "status": "partial",
       "checked": "2026-12-01",
