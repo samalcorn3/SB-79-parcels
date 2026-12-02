@@ -993,6 +993,12 @@
             63
           ]
         }
+      },
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P), needing only a Code Compliance Certificate",
+        "source": "pmc31",
+        "cite": "PMC § 17.31.040, Table ECSP-2"
       }
     },
     {
@@ -1019,6 +1025,12 @@
           "value": 39,
           "text": "39 ft; up to 30% of the footprint may exceed it by up to 12 ft (varied roof lines)"
         }
+      },
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family Housing is permitted (P), needing only a Code Compliance Certificate",
+        "source": "pmc31",
+        "cite": "PMC § 17.31.040, Table ECSP-2"
       }
     },
     {

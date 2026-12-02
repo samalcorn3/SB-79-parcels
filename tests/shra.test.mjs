@@ -107,3 +107,14 @@ test('a site of several parcels: each original parcel subdivided on its own, up 
   assert.deepEqual(y.parts.map((p) => p.homes), [0, 10, 10, 10]);
   assert.equal(y.plan.homes, 30);
 });
+
+test('zoning test: the code’s use table decides before the zone’s name', () => {
+  const named = report({ zoning: { zones: [{ code: 'XYZ-1', class: 'other' }] } });
+  assert.equal(shraFor(named, ab()).criteria.find((c) => c.id === 'zone').status, 'confirm'); // the name says nothing
+  const table = (allowed) => report({ zoning: { zones: [{ code: 'XYZ-1', class: 'other' }] }, localStandards: { ...report().localStandards, zones: [{ code: 'XYZ-1', multifamily: { allowed, text: `Multi-Family Housing ${allowed}`, cite: 'Table 9', source: { name: 'Code', url: 'https://example.org' } } }] } });
+  const yes = shraFor(table('permitted'), ab()).criteria.find((c) => c.id === 'zone');
+  assert.equal(yes.status, 'meets');
+  assert.match(yes.detail, /Table 9/);
+  assert.equal(shraFor(table('conditional'), ab()).criteria.find((c) => c.id === 'zone').status, 'confirm');
+  assert.equal(shraFor(table('no'), ab()).criteria.find((c) => c.id === 'zone').status, 'fails');
+});

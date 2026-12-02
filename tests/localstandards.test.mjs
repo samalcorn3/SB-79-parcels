@@ -219,6 +219,9 @@ test('Pasadena: code rounding, the small-lot table, overlays and plans that set 
   assert.equal(at('CD-RM-87', 7500).lot.units, 15); // 14.98 rounds to the nearest unit
   assert.equal(at('CD-RM-48', 10000).max.heightFt.value, 38); // citywide RM-48 rules, as the plan directs
   assert.equal(at('EC-MU-G', 10000).max.far.value, 1);
+  assert.equal(at('EC-MU-G', 10000).zones[0].multifamily.allowed, 'permitted'); // Table ECSP-2
+  assert.equal(at('EC-MU-N', 10000).zones[0].multifamily.cite, 'PMC § 17.31.040, Table ECSP-2');
+  assert.equal(at('CD-CL', 10000).zones[0].multifamily, null); // not recorded
   assert.deepEqual(at('EC-MU-N', 10000).max.heightFt.range, [39, 63]);
   // Fair Oaks/Orange Grove (ch. 17.33): no housing in C-3c; no FAR in Table 3-15.
   assert.equal(at('FGSP-C-3C', 20000).max.densityDuAc.value, null);

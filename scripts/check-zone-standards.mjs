@@ -69,6 +69,12 @@ function validate(file, index) {
     for (const k of ['match', 'overlay']) if (z[k] != null) { try { new RegExp(z[k], 'i'); } catch { errs.push(`zone ${z.label}: bad ${k} regex ${z[k]}`); } }
     if (z.url && !isUrl(z.url)) errs.push(`zone ${z.label}: url must be https`);
     if (z.url && !z.section) errs.push(`zone ${z.label}: a url needs the section it links to (section)`);
+    if (z.multifamily) {
+      const mf = z.multifamily;
+      if (!['permitted', 'conditional', 'no'].includes(mf.allowed)) errs.push(`zone ${z.label} multifamily: allowed is permitted, conditional or no`);
+      if (!srcIds.has(mf.source)) errs.push(`zone ${z.label} multifamily: unknown source ${mf.source}`);
+      if (!mf.cite || !mf.text) errs.push(`zone ${z.label} multifamily: needs cite and text`);
+    }
     for (const [k, v] of Object.entries(z.standards || {})) {
       if (!MEASURES[k]) errs.push(`zone ${z.label}: unknown measure ${k}`);
       if (v.value == null && !v.text) errs.push(`zone ${z.label} ${k}: needs value or text`);

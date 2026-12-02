@@ -43,7 +43,13 @@ export function shraFor(r, ab) {
   const lotSqFt = r.parcel?.lotSqFt || null;
   const acres = lotSqFt ? lotSqFt / SQFT_PER_ACRE : null;
   const zones = r.zoning?.zones || [];
-  const types = zones.map((z) => ({ z, t: residentialType(z) }));
+  // The code's use table, where the zone-standards file records it, decides before the zone's name.
+  const useTable = (z) => r.localStandards?.zones?.find((x) => x.code === z.code)?.multifamily || null;
+  const types = zones.map((z) => {
+    const u = useTable(z);
+    const t = u ? (u.allowed === 'no' ? (residentialType(z) === 'single-family' ? 'single-family' : 'none') : 'multifamily') : residentialType(z);
+    return { z, t, u };
+  });
   const mf = types.some((x) => x.t === 'multifamily');
   const sfOnly = types.length > 0 && types.every((x) => x.t === 'single-family');
   const site = ab?.site || {};
@@ -64,12 +70,16 @@ export function shraFor(r, ab) {
 
   // (a)(2)(A)–(B): zoning, vacancy and lot size.
   const zoneNames = zones.map((z) => `${z.code}${z.description && z.description !== z.code ? ` (${z.description})` : ''}`).join(' / ') || 'no zone found';
+  // What the use table says, for the detail: "Multi-family housing permitted (PMC § 17.31.040, Table ECSP-2)".
+  const tableNote = types.filter((x) => x.u).map((x) => `${zones.length > 1 ? `${x.z.code}: ` : ''}${x.u.text}, ${x.u.cite}`).join('; ');
+  const fromTable = types.filter((x) => x.u);
+  const conditional = types.some((x) => x.t === 'multifamily' && x.u?.allowed === 'conditional') && !types.some((x) => x.t === 'multifamily' && x.u?.allowed !== 'conditional');
   if (!zones.length) {
     criteria.push(C('zone', '§ 66499.41(a)(2)(A)–(B)', 'Zoned for multifamily homes (lot up to 5 acres), or vacant and zoned single-family (up to 1.5 acres)', 'confirm', 'No zoning layer was found for this parcel.'));
   } else if (mf) {
     const small = parts?.filter((p) => p.acres <= 5) || [];
-    criteria.push(C('zone', '§ 66499.41(a)(2)(A)(i), (B)(i)', 'Zoned for multifamily homes, on a lot of 5 acres or less', acres <= 5 || small.length ? 'meets' : 'fails',
-      `Zoned ${zoneNames}, which allows multifamily homes; the lot is ${acres?.toFixed(2)} acres${acres > 5 ? `, over the 5-acre limit${small.length ? `, but ${small.length === parts.length ? 'each of its parcels is' : `${small.length} of its ${parts.length} parcels are`} 5 acres or less and can be subdivided on its own` : ''}` : ''}.`));
+    criteria.push(C('zone', '§ 66499.41(a)(2)(A)(i), (B)(i)', 'Zoned for multifamily homes, on a lot of 5 acres or less', !(acres <= 5 || small.length) ? 'fails' : conditional ? 'confirm' : 'meets',
+      `Zoned ${zoneNames}, which allows multifamily homes${tableNote ? ` (${tableNote})` : ''}${conditional ? '; only with a conditional use permit, and whether that counts as “zoned to allow” multifamily use is not settled' : ''}; the lot is ${acres?.toFixed(2)} acres${acres > 5 ? `, over the 5-acre limit${small.length ? `, but ${small.length === parts.length ? 'each of its parcels is' : `${small.length} of its ${parts.length} parcels are`} 5 acres or less and can be subdivided on its own` : ''}` : ''}.`, fromTable[0]?.u.source ? { source: fromTable[0].u.source } : {}));
   } else if (sfOnly) {
     // Kept separate, a site's vacant parcels can be subdivided even where another is built on.
     const vacantParts = parts?.filter((p) => p.acres <= 1.5 && p.use?.class === 'vacant') || [];
@@ -85,7 +95,7 @@ export function shraFor(r, ab) {
       : kinds.includes('commercial') ? 'a commercial zone; it qualifies if the zone allows multifamily homes, which the use table decides'
         : kinds.includes('none') ? 'a zone that does not allow homes' : 'a zone whose name does not say whether multifamily homes are allowed';
     criteria.push(C('zone', '§ 66499.41(a)(2)(A)', 'Zoned to allow multifamily homes (lot up to 5 acres), or vacant and zoned single-family (up to 1.5 acres)',
-      kinds.every((k) => k === 'none') ? 'fails' : 'confirm', `Zoned ${zoneNames}: ${why}. The lot is ${acres?.toFixed(2)} acres.`));
+      kinds.every((k) => k === 'none') ? 'fails' : 'confirm', `Zoned ${zoneNames}: ${tableNote ? `${tableNote}` : why}. The lot is ${acres?.toFixed(2)} acres.`, fromTable[0]?.u.source ? { source: fromTable[0].u.source } : {}));
   }
 
   // (a)(2)(B), (C): shared with AB 2011.

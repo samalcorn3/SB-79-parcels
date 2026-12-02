@@ -80,7 +80,8 @@ const RANK = { layer: 6, map: 5, code: 4, name: 3, inventory: 2, 'housing elemen
  * order (a base-zone entry, then e.g. a height-district or overlay entry that refines it).
  * Each entry: { match?: regex tested against the zone code, overlay?: regex tested against the
  * parcel's overlay codes (both must hold when both are given), label, standards: { key: { value?,
- * text?, range?, noMax?, source, cite } } }.
+ * text?, range?, noMax?, source, cite } }, multifamily?: { allowed: 'permitted'|'conditional'|'no',
+ * text, source, cite } (whether the zone's use table allows multifamily housing) }.
  */
 export function codeStandardsFor(file, zoneCode, overlay = '') {
   if (!file?.zones?.length || !zoneCode) return null;
@@ -89,6 +90,7 @@ export function codeStandardsFor(file, zoneCode, overlay = '') {
   const out = {};
   const labels = [];
   const refs = [];
+  let multifamily = null;
   const test = (src, s) => { try { return new RegExp(src, 'i').test(s); } catch { return false; } };
   for (const e of file.zones) {
     if (!e.match && !e.overlay) continue;
@@ -97,8 +99,9 @@ export function codeStandardsFor(file, zoneCode, overlay = '') {
     labels.push(e.label || e.match);
     if (e.section && !e.overlay) refs.push({ label: e.label || e.match, section: e.section, url: e.url || file.code?.url || null });
     for (const [k, v] of Object.entries(e.standards || {})) out[k] = { ...v, entry: e.label || e.match };
+    if (e.multifamily) multifamily = { ...e.multifamily, entry: e.label || e.match };
   }
-  return labels.length ? { labels, refs, standards: out } : null;
+  return labels.length ? { labels, refs, standards: out, multifamily } : null;
 }
 
 /**
@@ -141,7 +144,10 @@ export function localStandards(zoning, { lotSqFt, heSites, mapLimits = [], zoneD
     const codeLink = z.link
       ? { url: z.link, section: ref?.section || null }
       : ref ? { url: ref.url, section: ref.section } : zoneStandards?.code?.url ? { url: zoneStandards.code.url, section: null } : null;
-    return { code: z.code, description: z.description, link: z.link, codeLink, measures: m };
+    // Whether the code's use table allows multifamily housing in this zone (the SHRA's zoning test).
+    const mfSrc = cs?.multifamily ? (zoneStandards.sources || []).find((x) => x.id === cs.multifamily.source) : null;
+    const multifamily = cs?.multifamily ? { allowed: cs.multifamily.allowed, text: cs.multifamily.text, cite: cs.multifamily.cite, source: mfSrc ? { name: mfSrc.title, url: mfSrc.url } : null } : null;
+    return { code: z.code, description: z.description, link: z.link, codeLink, measures: m, multifamily };
   });
   // The housing element's stated maximum density for this site, where the zoning gives none.
   const he = (heSites?.sites || []).filter((s) => s.maxDensity).sort((a, b) => b.maxDensity - a.maxDensity)[0];
