@@ -1,0 +1,270 @@
+{
+  "id": "burbank",
+  "jurisdiction": "Burbank",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "he",
+      "title": "Burbank 2021–2029 Housing Element (adopted September 27, 2022), Tables 1-31 and 1-32 and Inclusionary Housing (pp. 1-47 to 1-51)",
+      "publisher": "City of Burbank, as published by HCD",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/burbank-6th-adopted092822.pdf",
+      "kind": "bytes",
+      "sha256": "0d6826d5667d0ba97a31e94ed512a8fb1a969e1f19ea2a0d1da5fa4f8a395966",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "code": {
+    "name": "Burbank Municipal Code, Title 10 (Zoning)",
+    "url": "https://www.codepublishing.com/CA/Burbank/"
+  },
+  "notes": [
+    "The city's website (burbankca.gov) answers automated requests with a Cloudflare 'Just a moment...' challenge (HTTP 403), so the standards are read from the city's adopted Housing Element (September 2022) as HCD publishes it. Its tables cite the Municipal Code as of 2020; zoning adopted since then (including the Downtown TOD, Golden State and Media District specific plans and any multifamily standards update) is not reflected.",
+    "Not covered: commercial zones that allow homes (C-2, C-3, C-4), specific plan districts (BCC, MDC, MDR, MDM, MPC and others) and planned development (PD) zones.",
+    "Inclusionary: as the Housing Element described it in 2022; it notes the city was then updating the ordinance."
+  ],
+  "inclusionary": {
+    "status": "requirement",
+    "source": "he",
+    "cite": "Inclusionary Housing (p. 1-50)",
+    "rules": [
+      {
+        "tenure": "rental",
+        "minUnits": 5,
+        "options": [
+          {
+            "VLI": 5,
+            "LI": 10
+          }
+        ],
+        "text": "Rental projects of five or more units: 5% of units for very low income and 10% for low income households. Developers may elect to pay an in-lieu fee instead."
+      },
+      {
+        "tenure": "ownership",
+        "minUnits": 5,
+        "options": [
+          {
+            "MOD": 15
+          }
+        ],
+        "text": "Ownership projects of five or more units: 15% of units for low and moderate income households. Developers may elect to pay an in-lieu fee instead."
+      }
+    ]
+  },
+  "zones": [
+    {
+      "match": "^R-1(?:-H)?$",
+      "label": "R-1 / R-1-H Single Family Residential",
+      "section": "BMC Title 10, ch. 1 (Zoning)",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 1-31",
+          "value": 6000,
+          "text": "6,000 sq ft; 50 ft wide, 100 ft deep"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 1-31",
+          "value": 30,
+          "text": "20 ft to top plate; 30 ft to top of roof and architectural features"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 1-31",
+          "value": 2,
+          "text": "2; 3 stories if the third story is enclosed within a pitched roof"
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 1-31",
+          "value": 0.4,
+          "text": "0.4 for lot area up to 7,500 sq ft, plus 0.3 for lot area over 7,500 sq ft and 0.2 for lot area over 15,000 sq ft"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 1-31",
+          "value": 50
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-31",
+          "text": "Average front yard setback on the blockface"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-31",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-31",
+          "value": 10,
+          "text": "Interior: 10% of lot width, no less than 3 ft and no more than 10 ft; street side: 1st story 10% of lot width (5–10 ft), 2nd story 20% (6–20 ft)"
+        }
+      }
+    },
+    {
+      "match": "^R-2$",
+      "label": "R-2 Medium Density Residential",
+      "section": "BMC Title 10, ch. 1 (Zoning)",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 3000,
+          "text": "1 unit/3,000 sq ft"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 25
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 6000,
+          "text": "6,000 sq ft; 50 ft wide, 100 ft deep"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 70,
+          "text": "60% within 500 ft of a single-family zoned parcel; 70% beyond"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 50,
+          "text": "Within 500 ft of a single-family zoned parcel: 27 ft to top plate, 35 ft to top of roof; beyond 500 ft: 35 ft to top plate, 50 ft to top of roof and architectural features"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 3,
+          "text": "2 within 500 ft of a single-family zoned parcel; 3 beyond"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 5,
+          "text": "5 ft; 20 ft buffer where abutting or adjacent to single-family zoned property; upper stories 5 ft more"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 5,
+          "text": "Interior 5 ft; street-facing 10 ft; 20 ft buffer where abutting or adjacent to single-family zoned property"
+        }
+      }
+    },
+    {
+      "match": "^R-3$",
+      "label": "R-3 Medium-High Density Residential",
+      "section": "BMC Title 10, ch. 1 (Zoning)",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 1600,
+          "text": "1 unit/2,400 sq ft on lots under 12,000 sq ft; 1/2,000 on 12,000–23,999 sq ft; 1/1,600 on 24,000 sq ft or more"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 25
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 6000,
+          "text": "6,000 sq ft; 50 ft wide, 100 ft deep"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 70,
+          "text": "60% within 500 ft of a single-family zoned parcel; 70% beyond"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 50,
+          "text": "Within 500 ft of a single-family zoned parcel: 27 ft to top plate, 35 ft to top of roof; beyond 500 ft: 35 ft to top plate, 50 ft to top of roof and architectural features"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 3,
+          "text": "2 within 500 ft of a single-family zoned parcel; 3 beyond"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 5,
+          "text": "5 ft; 20 ft buffer where abutting or adjacent to single-family zoned property; upper stories 5 ft more"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 5,
+          "text": "Interior 5 ft; street-facing 10 ft; 20 ft buffer where abutting or adjacent to single-family zoned property"
+        }
+      }
+    },
+    {
+      "match": "^R-4$",
+      "label": "R-4 High Density Residential",
+      "section": "BMC Title 10, ch. 1 (Zoning)",
+      "standards": {
+        "lotAreaPerUnit": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 1000,
+          "text": "1 unit/2,000 sq ft on lots under 12,000 sq ft; 1/1,400 on 12,000–23,999 sq ft; 1/1,000 on 24,000 sq ft or more"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 15
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 6000,
+          "text": "6,000 sq ft; 50 ft wide, 100 ft deep"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 70,
+          "text": "60% within 500 ft of a single-family zoned parcel; 70% beyond"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 50,
+          "text": "Within 500 ft of a single-family zoned parcel: 27 ft to top plate, 35 ft to top of roof; beyond 500 ft: 35 ft to top plate, 50 ft to top of roof and architectural features"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 3,
+          "text": "2 within 500 ft of a single-family zoned parcel; 3 beyond"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 5,
+          "text": "5 ft; 20 ft buffer where abutting or adjacent to single-family zoned property; upper stories 5 ft more"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 1-32",
+          "value": 5,
+          "text": "Interior 5 ft; street-facing 10 ft; 20 ft buffer where abutting or adjacent to single-family zoned property"
+        }
+      }
+    }
+  ]
+}
