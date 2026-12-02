@@ -187,7 +187,7 @@ test('Pasadena: code rounding, the small-lot table, overlays and plans that set 
   // A plan that maps its figures: the range, and what it allows on the lot.
   const cd = at('CD-MU-G', 10000);
   assert.deepEqual(cd.max.densityDuAc.range, [48, 87]);
-  assert.deepEqual(cd.lot.unitsRange, [11, 19]);
+  assert.deepEqual(cd.lot.unitsRange, [11, 20]); // 11.02 and 19.97, rounded to the nearest unit (§ 17.30.060.A.1.a)
   assert.deepEqual(cd.lot.floorAreaRange, [10000, 30000]);
   // HL-56 caps South Fair Oaks' mapped height.
   assert.deepEqual(at('SFO-MU-C', 10000, 'SFO-MU-C', 'HL-56').max.heightFt.range, [35, 56]);
@@ -200,7 +200,7 @@ test('Pasadena: code rounding, the small-lot table, overlays and plans that set 
   const cols = (ls) => compareColumns({ parcel: { lotSqFt: 10000 }, county: { id: 'los-angeles' }, mpo: { name: 'SCAG' }, regime: { regime: 'statute' }, zones: [], transitStops: { stops: [] }, zoning: { zones: [{ code: 'X' }], zoneStandards: pas }, localStandards: ls }, null);
   const local = (ls) => cols(ls).find((c) => c.id === 'local').values;
   assert.equal(local(cd).densityDuAc.text, '48–87 by location');
-  assert.equal(local(cd).units.text, '11–19 by location');
+  assert.equal(local(cd).units.text, '11–20 by location');
   assert.equal(local(at('RM-32', 10000)).far.text, 'none set');
   assert.match(local(at('RS-6', 7200)).far.text, /rule/);
   assert.equal(local(at('RS-6', 7200)).heightFt.text, '28–32 ft by lot width');
@@ -210,6 +210,12 @@ test('Pasadena: code rounding, the small-lot table, overlays and plans that set 
   assert.equal(at('WGSP-1B', 20000).lot.units, 6); // 6.67: only fractions over 0.75 round up
   assert.equal(at('ECSP-CG-5', 20000, 'HL-1').max.heightFt.value, 45);
   assert.equal(at('ECSP-CG-6', 20000).max.far.noMax, true);
+  // Central District and East Colorado 2022 (chs. 17.30–17.31).
+  assert.equal(at('CD-CL', 10000).max.densityDuAc.value, null);
+  assert.equal(at('CD-RM-87', 7500).lot.units, 15); // 14.98 rounds to the nearest unit
+  assert.equal(at('CD-RM-48', 10000).max.heightFt.value, 38); // citywide RM-48 rules, as the plan directs
+  assert.equal(at('EC-MU-G', 10000).max.far.value, 1);
+  assert.deepEqual(at('EC-MU-N', 10000).max.heightFt.range, [39, 63]);
   // Fair Oaks/Orange Grove (ch. 17.33): no housing in C-3c; no FAR in Table 3-15.
   assert.equal(at('FGSP-C-3C', 20000).max.densityDuAc.value, null);
   assert.equal(at('FGSP-C-3A', 20000).max.densityDuAc.value, 40);

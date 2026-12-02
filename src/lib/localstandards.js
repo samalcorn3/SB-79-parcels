@@ -171,14 +171,14 @@ export function lotFigures(max, lotSqFt) {
   let unitsBasis = null;
   // No density maximum: the number of homes is whatever fits the floor area, height and other limits.
   const noMax = !!max.densityDuAc?.noMax && max.unitsPerLot?.value == null;
+  // A small tolerance, so 1,800 sq ft per unit on a 5,400 sq ft lot gives 3 units, not 2.999….
+  // Some codes round fractions: to the nearest whole unit, or up only past 0.75.
+  const r = max.densityDuAc?.round;
+  const toUnits = (exact) => (r === 'nearest' ? Math.floor(exact + 0.5 + 1e-9)
+    : r === 'over-0.75' ? (exact - Math.floor(exact + 1e-9) > 0.75 ? Math.ceil(exact) : Math.floor(exact + 1e-9))
+    : Math.floor(exact + 1e-9));
   if (max.densityDuAc?.value != null) {
-    const exact = (max.densityDuAc.value * lotSqFt) / SQFT_PER_ACRE;
-    // A small tolerance, so 1,800 sq ft per unit on a 5,400 sq ft lot gives 3 units, not 2.999….
-    // Some codes round fractions: to the nearest whole unit, or up only past 0.75.
-    const r = max.densityDuAc.round;
-    units = r === 'nearest' ? Math.floor(exact + 0.5 + 1e-9)
-      : r === 'over-0.75' ? (exact - Math.floor(exact + 1e-9) > 0.75 ? Math.ceil(exact) : Math.floor(exact + 1e-9))
-      : Math.floor(exact + 1e-9);
+    units = toUnits((max.densityDuAc.value * lotSqFt) / SQFT_PER_ACRE);
     unitsBasis = r ? `density, ${r === 'nearest' ? 'rounded to the nearest unit' : 'fractions over 0.75 rounded up'}` : 'density';
     // A code's table of the most units allowed on small lots caps the density there.
     const small = (max.densityDuAc.unitsByLot || []).slice().sort((a, b) => a.under - b.under).find((x) => lotSqFt < x.under);
@@ -190,7 +190,7 @@ export function lotFigures(max, lotSqFt) {
   }
   // A plan that maps density or floor area ratio by location: what the lowest and highest figures allow.
   const span = (m, f) => (m?.value == null && Array.isArray(m?.range) ? m.range.map(f) : null);
-  let unitsRange = units == null ? span(max.densityDuAc, (d) => Math.floor((d * lotSqFt) / SQFT_PER_ACRE + 1e-9)) : null;
+  let unitsRange = units == null ? span(max.densityDuAc, (d) => toUnits((d * lotSqFt) / SQFT_PER_ACRE)) : null;
   if (unitsRange && max.unitsPerLot?.value != null) unitsRange = unitsRange.map((u) => Math.min(u, max.unitsPerLot.value));
   return {
     units,

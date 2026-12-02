@@ -1,7 +1,7 @@
 {
   "id": "pasadena",
   "jurisdiction": "Pasadena",
-  "status": "partial",
+  "status": "complete",
   "checked": "2026-12-02",
   "sources": [
     {
@@ -17,6 +17,36 @@
         "file": "Article_2___Zoning_Districts__Allowable_Land_Uses__and_Zone_Specific_Standards.docx",
         "exported": "2026-11-29",
         "note": "Word export of the Municode page (footer: \"Created: 2026-11-29 14:37:58 [EST] (Supp. No. 80, Update 1)\"); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "pmc30",
+      "title": "Pasadena Municipal Code, Title 17, ch. 17.30 (Central District Specific Plan), Supp. No. 80, Update 1",
+      "publisher": "City of Pasadena (published by Municode)",
+      "url": "https://library.municode.com/ca/pasadena/codes/code_of_ordinances?nodeId=TIT17ZOCO_ART3SPPLST_CH17.30CEDISPPL",
+      "kind": "bytes",
+      "sha256": "e8ade31bb9c8021e85afed7a5af835425c15b2df54864ccc5292a2b6423c9628",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Chapter_17.30___Central_District_Specific_Plan.docx",
+        "exported": "2026-11-29",
+        "note": "Word export of the Municode page (footer: \"Created: 2026-11-29 14:37:58 [EST] (Supp. No. 80, Update 1)\"), covering ch. 17.30 (Central District Specific Plan, Ord. 7419 as amended through Ord. 7477); the fingerprint is of that file."
+      }
+    },
+    {
+      "id": "pmc31",
+      "title": "Pasadena Municipal Code, Title 17, ch. 17.31 (East Colorado Specific Plan 2022), Supp. No. 80, Update 1",
+      "publisher": "City of Pasadena (published by Municode)",
+      "url": "https://library.municode.com/ca/pasadena/codes/code_of_ordinances?nodeId=TIT17ZOCO_ART3SPPLST_CH17.31EACOSPPL20",
+      "kind": "bytes",
+      "sha256": "3796bb1ac84f24d4c0adc6796e5a7491d384541568a640a714a85ce62ebcafcc",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Chapter_17.31___East_Colorado_Specific_Plan_2022.docx",
+        "exported": "2026-11-29",
+        "note": "Word export of the Municode page (footer: \"Created: 2026-11-29 14:38:02 [EST] (Supp. No. 80, Update 1)\"), covering ch. 17.31 (East Colorado Specific Plan 2022, Ord. 7394 as amended through Ord. 7464); the fingerprint is of that file."
       }
     },
     {
@@ -92,84 +122,12 @@
       "retrieved": "2026-12-02"
     },
     {
-      "id": "cdsp",
-      "title": "Central District Specific Plan (2023)",
-      "publisher": "City of Pasadena",
-      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/Central-District-Specific-Plan-2023.pdf",
-      "kind": "bytes",
-      "sha256": "192f755de6471d144cc001dac5e57a9e18ad476b61aba89e5ff9d604d9ac253e",
-      "retrieved": "2026-12-02"
-    },
-    {
-      "id": "ecsp",
-      "title": "East Colorado Specific Plan (2021)",
-      "publisher": "City of Pasadena",
-      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/East-Colorado-Specific-Plan.pdf",
-      "kind": "bytes",
-      "sha256": "91c281fe211218a84b162a0571dd6d4fde10478986fad7780f237dc43229453b",
-      "retrieved": "2026-12-02"
-    },
-    {
-      "id": "ecsp03",
-      "title": "East Colorado Specific Plan (2003)",
-      "publisher": "City of Pasadena",
-      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/East-Colorado-Specific-Plan-2003.pdf",
-      "kind": "bytes",
-      "sha256": "3a39c07e8ba66f8cfd12b867db7ff835f8eaa517ef141f40b2745fe74b3b4f35",
-      "retrieved": "2026-12-02"
-    },
-    {
-      "id": "lpsp",
-      "title": "Lamanda Park Specific Plan (2024)",
-      "publisher": "City of Pasadena",
-      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/Lamanda-Park-Specific-Plan-2024-1.pdf",
-      "kind": "bytes",
-      "sha256": "d79493bc16fc8f99213d6f9496d2392ff4fecfdbfdd5174f9c89083ed4c62c16",
-      "retrieved": "2026-12-02"
-    },
-    {
-      "id": "lasp",
-      "title": "Lincoln Avenue Specific Plan (2021)",
-      "publisher": "City of Pasadena",
-      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/Lincoln-Avenue-Specific-Plan.pdf",
-      "kind": "bytes",
-      "sha256": "ad00b749b122457697935caad646dc5ff72cd0c45d54fa5ad72f8d7e5e5eb8c6",
-      "retrieved": "2026-12-02"
-    },
-    {
-      "id": "sfosp",
-      "title": "South Fair Oaks Specific Plan (2022)",
-      "publisher": "City of Pasadena",
-      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/South-Fair-Oaks-Specific-Plan-2022.pdf",
-      "kind": "bytes",
-      "sha256": "25c61043a2860376e91ebeb326425cb1aa83a927fb1799c6ea5353fa48497647",
-      "retrieved": "2026-12-02"
-    },
-    {
       "id": "epsp",
       "title": "East Pasadena Specific Plan, Chapter 6: Private Realm Development Standards and Guidelines",
       "publisher": "City of Pasadena",
       "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/Chapter-06-Private-Realm-Development-Standards-and-Guidelines.pdf",
       "kind": "bytes",
       "sha256": "69467a5709eab028a5df4ad6ba3155eda5bf3af503a06a8c0800c389e842bd2e",
-      "retrieved": "2026-12-02"
-    },
-    {
-      "id": "fgsp",
-      "title": "Fair Oaks/Orange Grove Specific Plan, Chapter 5: Community Design Standards and Guidelines",
-      "publisher": "City of Pasadena",
-      "url": "https://www.cityofpasadena.net/planning/wp-content/uploads/sites/30/Chapter-05-Community-Design-Standards-and-Guidelines.pdf",
-      "kind": "bytes",
-      "sha256": "e6edb8a59aeb0a6bab495cef5eb3460c4a5ffbf149009d657a259e2c776922c3",
-      "retrieved": "2026-12-02"
-    },
-    {
-      "id": "nl",
-      "title": "Ordinance implementing the 2025 North Lake Specific Plan (PMC ch. 17.34) and reclassifying the North Lake area (City Council agenda, July 20, 2026, item 16)",
-      "publisher": "City of Pasadena",
-      "url": "https://ww2.cityofpasadena.net/2026%20Agendas/Jul_20_26/AR%2016%20ORDINANCE.pdf",
-      "kind": "bytes",
-      "sha256": "20b0a15a20774d6917d33bd7a6ffa7541a57bedfdefc8668a5ec9fd9fdb964ac",
       "retrieved": "2026-12-02"
     },
     {
@@ -187,11 +145,11 @@
     "url": "https://library.municode.com/ca/pasadena/codes/code_of_ordinances?nodeId=TIT17ZOCO"
   },
   "notes": [
-    "Base and overlay districts are read from the city’s zoning code, Article 2 (Supp. No. 80, Update 1, exported from Municode on November 29, 2026 and supplied by hand, since Municode blocks automated reading). Specific plans are read from the plan documents the Planning Division publishes.",
-    "Where a specific plan sets density, floor area ratio or height by map (Central District, East Colorado, Lamanda Park, South Fair Oaks, North Lake), the city publishes no layer of those maps, so the plan’s lowest and highest figures are given and the map page is cited.",
+    "Base and overlay districts are read from the city’s zoning code, Article 2 (Supp. No. 80, Update 1, exported from Municode on November 29, 2026 and supplied by hand, since Municode blocks automated reading). Specific plans are read from Article 3 of the same code (chs. 17.30–17.39, exported the same day); East Pasadena’s parcel letters are matched to its height map using the plan’s own Tables 6.4 and 6.5.",
+    "Where a specific plan sets density, floor area ratio or height by map (Central District, East Colorado, Lamanda Park, South Fair Oaks, North Lake), the city publishes no layer of those maps, so the code figure’s lowest and highest values are given and the figure is cited.",
     "North Lake: Ordinance 7477 (August 24, 2026; PMC ch. 17.34) rezoned the area to NL-MU-C, NL-MU-N, NL-RM and NL-RS districts. The city’s zoning layer (last edited January 2026) still shows the earlier CO and CL zones with SP-1 overlays there; those parcels get the 2025 plan’s figures. RM and RS parcels the ordinance moved into NL districts cannot be told apart in the layer and keep the citywide RM/RS figures.",
     "The City Council approved a new Fair Oaks Orange Grove Specific Plan on September 29, 2026; its zoning ordinance had not yet been adopted, so PMC ch. 17.33 applies until it is.",
-    "Article 3 (specific plans) is read for chs. 17.35–17.39 (South Fair Oaks, West Gateway, Lincoln Avenue, Lamanda Park, East Colorado 2003) from the owner’s export; chs. 17.32–17.34 (East Pasadena, Fair Oaks/Orange Grove, North Lake) from two more exports; chs. 17.30–17.31 (Central District, East Colorado 2021) are read from the plan documents, not yet checked against the code text. West Gateway has no floor area ratio; development is limited by a per-acre allocation (§ 17.36.060.A).",
+    "Article 3 (specific plans) is read from the code for every chapter, 17.30–17.39: Central District, East Colorado 2022, East Pasadena, Fair Oaks/Orange Grove, North Lake, South Fair Oaks, West Gateway, Lincoln Avenue, Lamanda Park and East Colorado 2003. Central District RM-32/RM-48 and East Colorado EC-RM-32 follow the citywide RM rules (PMC ch. 17.22), as the plans direct. West Gateway has no floor area ratio; development is limited by a per-acre allocation (§ 17.36.060.A).",
     "Not stated in the code: residential density in East Pasadena’s d3 CG districts (Table 3-9 gives 48 units per acre for CO only, though Table 3-6 permits multi-family housing there).",
     "Overlays read from the layer’s OVERLAY_CODE fields: HL-28/36/56 and HL-1 height limits, HD/HD-SR hillside and HD-1 Upper Hastings Ranch. LD landmark and ND neighborhood overlays add design rules but no figures.",
     "Inclusionary: Ordinance 7353 applies to residential and mixed-use projects of 10 or more units; a February 2026 Planning Commission SB 79 presentation (https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-02-11-Planning-Commission-5A.-SB-79-Presentation.pdf) confirms the 20% requirement is current."
@@ -923,30 +881,31 @@
     {
       "match": "^CD-(CL|MU-[CGN]|RM-87)$",
       "label": "Central District Specific Plan",
-      "section": "CDSP ch. 6 (PMC ch. 17.30)",
+      "section": "PMC § 17.30.060",
       "standards": {
         "densityDuAc": {
-          "source": "cdsp",
-          "cite": "Map 6.1-1 (p. 104)",
-          "text": "48–87 units per acre by location, set by Map 6.1-1 (p. 104); none in CD-CL (Table 6-1, p. 100)",
+          "source": "pmc30",
+          "cite": "PMC § 17.30.060.A, Figure CDSP-6",
+          "text": "48–87 units per acre by location, set by Figure CDSP-6; fractions rounded to the nearest unit",
           "range": [
             48,
             87
-          ]
+          ],
+          "round": "nearest"
         },
         "far": {
-          "source": "cdsp",
-          "cite": "Map 6.1-2 (p. 105)",
-          "text": "1.0–3.0 by location, set by Map 6.1-2 (p. 105); residential floor area counts in mixed-use projects",
+          "source": "pmc30",
+          "cite": "PMC § 17.30.060.B, Figure CDSP-7",
+          "text": "1.0–3.0 by location, set by Figure CDSP-7; residential floor area counts in mixed-use projects",
           "range": [
             1.0,
             3.0
           ]
         },
         "heightFt": {
-          "source": "cdsp",
-          "cite": "Map 6.1-3 (p. 107)",
-          "text": "36–75 ft by location, set by Map 6.1-3 (p. 107); up to 90 ft over 30% of the footprint with height averaging",
+          "source": "pmc30",
+          "cite": "PMC § 17.30.060.C, Figure CDSP-8",
+          "text": "36–75 ft by location, set by Figure CDSP-8; up to 90 ft over 30% of the footprint with height averaging (Design Commission), not in transitional height areas or the City Hall view corridor",
           "range": [
             36,
             75
@@ -957,55 +916,57 @@
     {
       "match": "^CD-CL$",
       "label": "CD-CL (Central District)",
-      "section": "CDSP ch. 6",
+      "section": "PMC § 17.30.050",
       "standards": {
         "densityDuAc": {
-          "source": "cdsp",
-          "cite": "Table 6-1 (p. 100)",
-          "text": "Not applicable in CD-CL (Table 6-1)"
+          "source": "pmc30",
+          "cite": "PMC § 17.30.030, Table CDSP-1; § 17.30.050, Table CDSP-2",
+          "text": "Housing is not an allowed use in CD-CL (Table CDSP-1: multi-family housing “-”; Table CDSP-2: density N/A)"
         }
       }
     },
     {
       "match": "^CD-RM-87$",
       "label": "CD-RM-87 (Central District)",
-      "section": "CDSP ch. 6",
+      "section": "PMC § 17.30.060",
       "standards": {
         "densityDuAc": {
-          "source": "cdsp",
-          "cite": "Map 6.1-1 (p. 104); Table 6-1 (p. 100)",
+          "source": "pmc30",
+          "cite": "PMC § 17.30.060.A, Figure CDSP-6",
           "value": 87,
-          "text": "87 units per acre"
+          "text": "87 units per acre; fractions rounded to the nearest unit",
+          "round": "nearest"
         }
       }
     },
     {
       "match": "^EC-MU-[CN]$",
-      "label": "East Colorado Specific Plan (EC-MU-C, EC-MU-N)",
-      "section": "ECSP ch. 6 (PMC ch. 17.35)",
+      "label": "East Colorado Specific Plan 2022 (EC-MU-C, EC-MU-N)",
+      "section": "PMC § 17.31.070",
       "standards": {
         "densityDuAc": {
-          "source": "ecsp",
-          "cite": "Map 6.1-1 (p. 89)",
-          "text": "32–64 units per acre by location, set by Map 6.1-1 (p. 89)",
+          "source": "pmc31",
+          "cite": "PMC § 17.31.070.A, Figure ECSP-5",
+          "text": "32–64 units per acre by location, set by Figure ECSP-5; fractions rounded to the nearest unit",
           "range": [
             32,
             64
-          ]
+          ],
+          "round": "nearest"
         },
         "far": {
-          "source": "ecsp",
-          "cite": "Map 6.1-2 (p. 90)",
-          "text": "1.0–2.25 by location, set by Map 6.1-2 (p. 90)",
+          "source": "pmc31",
+          "cite": "PMC § 17.31.070.B, Figure ECSP-6",
+          "text": "1.0–2.25 by location, set by Figure ECSP-6; residential floor area counts in mixed-use projects",
           "range": [
             1.0,
             2.25
           ]
         },
         "heightFt": {
-          "source": "ecsp",
-          "cite": "Map 6.1-3 (p. 91)",
-          "text": "39–63 ft by location, set by Map 6.1-3 (p. 91); up to 30% of the footprint may exceed by up to 12 ft (varied roof lines)",
+          "source": "pmc31",
+          "cite": "PMC § 17.31.070.C, Figure ECSP-7",
+          "text": "39–63 ft by location, set by Figure ECSP-7; up to 30% of the footprint may exceed it by up to 12 ft (varied roof lines)",
           "range": [
             39,
             63
@@ -1015,26 +976,27 @@
     },
     {
       "match": "^EC-MU-G$",
-      "label": "EC-MU-G (East Colorado)",
-      "section": "ECSP ch. 6",
+      "label": "EC-MU-G (East Colorado 2022)",
+      "section": "PMC § 17.31.060",
       "standards": {
         "densityDuAc": {
-          "source": "ecsp",
-          "cite": "Table 6-1 (p. 85)",
+          "source": "pmc31",
+          "cite": "PMC § 17.31.060, Table ECSP-3; § 17.31.070.A",
           "value": 32,
-          "text": "32 units per acre"
+          "text": "32 units per acre; fractions rounded to the nearest unit",
+          "round": "nearest"
         },
         "far": {
-          "source": "ecsp",
-          "cite": "Table 6-1 (p. 85)",
+          "source": "pmc31",
+          "cite": "PMC § 17.31.060, Table ECSP-3",
           "value": 1.0,
           "text": "1.0"
         },
         "heightFt": {
-          "source": "ecsp",
-          "cite": "Table 6-1 (p. 85)",
+          "source": "pmc31",
+          "cite": "PMC § 17.31.060, Table ECSP-3; § 17.31.070.C.2",
           "value": 39,
-          "text": "39 ft"
+          "text": "39 ft; up to 30% of the footprint may exceed it by up to 12 ft (varied roof lines)"
         }
       }
     },
@@ -1107,30 +1069,31 @@
     {
       "match": "^LP-(MU-[CGN]|CF)$",
       "label": "Lamanda Park Specific Plan",
-      "section": "LPSP ch. 6 (PMC ch. 17.39)",
+      "section": "PMC § 17.38.060",
       "standards": {
         "densityDuAc": {
-          "source": "lpsp",
-          "cite": "Map 6.1-1 (p. 92)",
-          "text": "32–64 units per acre by location, set by Map 6.1-1 (p. 92); none in LP-CF (Table 6-1, p. 89)",
+          "source": "pmc3",
+          "cite": "PMC § 17.38.060.A, Figure LPSP-6",
+          "text": "32–64 units per acre by location, set by Figure LPSP-6; some blocks are mapped “work/live only”; fractions rounded to the nearest unit",
           "range": [
             32,
             64
-          ]
+          ],
+          "round": "nearest"
         },
         "far": {
-          "source": "lpsp",
-          "cite": "Map 6.1-2 (p. 93)",
-          "text": "1.0–2.0 by location, set by Map 6.1-2 (p. 93)",
+          "source": "pmc3",
+          "cite": "PMC § 17.38.060.B, Figure LPSP-7",
+          "text": "1.0–2.0 by location, set by Figure LPSP-7",
           "range": [
             1.0,
             2.0
           ]
         },
         "heightFt": {
-          "source": "lpsp",
-          "cite": "Map 6.1-3 (p. 95)",
-          "text": "39–51 ft by location, set by Map 6.1-3 (p. 95)",
+          "source": "pmc3",
+          "cite": "PMC § 17.38.060.C, Figure LPSP-8",
+          "text": "39–51 ft by location, set by Figure LPSP-8; up to 30% of the footprint may exceed it by up to 12 ft (varied roof lines)",
           "range": [
             39,
             51
@@ -1141,42 +1104,43 @@
     {
       "match": "^LP-CF$",
       "label": "LP-CF (Lamanda Park)",
-      "section": "LPSP ch. 6",
+      "section": "PMC § 17.38.050",
       "standards": {
         "densityDuAc": {
-          "source": "lpsp",
-          "cite": "Table 6-1 (p. 89)",
-          "text": "Not applicable in LP-CF (Table 6-1)"
+          "source": "pmc3",
+          "cite": "PMC § 17.38.050, Table LPSP-2",
+          "text": "Not applicable in LP-CF (Table LPSP-2: density N/A)"
         }
       }
     },
     {
       "match": "^SFO-(MU-[CGNT]|CG|CL|CF|IF)$",
       "label": "South Fair Oaks Specific Plan",
-      "section": "SFOSP ch. 6 (PMC ch. 17.33)",
+      "section": "PMC § 17.35.060",
       "standards": {
         "densityDuAc": {
-          "source": "sfosp",
-          "cite": "Map 6.1-1 (p. 90)",
-          "text": "16–87 units per acre by location, set by Map 6.1-1 (p. 90); none in SFO-CG, -CL, -CF, -IF (Table 6-1, p. 88)",
+          "source": "pmc3",
+          "cite": "PMC § 17.35.060.A, Figure SFOSP-6",
+          "text": "16–87 units per acre by location, set by Figure SFOSP-6; fractions rounded to the nearest unit",
           "range": [
             16,
             87
-          ]
+          ],
+          "round": "nearest"
         },
         "far": {
-          "source": "sfosp",
-          "cite": "Map 6.1-2 (p. 91)",
-          "text": "1.0–3.0 by location, set by Map 6.1-2 (p. 91)",
+          "source": "pmc3",
+          "cite": "PMC § 17.35.060.B, Figure SFOSP-7",
+          "text": "1.0–3.0 by location, set by Figure SFOSP-7",
           "range": [
             1.0,
             3.0
           ]
         },
         "heightFt": {
-          "source": "sfosp",
-          "cite": "Map 6.1-3 (p. 92)",
-          "text": "35–63 ft by location, set by Map 6.1-3 (p. 92); up to 75 ft over 30% of the footprint with height averaging",
+          "source": "pmc3",
+          "cite": "PMC § 17.35.060.C, Figure SFOSP-8",
+          "text": "35–63 ft by location, set by Figure SFOSP-8; up to 75 ft over 30% of the footprint with height averaging (Design Commission); 12 ft more for commercial buildings where hatched",
           "range": [
             35,
             63
@@ -1187,34 +1151,34 @@
     {
       "match": "^SFO-(CG|CL|CF|IF)$",
       "label": "SFO commercial and flex districts",
-      "section": "SFOSP ch. 6",
+      "section": "PMC § 17.35.050",
       "standards": {
         "densityDuAc": {
-          "source": "sfosp",
-          "cite": "Table 6-1 (p. 88)",
-          "text": "Not applicable (Table 6-1: dwelling units per acre N/A)"
+          "source": "pmc3",
+          "cite": "PMC § 17.35.050, Table SFOSP-2",
+          "text": "Not applicable (Table SFOSP-2: dwelling units per acre N/A)"
         }
       }
     },
     {
       "match": "^LA-CG$",
       "label": "LA-CG (Lincoln Avenue Specific Plan)",
-      "section": "LASP ch. 6 (PMC ch. 17.37)",
+      "section": "PMC § 17.37.060",
       "standards": {
         "heightFt": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
           "value": 39,
           "text": "39 ft"
         },
         "densityDuAc": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
-          "text": "Not applicable (Table 6-1: N/A)"
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
+          "text": "Not applicable (Table LASP-3: N/A)"
         },
         "far": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
           "value": 1.0,
           "text": "1.0"
         }
@@ -1223,22 +1187,22 @@
     {
       "match": "^LA-CL$",
       "label": "LA-CL (Lincoln Avenue Specific Plan)",
-      "section": "LASP ch. 6 (PMC ch. 17.37)",
+      "section": "PMC § 17.37.060",
       "standards": {
         "heightFt": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
           "value": 36,
           "text": "36 ft"
         },
         "densityDuAc": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
-          "text": "Not applicable (Table 6-1: N/A)"
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
+          "text": "Not applicable (Table LASP-3: N/A)"
         },
         "far": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
           "value": 1.0,
           "text": "1.0"
         }
@@ -1247,22 +1211,22 @@
     {
       "match": "^LA-CF$",
       "label": "LA-CF (Lincoln Avenue Specific Plan)",
-      "section": "LASP ch. 6 (PMC ch. 17.37)",
+      "section": "PMC § 17.37.060",
       "standards": {
         "heightFt": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
           "value": 39,
           "text": "39 ft"
         },
         "densityDuAc": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
-          "text": "Not applicable (Table 6-1: N/A)"
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
+          "text": "Not applicable (Table LASP-3: N/A)"
         },
         "far": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
           "value": 1.0,
           "text": "1.0"
         }
@@ -1271,23 +1235,24 @@
     {
       "match": "^LA-MU-N$",
       "label": "LA-MU-N (Lincoln Avenue Specific Plan)",
-      "section": "LASP ch. 6 (PMC ch. 17.37)",
+      "section": "PMC § 17.37.060",
       "standards": {
         "heightFt": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
           "value": 36,
           "text": "36 ft"
         },
         "densityDuAc": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
           "value": 32,
-          "text": "32 units per acre"
+          "text": "32 units per acre; fractions rounded to the nearest unit",
+          "round": "nearest"
         },
         "far": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
           "value": 1.0,
           "text": "1.0"
         }
@@ -1296,24 +1261,25 @@
     {
       "match": "^LA-RM-16$",
       "label": "LA-RM-16 (Lincoln Avenue Specific Plan)",
-      "section": "LASP ch. 6 (PMC ch. 17.37)",
+      "section": "PMC § 17.37.060",
       "standards": {
         "heightFt": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
           "value": 36,
           "text": "36 ft"
         },
         "densityDuAc": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
           "value": 16,
-          "text": "16 units per acre"
+          "text": "16 units per acre; fractions rounded to the nearest unit",
+          "round": "nearest"
         },
         "far": {
-          "source": "lasp",
-          "cite": "Table 6-1 (p. 64)",
-          "text": "None set (Table 6-1: N/A); citywide RM rules apply",
+          "source": "pmc3",
+          "cite": "PMC § 17.37.060, Table LASP-3",
+          "text": "None set (Table LASP-3: N/A); citywide RM rules apply",
           "noMax": true
         }
       }
@@ -2350,7 +2316,8 @@
           "range": [
             6,
             87
-          ]
+          ],
+          "round": "nearest"
         },
         "far": {
           "source": "pmc3b",
