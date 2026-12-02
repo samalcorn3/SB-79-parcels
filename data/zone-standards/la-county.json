@@ -1,0 +1,495 @@
+{
+  "id": "la-county",
+  "jurisdiction": "Unincorporated Los Angeles County",
+  "status": "partial",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "id": "he",
+      "title": "County of Los Angeles 2021–2029 Housing Element (Revised), adopted May 2022, Tables III-18 and III-20 and pp. 133–141",
+      "publisher": "County of Los Angeles, as published by HCD",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/los-angeles-county-6th-adopted051722.pdf",
+      "kind": "bytes",
+      "sha256": "35f5de82850b2d667f091a941e43038de4f52a5af3321eac5eead9a983c8ad91",
+      "retrieved": "2026-12-02"
+    }
+  ],
+  "code": {
+    "name": "Los Angeles County Code, Title 22 (Planning and Zoning)",
+    "url": "https://library.municode.com/ca/los_angeles_county/codes/code_of_ordinances?nodeId=TIT22PLZO"
+  },
+  "notes": [
+    "The County's planning site (planning.lacounty.gov) and its GIS server answer automated requests with an Incapsula challenge (HTTP 403), and Title 22 is hosted by Municode, which blocks automated reading, so the standards are read from the County's adopted Housing Element (May 2022) as HCD publishes it. Zoning amended since then (including the Housing Element rezoning of 2024–2025) is not reflected.",
+    "Density in the unincorporated area is set mainly by the General Plan land use designation (e.g. H9, H18, H30, H50) and any density suffix on the zone, not by the base zone, so no density is recorded here. Community standards districts (CSDs), setback districts and specific plans override these standards in many areas.",
+    "The zone match patterns could not be checked against the County's live zoning layer, which is behind the same challenge.",
+    "Inclusionary: not recorded because the requirement varies by submarket area, which this file format cannot express. The Housing Element (pp. 164–167, Table III-31) describes the Inclusionary Housing Ordinance (effective December 2020) as applying to projects of five or more units in the Antelope Valley, Coastal South Los Angeles, East Los Angeles/Gateway, San Gabriel Valley, Santa Clarita Valley and South Los Angeles submarkets, with exceptions by tenure and submarket."
+  ],
+  "zones": [
+    {
+      "match": "^A-1(?![0-9.])",
+      "label": "A-1 Light Agricultural",
+      "section": "LACC ch. 22.16",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table III-18",
+          "value": 5000
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "value": 35,
+          "text": "The maximum height for residential development is generally 35 feet"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 5,
+          "text": "5 feet or 10% of average width of narrow lot, but not less than 3 feet"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "15 feet or 20% of average depth of shallow lot, but not less than 10 feet"
+        }
+      }
+    },
+    {
+      "match": "^A-2(?![0-9.])",
+      "label": "A-2 Heavy Agricultural",
+      "section": "LACC ch. 22.16",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table III-18",
+          "value": 10000
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "value": 35,
+          "text": "The maximum height for residential development is generally 35 feet"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 5,
+          "text": "5 feet or 10% of average width of narrow lot, but not less than 3 feet"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "15 feet or 20% of average depth of shallow lot, but not less than 10 feet"
+        }
+      }
+    },
+    {
+      "match": "^R-A(?![A-Z])",
+      "label": "R-A Residential Agriculture",
+      "section": "LACC ch. 22.18",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table III-18",
+          "value": 5000
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "value": 35,
+          "text": "The maximum height for residential development is generally 35 feet"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 5,
+          "text": "5 feet or 10% of average width of narrow lot, but not less than 3 feet"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "15 feet or 20% of average depth of shallow lot, but not less than 10 feet"
+        }
+      }
+    },
+    {
+      "match": "^R-1(?![0-9.])",
+      "label": "R-1 Single-Family Residence",
+      "section": "LACC ch. 22.18",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table III-18",
+          "value": 5000
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "value": 35,
+          "text": "The maximum height for residential development is generally 35 feet"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 5,
+          "text": "5 feet or 10% of average width of narrow lot, but not less than 3 feet"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "15 feet or 20% of average depth of shallow lot, but not less than 10 feet"
+        }
+      }
+    },
+    {
+      "match": "^R-2(?![0-9.])",
+      "label": "R-2 Two-Family Residence",
+      "section": "LACC ch. 22.18",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table III-18",
+          "value": 5000,
+          "text": "5,000 sq ft, or 1,200 in a compact lot subdivision"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "value": 35,
+          "text": "The maximum height for residential development is generally 35 feet"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 5,
+          "text": "5 feet or 10% of average width of narrow lot, but not less than 3 feet"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "15 feet or 20% of average depth of shallow lot, but not less than 10 feet"
+        }
+      }
+    },
+    {
+      "match": "^R-3(?![0-9.])",
+      "label": "R-3 Limited Density Multiple Residence",
+      "section": "LACC ch. 22.18",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table III-18",
+          "value": 5000,
+          "text": "5,000 sq ft, or 1,200 in a compact lot subdivision"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "value": 35,
+          "text": "The maximum height for residential development is generally 35 feet"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 5,
+          "text": "5 feet or 10% of average width of narrow lot, but not less than 3 feet"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "15 feet or 20% of average depth of shallow lot, but not less than 10 feet"
+        }
+      }
+    },
+    {
+      "match": "^R-4(?![0-9.])",
+      "label": "R-4 Medium Density Multiple Residence",
+      "section": "LACC ch. 22.18",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table III-18",
+          "value": 5000,
+          "text": "5,000 sq ft, or 1,200 in a compact lot subdivision"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "noMax": true,
+          "text": "No maximum height limit is specified; buildings may have total floor area up to 13 times the buildable area of the parcel"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 16,
+          "text": "5 feet where no higher than 2 stories, or 5 feet plus 1 foot for each story above 2 stories, but no greater than 16 feet"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "15 feet or 20% of average depth of shallow lot, but not less than 10 feet"
+        }
+      }
+    },
+    {
+      "match": "^R-5(?![0-9.])",
+      "label": "R-5 High Density Multiple Residence",
+      "section": "LACC ch. 22.18",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table III-18",
+          "value": 5000
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "value": 35,
+          "text": "The maximum height for residential development is generally 35 feet"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 5
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 16,
+          "text": "5 feet where no higher than 2 stories, or 5 feet plus 1 foot for each story above 2 stories, but no greater than 16 feet"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 16,
+          "text": "5 feet where no higher than 2 stories, or 5 feet plus 1 foot for each story above 2 stories, but no greater than 16 feet"
+        }
+      }
+    },
+    {
+      "match": "^MXD(?!-RU)",
+      "label": "MXD Mixed Use",
+      "section": "LACC ch. 22.26",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table III-18",
+          "value": 5000
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "value": 65,
+          "text": "65 feet; with lot consolidation incentives potentially up to 80 feet"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 0,
+          "text": "No setback standard"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "text": "Side and rear yards abutting Zone R-1 or R-2: 10 feet minimum (not needed across a 10-foot alley)"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 10,
+          "text": "10 feet where abutting Zone R-1 or R-2 (not needed across a 10-foot alley)"
+        }
+      }
+    },
+    {
+      "match": "^C-1(?![0-9.])",
+      "label": "C-1 Restricted Commercial",
+      "section": "LACC ch. 22.20",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "value": 35,
+          "text": "The maximum height for residential development is generally 35 feet"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "Residential-only development: 15 feet; mixed use development: no setback standard"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 5,
+          "text": "Residential-only development: 5 feet; mixed use development: 5 feet if abutting lot is zoned Residential or Agricultural"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "Residential-only development: 15 feet; mixed use development: 15 feet if abutting lot is zoned Residential or Agricultural"
+        }
+      }
+    },
+    {
+      "match": "^C-2(?![0-9.])",
+      "label": "C-2 Neighborhood Commercial",
+      "section": "LACC ch. 22.20",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "value": 35,
+          "text": "The maximum height for residential development is generally 35 feet"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "Residential-only development: 15 feet; mixed use development: no setback standard"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 5,
+          "text": "Residential-only development: 5 feet; mixed use development: 5 feet if abutting lot is zoned Residential or Agricultural"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "Residential-only development: 15 feet; mixed use development: 15 feet if abutting lot is zoned Residential or Agricultural"
+        }
+      }
+    },
+    {
+      "match": "^C-H(?![A-Z])",
+      "label": "C-H Commercial Highway",
+      "section": "LACC ch. 22.20",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "value": 35,
+          "text": "The maximum height for residential development is generally 35 feet"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "Residential-only development: 15 feet; mixed use development: no setback standard"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 5,
+          "text": "Residential-only development: 5 feet; mixed use development: 5 feet if abutting lot is zoned Residential or Agricultural"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "Residential-only development: 15 feet; mixed use development: 15 feet if abutting lot is zoned Residential or Agricultural"
+        }
+      }
+    },
+    {
+      "match": "^C-3(?![0-9.])",
+      "label": "C-3 General Commercial",
+      "section": "LACC ch. 22.20",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "noMax": true,
+          "text": "No maximum height limit is specified; buildings may have total floor area up to 13 times the buildable area of the parcel"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "Residential-only development: 15 feet; mixed use development: no setback standard"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 16,
+          "text": "Residential-only development: 5 feet where no higher than 2 stories, or 5 feet plus 1 foot for each story above 2 stories, but no greater than 16 feet; mixed use development: the same where the abutting lot is zoned Residential or Agricultural"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 15,
+          "text": "Residential-only development: 15 feet; mixed use development: 15 feet if abutting lot is zoned Residential or Agricultural"
+        }
+      }
+    },
+    {
+      "match": "^C-M(?![A-Z0-9])",
+      "label": "C-M Commercial Manufacturing",
+      "section": "LACC ch. 22.20",
+      "standards": {
+        "heightFt": {
+          "source": "he",
+          "cite": "Maximum Height Limit (p. 135)",
+          "noMax": true,
+          "text": "No maximum height limit is specified; buildings may have total floor area up to 13 times the buildable area of the parcel"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "value": 0,
+          "text": "No setback standard"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table III-20",
+          "text": "Residential-only development: no setback standard; mixed use development: 15 feet if abutting lot is zoned Residential or Agricultural"
+        }
+      }
+    }
+  ]
+}
