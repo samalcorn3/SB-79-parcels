@@ -230,6 +230,21 @@
       }
     },
     {
+      "id": "mu2a",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-31.28 to 12-31.29 (MU-2A Mixed Use 2A Zone)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "002dd1b85affcd7f27c447ac155424d571f724bd860b1dbd1c3e2d668bb75e0f",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_MU-2A_Zone.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
       "id": "mu3",
       "title": "Inglewood Municipal Code, Chapter 12, §§ 12-31.30 to 12-31.31 (MU-3 Mixed Use-3 Zone)",
       "publisher": "City of Inglewood (published by eCode360 / General Code)",
@@ -298,9 +313,9 @@
     "The City of Inglewood's website (www.cityofinglewood.org) answers automated requests with a Cloudflare challenge, and its code is on eCode360, which blocks automated reading. These standards come from PDF prints of the eCode360 pages that the site owner exported and supplied on 2026-12-02; they are not re-read automatically.",
     "The R-1½, R-2 and R-2A side and rear yards are 'same as R-1 zone' (§§ 12-19.3, 12-19.4, 12-20.3, 12-20.4, 12-20.11) and are recorded from the R-1 sections.",
     "R-1, R-2, R-3 and R-4 lots inside the Transit Oriented Development plan areas follow those plans' standards where they conflict (§§ 12-18.9, 12-20.8, 12-21.8, 12-22.7). New multifamily and mixed-use buildings of two or more units must meet the city's Objective Design Standards and Guidelines outside specific plan areas (§§ 12-18.9.1, 12-18.10, 12-20.9, 12-20.13, 12-21.9, 12-22.8).",
-    "MU-1 takes its permitted uses from the Downtown Inglewood and Fairview Heights Transit Oriented Development Plan (§ 12-31.21), MU-3 (residential, retail, office or institutional uses on Redondo Boulevard, § 12-31.30) and MU-4 (medium densities along West Boulevard, § 12-31.35) from the same plan (§§ 12-31.31, 12-31.36), MU-2 (the TechTown office, flex, research and light-industrial district) from the Downtown Inglewood, Fairview Heights and Westchester/Veterans TOD plans (§ 12-31.26), and MU-A (arts cluster, § 12-31.38) and A-C (§ 12-31.17) from the Westchester/Veterans TOD Plan; the plans were not supplied, so these zones have no entry. The TOD plan also supersedes the C-1 regulations where applicable (§ 12-23.7). In MU-1, affordable housing developments in the Westchester/Veterans and Crenshaw/Imperial TOD plan areas that provide 20% lower-income units are allowed by right without planning approval (§ 12-31.22).",
+    "MU-1 takes its permitted uses from the Downtown Inglewood and Fairview Heights Transit Oriented Development Plan (§ 12-31.21), MU-3 (residential, retail, office or institutional uses on Redondo Boulevard, § 12-31.30) and MU-4 (medium densities along West Boulevard, § 12-31.35) from the same plan (§§ 12-31.31, 12-31.36), MU-2 (the TechTown office, flex, research and light-industrial district) from the Downtown Inglewood, Fairview Heights and Westchester/Veterans TOD plans (§ 12-31.26), and MU-2A (office, flex, research and light-industrial uses in the Freeway Corridor District, § 12-31.29), MU-A (arts cluster, § 12-31.38) and A-C (§ 12-31.17) from the Westchester/Veterans TOD Plan; the plans were not supplied, so these zones have no entry. The TOD plan also supersedes the C-1 regulations where applicable (§ 12-23.7). In MU-1, affordable housing developments in the Westchester/Veterans and Crenshaw/Imperial TOD plan areas that provide 20% lower-income units are allowed by right without planning approval (§ 12-31.22).",
     "The Hollywood Park Specific Plan itself (its land use plan and development standards) was not supplied; the HPSP entry records only what IMC Article 10.1 says.",
-    "Not covered (not supplied): C-N, C-3, H-C, the MU-2A and MU-C mixed-use zones, and the TOD MU-1A overlay (C-2,MU-1A and R-3, MU-1A).",
+    "Not covered (not supplied): C-N, C-3, H-C, the MU-C mixed-use zone, and the TOD MU-1A overlay (C-2,MU-1A and R-3, MU-1A).",
     "Inclusionary: not recorded; no current city source could be read."
   ],
   "zones": [
