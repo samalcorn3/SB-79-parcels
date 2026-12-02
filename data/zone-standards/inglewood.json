@@ -320,6 +320,21 @@
       }
     },
     {
+      "id": "db",
+      "title": "Inglewood Municipal Code, Chapter 12, §§ 12-128 to 12-132 (Density Bonus and Other Incentives)",
+      "publisher": "City of Inglewood (published by eCode360 / General Code)",
+      "url": "https://ecode360.com/IN4942",
+      "kind": "bytes",
+      "sha256": "545854ded6b9c6e5099dffbe3ef8025359b3b51db8e6509baa9a8ba05e15a6b6",
+      "retrieved": "2026-12-02",
+      "supplied": {
+        "by": "the site owner",
+        "file": "Inglewood_Affordable_Housinng_Reqs.pdf",
+        "exported": "2026-12-02",
+        "note": "PDF print of the eCode360 pages (footer: \"Downloaded from https://ecode360.com/IN4942 on 2026-12-02\"); the fingerprint is of that file."
+      }
+    },
+    {
       "id": "mu1",
       "title": "Inglewood Municipal Code, Chapter 12, §§ 12-31.20 to 12-31.22.2 (MU-1 Mixed Use-1 Zone)",
       "publisher": "City of Inglewood (published by eCode360 / General Code)",
@@ -347,8 +362,13 @@
     "The Downtown TOD plan also supersedes the C-1 regulations where applicable (§ 12-23.7). In MU-1, affordable housing developments in the Westchester/Veterans and Crenshaw/Imperial TOD plan areas that provide 20% lower-income units are allowed by right without planning approval (§ 12-31.22).",
     "The Hollywood Park Specific Plan itself (its land use plan and development standards) was not supplied; the HPSP entry records only what IMC Article 10.1 says.",
     "Not covered (not supplied): C-N, C-3, and the TOD MU-1A overlay (C-2,MU-1A and R-3, MU-1A).",
-    "Inclusionary: not recorded; no current city source could be read."
+    "Inclusionary: not recorded. The supplied density bonus article (§§ 12-128 to 12-132, Ord. 14-02) carries out the State Density Bonus Law for projects that choose to use it; it does not say whether the city has a mandatory inclusionary requirement. Its own bonus and incentive tables (§§ 12-130, 12-132(A)) are read together with Government Code § 65915 (§ 12-129(E)); the site applies current state law for the bonus itself."
   ],
+  "densityBonus": {
+    "source": "db",
+    "cite": "§ 12-132(B)",
+    "text": "Inglewood's menu of incentives (the same one may be chosen again where a project earns several): height up 5% each (up to 15%, with no limit on stories); private open space cut to 60 sq ft per unit; side yard cut 10% each (up to 30%, at least 3 ft or the zone's minimum); rear yard cut 10% each (up to 30%, at least 5 ft); ancillary commercial use on a residentially zoned site; tandem parking for assigned spaces; reduced parking; or other incentives under Gov. Code § 65915 or that yield actual cost reductions."
+  },
   "zones": [
     {
       "match": "^R-1$",
