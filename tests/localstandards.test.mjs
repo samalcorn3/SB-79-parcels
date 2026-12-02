@@ -69,6 +69,13 @@ test('comparison: routes, highlights, affordability, builder’s remedy only whe
   const nearBest = bestCells(Object.values(near));
   assert.deepEqual([...nearBest.units], ['dbl100']);
   assert.deepEqual([...nearBest.densityDuAc], ['dbl100']);
+  // A single-family lot near transit: the base allows fewer than 5 homes, so no density bonus at all,
+  // the 100% affordable one included (§ 65915(b)(1), (i)).
+  const sf = { ...r, transitStops: { stops: [{ distanceFt: 500 }] }, localStandards: { any: true, max: { heightFt: { value: 32 }, unitsPerLot: { value: 1 } }, lot: { units: 1, unitsBasis: 'units per lot', floorAreaSqFt: null } } };
+  const sfBy = Object.fromEntries(compareColumns(sf, ab).map((c) => [c.id, c]));
+  assert.equal(sfBy.dbl.status.kind, 'none');
+  assert.equal(sfBy.dbl100.status.kind, 'none');
+  assert.match(sfBy.dbl100.why, /base density allows 1 home/);
   // Out of compliance: the builder's remedy appears, last.
   const out = compareColumns({ ...r, builderRemedy: { ...r.builderRemedy, status: 'out' } }, ab);
   assert.equal(out.at(-1).id, 'br');

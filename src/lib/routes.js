@@ -202,6 +202,12 @@ export function routesFor(r, ab) {
     const unlimited = nearTransit || vlvta;
     const why = nearTransit ? 'within ½ mile of a major transit stop' : vlvta ? 'in a very low vehicle travel area in a designated county' : null;
     if (!unlimited && base == null && !noMax) return { ...col, status: { kind: 'unknown', text: 'Needs the zoning’s density' }, values: {} };
+    // Every category of § 65915(b)(1), the 100% affordable one included, is for "a housing
+    // development, excluding any units permitted by the density bonus": at least 5 homes the zoning
+    // already allows (§ 65915(i)). No limit on density near transit applies only once a project qualifies.
+    if (!noMax && base != null && base < 5) {
+      return { ...col, status: { kind: 'none', text: 'Base under 5 homes' }, why: `The base density allows ${base} home${base === 1 ? '' : 's'}; a density bonus, the 100% affordable one included, is only for a project of at least 5 homes not counting bonus homes (§ 65915(b)(1), (i)). The rule against density limits near transit (§ 65915(f)(3)(D)(ii)) applies only once a project qualifies.`, values: {} };
+    }
     const total = unlimited || noMax ? null : base + ceil(base * 0.8);
     // A density bonus does not waive local rules other than development standards (§ 65915(j)(2)),
     // so a local inclusionary requirement's extremely and very low income shares still apply: they
