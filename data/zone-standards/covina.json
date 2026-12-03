@@ -1,0 +1,962 @@
+{
+  "id": "covina",
+  "jurisdiction": "Covina",
+  "status": "partial",
+  "checked": "2026-12-03",
+  "sources": [
+    {
+      "id": "sfr",
+      "title": "Excerpts of Development Standards for Single Family Residential Zones, CMC Sections 17.20 thru 17.26",
+      "publisher": "City of Covina Community Development Department, Planning Division",
+      "url": "https://covinaca.gov/wp-content/uploads/2024/03/Residential-Development-Standards-SFR.pdf",
+      "page": "https://covinaca.gov/city-departments/community-development/planning/resources/",
+      "kind": "bytes",
+      "sha256": "b7a83b15b7432365bc347d1259c9795d5216cea82e492db372522865f66e539d",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "he",
+      "title": "City of Covina 2021–2029 Housing Element (Resolution CC 2022-109, with technical revisions through December 2023; city adopted, HCD certified March 2024)",
+      "publisher": "City of Covina Planning Division",
+      "url": "https://covinaca.gov/wp-content/uploads/2024/10/2-Covina-6th-Housing-Element-City-adopted_HCD-certified_March2024-opt.pdf",
+      "page": "https://covinaca.gov/city-departments/community-development/planning/resources/",
+      "kind": "bytes",
+      "sha256": "dd1bc07158dce526cfeb871633f81c8dd44dcb42e59281f338410e3178acc26f",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "tcsp",
+      "title": "Covina Town Center Specific Plan (adopted November 19, 2019; amended through Resolution CC 2023-113, December 2023)",
+      "publisher": "City of Covina Planning Division",
+      "url": "https://covinaca.gov/wp-content/uploads/2026/03/Covina-Town-Center-Specific-Plan-Amendments-1-5-2023.pdf",
+      "page": "https://covinaca.gov/city-departments/community-development/planning/resources/",
+      "kind": "bytes",
+      "sha256": "2ac0d78c161b5d4c29f26dba5d45de3cd251ce05ac85504d960c97fa3d18bd1a",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "cbsp",
+      "title": "Covina Bowl Specific Plan (adopted September 2020)",
+      "publisher": "City of Covina Planning Division",
+      "url": "https://covinaca.gov/wp-content/uploads/2024/03/Covina-Bowl-Specific-Plan-FINAL.pdf",
+      "page": "https://covinaca.gov/city-departments/community-development/planning/resources/",
+      "kind": "bytes",
+      "sha256": "d77fbdb4534668429ad21a196839d4d9eec5926dd3cbba3d64a80b56b086a48c",
+      "retrieved": "2026-12-03"
+    }
+  ],
+  "code": {
+    "name": "Covina Municipal Code, Title 17 (Zoning)",
+    "url": "https://www.codepublishing.com/CA/Covina/"
+  },
+  "notes": [
+    "The R-1 zones are read from the Planning Division's own standards excerpt, the Town Center and Covina Bowl specific plans from the plans the city publishes. Covina's municipal code is hosted by Code Publishing, which blocks automated reading, so the A, E, RD (shown on the layer as MDR and HDR), and mixed-use overlay (MUOD, AHMUOD) standards are read from the city's adopted Housing Element (Tables V-1 to V-3 and pp. V-6 to V-7); zoning adopted since December 2023 is not reflected. The city has posted a draft zoning code update (April 2026), which was not used.",
+    "MDR and HDR: the zoning layer links both to CMC ch. 17.28 (the RD multiple-family zones), so they carry the Housing Element's RD (Multi-Family) row; density is the General Plan category's (Table V-1), and the RD zone's number suffix sets the minimum lot area per unit.",
+    "Town Center Specific Plan density and floor area vary by parcel size (under 0.5 acre or 0.51 acre or more) and by stand-alone residential or mixed use (Table 3-1); heights are set by district area in Table 4-1. The plan's Table 4-1 setbacks are recorded for the residential districts only.",
+    "MUOD and AHMUOD entries apply to the layer's combined codes (e.g. MUOD/C-2, AHMUOD/C-4, PCD/AHMUOD/C-3A); the base commercial zones' own standards are not covered.",
+    "Not covered: the commercial and office zones without an overlay (C-P, C-2, C-3, C-3A, C-4, C-5, TC-C, TC-P), whose use tables could not be read; PCD (planned community development) areas, whose standards are set by each PCD; R-R; Covina Bowl Specific Plan setbacks (Exhibit 7, Table 7-1); the Covina Forward Specific Plan (the city's PDF has no text layer) and Covina Village Specific Plan; and the TCSP Medical Core and Rail districts beyond their use table entries.",
+    "Inclusionary: not recorded; no citywide inclusionary ordinance or program page was found. The AHMUOD requires at least 10% of units deed-restricted for lower-income households (Housing Element p. V-7)."
+  ],
+  "zones": [
+    {
+      "match": "^A-[12]$",
+      "label": "A-1 / A-2 Agricultural and Residential",
+      "section": "CMC Title 17",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: X (prohibited) in A-1 and A-2",
+        "source": "he",
+        "cite": "Table V-3 (p. V-3)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 87120,
+          "text": "2 ac"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 1,
+          "text": "1 du/ac"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 25
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 20
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 25
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 35
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^E-1/2$",
+      "label": "E-1/2 Estate Residential (1/2 acre)",
+      "section": "CMC Title 17",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: X (prohibited) in E-1/2",
+        "source": "he",
+        "cite": "Table V-3 (p. V-3)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 21780,
+          "text": "1/2 ac"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 2,
+          "text": "2 du/ac"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 40
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 15
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 25
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 35
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^E-1$",
+      "label": "E-1 Estate Residential (1 acre)",
+      "section": "CMC Title 17",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: X (prohibited) in E-1",
+        "source": "he",
+        "cite": "Table V-3 (p. V-3)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 43560,
+          "text": "1 ac"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "text": "Table V-2 lists 2 du/ac with a 1 acre minimum lot area"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 60
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 30
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 35
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^R-1-20,?000$",
+      "label": "R-1-20,000 Single Family Residential",
+      "section": "CMC ch. 17.26",
+      "url": "https://www.codepublishing.com/CA/Covina/#!/Covina17/Covina1726.html#17.26",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: X (prohibited) in R-1 20,000",
+        "source": "he",
+        "cite": "Table V-3 (p. V-3)"
+      },
+      "standards": {
+        "unitsPerLot": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Density",
+          "value": 1,
+          "text": "1 dwelling unit per 20,000 square foot lot"
+        },
+        "minLotSqFt": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Lot Size",
+          "value": 20000
+        },
+        "lotCoveragePct": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Land Coverage",
+          "value": 35
+        },
+        "heightFt": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Building Height",
+          "value": 35
+        },
+        "frontSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Front yard",
+          "value": 25
+        },
+        "sideSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Side yard",
+          "value": 10,
+          "text": "10 ft (corner street side yard 12.5 ft; reversed corner side yard 15 ft)"
+        },
+        "rearSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Rear yard",
+          "value": 25
+        }
+      }
+    },
+    {
+      "match": "^R-1-10,?000$",
+      "label": "R-1-10,000 Single Family Residential",
+      "section": "CMC ch. 17.26",
+      "url": "https://www.codepublishing.com/CA/Covina/#!/Covina17/Covina1726.html#17.26",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: X (prohibited) in R-1 10,000",
+        "source": "he",
+        "cite": "Table V-3 (p. V-3)"
+      },
+      "standards": {
+        "unitsPerLot": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Density",
+          "value": 1,
+          "text": "1 dwelling unit per 10,000 square foot lot"
+        },
+        "minLotSqFt": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Lot Size",
+          "value": 10000
+        },
+        "lotCoveragePct": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Land Coverage",
+          "value": 35
+        },
+        "heightFt": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Building Height",
+          "value": 35
+        },
+        "frontSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Front yard",
+          "value": 25
+        },
+        "sideSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Side yard",
+          "value": 10,
+          "text": "10 ft (corner street side yard 12.5 ft; reversed corner side yard 15 ft)"
+        },
+        "rearSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Rear yard",
+          "value": 25
+        }
+      }
+    },
+    {
+      "match": "^R-1-8,?500$",
+      "label": "R-1-8500 Single Family Residential",
+      "section": "CMC ch. 17.26",
+      "url": "https://www.codepublishing.com/CA/Covina/#!/Covina17/Covina1726.html#17.26",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: X (prohibited) in R-1 8,500",
+        "source": "he",
+        "cite": "Table V-3 (p. V-3)"
+      },
+      "standards": {
+        "unitsPerLot": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Density",
+          "value": 1,
+          "text": "1 dwelling unit per 8,500 square foot lot"
+        },
+        "minLotSqFt": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Lot Size",
+          "value": 8500
+        },
+        "lotCoveragePct": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Land Coverage",
+          "value": 35
+        },
+        "heightFt": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Building Height",
+          "value": 35
+        },
+        "frontSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Front yard",
+          "value": 25
+        },
+        "sideSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Side yard",
+          "value": 5,
+          "text": "5 ft (corner street side yard 12.5 ft; reversed corner side yard 15 ft)"
+        },
+        "rearSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Rear yard",
+          "value": 25
+        }
+      }
+    },
+    {
+      "match": "^R-1-7,?500$",
+      "label": "R-1-7500 Single Family Residential",
+      "section": "CMC ch. 17.26",
+      "url": "https://www.codepublishing.com/CA/Covina/#!/Covina17/Covina1726.html#17.26",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: X (prohibited) in R-1 7,500",
+        "source": "he",
+        "cite": "Table V-3 (p. V-3)"
+      },
+      "standards": {
+        "unitsPerLot": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Density",
+          "value": 1,
+          "text": "1 dwelling unit per 7,500 square foot lot"
+        },
+        "minLotSqFt": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Lot Size",
+          "value": 7500
+        },
+        "lotCoveragePct": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Land Coverage",
+          "value": 35
+        },
+        "heightFt": {
+          "source": "sfr",
+          "cite": "Development Standards table (p. 1), Building Height",
+          "value": 35
+        },
+        "frontSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Front yard",
+          "value": 25
+        },
+        "sideSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Side yard",
+          "value": 5,
+          "text": "5 ft (corner street side yard 12.5 ft; reversed corner side yard 15 ft)"
+        },
+        "rearSetbackFt": {
+          "source": "sfr",
+          "cite": "Setbacks (p. 2), Rear yard",
+          "value": 25
+        }
+      }
+    },
+    {
+      "match": "^(MUOD/)?MDR$",
+      "label": "MDR Medium Density Residential (RD multiple-family)",
+      "section": "CMC ch. 17.28",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P (RD)",
+        "source": "he",
+        "cite": "Table V-3 (p. V-3)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 7200,
+          "text": "7,200 sq ft (RD (Multi-Family) row)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table V-1 (p. V-2); Table V-2 (p. V-2)",
+          "value": 14,
+          "text": "General Plan Medium Density Residential: 6.1–14.0 du per net acre; the RD zone's number suffix sets the minimum lot area per unit"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 25
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 25
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 35
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 40,
+          "text": "35–40%"
+        }
+      }
+    },
+    {
+      "match": "^(MUOD/)?HDR$",
+      "label": "HDR High Density Residential (RD multiple-family)",
+      "section": "CMC ch. 17.28",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P (RD)",
+        "source": "he",
+        "cite": "Table V-3 (p. V-3)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 7200,
+          "text": "7,200 sq ft (RD (Multi-Family) row)"
+        },
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table V-1 (p. V-2); Table V-2 (p. V-2)",
+          "value": 22,
+          "text": "General Plan High Density Residential: 14.1–22.0 du per net acre; the RD zone's number suffix sets the minimum lot area per unit"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 25
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 25
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 35
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "value": 40,
+          "text": "35–40%"
+        }
+      }
+    },
+    {
+      "match": "^R-TP$",
+      "label": "R-TP Trailer and Mobile Home Parks",
+      "section": "CMC ch. 17.30",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P (R-TP)",
+        "source": "he",
+        "cite": "Table V-3 (p. V-3)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table V-2 (p. V-2)",
+          "text": "All existing mobile home parks have been granted CUPs, which establish development standards (R-TR row)"
+        }
+      }
+    },
+    {
+      "match": "^MUOD/",
+      "label": "MUOD Mixed-Use Overlay District",
+      "section": "CMC chs. 17.31, 17.59",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "MUOD regulations allow residential units in either horizontal or vertical mixed-use development",
+        "source": "he",
+        "cite": "Mixed Use Overlay District (MUOD) (p. V-7)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Mixed Use Overlay District (MUOD) (p. V-7)",
+          "value": 40,
+          "text": "22–40 units/acre regardless of parcel size (amended December 2023); non-residential floor area not counted"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Mixed Use Overlay District (MUOD) (p. V-7)",
+          "value": 50,
+          "text": "50 ft for mixed use projects"
+        }
+      }
+    },
+    {
+      "match": "^MUOD/(MDR|HDR)$",
+      "label": "MUOD over a residential zone",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P (RD)",
+        "source": "he",
+        "cite": "Table V-3 (p. V-3)"
+      },
+      "standards": {}
+    },
+    {
+      "match": "^(PCD/)?AHMUOD/",
+      "label": "AHMUOD Affordable Housing Mixed-Use Overlay District",
+      "section": "CMC chs. 17.31, 17.59",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "AHMUOD: like the MUOD, except that stand-alone residential projects are also allowed (mixed-use projects at least 50% residential floor area; minimum 20 du/ac; at least 10% of units deed-restricted for lower-income households)",
+        "source": "he",
+        "cite": "Affordable Housing Mixed Use Overlay District (AHMUOD) (p. V-7)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Affordable Housing Mixed Use Overlay District (AHMUOD) (p. V-7)",
+          "value": 40,
+          "text": "22–40 units/acre regardless of parcel size (amended December 2023); non-residential floor area not counted"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Affordable Housing Mixed Use Overlay District (AHMUOD) (p. V-7)",
+          "value": 50,
+          "text": "50 ft for mixed use projects"
+        }
+      }
+    },
+    {
+      "match": "^TCSP - Residential Town Center (West|East)$",
+      "label": "Town Center SP — Residential Town Center West / East",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family Dwelling: P (RTC-W, RTC-E)",
+        "source": "tcsp",
+        "cite": "Table 3-2 Allowable Land Uses, Residential (p. 3-30)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tcsp",
+          "cite": "Table 3-1 (p. 3-5)",
+          "range": [
+            14,
+            22
+          ],
+          "rangeBy": "parcel size and use",
+          "text": "7–14 du/ac on parcels under 0.5 acre; 14–22 du/ac on parcels 0.51 acre or more"
+        },
+        "heightFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29)",
+          "range": [
+            35,
+            50
+          ],
+          "rangeBy": "Town Center district area and building type",
+          "text": "Residential: 50 ft (35 ft in the Center Street Neighborhood District; n/a on Citrus Avenue); mixed use: 50 ft"
+        },
+        "frontSetbackFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29), Residential",
+          "value": 10,
+          "text": "10' minimum; front porch may encroach up to 5'"
+        },
+        "sideSetbackFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29), Residential",
+          "value": 5,
+          "text": "5' minimum adjacent to nonresidential use or zone other than R-1; 10' adjacent to existing residential, school or park use; adjacent to R-1, 10' for the first 2 stories and 30' stepback above"
+        },
+        "rearSetbackFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29), Residential",
+          "value": 10,
+          "text": "10' minimum; 5' to a public alley"
+        }
+      }
+    },
+    {
+      "match": "^TCSP - Neighborhood$",
+      "label": "Town Center SP — Neighborhood",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Family Dwelling: not allowed (―) in N",
+        "source": "tcsp",
+        "cite": "Table 3-2 Allowable Land Uses, Residential (p. 3-30)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tcsp",
+          "cite": "Table 3-1 (p. 3-5)",
+          "range": [
+            14,
+            22
+          ],
+          "rangeBy": "parcel size and use",
+          "text": "10–14 du/ac on parcels under 0.5 acre; 14–22 du/ac on parcels 0.51 acre or more"
+        },
+        "far": {
+          "source": "tcsp",
+          "cite": "Table 3-1 (p. 3-5)",
+          "range": [
+            0.25,
+            0.35
+          ],
+          "rangeBy": "parcel size",
+          "text": "Non-residential FAR 0.25 (under 0.5 acre); 0.35 (0.51 acre or more)"
+        },
+        "heightFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29)",
+          "range": [
+            35,
+            50
+          ],
+          "rangeBy": "Town Center district area and building type",
+          "text": "Residential: 50 ft (35 ft in the Center Street Neighborhood District; n/a on Citrus Avenue); mixed use: 50 ft"
+        },
+        "frontSetbackFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29), Residential",
+          "value": 10,
+          "text": "10' minimum; front porch may encroach up to 5'"
+        },
+        "sideSetbackFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29), Residential",
+          "value": 5,
+          "text": "5' minimum adjacent to nonresidential use or zone other than R-1; 10' adjacent to existing residential, school or park use; adjacent to R-1, 10' for the first 2 stories and 30' stepback above"
+        },
+        "rearSetbackFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29), Residential",
+          "value": 10,
+          "text": "10' minimum; 5' to a public alley"
+        }
+      }
+    },
+    {
+      "match": "^TCSP - TOD/HDR$",
+      "label": "Town Center SP — Transit Oriented Development/High Density Residential",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family Dwelling: P (T/H)",
+        "source": "tcsp",
+        "cite": "Table 3-2 Allowable Land Uses, Residential (p. 3-30)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tcsp",
+          "cite": "Table 3-1 (p. 3-5)",
+          "range": [
+            30,
+            50
+          ],
+          "rangeBy": "parcel size and use",
+          "text": "Stand-alone residential: 25–30 du/ac (under 0.5 acre), 26–40 du/ac (0.51 acre or more); mixed use: 26–45 and 26–50 du/ac"
+        },
+        "far": {
+          "source": "tcsp",
+          "cite": "Table 3-1 (p. 3-5)",
+          "text": "Stand-alone nonresidential 1.0 / 2.0; mixed use 2.5 / 3.0 (under 0.5 acre / 0.51 acre or more)"
+        },
+        "heightFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29)",
+          "value": 50,
+          "text": "50 ft (residential and mixed use buildings in the Front Street/TOD/F.A.I.R. and Civic and Cultural Core districts)"
+        }
+      }
+    },
+    {
+      "match": "^TCSP - Mixed Use$",
+      "label": "Town Center SP — Mixed-Use",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family Dwelling: P (MU)",
+        "source": "tcsp",
+        "cite": "Table 3-2 Allowable Land Uses, Residential (p. 3-30)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tcsp",
+          "cite": "Table 3-1 (p. 3-5)",
+          "range": [
+            22,
+            40
+          ],
+          "rangeBy": "parcel size and use",
+          "text": "Stand-alone residential: 14–22 du/ac (under 0.5 acre), 23–31 du/ac (0.51 acre or more); mixed use: 22–25 and 26–40 du/ac"
+        },
+        "far": {
+          "source": "tcsp",
+          "cite": "Table 3-1 (p. 3-5)",
+          "text": "Stand-alone residential 0.75 / 1.0; mixed use 1.5 / 2.0 (under 0.5 acre / 0.51 acre or more)"
+        },
+        "heightFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29)",
+          "range": [
+            35,
+            50
+          ],
+          "rangeBy": "Town Center district area and building type",
+          "text": "Residential: 50 ft (35 ft in the Center Street Neighborhood District; n/a on Citrus Avenue); mixed use: 50 ft"
+        }
+      }
+    },
+    {
+      "match": "^TCSP - F\\.?A\\.?I\\.?R\\.?$",
+      "label": "Town Center SP — Food Arts Industrial Residential (F.A.I.R.)",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family Dwelling: P (F)",
+        "source": "tcsp",
+        "cite": "Table 3-2 Allowable Land Uses, Residential (p. 3-30)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tcsp",
+          "cite": "Table 3-1 (p. 3-5)",
+          "range": [
+            14,
+            25
+          ],
+          "rangeBy": "parcel size and use",
+          "text": "Stand-alone residential: 10–14 du/ac (under 0.5 acre), 15–25 du/ac (0.51 acre or more); mixed use: 1–15 and 1–25 du/ac"
+        },
+        "far": {
+          "source": "tcsp",
+          "cite": "Table 3-1 (p. 3-5)",
+          "text": "Stand-alone industrial 0.5 / 0.75; stand-alone commercial 0.75 / 1.0; mixed use 1.5 / 2.0 (under 0.5 acre / 0.51 acre or more)"
+        },
+        "heightFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29)",
+          "value": 50,
+          "text": "50 ft (residential and mixed use buildings in the Front Street/TOD/F.A.I.R. and Civic and Cultural Core districts)"
+        }
+      }
+    },
+    {
+      "match": "^TCSP - Histor(ic|ical) Core$",
+      "label": "Town Center SP — Historic Core",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multiple-Family Dwelling: P (HC); ground floor residential is not allowed in the Historic Core",
+        "source": "tcsp",
+        "cite": "Table 3-2 Allowable Land Uses, Residential (p. 3-30)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tcsp",
+          "cite": "Table 3-1 cont. (p. 3-6)",
+          "range": [
+            20,
+            40
+          ],
+          "rangeBy": "parcel size and use",
+          "text": "Stand-alone residential: 15–20 du/ac (under 0.5 acre), 15–30 du/ac (0.51 acre or more); mixed use: 20–25 and 26–40 du/ac"
+        },
+        "far": {
+          "source": "tcsp",
+          "cite": "Table 3-1 cont. (p. 3-6)",
+          "text": "Stand-alone 1.5 / 2.0; mixed use 2.0 / 2.5 (under 0.5 acre / 0.51 acre or more)"
+        },
+        "heightFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29)",
+          "range": [
+            35,
+            50
+          ],
+          "rangeBy": "Town Center district area and building type",
+          "text": "Residential: 50 ft (35 ft in the Center Street Neighborhood District; n/a on Citrus Avenue); mixed use: 50 ft"
+        }
+      }
+    },
+    {
+      "match": "^TCSP - Civic( Core)?$",
+      "label": "Town Center SP — Civic",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family Dwelling: P (C)",
+        "source": "tcsp",
+        "cite": "Table 3-2 Allowable Land Uses, Residential (p. 3-30)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tcsp",
+          "cite": "Table 3-1 cont. (p. 3-6)",
+          "range": [
+            25,
+            40
+          ],
+          "rangeBy": "parcel size and use",
+          "text": "Civic (including government office)/residential mixed use: 20–25 du/ac (under 0.5 acre), 31–40 du/ac (0.51 acre or more)"
+        },
+        "far": {
+          "source": "tcsp",
+          "cite": "Table 3-1 cont. (p. 3-6)",
+          "text": "Stand-alone residential 0.5 / 0.75; civic/residential mixed use 0.75 / 1.0 (under 0.5 acre / 0.51 acre or more)"
+        },
+        "heightFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29)",
+          "value": 50,
+          "text": "50 ft (residential and mixed use buildings in the Front Street/TOD/F.A.I.R. and Civic and Cultural Core districts)"
+        }
+      }
+    },
+    {
+      "match": "^TCSP - Cultural Core$",
+      "label": "Town Center SP — Cultural Core",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family Dwelling: P (CC)",
+        "source": "tcsp",
+        "cite": "Table 3-2 Allowable Land Uses, Residential (p. 3-30)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tcsp",
+          "cite": "Table 3-1 cont. (p. 3-7)",
+          "range": [
+            14,
+            30
+          ],
+          "rangeBy": "parcel size and use",
+          "text": "Stand-alone residential: 10–14 du/ac (under 0.5 acre), 15–30 du/ac (0.51 acre or more)"
+        },
+        "heightFt": {
+          "source": "tcsp",
+          "cite": "Table 4-1 Building Form (p. 4-29)",
+          "value": 50,
+          "text": "50 ft (residential and mixed use buildings in the Front Street/TOD/F.A.I.R. and Civic and Cultural Core districts)"
+        }
+      }
+    },
+    {
+      "match": "^TCSP - (Medical Core|Rail)$",
+      "label": "Town Center SP — Medical Core / Rail",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Family Dwelling: not allowed (―) in MC and R",
+        "source": "tcsp",
+        "cite": "Table 3-2 Allowable Land Uses, Residential (p. 3-30)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tcsp",
+          "cite": "Table 3-1 cont. (p. 3-7)",
+          "text": "Residential density: NA"
+        }
+      }
+    },
+    {
+      "match": "^CBSP-2$",
+      "label": "Covina Bowl SP — Planning Area 2 (Residential)",
+      "section": "Covina Bowl Specific Plan § IV.B",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple dwellings, including apartment houses, condominiums and townhouses: permitted",
+        "source": "cbsp",
+        "cite": "§ IV.B, Planning Area No. 2 (p. 23)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "cbsp",
+          "cite": "§ II, Planning Area 2 (p. 8)",
+          "value": 30,
+          "text": "Multi-family residential uses at a maximum density of 30 dwelling units per acre"
+        }
+      }
+    },
+    {
+      "match": "^CBSP-[34]$",
+      "label": "Covina Bowl SP — Planning Areas 3 and 4 (Mixed Use)",
+      "section": "Covina Bowl Specific Plan § IV.B",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple dwellings, including apartment houses, condominiums and townhouses: permitted",
+        "source": "cbsp",
+        "cite": "§ IV.B, Planning Areas No. 3 and No. 4 (p. 24)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "cbsp",
+          "cite": "§ II (p. 9)",
+          "value": 30,
+          "text": "The Specific Plan would allow a maximum density of 30 dwelling units per acre"
+        }
+      }
+    }
+  ]
+}

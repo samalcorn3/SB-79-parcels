@@ -37,6 +37,11 @@
       "checked": "2026-12-03",
       "zones": 3
     },
+    "covina": {
+      "status": "partial",
+      "checked": "2026-12-03",
+      "zones": 24
+    },
     "culver-city": {
       "status": "partial",
       "checked": "2026-12-03",
@@ -60,6 +65,11 @@
       "status": "partial",
       "checked": "2026-12-02",
       "zones": 13
+    },
+    "glendora": {
+      "status": "partial",
+      "checked": "2026-12-03",
+      "zones": 28
     },
     "inglewood": {
       "status": "partial",

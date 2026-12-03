@@ -1,0 +1,1254 @@
+{
+  "id": "glendora",
+  "jurisdiction": "Glendora",
+  "status": "partial",
+  "checked": "2026-12-03",
+  "sources": [
+    {
+      "id": "sf",
+      "title": "Single Family Residential Zones handout (Rev. 10.2026)",
+      "publisher": "City of Glendora Community Development Department, Planning Division",
+      "url": "https://www.cityofglendora.gov/files/assets/city/v/4/community-development/planning-division/documents/single-family-zones-10.26.pdf",
+      "page": "https://www.cityofglendora.gov/Services/Development-Services/Planning/Applications-Documents",
+      "kind": "bytes",
+      "sha256": "c478c799ae03a8b418cd783eac0a99326c572d019e781d090135c92229d74a4c",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "mf",
+      "title": "Multiple Family Residential Zones (LGA / GA / R-2 / R-3) handout (10.2026)",
+      "publisher": "City of Glendora Planning Division",
+      "url": "https://www.cityofglendora.gov/files/assets/city/v/2/community-development/planning-division/documents/handouts/residential-zones/multiple-family-zones-10.2026.pdf",
+      "page": "https://www.cityofglendora.gov/Services/Development-Services/Planning/Applications-Documents",
+      "kind": "bytes",
+      "sha256": "fe2accf5a4a2858356a01cdf3738b3764559bd9f9fc10a7a91d566ae7e1105af",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "rhr",
+      "title": "Rural Hillside Residential Zones and Hillside Development handout (12-2024)",
+      "publisher": "City of Glendora Planning Division",
+      "url": "https://www.cityofglendora.gov/files/assets/city/v/1/community-development/planning-division/documents/handouts/residential-zones/hillside-and-rhr-zone-12-2024.pdf",
+      "page": "https://www.cityofglendora.gov/Services/Development-Services/Planning/Applications-Documents",
+      "kind": "bytes",
+      "sha256": "64525b032d8377a995b4798d90c7e4c95adf17c065809432ea6a90c45fc3fad3",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "ahsp",
+      "title": "Arrow Highway Specific Plan (adopted September 25, 2018; city file dated 1-5-2026)",
+      "publisher": "City of Glendora Planning Division",
+      "url": "https://www.cityofglendora.gov/files/assets/city/v/2/community-development/planning-division/arrow-highway-plan-1-5-2026.pdf",
+      "page": "https://www.cityofglendora.gov/Explore/Community-Development/General-Plan-and-Zoning",
+      "kind": "bytes",
+      "sha256": "7d1f570def9d6b06cc71465a69a4b50067c7bd8f6ea07a3e9a7a390dc1bdd1da",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "he",
+      "title": "City of Glendora 2021–2029 Housing Element (adopted, December 2022)",
+      "publisher": "City of Glendora Planning Division",
+      "url": "https://www.cityofglendora.gov/files/assets/city/v/1/community-development/planning-division/documents/general-plan-and-zoning/glendora-he-final-adoptedpdf-december-2022.pdf",
+      "page": "https://www.cityofglendora.gov/Explore/Community-Development/General-Plan-and-Zoning",
+      "kind": "bytes",
+      "sha256": "01bd2d1370cbfb5af8a3a681f0dd41c8da620b7d057f926c6185c2cf0d544582",
+      "retrieved": "2026-12-03"
+    }
+  ],
+  "code": {
+    "name": "Glendora Municipal Code, Title 21 (Zoning)",
+    "url": "https://ecode360.com/43766869"
+  },
+  "notes": [
+    "Residential zones (R-1, E-3 to E-7, RHR, LGA, GA, R-2, R-3) are read from the Planning Division's current zone handouts. The Arrow Highway Specific Plan zones are read from the plan the city publishes (file dated 1-5-2026). Glendora's municipal code is hosted by eCode360, which blocks automated reading, so the Route 66 Corridor Specific Plan subdistricts (TCMU, BG, CRR) and the Civic Center Area Plan (T-4, T-5, T-5A) are read from the city's adopted December 2022 Housing Element (Tables 21, 22, 25, 26, 28, 29); zoning adopted since then is not reflected.",
+    "The Housing Element (Table 36, p. 75) commits the city to raising the Route 66 BG subdistrict from 20 to 30 du/ac and from 2 to 3 stories; whether that has been adopted could not be read, so BG density and stories are recorded as text only. The city's posted Route 66 Specific Plan PDF is an older printout of GMC ch. 21.10 (amendment history ending 2012) that predates the Housing Element and was not used.",
+    "The zoning layer writes the Arrow Highway Corridor Medium High Density Residential zone as 'AHSP CR-3'; the plan calls it C-R3.",
+    "Single family homes in the multiple family zones follow R-1 standards (multiple family handout, Applicability). Lots in the R-1 and E zones exceeding 10% average slope follow the RHR hillside lot coverage rules.",
+    "Not covered: the C-1, C-2, C-3, CM and MS commercial zones (whether they allow homes is set in the code, which could not be read); PD; the Route 66 GCG, GLG, GRG, RSC, LHG and TCO subdistricts; and the Arboreta, Diamond Ridge, Monrovia Nursery, Village on the Green and Glendora Commercial specific plans, whose standards vary by planning area. The PR zone has no residential standards in the code.",
+    "Inclusionary: not recorded; no city inclusionary ordinance or program page was found."
+  ],
+  "zones": [
+    {
+      "match": "^R-1$",
+      "label": "R-1 Single-Family Residential",
+      "section": "GMC ch. 21.04",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Family (3 or more): not permitted (--)",
+        "source": "he",
+        "cite": "Table 27 (p. 54)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 25,
+          "text": "Maximum 2 stories / not to exceed 25 ft"
+        },
+        "stories": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 2
+        },
+        "far": {
+          "source": "sf",
+          "cite": "Size",
+          "value": 0.35,
+          "text": "Maximum FAR 0.35 (excludes up to 400 sq ft of garages); lots over 10% average slope follow the RHR zone lot coverage rules instead"
+        },
+        "minLotSqFt": {
+          "source": "sf",
+          "cite": "Lot Standards table",
+          "value": 7500
+        },
+        "frontSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 20,
+          "text": "20 ft (infill: average of the two adjacent houses, not less than 20 ft)"
+        },
+        "sideSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 5 ft (2nd story)"
+        },
+        "rearSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 25 ft (2nd story)"
+        }
+      }
+    },
+    {
+      "match": "^E-3$",
+      "label": "E-3 Single-Family Estate",
+      "section": "GMC ch. 21.04",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Family (3 or more): not permitted (--)",
+        "source": "he",
+        "cite": "Table 27 (p. 54)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 25,
+          "text": "Maximum 2 stories / not to exceed 25 ft"
+        },
+        "stories": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 2
+        },
+        "far": {
+          "source": "sf",
+          "cite": "Size",
+          "value": 0.35,
+          "text": "Maximum FAR 0.35 (excludes up to 400 sq ft of garages); lots over 10% average slope follow the RHR zone lot coverage rules instead"
+        },
+        "minLotSqFt": {
+          "source": "sf",
+          "cite": "Lot Standards table",
+          "value": 8000
+        },
+        "frontSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 25,
+          "text": "25 ft (infill: average of the two adjacent houses, not less than 25 ft)"
+        },
+        "sideSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 7 ft (2nd story)"
+        },
+        "rearSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 35 ft (2nd story)"
+        }
+      }
+    },
+    {
+      "match": "^E-4$",
+      "label": "E-4 Single-Family Estate",
+      "section": "GMC ch. 21.04",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Family (3 or more): not permitted (--)",
+        "source": "he",
+        "cite": "Table 27 (p. 54)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 25,
+          "text": "Maximum 2 stories / not to exceed 25 ft"
+        },
+        "stories": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 2
+        },
+        "far": {
+          "source": "sf",
+          "cite": "Size",
+          "value": 0.35,
+          "text": "Maximum FAR 0.35 (excludes up to 400 sq ft of garages); lots over 10% average slope follow the RHR zone lot coverage rules instead"
+        },
+        "minLotSqFt": {
+          "source": "sf",
+          "cite": "Lot Standards table",
+          "value": 8500
+        },
+        "frontSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 25,
+          "text": "25 ft (infill: average of the two adjacent houses, not less than 25 ft)"
+        },
+        "sideSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 7 ft (2nd story)"
+        },
+        "rearSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 35 ft (2nd story)"
+        }
+      }
+    },
+    {
+      "match": "^E-5$",
+      "label": "E-5 Single-Family Estate",
+      "section": "GMC ch. 21.04",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Family (3 or more): not permitted (--)",
+        "source": "he",
+        "cite": "Table 27 (p. 54)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 25,
+          "text": "Maximum 2 stories / not to exceed 25 ft"
+        },
+        "stories": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 2
+        },
+        "far": {
+          "source": "sf",
+          "cite": "Size",
+          "value": 0.35,
+          "text": "Maximum FAR 0.35 (excludes up to 400 sq ft of garages); lots over 10% average slope follow the RHR zone lot coverage rules instead"
+        },
+        "minLotSqFt": {
+          "source": "sf",
+          "cite": "Lot Standards table",
+          "value": 10500
+        },
+        "frontSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 25,
+          "text": "25 ft (infill: average of the two adjacent houses, not less than 25 ft)"
+        },
+        "sideSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 7 ft (2nd story)"
+        },
+        "rearSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 35 ft (2nd story)"
+        }
+      }
+    },
+    {
+      "match": "^E-6$",
+      "label": "E-6 Single-Family Estate",
+      "section": "GMC ch. 21.04",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Family (3 or more): not permitted (--)",
+        "source": "he",
+        "cite": "Table 27 (p. 54)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 25,
+          "text": "Maximum 2 stories / not to exceed 25 ft"
+        },
+        "stories": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 2
+        },
+        "far": {
+          "source": "sf",
+          "cite": "Size",
+          "value": 0.35,
+          "text": "Maximum FAR 0.35 (excludes up to 400 sq ft of garages); lots over 10% average slope follow the RHR zone lot coverage rules instead"
+        },
+        "minLotSqFt": {
+          "source": "sf",
+          "cite": "Lot Standards table",
+          "text": "The table lists both 12,500 and 15,000 sq ft for E-6"
+        },
+        "frontSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 25,
+          "text": "25 ft (infill: average of the two adjacent houses, not less than 25 ft)"
+        },
+        "sideSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 7 ft (2nd story)"
+        },
+        "rearSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 35 ft (2nd story)"
+        }
+      }
+    },
+    {
+      "match": "^E-7$",
+      "label": "E-7 Single-Family Estate",
+      "section": "GMC ch. 21.04",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Family (3 or more): not permitted (--)",
+        "source": "he",
+        "cite": "Table 27 (p. 54)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 25,
+          "text": "Maximum 2 stories / not to exceed 25 ft"
+        },
+        "stories": {
+          "source": "sf",
+          "cite": "Height",
+          "value": 2
+        },
+        "far": {
+          "source": "sf",
+          "cite": "Size",
+          "value": 0.35,
+          "text": "Maximum FAR 0.35 (excludes up to 400 sq ft of garages); lots over 10% average slope follow the RHR zone lot coverage rules instead"
+        },
+        "minLotSqFt": {
+          "source": "sf",
+          "cite": "Lot Standards table",
+          "text": "See official zoning map"
+        },
+        "frontSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 25,
+          "text": "25 ft (infill: average of the two adjacent houses, not less than 25 ft)"
+        },
+        "sideSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 7 ft (2nd story)"
+        },
+        "rearSetbackFt": {
+          "source": "sf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "4 ft (1st story); 35 ft (2nd story)"
+        }
+      }
+    },
+    {
+      "match": "^RHR$",
+      "label": "RHR Rural Hillside Residential",
+      "section": "GMC ch. 21.04",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Family (3 or more): not permitted in RHR (--)",
+        "source": "he",
+        "cite": "Table 27 (p. 54)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "rhr",
+          "cite": "Lot Standards table (p. 1)",
+          "value": 43560
+        },
+        "heightFt": {
+          "source": "rhr",
+          "cite": "Height (p. 2)",
+          "value": 25,
+          "text": "Maximum 2 stories / 25 ft"
+        },
+        "stories": {
+          "source": "rhr",
+          "cite": "Height (p. 2)",
+          "value": 2
+        },
+        "far": {
+          "source": "rhr",
+          "cite": "Lot Coverage (p. 1)",
+          "text": "Floor Area Ratio (FAR) does not apply to RHR zone and hillside development"
+        },
+        "lotCoveragePct": {
+          "source": "rhr",
+          "cite": "Lot Coverage table (p. 1)",
+          "value": 25,
+          "text": "By average slope of lot: 25% (10% to <25%), 20% (25% to <35%), 15% (35% to <40%), 10% (40% to <45%), 5% (45% or greater)"
+        },
+        "frontSetbackFt": {
+          "source": "rhr",
+          "cite": "Setbacks table (p. 1)",
+          "value": 40,
+          "text": "Greater of 40 ft or 10% of lot depth, measured from the street"
+        },
+        "sideSetbackFt": {
+          "source": "rhr",
+          "cite": "Setbacks table (p. 1)",
+          "value": 30,
+          "text": "30 ft, and both side yards must total at least 30% of lot width"
+        },
+        "rearSetbackFt": {
+          "source": "rhr",
+          "cite": "Setbacks table (p. 1)",
+          "value": 50,
+          "text": "Greater of 50 ft or 20% of lot depth"
+        }
+      }
+    },
+    {
+      "match": "^LGA$",
+      "label": "LGA Limited Garden Apartment",
+      "section": "GMC § 21.04.020",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family (3 or more): P",
+        "source": "he",
+        "cite": "Table 27 (p. 54)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "mf",
+          "cite": "Lot and Density Standards table",
+          "value": 40000
+        },
+        "lotAreaPerUnit": {
+          "source": "mf",
+          "cite": "Lot and Density Standards table",
+          "value": 5500
+        },
+        "heightFt": {
+          "source": "mf",
+          "cite": "Height",
+          "value": 25,
+          "text": "Maximum 2 stories and 25 ft where more than 40 ft from a single family zone; 2 stories and 20 ft within 40 ft of a single family zone"
+        },
+        "stories": {
+          "source": "mf",
+          "cite": "Height",
+          "value": 2
+        },
+        "frontSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "1st story: 4 ft; 2nd story: 10 ft"
+        },
+        "rearSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "1st story: 4 ft; 2nd story: 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^GA$",
+      "label": "GA Garden Apartment",
+      "section": "GMC § 21.04.020",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family (3 or more): P",
+        "source": "he",
+        "cite": "Table 27 (p. 54)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "mf",
+          "cite": "Lot and Density Standards table",
+          "value": 40000
+        },
+        "lotAreaPerUnit": {
+          "source": "mf",
+          "cite": "Lot and Density Standards table",
+          "value": 4000
+        },
+        "heightFt": {
+          "source": "mf",
+          "cite": "Height",
+          "value": 25,
+          "text": "Maximum 2 stories and 25 ft where more than 40 ft from a single family zone; 2 stories and 20 ft within 40 ft of a single family zone"
+        },
+        "stories": {
+          "source": "mf",
+          "cite": "Height",
+          "value": 2
+        },
+        "frontSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "1st story: 4 ft; 2nd story: 10 ft"
+        },
+        "rearSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "1st story: 4 ft; 2nd story: 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^R-2$",
+      "label": "R-2 Restricted Multiple-Family Residential",
+      "section": "GMC § 21.04.020",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family (3 or more): P",
+        "source": "he",
+        "cite": "Table 27 (p. 54)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "mf",
+          "cite": "Lot and Density Standards table",
+          "value": 10000
+        },
+        "lotAreaPerUnit": {
+          "source": "mf",
+          "cite": "Lot and Density Standards table",
+          "value": 3000
+        },
+        "heightFt": {
+          "source": "mf",
+          "cite": "Height",
+          "value": 25,
+          "text": "Maximum 2 stories and 25 ft where more than 40 ft from a single family zone; 2 stories and 20 ft within 40 ft of a single family zone"
+        },
+        "stories": {
+          "source": "mf",
+          "cite": "Height",
+          "value": 2
+        },
+        "frontSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "1st story: 4 ft; 2nd story: 10 ft"
+        },
+        "rearSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "1st story: 4 ft; 2nd story: 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^R-3$",
+      "label": "R-3 Multiple-Family Residential",
+      "section": "GMC § 21.04.020",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family (3 or more): P",
+        "source": "he",
+        "cite": "Table 27 (p. 54)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "source": "mf",
+          "cite": "Lot and Density Standards table",
+          "value": 10000
+        },
+        "lotAreaPerUnit": {
+          "source": "mf",
+          "cite": "Lot and Density Standards table",
+          "value": 2200
+        },
+        "heightFt": {
+          "source": "mf",
+          "cite": "Height",
+          "value": 25,
+          "text": "Maximum 2 stories and 25 ft where more than 40 ft from a single family zone; 2 stories and 20 ft within 40 ft of a single family zone"
+        },
+        "stories": {
+          "source": "mf",
+          "cite": "Height",
+          "value": 2
+        },
+        "frontSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "1st story: 4 ft; 2nd story: 10 ft"
+        },
+        "rearSetbackFt": {
+          "source": "mf",
+          "cite": "Setbacks table",
+          "value": 4,
+          "text": "1st story: 4 ft; 2nd story: 10 ft"
+        }
+      }
+    },
+    {
+      "match": "^PR$",
+      "label": "PR Planned Redevelopment",
+      "section": "GMC Title 21",
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Flexibility in Development Standards (p. 49)",
+          "text": "The Zoning Code does not set residential development standards for the PR zone; residential standards are established by the City Council through development plan review"
+        }
+      }
+    },
+    {
+      "match": "^AHSP C-HR$",
+      "label": "Arrow Highway SP — Corridor High Density Residential (C-HR)",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P",
+        "source": "ahsp",
+        "cite": "Exhibit 2.4 Allowable Land Uses, Residential Uses (p. 2-29)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 30,
+          "text": "30 du/ac maximum; 24 du/ac minimum at designated RHNA housing sites only (note 1)"
+        },
+        "heightFt": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 45,
+          "text": "3 stories, not to exceed 45 feet (additional height may be allowed for visual relief and excellence in design, per Planning Director)"
+        },
+        "stories": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 3
+        }
+      }
+    },
+    {
+      "match": "^AHSP (C-R3|CR-3)$",
+      "label": "Arrow Highway SP — Corridor Medium High Density Residential (C-R3)",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P",
+        "source": "ahsp",
+        "cite": "Exhibit 2.4 Allowable Land Uses, Residential Uses (p. 2-29)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 20,
+          "text": "20 du/ac maximum; 16 du/ac minimum at designated RHNA housing sites only (note 1)"
+        },
+        "heightFt": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 25,
+          "text": "2 stories, not to exceed 25 feet"
+        },
+        "stories": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 2
+        }
+      }
+    },
+    {
+      "match": "^AHSP C-BR$",
+      "label": "Arrow Highway SP — Corridor Buffer Residential (C-BR)",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P",
+        "source": "ahsp",
+        "cite": "Exhibit 2.4 Allowable Land Uses, Residential Uses (p. 2-29)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 20,
+          "text": "20 du/ac maximum; 16 du/ac minimum at designated RHNA housing sites only (note 1)"
+        },
+        "heightFt": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 25,
+          "text": "2 stories, not to exceed 25 feet"
+        },
+        "stories": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 2
+        },
+        "minLotSqFt": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 43560,
+          "text": "1 acre minimum parcel size"
+        }
+      }
+    },
+    {
+      "match": "^AHSP C-R2$",
+      "label": "Arrow Highway SP — Corridor Medium Density Residential (C-R2)",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P",
+        "source": "ahsp",
+        "cite": "Exhibit 2.4 Allowable Land Uses, Residential Uses (p. 2-29)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 15,
+          "text": "15 du/ac maximum; 12 du/ac minimum at designated RHNA housing sites only (note 1)"
+        },
+        "heightFt": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 25,
+          "text": "2 stories, not to exceed 25 feet"
+        },
+        "stories": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-12)",
+          "value": 2
+        }
+      }
+    },
+    {
+      "match": "^AHSP MU-T$",
+      "label": "Arrow Highway SP — Transition Mixed-Use (MU-T)",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P",
+        "source": "ahsp",
+        "cite": "Exhibit 2.4 Allowable Land Uses, Residential Uses (p. 2-29)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 30,
+          "text": "30 du/ac maximum; 24 du/ac minimum at designated RHNA housing sites only (note 1)"
+        },
+        "heightFt": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 45,
+          "text": "3 stories, not to exceed 45 feet (additional height may be allowed for visual relief and excellence in design, per Planning Director; note 2: one-story increase for mixed-use projects keeping or rebuilding existing commercial square footage)"
+        },
+        "stories": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 3
+        },
+        "far": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "text": "Commercial 0.5 FAR (mixed-use residential set by 30 du/ac)"
+        }
+      }
+    },
+    {
+      "match": "^AHSP MU-CC$",
+      "label": "Arrow Highway SP — Commercial Core Mixed-Use (MU-CC)",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P",
+        "source": "ahsp",
+        "cite": "Exhibit 2.4 Allowable Land Uses, Residential Uses (p. 2-29)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-14)",
+          "value": 30,
+          "text": "30 du/ac maximum; 24 du/ac minimum at designated RHNA housing sites only (note 1)"
+        },
+        "heightFt": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-14)",
+          "value": 45,
+          "text": "3 stories, not to exceed 45 feet (additional height may be allowed for visual relief and excellence in design, per Planning Director; note 2: one-story increase for mixed-use projects keeping or rebuilding existing commercial square footage)"
+        },
+        "stories": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-14)",
+          "value": 3
+        },
+        "far": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-14)",
+          "text": "Commercial 0.5 FAR (mixed-use residential set by 30 du/ac)"
+        }
+      }
+    },
+    {
+      "match": "^AHSP MU-NC$",
+      "label": "Arrow Highway SP — Neighborhood Commercial Mixed-Use (MU-NC)",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P",
+        "source": "ahsp",
+        "cite": "Exhibit 2.4 Allowable Land Uses, Residential Uses (p. 2-29)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-14)",
+          "value": 30,
+          "text": "30 du/ac maximum; 24 du/ac minimum at designated RHNA housing sites only (note 1)"
+        },
+        "heightFt": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-14)",
+          "value": 45,
+          "text": "3 stories, not to exceed 45 feet (additional height may be allowed for visual relief and excellence in design, per Planning Director; note 2: one-story increase for mixed-use projects keeping or rebuilding existing commercial square footage)"
+        },
+        "stories": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-14)",
+          "value": 3
+        },
+        "far": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-14)",
+          "text": "Commercial 0.50 FAR (mixed-use residential set by 30 du/ac)"
+        }
+      }
+    },
+    {
+      "match": "^AHSP C-C3$",
+      "label": "Arrow Highway SP — Corridor Commercial (C-C3)",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multi-Family: not permitted (-); Mixed-Use Condominiums/Townhomes: - (1)(2) — note 2: mixed use (multifamily, residential and commercial) allowed if commercial square footage is equal to or greater than existing, with no less than 50% of total combined square footage commercial or other non-residential",
+        "source": "ahsp",
+        "cite": "Exhibit 2.4 Allowable Land Uses, Residential Uses (p. 2-29)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 35,
+          "text": "2 stories, not to exceed 35 feet"
+        },
+        "stories": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 2
+        },
+        "far": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 0.5,
+          "text": "0.5 FAR (note 2)"
+        }
+      }
+    },
+    {
+      "match": "^AHSP C-I$",
+      "label": "Arrow Highway SP — Corridor Industrial (C-I)",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multi-Family: not permitted (-); Mixed-Use Condominiums/Townhomes: - (1)(2) — note 2: mixed use (multifamily, residential and commercial) allowed if commercial square footage is equal to or greater than existing, with no less than 50% of total combined square footage commercial or other non-residential",
+        "source": "ahsp",
+        "cite": "Exhibit 2.4 Allowable Land Uses, Residential Uses (p. 2-29)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 35,
+          "text": "2 stories, not to exceed 35 feet"
+        },
+        "stories": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 2
+        },
+        "far": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 0.5,
+          "text": "0.5 FAR (note 2)"
+        }
+      }
+    },
+    {
+      "match": "^AHSP MU-I$",
+      "label": "Arrow Highway SP — Office/Light Industrial Mixed-Use (MU-I)",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multi-Family: not permitted (-); Mixed-Use Condominiums/Townhomes: - (1)(2) — note 2: mixed use (multifamily, residential and commercial) allowed if commercial square footage is equal to or greater than existing, with no less than 50% of total combined square footage commercial or other non-residential",
+        "source": "ahsp",
+        "cite": "Exhibit 2.4 Allowable Land Uses, Residential Uses (p. 2-29)"
+      },
+      "standards": {
+        "heightFt": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 35,
+          "text": "2 stories, not to exceed 35 feet"
+        },
+        "stories": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 2
+        },
+        "far": {
+          "source": "ahsp",
+          "cite": "Exhibit 2.3 (p. 2-13)",
+          "value": 0.5,
+          "text": "0.5 FAR (note 2)"
+        }
+      }
+    },
+    {
+      "match": "^RT66-TCMU$",
+      "label": "Route 66 Corridor SP — Town Center Mixed Use (TCMU)",
+      "section": "GMC ch. 21.10",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family Residential: P (apartments, condominiums, townhomes)",
+        "source": "he",
+        "cite": "Table 28 (p. 54)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 21 (p. 44); Table 36 (p. 75)",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 45
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 3
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 1,
+          "text": "0.50 (commercial); 1.0 (mixed-use)"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 0
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 0
+        }
+      }
+    },
+    {
+      "match": "^RT66-BG$",
+      "label": "Route 66 Corridor SP — Barranca Gateway (BG)",
+      "section": "GMC ch. 21.10",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family Residential: P (apartments, condominiums, townhomes)",
+        "source": "he",
+        "cite": "Table 28 (p. 54)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 21 (p. 44); Table 36 (p. 75)",
+          "text": "20 du/ac (2022); the Housing Element commits to restoring 30 du/ac"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 35,
+          "text": "35 ft (2022)"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 25 (p. 51); Table 36 (p. 75)",
+          "text": "2 stories (2022); the Housing Element commits to allowing 3 stories"
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 0.75,
+          "text": "0.35 (commercial); 0.75 (mixed-use)"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 0
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 0
+        }
+      }
+    },
+    {
+      "match": "^RT66-CRR$",
+      "label": "Route 66 Corridor SP — Central Route 66 Residential (CRR)",
+      "section": "GMC ch. 21.10",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family Residential: P (apartments, condominiums, townhomes)",
+        "source": "he",
+        "cite": "Table 28 (p. 54)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 21 (p. 44); Table 36 (p. 75)",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 45
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 3
+        },
+        "far": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 0.3
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 15
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 10
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 25 (p. 51)",
+          "value": 10
+        }
+      }
+    },
+    {
+      "match": "^CCAP-T-4$",
+      "label": "Civic Center Area Plan — T-4 Village Edge",
+      "section": "Civic Center Area Plan",
+      "url": "https://ecode360.com/43768815",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family Residential: P",
+        "source": "he",
+        "cite": "Table 29 (p. 54)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 22 (p. 45)",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "value": 25
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "value": 2
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "value": 20
+        }
+      }
+    },
+    {
+      "match": "^CCAP-T-5$",
+      "label": "Civic Center Area Plan — T-5 Village Core",
+      "section": "Civic Center Area Plan",
+      "url": "https://ecode360.com/43768815",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multiple-Family Residential: P; not allowed fronting Glendora Avenue in T-5 on the ground floor",
+        "source": "he",
+        "cite": "Table 29 (p. 54)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 22 (p. 45)",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "value": 45
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "value": 3
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "text": "0–5 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "value": 0
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "value": 0
+        }
+      }
+    },
+    {
+      "match": "^CCAP-T-5A$",
+      "label": "Civic Center Area Plan — T-5A Village Transition",
+      "section": "Civic Center Area Plan",
+      "url": "https://ecode360.com/43768815",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Family Residential: P",
+        "source": "he",
+        "cite": "Table 29 (p. 54)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 22 (p. 45)",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "value": 45
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "value": 3
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "text": "5–10 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "text": "0–10 ft"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 26 (p. 52)",
+          "text": "0–15 ft"
+        }
+      }
+    }
+  ]
+}
