@@ -182,7 +182,7 @@ The Legislature finds and declares all of the following:
 
 (b) **Agreement.** Every district on the map is defined in the agency's regulations, and every district defined in the regulations either appears on the map or is marked as unused.
 
-(c) **Completeness.** Every standard is expressed in a form allowed by Section [65999.22](c). A standard published only as prose is not accepted.
+(c) **Completeness.** Every standard is expressed in a form allowed by Section [65999.22]\(c). A standard published only as prose is not accepted.
 
 (d) **Adoption.** Each record cites the adopting ordinance or resolution, its number, the date adopted, and the date effective. Each such instrument is published as the complete, signed text the legislative body adopted. A draft, a summary, or an incomplete copy is not accepted.
 
@@ -241,7 +241,7 @@ The Legislature finds and declares all of the following:
 
 **[65999.32]. Standards must be objective and computable.**
 
-(a) Each standard shall be expressed as described in Section [65999.22](c).
+(a) Each standard shall be expressed as described in Section [65999.22]\(c).
 
 (b) Where a standard varies by location, the local agency shall publish a map of the areas where each value applies. A range of values, without that map, does not satisfy this section.
 
@@ -347,7 +347,7 @@ The Legislature finds and declares all of the following:
 
 (j) **Every other state or regional agency.** Any other map or finding on which the application of a state housing law to a site depends.
 
-**[65999.51]. The statutes.** The Legislative Counsel shall make the current and historical text of every California code section available through a free, documented interface that meets the requirements of Section [65999.21](a) and (b).
+**[65999.51]. The statutes.** The Legislative Counsel shall make the current and historical text of every California code section available through a free, documented interface that meets the requirements of Section [65999.21]\(a) and (b).
 
 **[65999.52]. No closed formats.** On and after the compliance date, no state agency shall publish data that determines the application of a land-use or housing law only as an interactive dashboard, a PDF, an image, a workbook, or behind a login, a CAPTCHA, or a license restricting use.
 
@@ -428,7 +428,7 @@ The Legislature finds and declares all of the following:
 
 (c) Each designation under subdivision (b) shall be published in the Registry.
 
-> *Drafter's note: [65999.64](b) abolishes historic districts as zoning overlays. Individual landmarks remain. This is a significant policy choice. A softer version would allow existing historic districts to remain, but forbid new ones and forbid any district rule on use, density, height, or floor area.*
+> *Drafter's note: [65999.64]\(b) abolishes historic districts as zoning overlays. Individual landmarks remain. This is a significant policy choice. A softer version would allow existing historic districts to remain, but forbid new ones and forbid any district rule on use, density, height, or floor area.*
 
 **[65999.65]. Boundaries.**
 
@@ -615,63 +615,63 @@ Each problem below was met while building this site. Sources: `docs/HANDOFF.md`,
 
 | # | Problem | Examples | Answered by |
 |---|---|---|---|
-| 1 | Code publishers answer automated reading with bot challenges | Municode, eCode360, American Legal, Code Publishing (Bellflower, Gardena, Inglewood, Lakewood, Lynwood, Palmdale, Redondo Beach, Torrance, Pasadena) | §§ [65999.21](b), [65999.34](a)–(b) |
-| 2 | City websites refuse automated requests | Downey, Pomona, Whittier (Akamai), Burbank (Cloudflare), Glendale, Lancaster, West Hollywood, Inglewood; LA County planning (Incapsula) | §§ [65999.34](c), [65999.35] |
-| 3 | Adopted ordinance not served to software | Los Angeles City Clerk, Ord. 188968 | §§ [65999.24](d), [65999.34](c) |
+| 1 | Code publishers answer automated reading with bot challenges | Municode, eCode360, American Legal, Code Publishing (Bellflower, Gardena, Inglewood, Lakewood, Lynwood, Palmdale, Redondo Beach, Torrance, Pasadena) | §§ [65999.21]\(b), [65999.34]\(a)–(b) |
+| 2 | City websites refuse automated requests | Downey, Pomona, Whittier (Akamai), Burbank (Cloudflare), Glendale, Lancaster, West Hollywood, Inglewood; LA County planning (Incapsula) | §§ [65999.34]\(c), [65999.35] |
+| 3 | Adopted ordinance not served to software | Los Angeles City Clerk, Ord. 188968 | §§ [65999.24]\(d), [65999.34]\(c) |
 | 4 | State statute website blocks scripts | leginfo.legislature.ca.gov | § [65999.51] |
-| 5 | State findings only in a dashboard | HCD enforcement letters in Power BI | §§ [65999.50](a), [65999.52] |
-| 6 | State data only as PDF or workbook | HCD default density memo; CTCAC opportunity map summary workbook | §§ [65999.21](f), [65999.52] |
-| 7 | State-relied data behind a login, CAPTCHA, or noncommercial license | Statewide VMT compilation (Data Basin login; LCI Site Check reCAPTCHA; CC BY-NC) | §§ [65999.21](a)–(b), [65999.50](b), [65999.52] |
-| 8 | Data the law relies on has no public map | Water Board GeoTracker (Cortese list); sea-level rise for § 65913.4(a)(6)(A)(iii); Caltrans highway access control | §§ [65999.45], [65999.50](c), (f), (g) |
-| 9 | Regional models missing or inconsistent | VMT in Kern, Tulare, Stanislaus, San Joaquin and other regions, where only the Caltrans model exists and runs 2–3× low | §§ [65999.45], [65999.50](b) |
-| 10 | Zoning servers refuse other websites (no CORS) | West Sacramento, Santa Clarita | § [65999.21](b)(4); § [65999.80] (state hosting) |
-| 11 | Zoning layers behind a login | Stanton, Redwood City | § [65999.21](a) |
-| 12 | Expired certificates; servers not answering | Placer County; Nevada and Inyo counties | § [65999.21](b)(5), (d); § [65999.80] |
-| 13 | Rate limiting with bot challenges | LA County GIS (Incapsula) | § [65999.21](b)(2)–(3) |
-| 14 | Regional server outages | SCAG's SB 79 server down, Dec. 1, 2026 | § [65999.21](d); § [65999.50](b) |
-| 15 | Revised zoning published as a new layer, so the old one silently goes stale | Oakland (per ordinance), Pomona and Whittier (by year), Kern assessor (by year), Colma, Norwalk | § [65999.21](c) |
-| 16 | No update date on a layer | Vista, Dublin, Belmont, Los Altos, Newport Beach, Carlsbad, Foster City, Lancaster, unincorporated Orange County | § [65999.24](d); Schedule A (Version) |
-| 17 | Layers years out of date | Arcadia (2013), Fullerton (2017), Menlo Park and Monrovia (2018), Laguna Beach and Irwindale (2019), San Fernando ("2013"); San Mateo County parcels (2022) | §§ [65999.23](a), [65999.33] |
+| 5 | State findings only in a dashboard | HCD enforcement letters in Power BI | §§ [65999.50]\(a), [65999.52] |
+| 6 | State data only as PDF or workbook | HCD default density memo; CTCAC opportunity map summary workbook | §§ [65999.21]\(f), [65999.52] |
+| 7 | State-relied data behind a login, CAPTCHA, or noncommercial license | Statewide VMT compilation (Data Basin login; LCI Site Check reCAPTCHA; CC BY-NC) | §§ [65999.21]\(a)–(b), [65999.50]\(b), [65999.52] |
+| 8 | Data the law relies on has no public map | Water Board GeoTracker (Cortese list); sea-level rise for § 65913.4(a)(6)(A)(iii); Caltrans highway access control | §§ [65999.45], [65999.50]\(c), (f), (g) |
+| 9 | Regional models missing or inconsistent | VMT in Kern, Tulare, Stanislaus, San Joaquin and other regions, where only the Caltrans model exists and runs 2–3× low | §§ [65999.45], [65999.50]\(b) |
+| 10 | Zoning servers refuse other websites (no CORS) | West Sacramento, Santa Clarita | § [65999.21]\(b)(4); § [65999.80] (state hosting) |
+| 11 | Zoning layers behind a login | Stanton, Redwood City | § [65999.21]\(a) |
+| 12 | Expired certificates; servers not answering | Placer County; Nevada and Inyo counties | § [65999.21]\(b)(5), (d); § [65999.80] |
+| 13 | Rate limiting with bot challenges | LA County GIS (Incapsula) | § [65999.21]\(b)(2)–(3) |
+| 14 | Regional server outages | SCAG's SB 79 server down, Dec. 1, 2026 | § [65999.21]\(d); § [65999.50]\(b) |
+| 15 | Revised zoning published as a new layer, so the old one silently goes stale | Oakland (per ordinance), Pomona and Whittier (by year), Kern assessor (by year), Colma, Norwalk | § [65999.21]\(c) |
+| 16 | No update date on a layer | Vista, Dublin, Belmont, Los Altos, Newport Beach, Carlsbad, Foster City, Lancaster, unincorporated Orange County | § [65999.24]\(d); Schedule A (Version) |
+| 17 | Layers years out of date | Arcadia (2013), Fullerton (2017), Menlo Park and Monrovia (2018), Laguna Beach and Irwindale (2019), San Fernando ("2013"); San Mateo County parcels (2022) | §§ [65999.23]\(a), [65999.33] |
 | 18 | No zoning layer at all | About 60 cities in SB 79 counties and many more elsewhere (Mission Viejo, Compton, South Gate, Hawthorne, Santa Rosa, Moreno Valley, Salinas …) | § [65999.30]; § [65999.80] |
 | 19 | Only third-party copies exist | Santa Ana (consultant), Gilroy and San Fernando (students), Berkeley (corridor study copy), Half Moon Bay, Laguna Niguel, Norwalk, Delano, Hillsborough | §§ [65999.30], [65999.36] |
-| 20 | Layer covers only part of the city | Berkeley (study corridors), El Monte (downtown) | § [65999.24](a) |
-| 21 | Layer shows proposed, draft, or working zoning | Lomita (proposed only), Vallejo ("Zoning_Draft" with review notes) | § [65999.24](e) |
-| 22 | Map and code use different zone names | Palmdale (map has old names, code has new) | § [65999.24](b) |
-| 23 | Map shows both old and new districts | Carson | § [65999.24](e) |
-| 24 | Map shows general plan designation or zone category, not the zone | Lynwood, Downey, South Pasadena (old code next to 2023 GP designation) | §§ [65999.30](a), (c), [65999.41](b) |
-| 25 | Map wrong on a landmark | Torrance (Del Amo Fashion Center as R3) | §§ [65999.24], [65999.33](e), [65999.41] |
-| 26 | Parcels with no zone | West Covina (~1% of parcels) | § [65999.24](a) |
+| 20 | Layer covers only part of the city | Berkeley (study corridors), El Monte (downtown) | § [65999.24]\(a) |
+| 21 | Layer shows proposed, draft, or working zoning | Lomita (proposed only), Vallejo ("Zoning_Draft" with review notes) | § [65999.24]\(e) |
+| 22 | Map and code use different zone names | Palmdale (map has old names, code has new) | § [65999.24]\(b) |
+| 23 | Map shows both old and new districts | Carson | § [65999.24]\(e) |
+| 24 | Map shows general plan designation or zone category, not the zone | Lynwood, Downey, South Pasadena (old code next to 2023 GP designation) | §§ [65999.30]\(a), (c), [65999.41]\(b) |
+| 25 | Map wrong on a landmark | Torrance (Del Amo Fashion Center as R3) | §§ [65999.24], [65999.33]\(e), [65999.41] |
+| 26 | Parcels with no zone | West Covina (~1% of parcels) | § [65999.24]\(a) |
 | 27 | Layer has no zone field, or several zones packed in one field | Ojai, Yuba City; "C-1; PR" | §§ [65999.22], [65999.31] |
-| 28 | Zoning split across layers | Del Norte County (coastal and non-coastal) | § [65999.24](a) |
-| 29 | Same-named places in other states returned by search | Ripon WI, Auburn AL, Sanger TX, Lodi WI, Ephraim UT, Arlington TX | § [65999.22](b) |
-| 30 | Ordinance adopted, map not yet updated | Pasadena North Lake (Ord. 7477); Inglewood; Carson | § [65999.33](a)–(c) |
-| 31 | Plan approved, ordinance pending | Pasadena Fair Oaks Orange Grove | § [65999.24](e) |
-| 32 | Only draft versions of adopted plans available | Inglewood Westchester/Veterans and Crenshaw/Imperial TOD plans | § [65999.24](d) |
-| 33 | Adopted ordinance posted without its first and signature pages | Pico Rivera Ord. 1201 | § [65999.24](d) |
+| 28 | Zoning split across layers | Del Norte County (coastal and non-coastal) | § [65999.24]\(a) |
+| 29 | Same-named places in other states returned by search | Ripon WI, Auburn AL, Sanger TX, Lodi WI, Ephraim UT, Arlington TX | § [65999.22]\(b) |
+| 30 | Ordinance adopted, map not yet updated | Pasadena North Lake (Ord. 7477); Inglewood; Carson | § [65999.33]\(a)–(c) |
+| 31 | Plan approved, ordinance pending | Pasadena Fair Oaks Orange Grove | § [65999.24]\(e) |
+| 32 | Only draft versions of adopted plans available | Inglewood Westchester/Veterans and Crenshaw/Imperial TOD plans | § [65999.24]\(d) |
+| 33 | Adopted ordinance posted without its first and signature pages | Pico Rivera Ord. 1201 | § [65999.24]\(d) |
 | 34 | Standards not published as data anywhere | Nearly every city; standards read from housing elements several years old | §§ [65999.30], [65999.31] |
-| 35 | Summary charts disclaim being the law | Los Angeles (CP-7150), West Covina | §§ [65999.31](e), [65999.41] |
-| 36 | Standards with no single figure | "20% of lot depth, 25 ft max"; LA RFAR in subsection C.5 | § [65999.22](c); § [65999.32](a) |
-| 37 | Standards set by maps that are never published | Pasadena specific plans; Alhambra RH by area; Inglewood MU-1 subdistricts | § [65999.32](b) |
-| 38 | "Prevailing" or compatibility-based standards | Inglewood TOD "prevailing" street setback | § [65999.32](e) |
-| 39 | Silence read as "no maximum" | Commercial and mixed-use zones | § [65999.32](c) |
-| 40 | Rounding rules and units-by-lot tables | Pasadena RM; Alhambra | § [65999.32](d); § [65999.22](c)(3) |
-| 41 | Alternative "flexible" standards | Alhambra § 23.12.060 | § [65999.31](c) |
-| 42 | Overlays not mapped, or mapped in a separate field | Bellflower, Pico Rivera, Gardena MUO, West Hollywood incentive overlay | §§ [65999.30](b), [65999.31]; Part 2 § [65999.63](a) |
-| 43 | Parcel-specific conditions and limitations | Los Angeles Q, T, D; CPIO, CDO, RIO, HPOZ | §§ [65999.30](b), [65999.31]; Part 2 § [65999.63](c) |
-| 44 | Density set by GP designation and suffix, not zone | Unincorporated LA County (H9, H18, H30 …) | § [65999.31]; Part 2 § [65999.67](a) |
-| 45 | Specific plans, PD zones, community standards districts | Nearly every city; LA County CSDs | §§ [65999.30](b), [65999.31]; Part 2 §§ [65999.63](a)–(b), [65999.67](b) |
-| 46 | Use tables ambiguous or contradictory on apartments | Monterey Park (element says mixed use allowed; table says not permitted); Pasadena RS | § [65999.30](d); Part 2 § [65999.61] |
-| 47 | Inclusionary requirements varying by unmapped area | LA County submarkets; Long Beach | §§ [65999.30](e), [65999.31](a)(12) |
-| 48 | Inclusionary program not findable | Most of the cities in `data/zone-standards/` | § [65999.30](e) |
-| 49 | Local density bonus provisions superseded but still on the books | Pasadena PMC ch. 17.43 (35% table; Central District subdistricts that no longer exist) | § [65999.33](d) |
-| 50 | Local SB 79 ordinances with no published parcel coverage | Cities with ordinances in force but no parcel list | §§ [65999.30](g), [65999.44] |
-| 51 | Historic registers and plan boundaries spotty | Published by a few dozen cities only | § [65999.30](b), (h) |
+| 35 | Summary charts disclaim being the law | Los Angeles (CP-7150), West Covina | §§ [65999.31]\(e), [65999.41] |
+| 36 | Standards with no single figure | "20% of lot depth, 25 ft max"; LA RFAR in subsection C.5 | § [65999.22]\(c); § [65999.32]\(a) |
+| 37 | Standards set by maps that are never published | Pasadena specific plans; Alhambra RH by area; Inglewood MU-1 subdistricts | § [65999.32]\(b) |
+| 38 | "Prevailing" or compatibility-based standards | Inglewood TOD "prevailing" street setback | § [65999.32]\(e) |
+| 39 | Silence read as "no maximum" | Commercial and mixed-use zones | § [65999.32]\(c) |
+| 40 | Rounding rules and units-by-lot tables | Pasadena RM; Alhambra | § [65999.32]\(d); § [65999.22]\(c)(3) |
+| 41 | Alternative "flexible" standards | Alhambra § 23.12.060 | § [65999.31]\(c) |
+| 42 | Overlays not mapped, or mapped in a separate field | Bellflower, Pico Rivera, Gardena MUO, West Hollywood incentive overlay | §§ [65999.30]\(b), [65999.31]; Part 2 § [65999.63]\(a) |
+| 43 | Parcel-specific conditions and limitations | Los Angeles Q, T, D; CPIO, CDO, RIO, HPOZ | §§ [65999.30]\(b), [65999.31]; Part 2 § [65999.63]\(c) |
+| 44 | Density set by GP designation and suffix, not zone | Unincorporated LA County (H9, H18, H30 …) | § [65999.31]; Part 2 § [65999.67]\(a) |
+| 45 | Specific plans, PD zones, community standards districts | Nearly every city; LA County CSDs | §§ [65999.30]\(b), [65999.31]; Part 2 §§ [65999.63]\(a)–(b), [65999.67]\(b) |
+| 46 | Use tables ambiguous or contradictory on apartments | Monterey Park (element says mixed use allowed; table says not permitted); Pasadena RS | § [65999.30]\(d); Part 2 § [65999.61] |
+| 47 | Inclusionary requirements varying by unmapped area | LA County submarkets; Long Beach | §§ [65999.30]\(e), [65999.31]\(a)(12) |
+| 48 | Inclusionary program not findable | Most of the cities in `data/zone-standards/` | § [65999.30]\(e) |
+| 49 | Local density bonus provisions superseded but still on the books | Pasadena PMC ch. 17.43 (35% table; Central District subdistricts that no longer exist) | § [65999.33]\(d) |
+| 50 | Local SB 79 ordinances with no published parcel coverage | Cities with ordinances in force but no parcel list | §§ [65999.30]\(g), [65999.44] |
+| 51 | Historic registers and plan boundaries spotty | Published by a few dozen cities only | § [65999.30]\(b), (h) |
 | 52 | Statute silent on sites partly in a mapped area | Fire zones (§ 65912.161; § 65913.4(a)(6)(D)) | § [65999.43] |
 | 53 | Counties with no current parcel layer of their own | Kings, Butte, Glenn, Plumas, Modoc, Sierra, Trinity, Tehama, Amador | § [65999.23] |
-| 54 | Assessor land-use codes incompatible, or missing | Each county has its own; many publish none | § [65999.23](b) |
+| 54 | Assessor land-use codes incompatible, or missing | Each county has its own; many publish none | § [65999.23]\(b) |
 | 55 | Hundreds of distinct local zone types | 143+ jurisdictions mapped, each with its own codes | Part 2 §§ [65999.60]–[65999.62] |
 
-Two problems are outside the state's reach and are not addressed. The USFWS wetlands server blocks headless browsers, and FEMA's National Flood Hazard Layer is federal. Section [65999.50](j) could be read to require the state to mirror such federal layers in the Registry. A future draft could say so expressly.
+Two problems are outside the state's reach and are not addressed. The USFWS wetlands server blocks headless browsers, and FEMA's National Flood Hazard Layer is federal. Section [65999.50]\(j) could be read to require the state to mirror such federal layers in the Registry. A future draft could say so expressly.
 
 ### B. What one Parcel Standards Record might look like (illustrative)
 
@@ -722,10 +722,10 @@ Under Part 2 the same parcel would need only this:
 ### C. Policy choices left to the author
 
 1. **Part 2's number of districts.** Seven, against Japan's thirteen. Merging RU into OS, or MR into C, would leave five.
-2. **Historic districts.** Section [65999.64](b) keeps individual landmarks and ends historic districts. A softer version would grandfather existing districts.
+2. **Historic districts.** Section [65999.64]\(b) keeps individual landmarks and ends historic districts. A softer version would grandfather existing districts.
 3. **No test without a map.** Section [65999.45] determines unmapped conditions in the project's favor. A softer version would require only that the agency publish within a year.
-4. **The housing element penalty.** Section [65999.71](a) makes noncompliance with this act open the builder's remedy. That is the act's strongest lever. Without it, enforcement rests on unenforceability and lawsuits.
+4. **The housing element penalty.** Section [65999.71]\(a) makes noncompliance with this act open the builder's remedy. That is the act's strongest lever. Without it, enforcement rests on unenforceability and lawsuits.
 5. **The numbers in Schedules B and C.** Every bracketed figure is a placeholder chosen to be at least as permissive as current state law (SB 79, SB 9, the SHRA). The author should set them.
 6. **Who runs the Registry.** HCD is chosen because it already enforces housing law and publishes the data this site uses best (the housing element compliance report and annual progress reports on data.ca.gov). The Governor's Office of Land Use and Climate Innovation is the alternative.
-7. **The reach of the apartment-ban section.** Section [65999.68] applies statewide. Its fair housing basis is strongest in high-resource tracts on the CTCAC/HCD Opportunity Map, which the Registry already carries under § [65999.50](d). If the statewide version cannot pass, limiting it to those tracts would be a fallback. It also takes effect only on the stated date. A more aggressive version would declare that subdivision (a) is declaratory of existing law, so existing apartment bans are already violations. That risks a court disagreeing, given § 8899.50(d).
-8. **The Coastal Act.** Section [65999.12](b) speeds the Coastal Commission's review but leaves its authority intact. A local coastal program must still be amended to use Part 2's districts.
+7. **The reach of the apartment-ban section.** Section [65999.68] applies statewide. Its fair housing basis is strongest in high-resource tracts on the CTCAC/HCD Opportunity Map, which the Registry already carries under § [65999.50]\(d). If the statewide version cannot pass, limiting it to those tracts would be a fallback. It also takes effect only on the stated date. A more aggressive version would declare that subdivision (a) is declaratory of existing law, so existing apartment bans are already violations. That risks a court disagreeing, given § 8899.50(d).
+8. **The Coastal Act.** Section [65999.12]\(b) speeds the Coastal Commission's review but leaves its authority intact. A local coastal program must still be amended to use Part 2's districts.
