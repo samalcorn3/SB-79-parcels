@@ -1,0 +1,301 @@
+{
+  "id": "culver-city",
+  "jurisdiction": "Culver City",
+  "status": "partial",
+  "checked": "2026-12-03",
+  "sources": [
+    {
+      "id": "ord003",
+      "title": "Ordinance No. 2025-003, Zoning Code Amendment P2024-0310-ZCA (adopted April 14, 2025), Exhibit A: CCMC § 17.210.020 Table 2-3 Residential District Development Standards (R1, R2)",
+      "publisher": "City of Culver City Planning and Development Department",
+      "url": "https://www.culvercity.gov/files/assets/public/v/1/documents/planning-amp-development/dobi-amp-ods/2025-04-14__ord-2025-003-approving-zoning-code-amendment-p2024-0310-zca-amending-ccmc_ocr.pdf",
+      "page": "https://www.culvercity.gov/Services/Building-Development/N-DOBI-and-ODS",
+      "kind": "bytes",
+      "sha256": "418b3212c675b1e6a88cb1272cd51f51c7865b65dd2608d27f95f60a828dfe73",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "ord002",
+      "title": "Ordinance No. 2025-002, Density Bonuses and Other Bonus Incentives (DOBI), CCMC Chapter 17.580 (adopted April 14, 2025)",
+      "publisher": "City of Culver City Planning and Development Department",
+      "url": "https://www.culvercity.gov/files/assets/public/v/1/documents/planning-amp-development/dobi-amp-ods/2025-04-14__ord-2025-002-density-bonuses-and-other-bonus-incentives-dobi-ordinance_signed-and-executed.pdf",
+      "page": "https://www.culvercity.gov/Services/Building-Development/N-DOBI-and-ODS",
+      "kind": "bytes",
+      "sha256": "f1a2c27c879a8875a01a4d004c2cd1687791fc2986b081279962a4ec873fd85e",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "guide",
+      "title": "Density and Other Bonus Incentives (DOBI) Affordable Housing Density Bonus User Guide (2025)",
+      "publisher": "City of Culver City Planning and Development Department",
+      "url": "https://www.culvercity.gov/files/assets/public/v/1/documents/planning-amp-development/dobi-amp-ods/dobi-affordable-housing-density-bonus_guide_final-2025.pdf",
+      "page": "https://www.culvercity.gov/Services/Building-Development/N-DOBI-and-ODS",
+      "kind": "bytes",
+      "sha256": "4c765337717487d9023a092b2749df5d7f96428bcabc617141b80c54c6fa3c5a",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "gp",
+      "title": "Culver City 2045 General Plan, Land Use and Community Design Element (2024), Table 2 General Plan Land Use Designations",
+      "publisher": "City of Culver City Planning and Development Department",
+      "url": "https://www.culvercity.gov/files/content/public/v/15/services/building-development/general-plan/land-use-and-community-design.pdf",
+      "page": "https://www.culvercity.gov/Services/Building-Development/General-Plan",
+      "kind": "bytes",
+      "sha256": "eb747eefa8b1b5205bc7b84782dd6ff7b96f03b1580c48c1bac2eecd6d209541",
+      "retrieved": "2026-12-03"
+    }
+  ],
+  "code": {
+    "name": "Culver City Municipal Code, Title 17 (Zoning Code)",
+    "url": "https://codelibrary.amlegal.com/codes/culvercity/latest/overview"
+  },
+  "notes": [
+    "Culver City's Zoning Code is hosted by American Legal Publishing, which blocks automated reading, so it was not read. Standards are read from the city's own documents: Ordinance No. 2025-003 (April 14, 2025), which restates § 17.210.020 Table 2-3 for R1 and R2; the 2045 General Plan Land Use Element (2024) Table 2, for the maximum density of each land use designation whose name matches the zoning layer's zone name; and the 2025 DOBI ordinance and user guide.",
+    "RLD, RMD, RHD, MU-1, MU-2, MU-MD, MU-HD and MU-I carry only a maximum density, taken from the General Plan designation of the same name (the zoning layer's own zone names, e.g. 'Mixed Use Medium'; the DOBI guide confirms MU-1/MU-2 = Mixed Use Corridor 1/2 and RLD = 35 du/ac). Their Zoning Code standards (§ 17.210.020 Table 2-4 for RLD/RMD/RHD; Chapter 17.220 for the mixed-use zones) were not read: height (the city's voter-adopted 56 ft limit and zone heights), setbacks, lot coverage and FAR are missing. The General Plan's FAR figures for mixed-use designations apply to nonresidential floor area only and are not recorded.",
+    "Not covered: MU-N and MUC-1 (Mixed Use Neighborhood), MU-DT (Mixed Use Downtown), FH-MD and FH-HD (Fox Hills mixed use), PD (planned development, set by comprehensive plan), and S (Studio, project-specific). No multifamily use-table entries were read for the mixed-use zones.",
+    "Inclusionary: not recorded. No city inclusionary ordinance or program page was found on the city's site; the city's local density bonus tiers (Ord. 2025-002) are voluntary."
+  ],
+  "densityBonus": {
+    "source": "ord002",
+    "cite": "CCMC §§ 17.580.025–17.580.030, Tables 5-3 and 5-4 (PDF pp. 10–12)",
+    "text": "Local Tier bonuses on top of State Density Bonus Law: projects adding affordable units equal to 50%, 75% (within ½ mile of a high-quality transit corridor) or 100% (within a Culver City Transit Priority Area) of the state minimum percentage get an extra bonus of 20%, 30% or 40% of that minimum; MU-1 and MU-2 projects qualifying for any Tier get a base density of 65 du/ac. Tier 2–4 projects may add Community Benefit bonuses (workforce housing, 3+ bedroom units, child care, public open space, neighborhood commercial, bus stop)."
+  },
+  "zones": [
+    {
+      "match": "^R1$",
+      "label": "R1 Single Family Residential",
+      "section": "CCMC § 17.210.020",
+      "url": "https://codelibrary.amlegal.com/codes/culvercity/latest/culvercity_ca/0-0-0-81797#JD_CHAPTER17.210",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Maximum 1 unit per parcel",
+        "source": "ord003",
+        "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "value": 8.7,
+          "text": "8.7 units/gross acre, maximum 1 unit per parcel",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "unitsPerLot": {
+          "value": 1,
+          "text": "Maximum 1 unit per parcel (ADUs under § 17.400.095)",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "far": {
+          "value": 0.45,
+          "text": "Maximum dwelling size: 0.45 floor area ratio",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "heightFt": {
+          "value": 30,
+          "text": "Flat roofs 27 ft; sloped roofs (3:12 or steeper) 30 ft",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "minLotSqFt": {
+          "value": 5000,
+          "text": "5,000 sq ft for new lots; minimum width 40 ft, depth 100 ft",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "frontSetbackFt": {
+          "value": 20,
+          "text": "20 ft; 25 ft for a second story, or any roof, parapet or front-facing facade above 18 ft",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "sideSetbackFt": {
+          "value": 5,
+          "text": "Interior side 5 ft minimum, within a 1:1 setback plane starting 18 ft above the side lot line; street side 5 ft (10 ft for two stories without a 5 ft second-floor stepback)",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "rearSetbackFt": {
+          "value": 15,
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        }
+      }
+    },
+    {
+      "match": "^R2$",
+      "label": "R2 Two Family Residential",
+      "section": "CCMC § 17.210.020",
+      "url": "https://codelibrary.amlegal.com/codes/culvercity/latest/culvercity_ca/0-0-0-81797#JD_CHAPTER17.210",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Maximum 2 units per parcel",
+        "source": "ord003",
+        "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "value": 17.4,
+          "text": "17.4 units/acre, maximum 2 units per parcel",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "unitsPerLot": {
+          "value": 2,
+          "text": "Maximum 2 units per parcel (ADUs under § 17.400.095)",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "far": {
+          "text": "Maximum dwelling size: 1,500 sq ft plus 40% of gross lot area on parcels under 8,000 sq ft; 60% of gross lot area on parcels of 8,000 sq ft or more",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "heightFt": {
+          "value": 30,
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "minLotSqFt": {
+          "value": 5000,
+          "text": "5,000 sq ft for new lots; minimum width 40 ft, depth 100 ft",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "frontSetbackFt": {
+          "value": 15,
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "sideSetbackFt": {
+          "value": 4,
+          "text": "Interior side 4 ft minimum, within a 1:1 setback plane starting 20 ft above the side lot line; street side 4 ft",
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        },
+        "rearSetbackFt": {
+          "value": 10,
+          "source": "ord003",
+          "cite": "Ord. 2025-003 Exh. A, § 17.210.020 Table 2-3 (PDF pp. 7–8)"
+        }
+      }
+    },
+    {
+      "match": "^RLD$",
+      "label": "RLD Low Density Multiple Family Residential",
+      "section": "CCMC § 17.210.020",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Low Density Multiple Family Residential zone; the General Plan designation allows single family, duplexes and multifamily residential",
+        "source": "gp",
+        "cite": "Table 2 (p. 114)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "value": 35,
+          "text": "35 du/ac: General Plan 2045 maximum for Low Density Multifamily; the city's DOBI guide also states the RLD zone 'allows density up to 35 du/ac' (Appendix A, Example 1, p. 11)",
+          "source": "gp",
+          "cite": "Table 2 (p. 114)"
+        }
+      }
+    },
+    {
+      "match": "^RMD$",
+      "label": "RMD Medium Density Multiple Family Residential",
+      "section": "CCMC § 17.210.020",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "General Plan designation Medium Density Multifamily: multifamily residential",
+        "source": "gp",
+        "cite": "Table 2 (p. 114)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "value": 50,
+          "text": "50 du/ac: the 2045 General Plan's maximum residential density for the Medium Density Multifamily land use designation (the zoning layer names this zone 'Medium Density Multifamily'); the zone's own Zoning Code density was not read",
+          "source": "gp",
+          "cite": "Table 2 (p. 114)"
+        }
+      }
+    },
+    {
+      "match": "^RHD$",
+      "label": "RHD High Density Multiple Family Residential",
+      "section": "CCMC § 17.210.020",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "General Plan designation High Density Multifamily: multifamily residential",
+        "source": "gp",
+        "cite": "Table 2 (p. 114)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "value": 70,
+          "text": "70 du/ac: the 2045 General Plan's maximum residential density for the High Density Multifamily land use designation (the zoning layer names this zone 'High Density Multifamily'); the zone's own Zoning Code density was not read",
+          "source": "gp",
+          "cite": "Table 2 (p. 114)"
+        }
+      }
+    },
+    {
+      "match": "^MU-1$",
+      "label": "MU-1 Mixed Use Corridor 1",
+      "standards": {
+        "densityDuAc": {
+          "value": 35,
+          "text": "35 du/ac: General Plan 2045 maximum for Mixed Use Corridor 1 (the DOBI guide, p. 7, names MU-1 'Mixed-Use Corridor 1'); projects qualifying for a local Tier density bonus receive a base density of 65 du/ac (CCMC § 17.580.025.B)",
+          "source": "gp",
+          "cite": "Table 2 (p. 114)"
+        }
+      }
+    },
+    {
+      "match": "^MU-2$",
+      "label": "MU-2 Mixed Use Corridor 2",
+      "standards": {
+        "densityDuAc": {
+          "value": 50,
+          "text": "50 du/ac: General Plan 2045 maximum for Mixed Use Corridor 2 (the DOBI guide, p. 7, names MU-2 'Mixed-Use Corridor 2'); projects qualifying for a local Tier density bonus receive a base density of 65 du/ac (CCMC § 17.580.025.B)",
+          "source": "gp",
+          "cite": "Table 2 (p. 114)"
+        }
+      }
+    },
+    {
+      "match": "^MU-MD$",
+      "label": "MU-MD Mixed Use Medium",
+      "standards": {
+        "densityDuAc": {
+          "value": 65,
+          "text": "65 du/ac: the 2045 General Plan's maximum residential density for the Mixed Use Medium land use designation (the zoning layer names this zone 'Mixed Use Medium'); the zone's own Zoning Code density was not read",
+          "source": "gp",
+          "cite": "Table 2 (p. 114)"
+        }
+      }
+    },
+    {
+      "match": "^MU-HD$",
+      "label": "MU-HD Mixed Use High",
+      "standards": {
+        "densityDuAc": {
+          "value": 100,
+          "text": "100 du/ac: the 2045 General Plan's maximum residential density for the Mixed Use High land use designation (the zoning layer names this zone 'Mixed Use High'); the zone's own Zoning Code density was not read",
+          "source": "gp",
+          "cite": "Table 2 (p. 114)"
+        }
+      }
+    },
+    {
+      "match": "^MU-I$",
+      "label": "MU-I Mixed Use Industrial",
+      "standards": {
+        "densityDuAc": {
+          "value": 65,
+          "text": "65 du/ac: the 2045 General Plan's maximum residential density for the Mixed Use Industrial land use designation (the zoning layer names this zone 'Mixed Use Industrial'); the zone's own Zoning Code density was not read",
+          "source": "gp",
+          "cite": "Table 2 (p. 114)"
+        }
+      }
+    }
+  ]
+}

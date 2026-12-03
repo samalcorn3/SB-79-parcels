@@ -17,6 +17,11 @@
       "checked": "2026-12-02",
       "zones": 4
     },
+    "culver-city": {
+      "status": "partial",
+      "checked": "2026-12-03",
+      "zones": 10
+    },
     "downey": {
       "status": "blocked",
       "checked": "2026-12-02"
