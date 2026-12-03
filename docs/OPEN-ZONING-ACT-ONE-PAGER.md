@@ -28,6 +28,7 @@ Opaque rules raise the cost of every home. They favor those who can pay to decod
 
 **Part 2: Simple Zoning**, modeled on Japan
 
+- **Apartment bans end first, in 2029.** Wherever a house is allowed, an apartment building of the same size is allowed by right. The bill names apartment bans as a breach of every city's existing fair housing duty (Gov. Code § 8899.50).
 - **Seven districts, defined statewide.** Cities may use no others.
 - **Uses are cumulative and allowed by right.** Homes are permitted in every district except Open Space and Exclusive Industrial.
 - **Limits are on building size, not unit counts.** Cities choose height, floor area and lot coverage block by block from state menus.
@@ -36,9 +37,8 @@ Opaque rules raise the cost of every home. They favor those who can pay to decod
 
 ## What it asks of local governments
 
-- **Little new cost.** The state hosts all the data, provides the software, and gives grants to cities under 50,000 people. Cities need no map server of their own.
-- **Fees.** Remaining costs can be recovered through existing planning fees, not through fees to read the law.
-- **Time.** Cities have until 2030 to publish, and Part 2 conversion is due in 2032.
+- **Little new cost.** The state hosts all the data, provides the software, and gives grants to cities under 50,000 people. Remaining costs can be recovered through planning fees, never through fees to read the law.
+- **Time.** Apartment bans end in 2029. Cities have until 2030 to publish, and Part 2 conversion is due in 2032.
 
 ## Answers to the objections
 
