@@ -1,0 +1,142 @@
+{
+  "id": "cerritos",
+  "jurisdiction": "Cerritos",
+  "status": "partial",
+  "checked": "2026-12-03",
+  "sources": [
+    {
+      "id": "he",
+      "title": "City of Cerritos 2021–2029 Housing Element Update (adopted January 27, 2022; HCD certified September 1, 2022), Chapter 7 Constraints, Tables 57–59",
+      "publisher": "City of Cerritos Community Development Department",
+      "url": "https://www.cerritos.gov/media/zombkpwb/2021-2029-housing-element-update.pdf",
+      "page": "https://www.cerritos.gov/city-government/city-laws-codes-and-regulations/general-plan/",
+      "kind": "bytes",
+      "sha256": "6cb6c3b54281a3b8a59c28a5185d03cc054e9da150dfeaa2e4cc9e0013f0096f",
+      "retrieved": "2026-12-03"
+    }
+  ],
+  "code": {
+    "name": "Cerritos Municipal Code, Title 22 (Zoning)",
+    "url": "https://ecode360.com/CE4381"
+  },
+  "notes": [
+    "Cerritos's municipal code is hosted by a code publisher (eCode360; the city links it from its own pages), which was not read, and the city's planning and zoning pages publish no zone-standards table, so the standards are read from the city's adopted Housing Element as published on its own site (adopted January 27, 2022). Zoning adopted since then is not reflected, including the 2025–2026 Housing Element rezoning program (new and amended Area Development Plans such as ADP-18 to ADP-21 and residential overlays on commercial sites).",
+    "Not covered: the Area Development Plans (ADP-1 to ADP-21), which replace the usual zoning and set their own standards; the Housing Element names twelve that permit residential use (Table 57) but gives no figures for them. Also not covered: whether housing is allowed in the CN, CC, CR and COP commercial zones (no use table was available), and lot coverage or floor area for any zone. The single-family RS standards give no units-per-lot figure.",
+    "Inclusionary: the Housing Element (p. 113) says the city has no inclusionary housing ordinance; no newer city program page was found."
+  ],
+  "inclusionary": {
+    "status": "none",
+    "source": "he",
+    "cite": "Chapter 7 (p. 113)"
+  },
+  "zones": [
+    {
+      "match": "^RS-?5000$",
+      "label": "RS-5000 Single-Family Residential",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 20
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 5
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^RS-?6500$",
+      "label": "RS-6500 Single-Family Residential",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 6500
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 20
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 5
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^RM$",
+      "label": "RM Multi-Family Residential",
+      "section": "CMC ch. 22.23",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "RM (Multi-Family Residential), maximum 20 units per acre; multi-family communities must be on at least 3 acres",
+        "source": "he",
+        "cite": "Table 57 and p. 107"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 57 (p. 107); p. 107",
+          "value": 20,
+          "text": "Maximum 20 units per acre; multi-family communities must be located on at least 3 acres"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "text": "Single family: 6,500 sq ft; multi-family: 130,680 sq ft (3 acres)"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 25,
+          "text": "25 ft (CMC § 22.23.700(5), Table 59, p. 109)"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "text": "24-25 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "text": "24-25 ft"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table 58 (p. 107)",
+          "value": 2,
+          "text": "2 stories"
+        }
+      }
+    }
+  ]
+}

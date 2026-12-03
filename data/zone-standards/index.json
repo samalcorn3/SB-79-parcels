@@ -7,6 +7,11 @@
       "checked": "2026-12-02",
       "zones": 9
     },
+    "arcadia": {
+      "status": "partial",
+      "checked": "2026-12-03",
+      "zones": 20
+    },
     "bellflower": {
       "status": "partial",
       "checked": "2026-12-02",
@@ -16,6 +21,16 @@
       "status": "partial",
       "checked": "2026-12-02",
       "zones": 4
+    },
+    "carson": {
+      "status": "partial",
+      "checked": "2026-12-03",
+      "zones": 7
+    },
+    "cerritos": {
+      "status": "partial",
+      "checked": "2026-12-03",
+      "zones": 3
     },
     "culver-city": {
       "status": "partial",
@@ -70,6 +85,10 @@
       "status": "partial",
       "checked": "2026-12-02",
       "zones": 3
+    },
+    "monrovia": {
+      "status": "blocked",
+      "checked": "2026-12-03"
     },
     "monterey-park": {
       "status": "partial",

@@ -1,0 +1,408 @@
+{
+  "id": "carson",
+  "jurisdiction": "Carson",
+  "status": "partial",
+  "checked": "2026-12-03",
+  "sources": [
+    {
+      "id": "zc",
+      "title": "New City of Carson Zoning Code: Phase 1 (residential and mixed-use districts), approved for second reading by the City Council, March 19, 2024",
+      "publisher": "City of Carson (Carson 2040 General Plan and zoning update site)",
+      "url": "https://www.carson2040.com/s/00-Compiled-Carson-Zoning-March-19-CC.pdf",
+      "page": "https://www.carson2040.com/",
+      "kind": "bytes",
+      "sha256": "41d715bdc641221cca21f217d583414024446051b09db19e593ed115b710e296",
+      "retrieved": "2026-12-03"
+    }
+  ],
+  "code": {
+    "name": "Carson Municipal Code, Article IX (Zoning)",
+    "url": "https://www.codepublishing.com/CA/Carson/"
+  },
+  "notes": [
+    "Standards are read from the city's compiled Phase 1 zoning code (Ord. 24-2405) as approved for second reading on March 19, 2024, published on the city's Carson 2040 project site (linked from the city's Zoning Code Update page, https://ci.carson.ca.us/CommunityDevelopment/ZoningCodeUpdate.aspx). The adopted code is hosted by a code publisher, which blocks automated reading, and was not fetched.",
+    "Entries use the Phase 1 district codes (LDR, LMX, MDR, HDR, DMX, CMX, FLX). The city's zoning layer keeps these in its Zone_Prop field; its Zone_Curr field (the one the site reads as the zone code) still lists the pre-2024 districts (RS, RA, RM-x, MU-CS, MU-SB), which Phase 1 replaced, so these entries match only parcels whose code field holds a Phase 1 district. Standards for the pre-2024 districts were not recorded because they are superseded.",
+    "Not covered: BMX Business Mixed Use and the CG, CR and CA commercial districts (left to Phase 2 of the code update; Phase 1 has no use or development table for them, and the existing code for them is on the code publisher's site); the specific plans (SP-x) and Planned Development districts; and the community-benefit bonuses of Part 4, Division 8 beyond the figures stated in the tables.",
+    "Inclusionary: not recorded. The 2021–2029 Housing Element (2022) said the city had no inclusionary ordinance, but no current city source confirming this was read."
+  ],
+  "zones": [
+    {
+      "match": "^LDR$",
+      "label": "LDR Low Density Residential",
+      "section": "Carson Zoning Code § 9211.3",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multifamily: X (not permitted)",
+        "source": "zc",
+        "cite": "Table 9211.2 (pp. 41–43)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 10,
+          "text": "Up to 10 units per net acre"
+        },
+        "far": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 0.55,
+          "text": "Up to 0.55"
+        },
+        "minLotSqFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 5000
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 20,
+          "text": "20 ft (main building)"
+        },
+        "lotCoveragePct": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 35
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 20,
+          "text": "20 ft or 20% of lot depth, whichever is less"
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 5,
+          "text": "3 ft for lots under 30 ft wide, 10% of lot width for lots 30–50 ft wide; 5 ft for lots wider than 50 ft"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 15,
+          "text": "15 ft or 15% of lot depth, whichever is less"
+        }
+      }
+    },
+    {
+      "match": "^LMX$",
+      "label": "LMX Low Medium Density Mixed Residential",
+      "section": "Carson Zoning Code § 9211.3",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multifamily: P/L1 — 'Maximum densities to 18 units per acre for lots larger than 15,000 sq. ft. allow multifamily projects'",
+        "source": "zc",
+        "cite": "Table 9211.2 (pp. 41–43), Limitation 1"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45), Limitation 1",
+          "value": 18,
+          "text": "10 to 18 units per net acre on lots over 15,000 sq ft; units under 600 sq ft counted at 50% of density otherwise allowed on lots over 10,000 sq ft"
+        },
+        "minLotSqFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 5000
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 30,
+          "text": "30 ft (main building)"
+        },
+        "lotCoveragePct": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 50
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 20,
+          "text": "20 ft or 20% of lot depth, whichever is less"
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 5,
+          "text": "3 ft for lots under 30 ft wide, 10% of lot width for lots 30–50 ft wide; 5 ft for lots wider than 50 ft"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 15,
+          "text": "15 ft or 15% of lot depth, whichever is less"
+        }
+      }
+    },
+    {
+      "match": "^MDR$",
+      "label": "MDR Medium Density Residential",
+      "section": "Carson Zoning Code § 9211.3",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multifamily: P",
+        "source": "zc",
+        "cite": "Table 9211.2 (pp. 41–43)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 18,
+          "text": "10 to 18 units per net acre; up to 20% increase with additional active ground floor commercial or community benefits per Part 4, Division 8"
+        },
+        "minLotSqFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 5000
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 30,
+          "text": "30 ft (main building)"
+        },
+        "lotCoveragePct": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 50
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 20,
+          "text": "20 ft or 20% of lot depth, whichever is less"
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 10,
+          "text": "6 ft for lots under 30 ft, 20% of lot width for lots 30–50 ft wide, 10 ft for lots wider than 50 ft; 5 ft for lots wider than 50 ft for multifamily residential projects designed as detached, single-family dwellings"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 15,
+          "text": "15 ft or 15% of lot depth, whichever is less"
+        }
+      }
+    },
+    {
+      "match": "^HDR$",
+      "label": "HDR High Density Residential",
+      "section": "Carson Zoning Code § 9211.3",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multifamily: P",
+        "source": "zc",
+        "cite": "Table 9211.2 (pp. 41–43)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45), Limitation 4",
+          "value": 30,
+          "text": "18 to 30 units per net acre; 18 to 40 for sites larger than two acres; up to 40% increase in density with community benefits per Part 4, Division 8"
+        },
+        "minLotSqFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 5000
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45), Limitation 3",
+          "value": 40,
+          "text": "40 ft (main building); up to 60 ft and 6 stories with additional active commercial space or community benefits per Part 4, Division 8"
+        },
+        "lotCoveragePct": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 50
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 20,
+          "text": "20 ft or 20% of lot depth, whichever is less"
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 10,
+          "text": "6 ft for lots under 30 ft, 20% of lot width for lots 30–50 ft wide, 10 ft for lots wider than 50 ft; 5 ft for lots wider than 50 ft for multifamily residential projects designed as detached, single-family dwellings"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9211.3 (pp. 44–45)",
+          "value": 15,
+          "text": "15 ft or 15% of lot depth, whichever is less"
+        }
+      }
+    },
+    {
+      "match": "^DMX$",
+      "label": "DMX Downtown Mixed Use",
+      "section": "Carson Zoning Code § 9212.3",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Unit: P",
+        "source": "zc",
+        "cite": "Table 9212.2 (p. 63)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72), note 3",
+          "value": 65,
+          "text": "40 to 65 units per net acre; up to 40% additional residential density with more than 0.2 FAR new or replaced ground floor active commercial"
+        },
+        "far": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72), note 5",
+          "value": 1.75,
+          "text": "1.75 / up to 2.45 with community benefits; ground floor area devoted to active commercial use exempt from FAR"
+        },
+        "minLotSqFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72), note 1",
+          "value": 5000,
+          "text": "5,000 sq ft; 30,000 sq ft for residential-only developments"
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 65,
+          "text": "65 ft / up to 85 ft with community benefits"
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 10
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 15,
+          "text": "15 ft; 20 ft when abutting a residential district"
+        }
+      }
+    },
+    {
+      "match": "^CMX$",
+      "label": "CMX Corridor Mixed Use",
+      "section": "Carson Zoning Code § 9212.3",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Unit: P",
+        "source": "zc",
+        "cite": "Table 9212.2 (p. 63)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72), note 3",
+          "value": 40,
+          "text": "Up to 40 units per net acre; up to 40% additional residential density with more than 0.2 FAR new or replaced ground floor active commercial"
+        },
+        "far": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72), note 5",
+          "value": 1.0,
+          "text": "1.0 / up to 1.15 with community benefit; ground floor area devoted to active commercial use exempt from FAR"
+        },
+        "minLotSqFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72), note 1",
+          "value": 5000,
+          "text": "5,000 sq ft; 30,000 sq ft for residential-only developments"
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 45,
+          "text": "45 ft / up to 65 ft with community benefits"
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 5
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 5,
+          "text": "5 ft; 10 ft when abutting a residential district"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 10
+        }
+      }
+    },
+    {
+      "match": "^FLX$",
+      "label": "FLX Flex Mixed Use",
+      "section": "Carson Zoning Code § 9212.3",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multi-Unit: P/L1 — residential only permitted on sites in the 2021-2029 Housing Element Sites Inventory shown in Figure 9212.2, Flex District Housing Sites, as approved by the City Council",
+        "source": "zc",
+        "cite": "Table 9212.2, Limitation 1 (p. 69)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72), note 4",
+          "value": 40,
+          "text": "Up to 40 units per net acre (residential only on sites in Figure 9212.2, Flex District Housing Sites)"
+        },
+        "far": {
+          "noMax": true,
+          "text": "0.4 for non-residential only / up to 0.5 with community benefits; up to 1.0 for mixed-use; None for residential only",
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)"
+        },
+        "minLotSqFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72), note 1",
+          "value": 5000,
+          "text": "5,000 sq ft; 30,000 sq ft for residential-only developments"
+        },
+        "heightFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 55,
+          "text": "55 ft / up to 80 ft per approved specific or master plan"
+        },
+        "frontSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 10
+        },
+        "sideSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 0,
+          "text": "0 ft; 20 ft when abutting a residential district"
+        },
+        "rearSetbackFt": {
+          "source": "zc",
+          "cite": "Table 9212.3 (pp. 71–72)",
+          "value": 0,
+          "text": "0 ft; 10 ft when abutting a residential district"
+        }
+      }
+    }
+  ]
+}
