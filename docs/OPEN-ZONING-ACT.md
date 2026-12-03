@@ -5,7 +5,7 @@
 This draft has two parts that can be passed separately:
 
 - **Part 1, Open Zoning (Articles 1–5, 7–8).** Every city and county publishes all of its land-use rules in one state registry and one standard, machine-readable format. A rule that isn't published there can't be enforced. This is the small first step.
-- **Part 2, Simple Zoning (Article 6).** Seven zoning districts defined by the state, on the Japanese model. Uses are cumulative. Buildings are limited by envelope (height, floor area and coverage) and not by unit counts. Local overlay districts are abolished.
+- **Part 2, Simple Zoning (Article 6).** Seven zoning districts defined by the state, on the Japanese model. Uses are cumulative. Buildings are limited by envelope (height, floor area and coverage) and not by unit counts. Local overlay districts are abolished. One section of Part 2, ending apartment bans, rests on the state's fair housing law (Gov. Code § 8899.50). It takes effect earlier and stands on its own.
 
 Each provision answers a problem this project ran into while reading California's zoning by machine. The Appendix maps every one of those problems to the section that fixes it. Text in *[brackets]* is a policy number for the author to set. Section numbers are provisional, and Legislative Counsel would assign the final ones. Drafter's notes are not part of the bill.
 
@@ -21,8 +21,9 @@ This bill would:
 2. Require every city, county, and city and county, including charter cities, to publish all of its land-use regulations in the Registry in a standard schema. That includes a **Parcel Standards Record** stating the effective rules for each parcel after every overlay, plan, and condition has been applied.
 3. Provide that a land-use regulation not published in the Registry in conforming form is **unenforceable**. A conflict between the Registry and any other text is resolved in favor of the housing development project. An applicant may rely on the Registry as of the date of application.
 4. Require state agencies to publish in the Registry every map and finding that determines whether a state housing law applies to a site.
-5. *(Part 2)* Replace local zoning districts with seven statewide districts. Uses would be cumulative and permitted by right. Development would be regulated by height, floor area ratio, and lot coverage chosen from statewide menus. The bill would prohibit overlay districts, planned development and specific-plan zones, parcel-specific conditions, density limits, minimum unit sizes, and parking minimums. Conversion could never reduce what a parcel allows.
-6. Provide for enforcement by HCD and the Attorney General, and give any person a right of action with attorney's fees.
+5. Beginning *[January 1, 2029]*, require every local agency that permits a single-unit dwelling on a parcel to permit, by right, a multifamily building of the same size there. The bill would declare that a zoning regulation prohibiting this is an action materially inconsistent with the duty to affirmatively further fair housing (Gov. Code § 8899.50).
+6. *(Part 2)* Replace local zoning districts with seven statewide districts. Uses would be cumulative and permitted by right. Development would be regulated by height, floor area ratio, and lot coverage chosen from statewide menus. The bill would prohibit overlay districts, planned development and specific-plan zones, parcel-specific conditions, density limits, minimum unit sizes, and parking minimums. Conversion could never reduce what a parcel allows.
+7. Provide for enforcement by HCD and the Attorney General, and give any person a right of action with attorney's fees.
 
 By imposing new duties on local agencies, the bill would create a state-mandated local program. Local agencies have authority to levy fees sufficient to pay for those duties, so no reimbursement is required (Gov. Code § 17556(d)).
 
@@ -50,7 +51,9 @@ The Legislature finds and declares all of the following:
 
 (d) Complexity is itself the harm. A system of hundreds of local zone types, each modified by overlays and plans, cannot be understood by the public, applied consistently by staff, or checked by software. Japan sets its zoning use districts in national law: thirteen of them, with uses that accumulate from the most restrictive district to the least. Municipalities may only draw them on a map and choose a parcel's floor-area and coverage limits from national menus. A Japanese landowner can learn what may be built from a map and a short table. Californians deserve the same.
 
-(e) This act addresses a matter of statewide concern and is not a municipal affair, as that term is used in Section 5 of Article XI of the California Constitution. Its provisions apply to all cities, including charter cities, notwithstanding Section 65803 of the Government Code.
+(e) Every city, including a charter city, and every county has a mandatory duty to administer its programs and activities relating to housing and community development in a manner that affirmatively furthers fair housing. Each must also take no action materially inconsistent with that duty (Gov. Code § 8899.50(a)(2)(B), (b)). Zoning that allows a detached house on a parcel but forbids an apartment building of the same size there does two things. It sets a minimum price of entry to a neighborhood: the price of a whole house and lot. It also preserves the patterns of segregation that such zoning was adopted to create. Section 8899.50(d) leaves the choice of particular actions to each agency. This act therefore names one action as materially inconsistent with the duty: prohibiting multifamily housing where single-unit housing is permitted.
+
+(f) This act addresses a matter of statewide concern and is not a municipal affair, as that term is used in Section 5 of Article XI of the California Constitution. The Legislature has already applied the duty to affirmatively further fair housing to charter cities by name. This act's provisions apply to all cities, including charter cities, notwithstanding Section 65803 of the Government Code.
 
 ---
 
@@ -458,6 +461,24 @@ Section 66300 applies to the conversion.
 
 (c) A local ordinance or plan adopted under Section 65912.160 or 65912.161, or under any other state housing law, shall be expressed through the parameters of this article and the Parcel Standards Record. It shall not be expressed as a separate district.
 
+**[65999.68]. Apartment bans.**
+
+(a) A zoning regulation that permits a single-unit dwelling on a parcel but prohibits a multifamily building of the same size on that parcel is an action materially inconsistent with the obligation to affirmatively further fair housing under paragraph (1) of subdivision (b) of Section 8899.50.
+
+(b) On and after *[January 1, 2029]*, notwithstanding any other law, the following applies on every parcel where a local agency permits a single-unit dwelling, other than an accessory dwelling unit:
+  1. The local agency shall permit, by right, a residential building containing any number of dwelling units.
+  2. The building is subject only to the objective height, floor area, lot coverage, and setback standards that would apply to a single-unit dwelling on the same parcel.
+  3. No maximum density, maximum number of units, minimum lot area per unit, minimum unit size, or parking requirement shall apply to the building, beyond any that would apply to a single-unit dwelling on the parcel.
+  4. The local agency shall approve the building ministerially, without a discretionary permit or hearing.
+
+(c) Subdivision (b) does not apply to a parcel located within a very high fire hazard severity zone, as determined under Section 51178, unless the building meets the fire hazard mitigation standards applicable to the development.
+
+(d) A violation of this section is a violation of Section 8899.50 for purposes of subdivision (j) of Section 65585.
+
+(e) This section applies independently of the rest of this article. When a local agency's conversion under Section [65999.66] takes effect, the districts of this article satisfy this section.
+
+> *Drafter's note: [65999.68] is the "same envelope" rule: wherever a house is allowed, an apartment building of the same size is allowed too. It adds homes without adding bulk, which removes the usual objection about building size. Section 8899.50(d) says that section, alone, requires no particular action, so a court would not read it to outlaw apartment bans. This section supplies what (d) leaves out, and borrows § 8899.50's mandatory duty and HCD's existing power to refer violations of it to the Attorney General.*
+
 ---
 
 ### Article 7. Enforcement
@@ -506,7 +527,7 @@ Section 66300 applies to the conversion.
 
 ### SECTION 3. Severability
 
-The provisions of this act are severable. If any provision or its application is held invalid, that invalidity shall not affect other provisions or applications that can be given effect without the invalid provision or application. In particular, Article 6 of Chapter [4.4] is severable from the remainder of the chapter.
+The provisions of this act are severable. If any provision or its application is held invalid, that invalidity shall not affect other provisions or applications that can be given effect without the invalid provision or application. In particular, Article 6 of Chapter [4.4] is severable from the remainder of the chapter, and Section [65999.68] is severable from the remainder of Article 6.
 
 ### SECTION 4. Charter cities
 
@@ -577,7 +598,7 @@ In RU, the minimum lot size for a subdivision may be chosen from *[5, 20, 40, 16
 |---|---|
 | *[Jan. 1, 2028]* | Act takes effect. Baseline date for Part 2's no-reduction rule. |
 | *[July 1, 2028]* | HCD adopts the Registry schema. |
-| *[Jan. 1, 2029]* | Registry opens. |
+| *[Jan. 1, 2029]* | Registry opens. Apartment bans end: an apartment building of the same size is allowed wherever a house is (§ [65999.68]). |
 | *[July 1, 2029]* | County assessors publish the parcel base. |
 | *[Jan. 1, 2030]* | **Compliance date.** Local agencies and state agencies have published everything. Unpublished regulations become unenforceable. |
 | *[Jan. 1, 2032]* | Part 2: local conversion to the seven districts. Overlays and other prohibited regulations end. |
@@ -706,4 +727,5 @@ Under Part 2 the same parcel would need only this:
 4. **The housing element penalty.** Section [65999.71](a) makes noncompliance with this act open the builder's remedy. That is the act's strongest lever. Without it, enforcement rests on unenforceability and lawsuits.
 5. **The numbers in Schedules B and C.** Every bracketed figure is a placeholder chosen to be at least as permissive as current state law (SB 79, SB 9, the SHRA). The author should set them.
 6. **Who runs the Registry.** HCD is chosen because it already enforces housing law and publishes the data this site uses best (the housing element compliance report and annual progress reports on data.ca.gov). The Governor's Office of Land Use and Climate Innovation is the alternative.
-7. **The Coastal Act.** Section [65999.12](b) speeds the Coastal Commission's review but leaves its authority intact. A local coastal program must still be amended to use Part 2's districts.
+7. **The reach of the apartment-ban section.** Section [65999.68] applies statewide. Its fair housing basis is strongest in high-resource tracts on the CTCAC/HCD Opportunity Map, which the Registry already carries under § [65999.50](d). If the statewide version cannot pass, limiting it to those tracts would be a fallback. It also takes effect only on the stated date. A more aggressive version would declare that subdivision (a) is declaratory of existing law, so existing apartment bans are already violations. That risks a court disagreeing, given § 8899.50(d).
+8. **The Coastal Act.** Section [65999.12](b) speeds the Coastal Commission's review but leaves its authority intact. A local coastal program must still be amended to use Part 2's districts.
