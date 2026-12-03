@@ -1,0 +1,988 @@
+{
+  "id": "azusa",
+  "jurisdiction": "Azusa",
+  "status": "partial",
+  "checked": "2026-12-03",
+  "sources": [
+    {
+      "id": "he",
+      "title": "Azusa Housing for All: Housing Element 2021–2029 (approved March 7, 2022, Resolution No. 2022-C17; revised October 2022 and March 2023 per HCD comments), Constraints Analysis Tables H-4.3 to H-4.12",
+      "publisher": "City of Azusa Economic & Community Development, Planning Division",
+      "url": "https://www.azusaca.gov/DocumentCenter/View/46477/Azusa-HE_Formatted_HCDEDITS_3-16-23_with-Appendix-B",
+      "page": "https://www.azusaca.gov/1889/Azusa-Housing-for-All",
+      "kind": "bytes",
+      "sha256": "9434ac99a71706f954a5c9151a6e244a92e1668796ae5c73a0950b93912d5227",
+      "retrieved": "2026-12-03"
+    }
+  ],
+  "code": {
+    "name": "Azusa Municipal Code, Chapter 88 (Development Code)",
+    "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO"
+  },
+  "notes": [
+    "Azusa's Development Code (Municipal Code Chapter 88) is published only on Municode, a code publisher that blocks automated reading; the Planning Division's Development Code page (https://www.azusaca.gov/1890/Development-Code) only links to it. The standards are therefore read from the city's adopted 2021–2029 Housing Element on the city's own site (approved March 7, 2022; revised March 2023), whose tables cite the Development Code (2021) and the TOD Specific Plan (2018). Zoning adopted since then is not reflected. Section links are those the city's Development Code page gives; Municode was not fetched.",
+    "LOW, MED and MOD are the low, medium and moderate density subzones of the Neighborhood General 1 (Traditional), 2 (Transitional) and 3 (Tract) neighborhoods; the layer keeps the neighborhood in a separate field (Classifica) that the site does not read, so minimum lot size and front and rear setbacks that differ by neighborhood are given as text, with the smallest figure as the value.",
+    "MU, RM and RMO (layer descriptions 'Mixed Use', 'Residential Medium', 'Residential Moderate') are taken to be the University District subzones DU-MU, DU-RM and DU-RMO of Table H-4.10. The University District density row lists 'Res Med' twice (15 and 27), so RMO density is recorded as text only.",
+    "Corridor and Neighborhood Center heights: 3 stories or 35 ft for single use, 3 stories or 40 ft for mixed use; the value recorded is the mixed-use limit.",
+    "Monrovia Nursery Specific Plan: only minimum lot sizes of the 4,000, 5,000 and 7,200 Blocks are recorded (Housing Element p. 80); the plan itself and its VCN, Garden Court, Transit and Great Park neighborhoods were not read.",
+    "Not covered: SP (other specific plans, including the Azusa Pacific University Specific Plan); CD Civic District (TOD Specific Plan; multi-family not allowed, Table H-4.12); INS; parcels with a blank zone code.",
+    "Inclusionary: not recorded. The Housing Element (p. 82, March 2023) says the city does not have any requirements specific to inclusionary housing, and Program H2-4 commits to study an ordinance; no current city ordinance or program page was found, so whether one has since been adopted is unknown."
+  ],
+  "zones": [
+    {
+      "match": "^LOW$",
+      "label": "Low Density Residential (Neighborhood General 1–3)",
+      "section": "AMC § 88.22.070",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.22NE_88.22.070NESIPLBUDE",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Low density (L) in NG1, NG2 and NG3: triplex or fourplex, townhouses or rowhouses, courtyard housing and stacked flats not allowed (--); duplex not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.9 (p. 85)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 8
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 6000,
+          "text": "Traditional (NG1) and Tract (NG3) Neighborhoods: 7,500 sq ft; Transitional (NG2): 6,000 sq ft"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 20,
+          "text": "Traditional Neighborhood (NG1): 20 ft min; Transitional (NG2) and Tract (NG3) Neighborhoods: 25 ft min"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 5,
+          "text": "5 ft min"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 20,
+          "text": "Traditional Neighborhood (NG1): 20 ft min; Transitional (NG2) and Tract (NG3) Neighborhoods: 25 ft min"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 35,
+          "text": "2½ stories or 35 ft"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 2.5,
+          "text": "2½ stories or 35 ft"
+        }
+      }
+    },
+    {
+      "match": "^MED$",
+      "label": "Medium Density Residential (Neighborhood General 1–3)",
+      "section": "AMC § 88.22.070",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.22NE_88.22.070NESIPLBUDE",
+      "multifamily": {
+        "allowed": "conditional",
+        "text": "Triplex or fourplex, townhouses or rowhouses, courtyard housing: MUP (Minor Use Permit) in MED and MOD of NG1, NG2 and NG3; duplex P; stacked flats not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.9 (p. 85)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 15
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 4000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 20,
+          "text": "Traditional Neighborhood (NG1): 20 ft min; Transitional (NG2) and Tract (NG3) Neighborhoods: 25 ft min"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 5,
+          "text": "5 ft min"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 20,
+          "text": "Traditional Neighborhood (NG1): 20 ft min; Transitional (NG2) and Tract (NG3) Neighborhoods: 25 ft min"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 35,
+          "text": "2½ stories or 35 ft"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 2.5,
+          "text": "2½ stories or 35 ft"
+        }
+      }
+    },
+    {
+      "match": "^MOD$",
+      "label": "Moderate Density Residential (Neighborhood General 1–3)",
+      "section": "AMC § 88.22.070",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.22NE_88.22.070NESIPLBUDE",
+      "multifamily": {
+        "allowed": "conditional",
+        "text": "Triplex or fourplex, townhouses or rowhouses, courtyard housing: MUP (Minor Use Permit) in MED and MOD of NG1, NG2 and NG3; duplex P; stacked flats not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.9 (p. 85)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 27
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 6000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 20,
+          "text": "Traditional Neighborhood (NG1): 20 ft min; Transitional (NG2) and Tract (NG3) Neighborhoods: 25 ft min"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 5,
+          "text": "5 ft min"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 20,
+          "text": "Traditional Neighborhood (NG1): 20 ft min; Transitional (NG2) and Tract (NG3) Neighborhoods: 25 ft min"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 35,
+          "text": "2½ stories or 35 ft"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 2.5,
+          "text": "2½ stories or 35 ft"
+        }
+      }
+    },
+    {
+      "match": "^NC$",
+      "label": "NC Neighborhood Center",
+      "section": "AMC § 88.22.070",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.22NE_88.22.070NESIPLBUDE",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Mixed use project residential component: P; live/work unit: MUP; courtyard housing, duplex, townhouses, triplex or fourplex, stacked flats: not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.9 (p. 85)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 27
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 10000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 0,
+          "text": "0 ft; 5 ft max for 80% min of lot frontage"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 0,
+          "text": "0 ft; 10 ft next to residential"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 20,
+          "text": "20 ft min"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 40,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.3 (pp. 71–72)",
+          "value": 3,
+          "text": "3 stories"
+        }
+      }
+    },
+    {
+      "match": "^MU$",
+      "label": "University District — Mixed Use (DU-MU)",
+      "section": "AMC § 88.24.020",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.24DI_88.24.020UNDI",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Mixed use project residential component (not stacked flats): P; townhouses or rowhouses: P; courtyard housing: P; stacked flats as part of a vertical mixed use project: MUP; duplex, triplex, fourplex: not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.10 (p. 86)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 27,
+          "text": "Mixed Use: 27"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 10000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 10,
+          "text": "10 ft min; 20 ft max for 75% min of lot frontage"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 15
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 15
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 40,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 3,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        }
+      }
+    },
+    {
+      "match": "^RM$",
+      "label": "University District — Residential Medium (DU-RM)",
+      "section": "AMC § 88.24.020",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.24DI_88.24.020UNDI",
+      "multifamily": {
+        "allowed": "conditional",
+        "text": "Duplex, triplex, fourplex: P; courtyard housing: MUP; townhouses or rowhouses: not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.10 (p. 86)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 15,
+          "text": "Res Med: 15"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 4000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 10,
+          "text": "10 ft min; 20 ft max for 75% min of lot frontage"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 15
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 15
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 40,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 3,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        }
+      }
+    },
+    {
+      "match": "^RMO$",
+      "label": "University District — Residential Moderate (DU-RMO)",
+      "section": "AMC § 88.24.020",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.24DI_88.24.020UNDI",
+      "multifamily": {
+        "allowed": "conditional",
+        "text": "Duplex, triplex, fourplex: P; courtyard housing and townhouses or rowhouses: MUP",
+        "source": "he",
+        "cite": "Table H-4.10 (p. 86)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "text": "University District maximum density as tabulated: 'Mixed Use: 27; Res Med: 15; Res Med: 27' (the table lists 'Res Med' twice, so which figure applies to the Residential Moderate subzone is not stated)"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 6000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 10,
+          "text": "10 ft min; 20 ft max for 75% min of lot frontage"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 15
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 15
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 40,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 3,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        }
+      }
+    },
+    {
+      "match": "^DE$",
+      "label": "DE Edgewood District",
+      "section": "AMC § 88.24.030",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.24DI_88.24.030EDDI",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Mixed use project residential component (not stacked flats): P; senior citizen apartment: MUP; courtyard housing, duplex/triplex/fourplex, townhouses, stacked flats: not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.10 (p. 86)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "text": "Res Med: 15; Res Mod: 27"
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 6000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "text": "Within 150 ft of the Azusa/Gladstone intersection: 10 ft min; 20 ft max for 75% min of lot frontage"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 15
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 15
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 40,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.4 (p. 73)",
+          "value": 3,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        }
+      }
+    },
+    {
+      "match": "^CFB$",
+      "label": "CFB Foothill Boulevard Corridor",
+      "section": "AMC § 88.26.010",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.26CO_88.26.010FOBOCO",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Mixed use project residential component (not stacked flats): P; townhouse or rowhouse: P; duplex, triplex, fourplex: P; courtyard housing and senior citizen apartment: MUP; stacked flats: not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.11 (p. 87)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 27
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 10000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 10,
+          "text": "10 ft; 20 ft max for 60% min of lot width"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "text": "0 ft, or 10 ft for residential"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "text": "0 ft, or 10 ft for residential"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 40,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 3,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        }
+      }
+    },
+    {
+      "match": "^CAZ$",
+      "label": "CAZ Azusa Avenue Corridor",
+      "section": "AMC § 88.26.020",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.26CO_88.26.020AZSAGAAVCO",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Mixed use project residential component (not stacked flats): P; townhouse or rowhouse: P; duplex, triplex, fourplex: P; courtyard housing and senior citizen apartment: MUP; stacked flats: not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.11 (p. 87)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 27
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 10000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 10,
+          "text": "10 ft; 20 ft max for 60% min of lot width"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "text": "0 ft; 5 ft min for residential, or when adjacent to residential"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "text": "0 ft; 5 ft min for residential, or when adjacent to residential"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 40,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 3,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        }
+      }
+    },
+    {
+      "match": "^CSG$",
+      "label": "CSG San Gabriel Avenue Corridor",
+      "section": "AMC § 88.26.020",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.26CO_88.26.020AZSAGAAVCO",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Mixed use project residential component (not stacked flats): P; townhouse or rowhouse: P; duplex, triplex, fourplex: P; courtyard housing and senior citizen apartment: MUP; stacked flats: not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.11 (p. 87)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 27
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 10000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 10,
+          "text": "10 ft; 20 ft max for 60% min of lot width"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "text": "0 ft; 5 ft min for residential, or when adjacent to residential"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "text": "0 ft; 5 ft min for residential, or when adjacent to residential"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 40,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 3,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        }
+      }
+    },
+    {
+      "match": "^CSA$",
+      "label": "CSA South Azusa Avenue Corridor",
+      "section": "AMC § 88.26.030",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.26CO_88.26.030SOAZAVCO",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Mixed use project residential component (not stacked flats): P; townhouse or rowhouse: P; duplex, triplex, fourplex: not allowed (--); courtyard housing and senior citizen apartment: MUP; stacked flats: not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.11 (p. 87)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 27
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 10000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 15,
+          "text": "15 ft; 20 ft max for 60% min of lot width"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "text": "10 ft min for residential, or when adjacent to residential"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "text": "10 ft min for residential, or when adjacent to residential"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 40,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 3,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        }
+      }
+    },
+    {
+      "match": "^CAH$",
+      "label": "CAH Arrow Highway Corridor",
+      "section": "AMC § 88.26.040",
+      "url": "https://library.municode.com/ca/azusa/codes/code_of_ordinances?nodeId=CH88DECO_ART2URST_CH88.26CO_88.26.040ARHICO",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Mixed use project residential component (not stacked flats): P; townhouse or rowhouse: P; duplex, triplex, fourplex: not allowed (--); courtyard housing and senior citizen apartment: MUP; stacked flats: not allowed (--)",
+        "source": "he",
+        "cite": "Table H-4.11 (p. 87)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 27
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 10000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 15,
+          "text": "15 ft; 25 ft max for 60% min of lot width"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "text": "10 ft min for residential, or when adjacent to residential"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "text": "50 ft min for residential, or when adjacent to residential"
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 40,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        },
+        "stories": {
+          "source": "he",
+          "cite": "Table H-4.5 (p. 74)",
+          "value": 3,
+          "text": "3 stories or 35 ft for single use; 3 stories or 40 ft for mixed use"
+        }
+      }
+    },
+    {
+      "match": "^GLD$",
+      "label": "Gold Line District (TOD Specific Plan)",
+      "section": "Azusa TOD Specific Plan",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-family: P",
+        "source": "he",
+        "cite": "Table H-4.12 (p. 88)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "pp. 80–81, Table H-4.8",
+          "text": "The TOD Specific Plan development standards do not define minimum or maximum densities but rather rely on lot coverage and specific design standards; maximum density 'Determined through lot size, coverage and entitlements'",
+          "noMax": true
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 100
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 0,
+          "text": "Street: 0 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 0
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 0
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 60,
+          "text": "Max: 60 ft; Min: 25 ft"
+        }
+      }
+    },
+    {
+      "match": "^DD$",
+      "label": "Downtown District (TOD Specific Plan)",
+      "section": "Azusa TOD Specific Plan",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-family: P",
+        "source": "he",
+        "cite": "Table H-4.12 (p. 88)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "pp. 80–81, Table H-4.8",
+          "text": "The TOD Specific Plan development standards do not define minimum or maximum densities but rather rely on lot coverage and specific design standards; maximum density 'Determined through lot size, coverage and entitlements'",
+          "noMax": true
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 100
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 0,
+          "text": "Street: 0 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 0
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 0
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 50,
+          "text": "Max: 50 ft; Min: 25 ft"
+        }
+      }
+    },
+    {
+      "match": "^DED$",
+      "label": "Downtown Expansion District (TOD Specific Plan)",
+      "section": "Azusa TOD Specific Plan",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-family: P",
+        "source": "he",
+        "cite": "Table H-4.12 (p. 88)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "pp. 80–81, Table H-4.8",
+          "text": "The TOD Specific Plan development standards do not define minimum or maximum densities but rather rely on lot coverage and specific design standards; maximum density 'Determined through lot size, coverage and entitlements'",
+          "noMax": true
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 100
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 0,
+          "text": "Street: 0 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 0
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 0
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 45,
+          "text": "Max: 45 ft; Min: 25 ft"
+        }
+      }
+    },
+    {
+      "match": "^R66D$",
+      "label": "Route 66 District (TOD Specific Plan)",
+      "section": "Azusa TOD Specific Plan",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-family: P",
+        "source": "he",
+        "cite": "Table H-4.12 (p. 88)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "pp. 80–81, Table H-4.8",
+          "text": "The TOD Specific Plan development standards do not define minimum or maximum densities but rather rely on lot coverage and specific design standards; maximum density 'Determined through lot size, coverage and entitlements'",
+          "noMax": true
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 80
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 5,
+          "text": "Street: 5 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 0
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 0
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 40,
+          "text": "Max: 40 ft; Min: 20 ft"
+        }
+      }
+    },
+    {
+      "match": "^TD$",
+      "label": "Transition District (TOD Specific Plan)",
+      "section": "Azusa TOD Specific Plan",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-family: P",
+        "source": "he",
+        "cite": "Table H-4.12 (p. 88)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "pp. 80–81, Table H-4.8",
+          "text": "The TOD Specific Plan development standards do not define minimum or maximum densities but rather rely on lot coverage and specific design standards; maximum density 'Determined through lot size, coverage and entitlements'",
+          "noMax": true
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 80
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 10,
+          "text": "Street: 10 ft"
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 10
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table H-4.8 (p. 81)",
+          "value": 35,
+          "text": "Max: 35 ft"
+        }
+      }
+    },
+    {
+      "match": "^4000 Blocks$",
+      "label": "Monrovia Nursery Specific Plan — 4,000 Blocks",
+      "section": "Monrovia Nursery Specific Plan",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "p. 80",
+          "value": 4000,
+          "text": "The Monrovia Nursery Specific Plan (Rosedale) features detached homes on minimum lot sizes of 4,000, 5,000 and 7,200 square feet; the zoning layer names this subzone by its lot size"
+        }
+      }
+    },
+    {
+      "match": "^5000 Blocks$",
+      "label": "Monrovia Nursery Specific Plan — 5,000 Blocks",
+      "section": "Monrovia Nursery Specific Plan",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "p. 80",
+          "value": 5000,
+          "text": "The Monrovia Nursery Specific Plan (Rosedale) features detached homes on minimum lot sizes of 4,000, 5,000 and 7,200 square feet; the zoning layer names this subzone by its lot size"
+        }
+      }
+    },
+    {
+      "match": "^7200 Blocks$",
+      "label": "Monrovia Nursery Specific Plan — 7,200 Blocks",
+      "section": "Monrovia Nursery Specific Plan",
+      "standards": {
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "p. 80",
+          "value": 7200,
+          "text": "The Monrovia Nursery Specific Plan (Rosedale) features detached homes on minimum lot sizes of 4,000, 5,000 and 7,200 square feet; the zoning layer names this subzone by its lot size"
+        }
+      }
+    }
+  ]
+}

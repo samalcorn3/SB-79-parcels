@@ -12,6 +12,11 @@
       "checked": "2026-12-03",
       "zones": 20
     },
+    "azusa": {
+      "status": "partial",
+      "checked": "2026-12-03",
+      "zones": 21
+    },
     "bellflower": {
       "status": "partial",
       "checked": "2026-12-02",
@@ -36,6 +41,11 @@
       "status": "partial",
       "checked": "2026-12-03",
       "zones": 10
+    },
+    "diamond-bar": {
+      "status": "partial",
+      "checked": "2026-12-03",
+      "zones": 8
     },
     "downey": {
       "status": "blocked",

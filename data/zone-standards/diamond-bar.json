@@ -1,0 +1,426 @@
+{
+  "id": "diamond-bar",
+  "jurisdiction": "Diamond Bar",
+  "status": "partial",
+  "checked": "2026-12-03",
+  "sources": [
+    {
+      "id": "he",
+      "title": "City of Diamond Bar 2021–2029 Housing Element (adopted November 2, 2021, Resolution No. 2021-51), as published by HCD — Tables 9-29 and 9-30",
+      "publisher": "City of Diamond Bar (hosted by California HCD)",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/diamond-bar-6th-adopted110421.pdf",
+      "kind": "bytes",
+      "sha256": "fa81d9125d2d54ced3c415d80fc2b83d4d29cec4a71d44f39658acac5f90f8d2",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "tcsp",
+      "title": "Diamond Bar Town Center Specific Plan, Chapter 5 — Land Use, Density, and Intensity Standards",
+      "publisher": "City of Diamond Bar Planning Division",
+      "url": "https://www.diamondbarca.gov/DocumentCenter/View/13725",
+      "page": "https://www.diamondbarca.gov/1249/Town-Center-Specific-Plan",
+      "kind": "bytes",
+      "sha256": "cf700527d4953146160e7fb2706d775d0808c4c1c27f2269edb3296a7be6fd7f",
+      "retrieved": "2026-12-03"
+    }
+  ],
+  "code": {
+    "name": "Diamond Bar Municipal Code, Title 22 (Development Code)",
+    "url": "https://library.municode.com/ca/diamond_bar/codes/code_of_ordinances"
+  },
+  "notes": [
+    "Diamond Bar's Development Code (Title 22) is published only on Municode, a code publisher that blocks automated reading, and the Planning Division publishes no zone-standards table, so the residential zones' standards are read from the city's adopted 2021–2029 Housing Element as published by HCD (adopted November 2, 2021; its Table 9-29 cites the Diamond Bar Zoning Ordinance). The city re-adopted the element on August 11, 2022, but that version was not found on the city's site (its Housing Element page answered 404) or HCD's. Zoning adopted since November 2021 is not reflected.",
+    "The § 22.08.040 section link is the one the city's own FAQ page (https://www.diamondbarca.gov/faq.aspx) gives for residential development standards; Municode was not fetched.",
+    "Rear yards are measured from the property line or the building pad on a descending slope, whichever applies (Table 9-29 note 4). Development standards in planned communities are governed by their master or specific plan (note 1).",
+    "Town Center Specific Plan: density and FAR are from the city's own plan (Chapter 5); FAR is set by sub-area (Figure 5-1), which the zoning layer does not map, so it is recorded as a range. Height and building-type standards (Chapter 6) were not read.",
+    "Not covered: C-1, C-2, C-3, C-3-PD and the office zones (whether they allow homes was not read); the -H Housing Element site overlay on OP-H and I-H (its standards were not found in a readable source); the SP specific plan overlay and SUB-PA1–4 planning areas (Diamond Bar Country Club / Community Core plans); AG.",
+    "Inclusionary: not recorded. The 2021 Housing Element records only a public comment that the city 'should consider an inclusionary housing program'; no city inclusionary ordinance or program page was found."
+  ],
+  "zones": [
+    {
+      "match": "^RR$",
+      "label": "RR Rural Residential",
+      "section": "DBMC § 22.08.040",
+      "url": "https://library.municode.com/ca/diamond_bar/codes/code_of_ordinances?nodeId=CICO_TIT22DECO_ARTIIZODIALLAUS_CH22.08REZODI_S22.08.040REZODIGEDEST",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: not listed as permitted (blank)",
+        "source": "he",
+        "cite": "Table 9-30 (p. 9-32)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 1
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 43560,
+          "text": "1 acre"
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 30
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 15,
+          "text": "15 ft on one side and 10 ft on the other; not less than 25 ft between structures on adjoining parcels"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 25,
+          "text": "25 ft (from the property line or building pad on a descending slope, whichever is applicable)"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^RL$",
+      "label": "RL Low Density Residential",
+      "section": "DBMC § 22.08.040",
+      "url": "https://library.municode.com/ca/diamond_bar/codes/code_of_ordinances?nodeId=CICO_TIT22DECO_ARTIIZODIALLAUS_CH22.08REZODI_S22.08.040REZODIGEDEST",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: not listed as permitted (blank)",
+        "source": "he",
+        "cite": "Table 9-30 (p. 9-32)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 3
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 10000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 10,
+          "text": "10 ft on one side and 5 ft on the other; not less than 15 ft between structures on adjoining parcels"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20,
+          "text": "20 ft (from the property line or building pad on a descending slope, whichever is applicable)"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 40
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^RLM$",
+      "label": "RLM Low Medium Density Residential",
+      "section": "DBMC § 22.08.040",
+      "url": "https://library.municode.com/ca/diamond_bar/codes/code_of_ordinances?nodeId=CICO_TIT22DECO_ARTIIZODIALLAUS_CH22.08REZODI_S22.08.040REZODIGEDEST",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multi-Family: not listed as permitted (blank)",
+        "source": "he",
+        "cite": "Table 9-30 (p. 9-32)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 5
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 8000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 10,
+          "text": "10 ft on one side and 5 ft on the other; not less than 15 ft between structures on adjoining parcels"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20,
+          "text": "20 ft (from the property line or building pad on a descending slope, whichever is applicable)"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 40
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^RM$",
+      "label": "RM Medium Density Residential",
+      "section": "DBMC § 22.08.040",
+      "url": "https://library.municode.com/ca/diamond_bar/codes/code_of_ordinances?nodeId=CICO_TIT22DECO_ARTIIZODIALLAUS_CH22.08REZODI_S22.08.040REZODIGEDEST",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P",
+        "source": "he",
+        "cite": "Table 9-30 (p. 9-32)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 12
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 25,
+          "text": "25 ft (from the property line or building pad on a descending slope, whichever is applicable)"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^RMH$",
+      "label": "RMH Medium High Density Residential",
+      "section": "DBMC § 22.08.040",
+      "url": "https://library.municode.com/ca/diamond_bar/codes/code_of_ordinances?nodeId=CICO_TIT22DECO_ARTIIZODIALLAUS_CH22.08REZODI_S22.08.040REZODIGEDEST",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P",
+        "source": "he",
+        "cite": "Table 9-30 (p. 9-32)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 16
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 5
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20,
+          "text": "20 ft (from the property line or building pad on a descending slope, whichever is applicable)"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^RH$",
+      "label": "RH High Density Residential",
+      "section": "DBMC § 22.08.040",
+      "url": "https://library.municode.com/ca/diamond_bar/codes/code_of_ordinances?nodeId=CICO_TIT22DECO_ARTIIZODIALLAUS_CH22.08REZODI_S22.08.040REZODIGEDEST",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P",
+        "source": "he",
+        "cite": "Table 9-30 (p. 9-32)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 5,
+          "text": "5 ft plus 1 ft for each story over 2"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20,
+          "text": "20 ft (from the property line or building pad on a descending slope, whichever is applicable)"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^RH-30$",
+      "label": "RH-30 High Density Residential (30 units/acre)",
+      "section": "DBMC § 22.08.040",
+      "url": "https://library.municode.com/ca/diamond_bar/codes/code_of_ordinances?nodeId=CICO_TIT22DECO_ARTIIZODIALLAUS_CH22.08REZODI_S22.08.040REZODIGEDEST",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multi-Family: P",
+        "source": "he",
+        "cite": "Table 9-30 (p. 9-32)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 30
+        },
+        "minLotSqFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 5000
+        },
+        "frontSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20
+        },
+        "sideSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 5,
+          "text": "5 ft plus 1 ft for each story over 2"
+        },
+        "rearSetbackFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 20,
+          "text": "20 ft (from the property line or building pad on a descending slope, whichever is applicable)"
+        },
+        "lotCoveragePct": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 30
+        },
+        "heightFt": {
+          "source": "he",
+          "cite": "Table 9-29 (p. 9-31)",
+          "value": 35
+        }
+      }
+    },
+    {
+      "match": "^TCSP$",
+      "label": "Town Center Specific Plan",
+      "section": "Town Center Specific Plan ch. 5",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "17. Residential, including townhouses, multi-family housing for rent or sale: P on ground and upper floors in Sub-Areas 1–4",
+        "source": "tcsp",
+        "cite": "Table 5-1: Permitted Uses (p. 95)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "source": "tcsp",
+          "cite": "§§ 5.2, 5.2.1, 5.3.1 (pp. 94, 96)",
+          "value": 30,
+          "text": "The maximum base residential density throughout the Town Center is 30 du/ac; higher density only through Density Bonus Law or the TCSP Inclusionary Incentive Program (ID = 30 + 3 × Inclusionary Points). Minimum density: 30 du/ac for 100% residential or mixed-use projects with less than 15,000 sq ft of commercial floor area, otherwise 20 du/ac"
+        },
+        "far": {
+          "source": "tcsp",
+          "cite": "§§ 5.2.1.1–5.2.1.4, Figure 5-1 (p. 94)",
+          "text": "Total allowable gross FAR 1.0 in Sub-Area 1, 2.0 in Sub-Areas 2 and 3, 2.5 in Sub-Area 4 (Figure 5-1 Sub-Areas Plan)",
+          "range": [
+            1.0,
+            2.5
+          ],
+          "rangeBy": "sub-area"
+        }
+      }
+    }
+  ]
+}
