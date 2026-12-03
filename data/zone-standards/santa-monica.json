@@ -1,0 +1,1258 @@
+{
+  "id": "santa-monica",
+  "jurisdiction": "Santa Monica",
+  "status": "partial",
+  "checked": "2026-12-03",
+  "sources": [
+    {
+      "id": "he",
+      "title": "City of Santa Monica 2021–2029 Housing Element, Appendix E: Constraints on Housing (clean, June 2022; element adopted October 11, 2022)",
+      "publisher": "City of Santa Monica City Planning Division",
+      "url": "https://www.santamonica.gov/media/Document%20Library/Project/6th%20Cycle%20Housing%20Element%20(2021-2029)/Appendix%20E%20Constraints%20CLEAN%20June%202022.pdf",
+      "page": "https://www.santamonica.gov/housing-element-update",
+      "kind": "bytes",
+      "sha256": "6c206b74d0cdfbde3966c29eaff015049bed13b91e971d43e0eeb7ec226d170f",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "dcp",
+      "title": "Downtown Community Plan (adopted July 2017, amended November 2026), Chapter 4 Standards and Regulations",
+      "publisher": "City of Santa Monica Planning and Community Development Department",
+      "url": "https://www.santamonica.gov/media/Document%20Library/Topic%20Explainers/Planning%20Resources/FINAL%20DCP%20Nov%202026_GMP.pdf",
+      "page": "https://www.santamonica.gov/planning-resources",
+      "kind": "bytes",
+      "sha256": "dedc5151fac32d297e9b4ec06ce125f1cd8ad2a49fc1d8014338294c67931bdf",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "bap",
+      "title": "Bergamot Area Plan (redline, October 2024)",
+      "publisher": "City of Santa Monica Planning and Community Development Department",
+      "url": "https://www.santamonica.gov/media/Document%20Library/Topic%20Explainers/Planning%20Resources/Bergamot%20Area%20Plan_Oct2024_RED.pdf",
+      "page": "https://www.santamonica.gov/planning-resources",
+      "kind": "bytes",
+      "sha256": "72ce229392c4c32cd1428f74c91f8e5b90435b9e7c0086c590fcd373bac598c8",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "rezone",
+      "title": "Housing Element Attachment D: City Council-Adopted Rezoning, March 21, 2023 (map)",
+      "publisher": "City of Santa Monica City Planning Division",
+      "url": "https://www.santamonica.gov/media/Document%20Library/Project/6th%20Cycle%20Housing%20Element%20(2021-2029)/Attachment%20D%20Council%20Adopted%20Rezoning%20.pdf",
+      "page": "https://www.santamonica.gov/housing-element-update",
+      "kind": "bytes",
+      "sha256": "33ed55b83897d0ca0f9da251db3ae7d98e5efcdc8306b88069d9e73eabb0c9a3",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "ahpp",
+      "title": "Affordable Housing Production Program Handout (last updated December 7, 2023)",
+      "publisher": "City of Santa Monica City Planning Division",
+      "url": "https://www.santamonica.gov/media/Document%20Library/Topic%20Explainers/Planning%20Resources/AHPP%2012.1.23.pdf",
+      "page": "https://www.santamonica.gov/planning-resources",
+      "kind": "bytes",
+      "sha256": "760a83a4fd1cd061504224979bba99824417df9c177e4745e0b31a4d1e780872",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "db",
+      "title": "Guide to Density Bonus (updated May 8, 2025)",
+      "publisher": "City of Santa Monica City Planning Division",
+      "url": "https://www.santamonica.gov/media/Document%20Library/Topic%20Explainers/Planning%20Resources/Density%20Bonus%20Handout%20May%202025%20Update.pdf",
+      "page": "https://www.santamonica.gov/planning-resources",
+      "kind": "bytes",
+      "sha256": "8b93575e241bf56ece44d17845e9a281b2a08b933014b0449c6489dc065f2dd4",
+      "retrieved": "2026-12-03"
+    },
+    {
+      "id": "sb79",
+      "title": "SB 79 Community Meeting presentation (August 25, 2026)",
+      "publisher": "City of Santa Monica City Planning Division",
+      "url": "https://www.santamonica.gov/media/Document%20Library/Project/SB%2079/SB%2079%20Community%20Meeting.pdf",
+      "page": "https://www.santamonica.gov/sb79-transit-oriented-development",
+      "kind": "bytes",
+      "sha256": "05a51a4be734784dcd3ecc11443ccbde476600ba29c88f82f3df68cd00c49cf2",
+      "retrieved": "2026-12-03"
+    }
+  ],
+  "code": {
+    "name": "Santa Monica Municipal Code, Article 9 (Zoning Ordinance)",
+    "url": "https://ecode360.com/SA5008"
+  },
+  "notes": [
+    "Santa Monica's Zoning Ordinance is published only on eCode360 (General Code), which blocks automated reading; the City Planning Division's pages link to it and publish no base-zone standards table. Standards for the Zoning Ordinance's own districts (R1–R4, OP1–OP4, OPD, MUBL, MUB, GC, NC, HMU, OF) are therefore read from the city's adopted 2021–2029 Housing Element, Appendix E (June 2022 text, adopted October 11, 2022), as the city publishes it. Zoning adopted since then is not reflected.",
+    "Known changes since the Housing Element: the March 21, 2023 rezoning (Attachment D) raised FAR and height for parcels along Wilshire, Santa Monica, Lincoln, Pico and Olympic Blvds and elsewhere (2.0 FAR / 45 ft to 3.25 FAR / 70 ft); because the map does not tie figures to zone codes, MUBL, MUB, GC and NC record FAR and height as text only. Program 1.C removed density limits for surface parking lot parcels in residential zones, and a September 8, 2026 ordinance raised standards (40 du/ac, FAR 1.25 per the SB 79 presentation) on 89 R1 parcels near the Expo/Bundy station; neither is reflected in the per-zone figures.",
+    "Downtown districts (LT, NV, BC, TA, OT, WT) use the Downtown Community Plan as amended November 2026 (Table 4.2, housing-project FAR and height). Bergamot districts use the Bergamot Area Plan (October 2024) Figure 4.B.02 housing-project FARs; Bergamot heights are the 2022 Housing Element's Figure E-9 tiers, as text only.",
+    "Multifamily permissions come from Housing Element Figure E-10 (2022). Housing Element Program 4.A was to add multi-unit housing to all non-residential zones; the IC, OC and CCS districts (no multi-unit housing in 2022) and PL/OS/RMH are not recorded here.",
+    "Not covered: the Civic Center Specific Plan (CC) standards, Healthcare Mixed-Use Hospital Area Specific Plan detail, Main Street and other overlays, and Tier 2/3 and 100% affordable standards beyond the text given.",
+    "The city's zoning layer (gis.santamonica.gov Zoning MapServer) answered HTTP 502 (Incapsula) on 2026-12-03, so the match patterns were written from the zone codes in the city's own documents (Figure E-10) and the zoning source's rules, not from the live layer's distinct values.",
+    "Inclusionary: the AHPP (SMMC ch. 9.64) applies to 2+ units; 2–5 units pay a fee; on-site affordable units must be rental. Projects of 20+ units may instead provide 20% off site at 50% or 80% AMI. Tier 2 and 3 Downtown projects follow SMMC § 9.10.070(C)(1)."
+  ],
+  "inclusionary": {
+    "status": "requirement",
+    "source": "ahpp",
+    "cite": "AHPP Handout p. 1 (SMMC ch. 9.64)",
+    "rules": [
+      {
+        "tenure": "any",
+        "minUnits": 6,
+        "options": [
+          {
+            "LI": 15
+          }
+        ],
+        "text": "6–19 units: 15% affordable units for up to 80% AMI"
+      },
+      {
+        "tenure": "any",
+        "minUnits": 20,
+        "options": [
+          {
+            "VLI": 5,
+            "LI": 5,
+            "MOD": 5
+          }
+        ],
+        "text": "20 or more units: 15% affordable units evenly distributed across 50% AMI, 80% AMI and moderate income (or 20% off site at 50% or 80% AMI)"
+      }
+    ]
+  },
+  "densityBonus": {
+    "source": "db",
+    "cite": "Guide to Density Bonus p. 7 (SMMC ch. 9.22)",
+    "text": "By-right incentives granted on request: in residential zones up to 15% deviation from one side or the rear setback, up to 10% more parcel coverage per floor, and up to one additional story and 6 ft of height; in non-residential zones up to 11 ft more height, reduced ground-floor height, open space, unit mix and parking, and extra floor area for the bonus units."
+  },
+  "zones": [
+    {
+      "match": "^R-?1$",
+      "label": "R1 Single-Unit Residential",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Unit Structure: not permitted (–); Duplex: MUP",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "unitsPerLot": {
+          "value": 1,
+          "text": "1 unit",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotCoveragePct": {
+          "value": 55,
+          "text": "45%–55% depending on number of stories and new/existing development",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "heightFt": {
+          "value": 32,
+          "text": "2 stories / 28–32 ft depending on parcel size (the SB 79 presentation gives 28 ft and FAR 0.50 as the existing R1 base for a typical 6,500 sq ft parcel)",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "stories": {
+          "value": 2,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "frontSetbackFt": {
+          "text": "Varies by street",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "sideSetbackFt": {
+          "text": "10% of parcel width, or 30% aggregate",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "rearSetbackFt": {
+          "value": 15,
+          "source": "he",
+          "cite": "Figure E-2"
+        }
+      }
+    },
+    {
+      "match": "^R-?2$",
+      "label": "R2 Low Density Residential",
+      "section": "SMMC § 9.08.030",
+      "url": "https://ecode360.com/42746770",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotAreaPerUnit": {
+          "value": 2000,
+          "text": "2,000 sq ft of parcel area per unit (Tier 1), or 4 total units, whichever is less. 100% affordable: 1,500 sq ft per unit, 30 ft, no story limit",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "unitsPerLot": {
+          "value": 4,
+          "text": "4 total units (Tier 1), if fewer than the parcel-area limit allows",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotCoveragePct": {
+          "value": 45,
+          "text": "Ground floor 45%; upper stories 90% of allowable ground floor coverage",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "heightFt": {
+          "value": 30,
+          "text": "2 stories / 30 ft (Tier 1)",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "stories": {
+          "value": 2,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "frontSetbackFt": {
+          "value": 20,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "sideSetbackFt": {
+          "value": 8,
+          "text": "Parcel 50 ft or wider: 8 ft; parcel narrower than 50 ft: 4 ft or 16%",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "rearSetbackFt": {
+          "value": 15,
+          "source": "he",
+          "cite": "Figure E-2"
+        }
+      }
+    },
+    {
+      "match": "^R-?3$",
+      "label": "R3 Medium Density Residential",
+      "section": "SMMC § 9.08.030",
+      "url": "https://ecode360.com/42746770",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotAreaPerUnit": {
+          "value": 1500,
+          "text": "1,500 sq ft of parcel area per unit (Tier 1), or 5 total units, whichever is less. Tier 2 (community benefits): 1,250 sq ft per unit, 3 stories / 40 ft; 100% affordable: 1,250 sq ft per unit, 40 ft, no story limit",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "unitsPerLot": {
+          "value": 5,
+          "text": "5 total units (Tier 1), if fewer than the parcel-area limit allows",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotCoveragePct": {
+          "value": 50,
+          "text": "Ground floor 50%; upper stories 90% of allowable ground floor coverage",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "heightFt": {
+          "value": 30,
+          "text": "2 stories / 30 ft (Tier 1)",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "stories": {
+          "value": 2,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "frontSetbackFt": {
+          "value": 20,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "sideSetbackFt": {
+          "value": 8,
+          "text": "Parcel 50 ft or wider: 8 ft; parcel narrower than 50 ft: 4 ft or 16%",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "rearSetbackFt": {
+          "value": 15,
+          "source": "he",
+          "cite": "Figure E-2"
+        }
+      }
+    },
+    {
+      "match": "^R-?4$",
+      "label": "R4 High Density Residential",
+      "section": "SMMC § 9.08.030",
+      "url": "https://ecode360.com/42746770",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotAreaPerUnit": {
+          "value": 1250,
+          "text": "1,250 sq ft of parcel area per unit (Tier 1), or 6 total units, whichever is less. Tier 2 (community benefits): 900 sq ft per unit, 4 stories / 45 ft; 100% affordable: 900 sq ft per unit, 45 ft, no story limit",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "unitsPerLot": {
+          "value": 6,
+          "text": "6 total units (Tier 1), if fewer than the parcel-area limit allows",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotCoveragePct": {
+          "value": 50,
+          "text": "Ground floor 50%; upper stories 80% (2nd), 60% (3rd), 50% (4th) of allowable ground floor coverage",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "heightFt": {
+          "value": 30,
+          "text": "3 stories / 30 ft (Tier 1)",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "stories": {
+          "value": 3,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "frontSetbackFt": {
+          "value": 20,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "sideSetbackFt": {
+          "value": 8,
+          "text": "Parcel 50 ft or wider: 8 ft; parcel narrower than 50 ft: 4 ft or 16%",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "rearSetbackFt": {
+          "value": 15,
+          "source": "he",
+          "cite": "Figure E-2"
+        }
+      }
+    },
+    {
+      "match": "^OP-?1$",
+      "label": "OP1 Ocean Park Single-Unit Residential",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Unit Structure: not permitted (–)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 4000,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "unitsPerLot": {
+          "value": 1,
+          "text": "1 unit",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotCoveragePct": {
+          "value": 50,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "heightFt": {
+          "value": 27,
+          "text": "2 stories / 20–27 ft depending on roof type",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "stories": {
+          "value": 2,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "frontSetbackFt": {
+          "value": 15,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "sideSetbackFt": {
+          "text": "Development/parcel specific",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "rearSetbackFt": {
+          "value": 10,
+          "source": "he",
+          "cite": "Figure E-2"
+        }
+      }
+    },
+    {
+      "match": "^OP-?D$",
+      "label": "OPD Ocean Park Duplex",
+      "multifamily": {
+        "allowed": "no",
+        "text": "Multiple-Unit Structure: not permitted (–); Duplex: P",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "unitsPerLot": {
+          "value": 2,
+          "text": "2 units",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotCoveragePct": {
+          "value": 50,
+          "text": "50%; 60% for 100% affordable projects",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "heightFt": {
+          "value": 30,
+          "text": "2 stories / 23–30 ft depending on roof type",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "stories": {
+          "value": 2,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "frontSetbackFt": {
+          "value": 30,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "sideSetbackFt": {
+          "text": "Development/parcel specific",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "rearSetbackFt": {
+          "value": 15,
+          "source": "he",
+          "cite": "Figure E-2"
+        }
+      }
+    },
+    {
+      "match": "^OP-?2$",
+      "label": "OP2 Ocean Park Multiple-Unit Residential",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotAreaPerUnit": {
+          "value": 2000,
+          "text": "2,000 sq ft of parcel area per unit",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotCoveragePct": {
+          "value": 50,
+          "text": "50%; 60% for 100% affordable projects",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "heightFt": {
+          "value": 30,
+          "text": "2 stories / 23–30 ft depending on roof type (no story limit for 100% affordable)",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "stories": {
+          "value": 2,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "frontSetbackFt": {
+          "value": 20,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "sideSetbackFt": {
+          "text": "Development/parcel specific",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "rearSetbackFt": {
+          "value": 15,
+          "source": "he",
+          "cite": "Figure E-2"
+        }
+      }
+    },
+    {
+      "match": "^OP-?3$",
+      "label": "OP3 Ocean Park Multiple-Unit Residential",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotAreaPerUnit": {
+          "value": 1500,
+          "text": "1,500 sq ft of parcel area per unit",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotCoveragePct": {
+          "value": 50,
+          "text": "50%; 60% for 100% affordable projects",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "heightFt": {
+          "value": 30,
+          "text": "2 stories / 23–30 ft depending on roof type (no story limit for 100% affordable)",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "stories": {
+          "value": 2,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "frontSetbackFt": {
+          "value": 20,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "sideSetbackFt": {
+          "text": "Development/parcel specific",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "rearSetbackFt": {
+          "value": 15,
+          "source": "he",
+          "cite": "Figure E-2"
+        }
+      }
+    },
+    {
+      "match": "^OP-?4$",
+      "label": "OP4 Ocean Park Multiple-Unit Residential",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotAreaPerUnit": {
+          "value": 1250,
+          "text": "1,250 sq ft of parcel area per unit",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "lotCoveragePct": {
+          "value": 50,
+          "text": "50%; 60% for 100% affordable projects",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "heightFt": {
+          "value": 35,
+          "text": "3 stories / 35 ft (no story limit for 100% affordable)",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "stories": {
+          "value": 3,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "frontSetbackFt": {
+          "value": 15,
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "sideSetbackFt": {
+          "text": "Development/parcel specific",
+          "source": "he",
+          "cite": "Figure E-2"
+        },
+        "rearSetbackFt": {
+          "value": 15,
+          "source": "he",
+          "cite": "Figure E-2"
+        }
+      }
+    },
+    {
+      "match": "^MUBL$",
+      "label": "MUBL Mixed-Use Boulevard Low",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 7500,
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "densityDuAc": {
+          "text": "Except in the residential zones, density limits are not established; density is controlled through building height and FAR",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.b Zoning Ordinance (p. E-9)"
+        },
+        "far": {
+          "text": "Tier 1: 1.25; 1.5 with on-site AHPP affordable housing; Tier 2: 1.75; 100% affordable: 2.0. The March 21, 2023 Council-adopted rezoning (Attachment D) raised standards on mapped parcels along the boulevards to between 2.0 FAR / 45 ft and 3.25 FAR / 70 ft; this file does not record which parcels",
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "heightFt": {
+          "text": "Tier 1: 2 stories / 32 ft; 3 / 36 ft with on-site AHPP affordable housing; Tier 2: 3 / 36 ft; 100% affordable: 55 ft. The March 21, 2023 Council-adopted rezoning (Attachment D) raised standards on mapped parcels along the boulevards to between 2.0 FAR / 45 ft and 3.25 FAR / 70 ft; this file does not record which parcels",
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "rearSetbackFt": {
+          "value": 10,
+          "text": "10 ft interior side and rear where adjacent to a residential district",
+          "source": "he",
+          "cite": "Figure E-3"
+        }
+      }
+    },
+    {
+      "match": "^MUB$",
+      "label": "MUB Mixed-Use Boulevard",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 7500,
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "densityDuAc": {
+          "text": "Except in the residential zones, density limits are not established; density is controlled through building height and FAR",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.b Zoning Ordinance (p. E-9)"
+        },
+        "far": {
+          "text": "Tier 1: 1.25; 1.5 with on-site AHPP affordable housing; Tier 2: 2.25; 100% affordable: 2.75. The March 21, 2023 Council-adopted rezoning (Attachment D) raised standards on mapped parcels along the boulevards to between 2.0 FAR / 45 ft and 3.25 FAR / 70 ft; this file does not record which parcels",
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "heightFt": {
+          "text": "Tier 1: 2 stories / 32 ft; with on-site AHPP affordable housing 3 / 39 ft if 100% residential above the ground floor, 3 / 35 ft otherwise; Tier 2: 3 / 45 ft (50 ft, no story limit, if 100% residential above the ground floor); 100% affordable: 55 ft. The March 21, 2023 Council-adopted rezoning (Attachment D) raised standards on mapped parcels along the boulevards to between 2.0 FAR / 45 ft and 3.25 FAR / 70 ft; this file does not record which parcels",
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "rearSetbackFt": {
+          "value": 10,
+          "text": "10 ft interior side and rear where adjacent to a residential district",
+          "source": "he",
+          "cite": "Figure E-3"
+        }
+      }
+    },
+    {
+      "match": "^GC$",
+      "label": "GC General Commercial",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 7500,
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "densityDuAc": {
+          "text": "Except in the residential zones, density limits are not established; density is controlled through building height and FAR",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.b Zoning Ordinance (p. E-9)"
+        },
+        "far": {
+          "text": "Santa Monica Blvd: Tier 1 1.0, 1.25 with on-site AHPP affordable housing, Tier 2 1.5, 100% affordable 1.5. Lincoln and Pico Blvds: Tier 1 1.25, 1.5 with on-site AHPP affordable housing, Tier 2 1.75 (2.0 with on-site affordable housing), 100% affordable 2.0. The March 21, 2023 Council-adopted rezoning (Attachment D) raised standards on mapped parcels along the boulevards to between 2.0 FAR / 45 ft and 3.25 FAR / 70 ft; this file does not record which parcels",
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "heightFt": {
+          "text": "Tier 1: 2 stories / 32 ft (Lincoln and Pico: 3 / 36 ft with on-site AHPP affordable housing); Tier 2: 35 ft (Santa Monica Blvd) or 32–36 ft (Lincoln and Pico); 100% affordable: 35 ft (Santa Monica Blvd), 40 ft (Lincoln and Pico). The March 21, 2023 Council-adopted rezoning (Attachment D) raised standards on mapped parcels along the boulevards to between 2.0 FAR / 45 ft and 3.25 FAR / 70 ft; this file does not record which parcels",
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "rearSetbackFt": {
+          "value": 10,
+          "text": "10 ft interior side and rear where adjacent to a residential district",
+          "source": "he",
+          "cite": "Figure E-3"
+        }
+      }
+    },
+    {
+      "match": "^NC$",
+      "label": "NC Neighborhood Commercial",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 5000,
+          "text": "5,000 sq ft (all NC areas)",
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "densityDuAc": {
+          "text": "Except in the residential zones, density limits are not established; density is controlled through building height and FAR",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.b Zoning Ordinance (p. E-9)"
+        },
+        "far": {
+          "text": "Tier 1: 1.25 (0.75 on Main St and on Ocean Park Blvd and Montana Ave); 1.5 (1.0) with on-site AHPP affordable housing; 100% affordable: 1.75, 2.0 on Pico Blvd (1.25 on Main St, Ocean Park Blvd and Montana Ave). The March 21, 2023 Council-adopted rezoning (Attachment D) raised standards on mapped parcels along the boulevards to between 2.0 FAR / 45 ft and 3.25 FAR / 70 ft; this file does not record which parcels",
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "heightFt": {
+          "text": "2 stories / 32 ft (27 ft on Main St); 100% affordable: no story limit, 32 ft (40 ft on Pico Blvd). The March 21, 2023 Council-adopted rezoning (Attachment D) raised standards on mapped parcels along the boulevards to between 2.0 FAR / 45 ft and 3.25 FAR / 70 ft; this file does not record which parcels",
+          "source": "he",
+          "cite": "Figure E-3"
+        },
+        "rearSetbackFt": {
+          "value": 10,
+          "text": "10 ft interior side and rear where adjacent to a residential district",
+          "source": "he",
+          "cite": "Figure E-3"
+        }
+      }
+    },
+    {
+      "match": "^LT$",
+      "label": "LT Lincoln Transition (Downtown)",
+      "section": "SMMC § 9.10.060 (Downtown Community Plan)",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multiple-Unit Structure: L(1), permitted by right subject to a specific limitation (the limitation is not reproduced in Figure E-10)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 7500,
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "densityDuAc": {
+          "text": "The DCP does not impose density limits; density is controlled through maximum building heights, FAR and other massing standards",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.c Downtown Community Plan (p. E-18)"
+        },
+        "far": {
+          "value": 3.0,
+          "text": "Housing projects: 3.00; 100% affordable: 3.50; Tier 1 (non-housing) 1.25",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "heightFt": {
+          "value": 65,
+          "text": "Housing projects: 65 ft; 100% affordable: 75 ft; Tier 1 (non-housing) 32 ft",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "rearSetbackFt": {
+          "value": 10,
+          "text": "10 ft minimum interior side and rear where adjacent to a residential district (see 9.10.060(A)(1))",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        }
+      }
+    },
+    {
+      "match": "^NV$",
+      "label": "NV Neighborhood Village (Downtown)",
+      "section": "SMMC § 9.10.060 (Downtown Community Plan)",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multiple-Unit Structure: L(3), permitted by right subject to a specific limitation (not reproduced in Figure E-10)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 7500,
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "densityDuAc": {
+          "text": "The DCP does not impose density limits; density is controlled through maximum building heights, FAR and other massing standards",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.c Downtown Community Plan (p. E-18)"
+        },
+        "far": {
+          "value": 4.0,
+          "text": "Housing projects: 4.00; 100% affordable: 4.50; Tier 1 (non-housing) 1.75",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "heightFt": {
+          "value": 84,
+          "text": "Housing projects: 84 ft; 100% affordable: 94 ft; Tier 1 (non-housing) 32 ft",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        }
+      }
+    },
+    {
+      "match": "^BC$",
+      "label": "BC Bayside Conservation (Downtown)",
+      "section": "SMMC § 9.10.060 (Downtown Community Plan)",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multiple-Unit Structure: L(1), permitted by right subject to a specific limitation (the limitation is not reproduced in Figure E-10)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 7500,
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "densityDuAc": {
+          "text": "The DCP does not impose density limits; density is controlled through maximum building heights, FAR and other massing standards",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.c Downtown Community Plan (p. E-18)"
+        },
+        "far": {
+          "text": "Housing projects: 3.00 (Promenade), 3.50 (2nd and 4th Streets); 100% affordable: 3.50 (Promenade), 4.0 (2nd and 4th Streets); Tier 1 (non-housing) 1.75",
+          "range": [
+            3.0,
+            3.5
+          ],
+          "rangeBy": "location (Promenade or 2nd and 4th Streets)",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "heightFt": {
+          "value": 65,
+          "text": "Housing projects: 65 ft; 100% affordable: 75 ft; Tier 1 (non-housing) 32 ft",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        }
+      }
+    },
+    {
+      "match": "^TA$",
+      "label": "TA Transit Adjacent (Downtown)",
+      "section": "SMMC § 9.10.060 (Downtown Community Plan)",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multiple-Unit Structure: L(1), permitted by right subject to a specific limitation (the limitation is not reproduced in Figure E-10)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 7500,
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "densityDuAc": {
+          "text": "The DCP does not impose density limits; density is controlled through maximum building heights, FAR and other massing standards",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.c Downtown Community Plan (p. E-18)"
+        },
+        "far": {
+          "value": 4.0,
+          "text": "Housing projects: 4.00 (5.0 on Gateway Sites); 100% affordable: 4.50; Tier 1 (non-housing) 1.75",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "heightFt": {
+          "value": 84,
+          "text": "Housing projects: 84 ft (130 ft on Gateway Sites); 100% affordable: 94 ft; Tier 1 (non-housing) 32 ft",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        }
+      }
+    },
+    {
+      "match": "^OT$",
+      "label": "OT Ocean Transition (Downtown)",
+      "section": "SMMC § 9.10.060 (Downtown Community Plan)",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multiple-Unit Structure: L(1), permitted by right subject to a specific limitation (the limitation is not reproduced in Figure E-10)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 7500,
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "densityDuAc": {
+          "text": "The DCP does not impose density limits; density is controlled through maximum building heights, FAR and other massing standards",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.c Downtown Community Plan (p. E-18)"
+        },
+        "far": {
+          "value": 3.0,
+          "text": "Housing projects: 3.00; 100% affordable: 3.5; Tier 1 (non-housing) 1.75",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "heightFt": {
+          "value": 65,
+          "text": "Housing projects: 65 ft; 100% affordable: 75 ft; Tier 1 (non-housing) 32 ft",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        }
+      }
+    },
+    {
+      "match": "^WT$",
+      "label": "WT Wilshire Transition (Downtown)",
+      "section": "SMMC § 9.10.060 (Downtown Community Plan)",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multiple-Unit Structure: L(1), permitted by right subject to a specific limitation (the limitation is not reproduced in Figure E-10)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 7500,
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "densityDuAc": {
+          "text": "The DCP does not impose density limits; density is controlled through maximum building heights, FAR and other massing standards",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.c Downtown Community Plan (p. E-18)"
+        },
+        "far": {
+          "value": 3.25,
+          "text": "Housing projects: 3.25; 100% affordable: 3.75; Tier 1 (non-housing) 1.5",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "heightFt": {
+          "value": 70,
+          "text": "Housing projects: 70 ft; 100% affordable: 80 ft; Tier 1 (non-housing) 32 ft",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        },
+        "rearSetbackFt": {
+          "value": 10,
+          "text": "10 ft minimum interior side and rear where adjacent to a residential district (see 9.10.060(A)(1))",
+          "source": "dcp",
+          "cite": "Table 4.2 (p. 179)"
+        }
+      }
+    },
+    {
+      "match": "^BTV$",
+      "label": "BTV Bergamot Transit Village",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "text": "The BAP controls density through maximum building heights and FAR limitations",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.d Bergamot Area Plan (p. E-20)"
+        },
+        "far": {
+          "value": 4.0,
+          "text": "Housing projects FAR 4.0; other projects 1.75 / 2.0 / 2.5 by tier",
+          "source": "bap",
+          "cite": "Figure 4.B.02 Building Floor Area Ratios (p. 81)"
+        },
+        "heightFt": {
+          "text": "Tier 1: 32 ft, 39 ft if housing is provided; Tier 2: 60 ft; Tier 3: 75 ft (86 ft with increased ground floor-to-floor height) (2022 figures)",
+          "source": "he",
+          "cite": "Figure E-9"
+        }
+      }
+    },
+    {
+      "match": "^MUC$",
+      "label": "MUC Mixed Use Creative",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "text": "The BAP controls density through maximum building heights and FAR limitations",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.d Bergamot Area Plan (p. E-20)"
+        },
+        "far": {
+          "text": "Housing projects FAR 4.0; 3.25 north of Pennsylvania Ave or south of the Expo bike path; other projects 1.5 / 1.7 / 2.2 by tier",
+          "range": [
+            3.25,
+            4.0
+          ],
+          "rangeBy": "location",
+          "source": "bap",
+          "cite": "Figure 4.B.02 Building Floor Area Ratios (p. 81)"
+        },
+        "heightFt": {
+          "text": "Tier 1: 32 ft, 36 ft if an affordable housing component is provided; Tier 2: 47 ft; Tier 3: 57 ft (2022 figures)",
+          "source": "he",
+          "cite": "Figure E-9"
+        }
+      }
+    },
+    {
+      "match": "^CAC$",
+      "label": "CAC Conservation: Art Center",
+      "multifamily": {
+        "allowed": "conditional",
+        "text": "Multiple-Unit Structure: CUP (Conditional Use Permit)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "densityDuAc": {
+          "text": "The BAP controls density through maximum building heights and FAR limitations",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.d Bergamot Area Plan (p. E-20)"
+        },
+        "far": {
+          "value": 2.5,
+          "text": "Housing projects FAR 2.5; other projects 1.0 (parcels over 100,000 sq ft) or 1.0 / 1.5 / 2.5 by tier",
+          "source": "bap",
+          "cite": "Figure 4.B.02 Building Floor Area Ratios (p. 81)"
+        }
+      }
+    },
+    {
+      "match": "^CCS$",
+      "label": "CCS Conservation: Creative Sector",
+      "standards": {
+        "densityDuAc": {
+          "text": "The BAP controls density through maximum building heights and FAR limitations",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.d Bergamot Area Plan (p. E-20)"
+        },
+        "far": {
+          "text": "Housing projects FAR 2.5; 3.25 north of Nebraska Ave, south of Pennsylvania Ave and west of Berkeley St; other projects 1.5",
+          "range": [
+            2.5,
+            3.25
+          ],
+          "rangeBy": "location",
+          "source": "bap",
+          "cite": "Figure 4.B.02 Building Floor Area Ratios (p. 81)"
+        }
+      }
+    },
+    {
+      "match": "^HMU$",
+      "label": "HMU Healthcare Mixed-Use",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 7500,
+          "source": "he",
+          "cite": "Figure E-4"
+        },
+        "densityDuAc": {
+          "text": "Except in the residential zones, density limits are not established; density is controlled through building height and FAR",
+          "noMax": true,
+          "source": "he",
+          "cite": "§ A.2.b Zoning Ordinance (p. E-9)"
+        },
+        "far": {
+          "value": 1.5,
+          "text": "Tier 1: 1.5; Tier 2: 2.5; 100% affordable: 2.5",
+          "source": "he",
+          "cite": "Figure E-4"
+        },
+        "heightFt": {
+          "value": 45,
+          "text": "Tier 1: 3 stories / 45 ft; Tier 2: 5 / 70 ft; 100% affordable: 70 ft, no story limit",
+          "source": "he",
+          "cite": "Figure E-4"
+        },
+        "stories": {
+          "value": 3,
+          "source": "he",
+          "cite": "Figure E-4"
+        },
+        "rearSetbackFt": {
+          "value": 15,
+          "text": "15 ft interior side and rear where adjacent to a residential district",
+          "source": "he",
+          "cite": "Figure E-4"
+        }
+      }
+    },
+    {
+      "match": "^OF$",
+      "label": "OF Oceanfront",
+      "multifamily": {
+        "allowed": "permitted",
+        "text": "Multiple-Unit Structure: P (permitted by right)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {
+        "minLotSqFt": {
+          "value": 5000,
+          "source": "he",
+          "cite": "Figure E-4"
+        },
+        "lotAreaPerUnit": {
+          "text": "Parcels along PCH between the Santa Monica Pier and the north City limits: 4,000 sq ft or more, 1 dwelling unit per 1,500 sq ft; under 4,000 sq ft, 1 unit if existing, no new units. Elsewhere no maximum density is given",
+          "source": "he",
+          "cite": "Figure E-4"
+        },
+        "far": {
+          "value": 1.5,
+          "text": "1.5 (0.5 along PCH between the Santa Monica Pier and the north City limits); Tier 2: 2.0; 100% affordable: 2.25",
+          "source": "he",
+          "cite": "Figure E-4"
+        },
+        "lotCoveragePct": {
+          "value": 70,
+          "text": "70%; 50% along PCH between the Santa Monica Pier and the north City limits",
+          "source": "he",
+          "cite": "Figure E-4"
+        },
+        "heightFt": {
+          "text": "Tier 1: 2 stories / 30–32 ft depending on roof type and location; 3 / 36 ft with on-site AHPP affordable housing; Tier 2: 3 / 47 ft; 100% affordable: 47 ft, no story limit",
+          "source": "he",
+          "cite": "Figure E-4"
+        },
+        "frontSetbackFt": {
+          "value": 5,
+          "text": "5 ft street frontage; 20 ft on PCH between the northern City limits and the Santa Monica Pier",
+          "source": "he",
+          "cite": "Figure E-4"
+        },
+        "sideSetbackFt": {
+          "text": "Parcel specific",
+          "source": "he",
+          "cite": "Figure E-4"
+        },
+        "rearSetbackFt": {
+          "value": 15,
+          "text": "15 ft if adjacent to a residential use; 25 ft beach rear setback on parcels over 100 ft deep along PCH between the Santa Monica Pier and the north City limits",
+          "source": "he",
+          "cite": "Figure E-4"
+        }
+      }
+    },
+    {
+      "match": "^CC$",
+      "label": "CC Civic Center",
+      "multifamily": {
+        "allowed": "limited",
+        "text": "Multiple-Unit Structure: L(1), permitted by right subject to a specific limitation (the limitation is not reproduced in Figure E-10)",
+        "source": "he",
+        "cite": "Figure E-10 (Permitted Housing Types by Zone District)"
+      },
+      "standards": {}
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "monrovia",
+  "jurisdiction": "Monrovia",
+  "status": "blocked",
+  "checked": "2026-12-03",
+  "blocked": "https://www.monroviaca.gov/ (and its planning and document pages, e.g. https://www.monroviaca.gov/government/departments/community_development/planning_division.php and https://www.monroviaca.gov/home/showpublisheddocument/30687/638107748646000000) answered HTTP 403 'Access Denied' (Akamai edge) to automated requests on 2026-12-03; robots.txt also answered 403.",
+  "sources": [],
+  "notes": [
+    "Fallback not available: the city's adopted 2021–2029 Housing Element (adopted November 1, 2022; found in compliance by HCD on December 29, 2022) is posted only on the blocked city site. HCD's site hosts only an October 2021 review draft (https://www.hcd.ca.gov/housing-elements/docs/monrovia-6th-draft102021.pdf) and HCD's compliance letter, not the adopted element, so no figures were recorded.",
+    "The Monrovia Municipal Code (Title 17, Zoning) is hosted by a code publisher, which blocks automated reading, and was not fetched."
+  ]
+}
